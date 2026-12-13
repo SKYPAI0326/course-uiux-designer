@@ -9,9 +9,9 @@
     該章只開放一部分時設 "partial": true，最後一份的下一頁按鈕不說「這一章做完了」。
   同一篇兩種都有就失敗。目錄一律是 _src/目錄.tpl（導覽，不在定稿範圍）。
 
-用法（在課程 repo 根目錄執行）：
-  python3 courses/uiux-designer/_build/build.py                 # 輸出到 courses/uiux-designer/
-  python3 courses/uiux-designer/_build/build.py --out <資料夾>  # 輸出到別處（預覽用）
+用法（在本倉 course-uiux-designer 根目錄執行）：
+  python3 _build/build.py                 # 輸出到本倉根目錄
+  python3 _build/build.py --out <資料夾>  # 輸出到別處（預覽用）
 
 做的事：
   1. 依 chapters.json 產生課程首頁 index.html（已開放的章可點，其餘標「即將開放」）。
@@ -20,7 +20,7 @@
      同參數：寬 >1200 縮到 1200、JPEG 品質 82），以及站內連結改成新檔名。
   4. 各頁 <style> 裡的示意圖、複製框等專屬規則保留；通用外觀規則改由 theme.css 提供。
   5. 建完自動比對每頁 <main>（去掉圖片資料、還原連結後）和來源完全相同，不同就失敗。
-  6. 每頁寫出後，只對這一頁注入密碼關卡（inject_gate.inject，key 與雜湊取自 inject_gate.COURSES），
+  6. 每頁寫出後，只對這一頁注入密碼關卡（_build/gate.py 的 inject，key 與雜湊取自同一檔），
      並確認每頁剛好一個關卡；不會掃描或改動其他頁面與其他課程。
 定稿頁另外：開頭的審核註解拿掉，其餘正文原樣放進 <main id="main" data-正文>；<img src="圖/…"> 換成內嵌 JPEG（路徑相對於章資料夾）；
 色票依 data-value 產生樣式；互動元件依名稱附上執行時的 script。正文不加任何字。
@@ -32,10 +32,10 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 COURSE_DIR = HERE.parent
-REPO = COURSE_DIR.parent.parent
-sys.path.insert(0, str(REPO))
-from inject_gate import inject as inject_gate, COURSES as GATE_COURSES  # noqa: E402
-GATE_KEY, GATE_HASH = GATE_COURSES[COURSE_DIR.name]
+REPO = COURSE_DIR  # 2026-12-13 拆成獨立倉：課程資料夾就是倉的根目錄，source_root 以這裡為基準
+sys.path.insert(0, str(HERE))
+from gate import inject as inject_gate, GATE_KEY, GATE_HASH  # noqa: E402
+HUB_URL = "https://skypai0326.github.io/courses/index.html"  # 頂部 logo 回課程總覽（本倉 CLAUDE.md 第 3 條）
 CN = "零一二三四五六七八九十"
 
 # 講義原始 CSS 中，改由 theme.css 統一提供的規則（選擇器正規化後比對）
@@ -437,7 +437,7 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
                 nxt = ("index.html", f"目前開放到這一節，回到{ch_label}目錄" if ch.get("partial")
                        else f"這一章做完了，回到{ch_label}目錄")
         main_open = '<main id="main">' if kind == "tpl" else '<main id="main" data-正文>'
-        page = (head(cfg, title, desc, url, css) + topbar("../../../index.html", "../index.html", cfg, tag)
+        page = (head(cfg, title, desc, url, css) + topbar(HUB_URL, "../index.html", cfg, tag)
                 + f'{main_open}{main}</main>\n' + pager(prev, nxt) + foot(cfg, built, "共學講義")
                 + "".join(s + "\n" for s in tpl["scripts"]) + "</body>\n</html>\n")
         out = dest / fname
@@ -514,7 +514,7 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
     main = (f'<section class="hero"><div class="kicker">{e(cfg["kicker"])}</div><h1>{e(cfg["title"])}</h1>'
             f'<p class="hero-lead">{e(cfg["lead"])}</p></section>{start}{overview}')
     page = (head(cfg, cfg["title"], cfg["lead"], cfg["site_url"], minify(theme))
-            + topbar("../../index.html", None, cfg, f"{n_open}／{len(chapters)} 章已開放")
+            + topbar(HUB_URL, None, cfg, f"{n_open}／{len(chapters)} 章已開放")
             + f'<main id="main" class="home">{main}</main>\n' + foot(cfg, built, "課程總目錄") + "</body>\n</html>\n")
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     add_gate(out_dir / "index.html")

@@ -21,41 +21,43 @@
 
 ## 重建
 
-在課程 repo 根目錄：
+2026-12-13 起本課是獨立倉 `course-uiux-designer`（舊倉 `SKYPAI0326/courses` 的 `courses/uiux-designer/` 只剩轉址空殼，不再建置、不再改）。在**本倉根目錄**：
 
 ```bash
-python3 courses/uiux-designer/_build/build.py
+python3 _build/build.py
 ```
 
 先看預覽、不動正式檔案：
 
 ```bash
-python3 courses/uiux-designer/_build/build.py --out courses/uiux-designer/_local/preview
+python3 _build/build.py --out <暫存資料夾>
 ```
 
-講義來源改了（例如修一段文字、換一張截圖），重跑同一行即可；接著依 repo 規範跑 lint、搜尋索引、sitemap，再 commit。
+講義來源由 `chapters.json` 的 `source_root`（`../UIUX共學講義`，相對於本倉根目錄）讀入。網址：`canonical`／`og:url` 用 `chapters.json` 的 `site_url`（`https://skypai0326.github.io/course-uiux-designer/`）；頂部 logo 回課程總覽 `https://skypai0326.github.io/courses/index.html`（`build.py` 的 `HUB_URL`，見本倉 `CLAUDE.md` 第 3 條）。
+
+`build.py` 每次都重寫全部頁面的 `data-built-at`。只改到建置日期的頁要還原（`git checkout -- <檔>`），commit 只帶這次真的改的頁。本倉沒有 pre-commit／pre-push hook，不會替你擋。
 
 定稿頁建好後，再用共學專案的工具確認正文逐字一致，結果要「通過」（`build.py` 自己的比對更嚴，這一步是制度要求的驗證）：
 
 ```bash
-python3 "../共學專案/工具/網頁比對.py" "../UIUX共學講義/CH02-A2/定稿/<篇>.v<N>.html" courses/uiux-designer/ch02/CH2-<k>.html
+python3 "../共學專案/工具/網頁比對.py" "../UIUX共學講義/CH02-A2/定稿/<篇>.v<N>.html" ch02/CH2-<k>.html
 ```
 
 ## 密碼關卡
 
-本課有密碼關卡（repo commit `b493933e`；key `uiux_auth`，雜湊在 repo 根目錄 `inject_gate.py` 的 `COURSES["uiux-designer"]`，明文記在 `_規範/課程密碼對照表.md`，不進 git）。
+本課有密碼關卡（key `uiux_auth`）。注入函式與雜湊在本倉 `_build/gate.py`（2026-12-13 從舊倉 `inject_gate.py` 原樣複製，只留本課那一筆）；明文記在舊倉 `_規範/課程密碼對照表.md`，不進 git。
 
-- `build.py` 每次都重寫整頁，所以**每寫出一頁就只對那一頁注入關卡**（呼叫 `inject_gate.inject()`，key 與雜湊直接讀 `inject_gate.COURSES`，不另抄一份），並檢查每頁剛好一個 `<div id="_gate">`，不是就失敗。重建後**不用、也不要**再跑注入。
-- 不要跑 `python3 inject_gate.py`：它會掃全部課程，改到其他課的頁面。
-- 換密碼：改 `inject_gate.py` 的雜湊與對照表，重跑 `build.py`（講義頁與首頁）。`assets/`、`web-starter/` 不是 `build.py` 產生的，要照共學專案製作流程「八之二」第 5 步只對本課另外處理，且只處理還沒有關卡或需要換關卡的頁面。
+- `build.py` 每次都重寫整頁，所以**每寫出一頁就只對那一頁注入關卡**（呼叫 `gate.inject()`），並檢查每頁剛好一個 `<div id="_gate">`，不是就失敗。重建後**不用、也不要**再另外注入。
+- 換密碼：改 `_build/gate.py` 的 `GATE_HASH` 與對照表，重跑 `build.py`（講義頁與首頁）。`assets/`、`web-starter/` 不是 `build.py` 產生的，要另外只對本課處理，且只處理還沒有關卡或需要換關卡的頁面。
 - 換密碼、重建都會改到大量頁面；push 等於上線，push 前要使用者同意。
 
 ## 開放新的一章
 
-1. 共學端把該章做完：`UIUX共學講義/CH0N-XX/` 裡有 `_src/目錄.tpl`，每一篇是 `_src/<篇>.tpl` 或 `定稿/<篇>.v<N>.html`（篇名 `R0-*`、`L<數字>-*`），圖片在 `CH0N-XX/圖/`。
-2. 改 `chapters.json` 那一章：`"status": "open"`，補上 `"src": "CH0N-XX"`、`"dir": "ch0N"`；標題若和大綱不同就改 `title`。
-3. 跑上面的建置指令。檔名規則：`目錄.tpl → ch0N/index.html`、`R0-* → CH{N}-0.html`、`L{k}-* → CH{N}-{k}.html`。課程總目錄會自動把這章從「陸續開放中」改成「已開放」，並列出它的每一份講義連結。
-4. 跑 `python3 docs/lint-page.py courses/uiux-designer/` 確認無 BLOCKER，再 `python3 docs/build-search-index.py`、`python3 docs/build-sitemap.py`。
+1. 共學端把該章做完：`UIUX共學講義/CH<NN>-XX/` 裡有 `_src/目錄.tpl`，每一篇是 `_src/<篇>.tpl` 或 `定稿/<篇>.v<N>.html`（篇名 `R0-*`、`L<數字>-*`），圖片在 `CH<NN>-XX/圖/`。
+2. 改 `chapters.json` 那一章：`"status": "open"`，補上 `"src": "CH<NN>-XX"`、`"dir": "ch<NN>"`（要固定版本再加 `"pin"`）；標題若和大綱不同就改 `title`。
+3. 跑上面的建置指令。檔名規則：`目錄.tpl → ch<NN>/index.html`、`R0-* → CH{N}-0.html`、`L{k}-* → CH{N}-{k}.html`。課程總目錄會自動把這章從「陸續開放中」改成「已開放」，並列出它的每一份講義連結。
+4. lint：本倉沒有 lint。把這次的輸出頁複製到暫存資料夾，排成 `docs/`（放舊倉 `docs/lint-page.py`、`docs/course_paths.py` 與 baseline 的副本）加 `courses/uiux-designer/ch<NN>/` 的結構，在暫存資料夾根目錄跑 `python3 docs/lint-page.py courses/uiux-designer/ch<NN>/`。**通過條件是摘要寫「掃描：N 頁」且 N 等於這次的頁數、0 BLOCKER**，不看結束碼：直接對本倉路徑跑會印「無符合條件的 HTML 檔案」卻結束碼 0，是假通過。
+5. 本倉沒有搜尋索引、sitemap；舊倉的 `COURSES.md`、`search-index.json`、sitemap 不在本倉流程裡改。
 
 ## 建置會擋下的情況（看到就修來源或模板，不要繞過）
 
