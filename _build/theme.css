@@ -4,8 +4,8 @@
 :root{
   --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;
   --ink:#344552;--muted:#586C80;--faint:#7A8D9E;
-  --accent:#167D8D;--accent-dark:#116775;--visited:#2D5669;
-  --tint:rgba(22,125,141,.06);--tint-line:rgba(22,125,141,.4);
+  --accent:#1e736b;--accent-dark:#155953;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.06);--tint-line:rgba(30,115,107,.4);
   --bad:#B42318;
   --w:780px;
   --serif:'Shippori Mincho',serif;

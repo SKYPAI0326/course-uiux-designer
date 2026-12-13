@@ -12,15 +12,15 @@ GATE_HASH = "df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a"
 
 GATE_TEMPLATE = '''\
 <style id="_gs">
-#_gate{{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}}
-#_gate-box{{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}}
-#_gate-title{{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}}
-#_gate-sub{{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}}
-#_gate-input{{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}}
-#_gate-input:focus{{border-color:#6b7fa3;background:#fff}}
-#_gate-btn{{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}}
-#_gate-btn:hover{{background:#5c6f91}}
-#_gate-err{{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}}
+#_gate{{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}}
+#_gate-box{{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}}
+#_gate-title{{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}}
+#_gate-sub{{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}}
+#_gate-input{{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}}
+#_gate-input:focus{{border-color:#1e736b;background:#fcfdfe}}
+#_gate-btn{{margin-top:12px;width:100%;padding:11px;background:#1e736b;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}}
+#_gate-btn:hover{{background:#155953}}
+#_gate-err{{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}}
 </style>
 <div id="_gate">
   <div id="_gate-box">

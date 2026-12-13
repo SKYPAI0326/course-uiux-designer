@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三位使用者完成一筆任務的觀察紀錄｜UI/UX課程</title><meta name="description" content="三份虛構的使用者觀察紀錄，練習找出問題、統計遇到人數並分級。"><link rel="stylesheet" href="../../asset-start.css"><style>main{max-width:960px;margin:auto;padding:32px 24px}.table-wrap,table{overflow-x:auto}table{display:block;max-width:100%}td,th{font-size:.92rem}</style></head><body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#1e736b;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#1e736b;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#155953}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -21,6 +21,7 @@
 </div>
 <script>
 (function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
+
 <main><a class="asset-back" href="../../../index.html#overview">返回課程總目錄</a><div class="asset-kicker">任務測試素材（虛構紀錄）</div><h1>三位使用者完成一筆任務的觀察紀錄</h1><p class="body-text">共用任務卡：從登入畫面開始，找到「整理交付包」，查看今天的期限，完成它，再到完成清單確認紀錄。</p>
 <p class="body-text">三位使用者操作同一版手機原型。紀錄只保留當下看見的行為、原句、停頓與畫面結果，方便讀者自行找出問題、統計遇到人數並分級。</p><section class="asset-section"><h2>使用者 A</h2><p class="body-text">背景：工作室行政人員，平常常用手機處理訊息，但第一次使用這套任務 App。</p>
 <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">步驟</th><th scope="col">畫面</th><th scope="col">做了什麼</th><th scope="col">說了什麼（放聲思考原句）</th><th scope="col">停頓秒數</th><th scope="col">備註</th></tr></thead><tbody><tr><td>1</td><td>登入</td><td>輸入帳號資料後按下登入</td><td>「登入之後應該就是待處理清單。」</td><td>2</td><td>順利進入清單</td></tr><tr><td>2</td><td>待處理清單</td><td>上下掃視三張任務卡</td><td>「這幾張卡片的邊角好像不太一樣，是不同種類嗎？」</td><td>5</td><td>三張卡片屬於同一層級</td></tr><tr><td>3</td><td>待處理清單</td><td>找到並點選「整理交付包」</td><td>「找到了，先看看期限。」</td><td>3</td><td>進入正確詳情</td></tr><tr><td>4</td><td>任務詳情</td><td>讀出「今天 18:00」</td><td>「今天六點前，還來得及。」</td><td>1</td><td>期限讀取正確</td></tr><tr><td>5</td><td>任務詳情</td><td>按下主要動作</td><td>「我要完成這一筆。」</td><td>2</td><td>開啟確認彈窗</td></tr><tr><td>6</td><td>確認彈窗</td><td>在兩個按鈕間來回看，最後按取消</td><td>「『確認』是確認完成，還是確認我看過這個視窗？我先取消。」</td><td>9</td><td>回到原任務詳情</td></tr><tr><td>7</td><td>任務詳情與確認彈窗</td><td>再次開啟彈窗並按確認</td><td>「應該是這個，試一次。」</td><td>4</td><td>前往完成結果</td></tr><tr><td>8</td><td>完成結果</td><td>看著「已更新」訊息，停在原地</td><td>「更新了什麼？這樣就算完成了嗎？」</td><td>7</td><td>畫面仍可前往完成清單</td></tr><tr><td>9</td><td>完成清單</td><td>找到「整理交付包」</td><td>「有在這裡，現在確定完成了。」</td><td>3</td><td>任務完成</td></tr></tbody></table></div></section><section class="asset-section"><h2>使用者 B</h2><p class="body-text">背景：自由接案的專案協調者，熟悉待辦工具，習慣用底部導覽確認已完成工作。</p>
