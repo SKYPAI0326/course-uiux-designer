@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>選色小工具｜UI/UX課程</title><link rel="stylesheet" href="../asset-start.css"><style>main{max-width:760px}label{display:block;margin:16px 0;font-weight:600}input{font:inherit;padding:10px;width:12em;max-width:100%;margin-left:8px}.sw{display:inline-block;width:20px;height:20px;border:1px solid #DEE7EF;border-radius:4px;vertical-align:-4px;margin-right:8px}.code{user-select:all;font-family:monospace;background:#EEF3F9;padding:2px 6px;border-radius:2px}.pass{color:#15803D;font-weight:600}.fail{color:#B91C1C;font-weight:600}.err{color:#B91C1C}#tips p{color:#B91C1C;margin:6px 0}</style></head><body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#6b7fa3;background:#fff}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#5c6f91}
+#_gate-err{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}
+</style>
+<div id="_gate">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <div id="_gate-sub">課程專屬講義<br>請輸入課程密碼</div>
+    <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="off">
+    <button id="_gate-btn" onclick="_gc()">進入課程</button>
+    <div id="_gate-err"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
+
+<main><a class="asset-back" href="../../index.html#overview">← 回課程總目錄</a><h1>選色小工具</h1><p class="asset-lead">輸入品牌主色，算出滑過、按下、淡底三個顏色和對比。把色碼照表填進色卡同名的顏色。</p><label>主色色碼<input id="primary" value="245B45" maxlength="7" autocomplete="off" placeholder="例如 245B45"></label><p id="msg" role="status"></p><h2>色卡要填的顏色</h2><table><thead><tr><th>名字</th><th>色碼</th></tr></thead><tbody id="colors"></tbody></table><h2>對比檢查</h2><table><thead><tr><th>用在哪裡</th><th>文字／背景</th><th>對比</th></tr></thead><tbody id="ratios"></tbody></table><div id="tips"></div><p>計算方式和第一章第 7 節的對比檢查相同，至少 4.5:1 才算通過。</p></main><script>
+var PC=(function(){
+  function lin(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  function delin(v){return 255*(v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055);}
+  function rgb(h){return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
+  function toOk(h){var c=rgb(h).map(lin),r=c[0],g=c[1],b=c[2];
+    var l=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b),m=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b),s=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);
+    var L=0.2104542553*l+0.7936177850*m-0.0040720468*s,A=1.9779984951*l-2.4285922050*m+0.4505937099*s,B=0.0259040371*l+0.7827717662*m-0.8086757660*s;
+    return [L,Math.hypot(A,B),Math.atan2(B,A)];}
+  function okLin(L,C,H){var a=C*Math.cos(H),b=C*Math.sin(H);
+    var l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),s=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+    return [4.0767416621*l-3.3077115913*m+0.2309699292*s,-1.2684380046*l+2.6097574011*m-0.3413193965*s,-0.0041960863*l-0.7034186147*m+1.7076147010*s];}
+  function inGamut(c){return c.every(function(v){return v>=-1e-6&&v<=1+1e-6;});}
+  function fromOk(L,C,H){L=Math.min(1,Math.max(0,L));var c=okLin(L,C,H);
+    if(!inGamut(c)){var lo=0,hi=C;for(var i=0;i<30;i++){var mid=(lo+hi)/2;if(inGamut(okLin(L,mid,H)))lo=mid;else hi=mid;}c=okLin(L,lo,H);}
+    return c.map(function(v){var x=Math.round(delin(Math.min(1,Math.max(0,v))));return ('0'+x.toString(16)).slice(-2);}).join('').toUpperCase();}
+  function raw(L,C,H){return okLin(Math.min(1,Math.max(0,L)),C,H).map(function(v){return delin(Math.min(1,Math.max(0,v)));});}
+  var DEG=Math.PI/180;
+  function derive(hex){var o=toOk(hex),L=o[0],C=o[1],H=o[2];
+    return {hover:fromOk(L+0.062,C*1.12,H),pressed:fromOk(L-0.071,C*0.81,H+1*DEG),soft:fromOk(0.948,C*0.14,H),
+      _raw:{hover:raw(L+0.062,C*1.12,H),pressed:raw(L-0.071,C*0.81,H+DEG),soft:raw(0.948,C*0.14,H)}};}
+  function lum(hex){return rgb(hex).map(lin).reduce(function(s,v,i){return s+v*[0.2126,0.7152,0.0722][i];},0);}
+  function ratio(a,b){var x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return (hi+0.05)/(lo+0.05);}
+  function clean(s){return String(s).trim().replace(/^#/,'').toUpperCase();}
+  function ok(h){return /^[0-9A-F]{6}$/.test(h);}
+  return {derive:derive,ratio:ratio,clean:clean,ok:ok,lum:lum};
+})();
+(function(){
+  var inp=document.getElementById('primary'),msg=document.getElementById('msg'),tc=document.getElementById('colors'),tr=document.getElementById('ratios'),tips=document.getElementById('tips');
+  function sw(h){return '<span class="sw" style="background:#'+h+'"></span><span class="code">'+h+'</span>';}
+  function update(){
+    var p=PC.clean(inp.value);
+    if(!PC.ok(p)){msg.innerHTML='<span class="err">請輸入六位色碼（0～9、A～F），例如 245B45。</span>';tc.innerHTML='';tr.innerHTML='';tips.innerHTML='';return;}
+    msg.textContent='';
+    var d=PC.derive(p);
+    tc.innerHTML=[['Primary',p],['Primary Hover',d.hover],['Primary Pressed',d.pressed],['Primary Soft',d.soft]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+sw(r[1])+'</td></tr>';}).join('');
+    var rows=[['按鈕白字（一般）','On Primary FFFFFF','Primary',p,'FFFFFF','Primary'],['按鈕白字（滑過）','On Primary FFFFFF','Primary Hover',d.hover,'FFFFFF','Primary Hover'],['按鈕白字（按下）','On Primary FFFFFF','Primary Pressed',d.pressed,'FFFFFF','Primary Pressed'],['白色卡片上的主色字','Primary','Card FFFFFF','FFFFFF',p,'Primary'],['淡底提示區裡的主色字','Primary','Primary Soft',d.soft,p,'Primary']];
+    var bad=[];
+    tr.innerHTML=rows.map(function(r){var x=PC.ratio(r[4],r[3]),s=(Math.floor(x*100)/100).toFixed(2);if(x<4.5)bad.push(r[0]);return '<tr><td>'+r[0]+'</td><td><span class="sw" style="background:#'+r[3]+';color:#'+r[4]+'"></span>'+r[1]+' ／ '+r[2]+'</td><td>'+s+':1 '+(x>=4.5?'<span class="pass">通過</span>':'<span class="fail">不通過</span>')+'</td></tr>';}).join('');
+    tips.innerHTML=bad.length?'<p>未達 4.5 的有：'+bad.join('、')+'。主色調深一點再輸入一次；滑過的顏色最亮，通常最先不過。</p>':'';
+  }
+  inp.addEventListener('input',update);update();
+})();
+</script></body></html>

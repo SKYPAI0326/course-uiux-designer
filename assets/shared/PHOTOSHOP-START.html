@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Photoshop桌面版準備與啟動｜UI/UX課程</title><meta name="description" content="第15堂的授權軟體入口、教室工作站準備條件與三層PSD啟動檢查。"><link rel="stylesheet" href="../asset-start.css"><style>main{max-width:800px;margin:auto;padding:32px 24px}li{margin:12px 0}code,a{overflow-wrap:anywhere}img{max-width:100%}</style></head><body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#6b7fa3;background:#fff}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#5c6f91}
+#_gate-err{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}
+</style>
+<div id="_gate">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <div id="_gate-sub">課程專屬講義<br>請輸入課程密碼</div>
+    <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="off">
+    <button id="_gate-btn" onclick="_gc()">進入課程</button>
+    <div id="_gate-err"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
+<main><a href="../../index.html#overview">返回課程總目錄</a><h1>Photoshop桌面版準備與啟動</h1><p>第15堂要親自開啟、修改與儲存分層PSD，再匯出透明PNG。請先選擇自己的已授權電腦或已確認的教室工作站，完成下列啟動檢查後再進入講義操作。</p><h2>使用自己的授權電腦</h2><ol><li>確認你已有可使用Photoshop桌面版的Adobe授權；若使用學校／公司帳號，請依所配發的帳號與存取權登入。前往<a href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">Adobe Home</a>登入後，進入Apps找到Photoshop桌面版，依<a href="https://helpx.adobe.com/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-apps.html" target="_blank" rel="noopener noreferrer">Adobe官方安裝步驟</a>選擇Download並完成安裝。若只看見購買／試用而沒有可用權限，先記錄「授權待補」，並確認既有的配發資格。</li><li>若電腦中已有Creative Cloud桌面應用程式，請開啟Apps，找到Photoshop並選擇Install；安裝完成後選擇Open，或直接從電腦的應用程式列表開啟Photoshop。若畫面只顯示網頁版入口，請返回官方文件選擇桌面應用程式。若尚未安裝Creative Cloud應用程式，可依<a href="https://helpx.adobe.com/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html" target="_blank" rel="noopener noreferrer">官方下載說明</a>取得安裝檔。</li><li>若遇到安裝失敗、系統不支援或要求管理員權限，請記錄錯誤訊息與缺少條件，並透過原授權單位的支援管道確認。此時可改用已確認的教室工作站；若工作站尚未確認，則保留「Photoshop操作待補」。</li></ol><h2>使用教室工作站</h2><p>本教材尚未取得教室的實際使用資訊。開課前主辦單位須提供下列資料；學員請將這些資訊記錄到自己的第15堂檢查表。若缺少任一必要條件，教室路徑仍視為待確認。</p><ul><li>實際地點、可使用日期／時段，以及預約方式或是否免預約。</li><li>工作站編號或識別方式、登入流程；授權由誰提供，以及Photoshop桌面版是否已安裝且可啟動。請記錄登入流程，但不要將密碼寫入交付包。</li><li>可供下載本課PSD並能儲存／帶走成果的位置與方式（例如個人資料夾）；操作前請先確認使用者具備寫入權限。</li></ul><h2>開始前的啟動檢查</h2><ol><li>下載本課<a href="status-badge.psd" download>status-badge.psd</a>到自己的可寫入資料夾，開啟Photoshop桌面版，選擇File → Open開啟該檔案。</li><li>核對畫布尺寸為512×512、色彩模式為RGB，並確認Layers面板中有Background、Card、Check三個獨立圖層。請依<a href="PSD-README.html" target="_blank" rel="noopener noreferrer">圖層說明</a>核對；若只呈現一張扁平圖片，請確認開啟的是.psd而非參考用的.png。</li><li>切換Background可見性，確認能看見白底或透明棋盤格；接著切換Check可見性，確認勾號消失時Card仍保留。檢查完成後，請恢復Check為可見、Background為隱藏。</li><li>在第15堂檢查表記錄所使用的裝置、Photoshop版本、PSD下載位置與啟動結果；確認能順利開啟檔案且可寫入成果資料夾後，再返回講義「Photoshop儲存分層與透明PNG」繼續操作。此處啟動成功尚不代表已完成儲存／重新開啟／匯出等後續步驟。</li></ol><h2>暫時沒有可用軟體</h2><p>可先整理Figma規格、.fig與畫面輸出，並閱讀<a href="status-badge.png" target="_blank" rel="noopener noreferrer">透明PNG參考</a>；在PSD項目記錄「Photoshop操作待補」，以及所缺少的授權／工作站／權限與回修位置。取得可用環境後重新開啟本頁，完成啟動檢查與第15堂全部Photoshop步驟。閱讀PNG參考並不能證明已完成PSD操作。</p><p>安裝入口已依Adobe官方文件於2026-10-11查證；教室使用資訊與實際桌面操作仍須留下真實結果。</p></main></body></html>

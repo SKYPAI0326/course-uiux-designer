@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>工作室待處理清單</title>
+  <meta name="description" content="工作室任務示範：查看詳情、取消或確認完成，並檢查已完成狀態。">
+  <meta property="og:title" content="工作室待處理清單">
+  <meta property="og:description" content="查看、確認與完成工作室任務的示範網站。">
+  <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/web-starter/">
+  <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工作室待處理清單">
+  <meta name="twitter:description" content="工作室任務與確認示範網站。">
+  <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/web-starter/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <style>.skip-link{position:absolute;left:-9999px}.skip-link:focus-visible{left:12px;top:12px;z-index:10;background:white;padding:12px}</style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#6b7fa3;background:#fff}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#5c6f91}
+#_gate-err{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}
+</style>
+<div id="_gate">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <div id="_gate-sub">課程專屬講義<br>請輸入課程密碼</div>
+    <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="off">
+    <button id="_gate-btn" onclick="_gc()">進入課程</button>
+    <div id="_gate-err"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
+
+  <a href="#main" class="skip-link">跳至主要內容</a>
+  <!-- 改 app.js 設定區時寫錯，這裡會用中文說明錯在哪 -->
+  <div id="settings-error" class="settings-error" role="alert" hidden></div>
+  <script>
+    window.addEventListener('error', function (event) {
+      var box = document.getElementById('settings-error');
+      var file = event.filename || '';
+      if (!box || (file && !/app\.js/.test(file))) return;
+      box.textContent = event.lineno
+        ? 'app.js 第 ' + event.lineno + ' 行附近有寫錯（常見原因：少了逗號、引號或括號沒成對）。瀏覽器訊息：' + event.message
+        : 'app.js 有地方寫錯（常見原因：少了逗號、引號或括號沒成對）。用 Chrome 按 Cmd+Option+J（Windows 按 Ctrl+Shift+J）打開 Console，紅字會寫是第幾行。';
+      box.hidden = false;
+    });
+  </script>
+
+  <!-- 圖示：和 Figma「Icon /」元件同一套線條，顏色跟著文字色（currentColor） -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3L21 10.5V20C21 20.2652 20.8946 20.5196 20.7071 20.7071C20.5196 20.8946 20.2652 21 20 21H15V15H9V21H4C3.73478 21 3.48043 20.8946 3.29289 20.7071C3.10536 20.5196 3 20.2652 3 20V10.5Z"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 6H20M10 12H20M10 18H20M3.5 6L5 7.5L7.5 5M3.5 12L5 13.5L7.5 11M3.5 18L5 19.5L7.5 17"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5H19C20.1046 5 21 5.89543 21 7V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V7C3 5.89543 3.89543 5 5 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 8C16 10.2091 14.2091 12 12 12C9.79086 12 8 10.2091 8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8Z"/><path d="M4 21C4 17 8 15 12 15C16 15 20 17 20 21"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/><path d="M12 7V12L15 14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 21H14M6 16V11C6 9.4087 6.63214 7.88258 7.75736 6.75736C8.88258 5.63214 10.4087 5 12 5C13.5913 5 15.1174 5.63214 16.2426 6.75736C17.3679 7.88258 18 9.4087 18 11V16L20 18H4L6 16Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12L10 17L19 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12H5.01M12 12H12.01M19 12H19.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z"/><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10H18C19.1046 10 20 10.8954 20 12V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V12C4 10.8954 4.89543 10 6 10Z"/><path d="M8 10V7C8 5.93913 8.42143 4.92172 9.17157 4.17157C9.92172 3.42143 10.9391 3 12 3C13.0609 3 14.0783 3.42143 14.8284 4.17157C15.5786 4.92172 16 5.93913 16 7V10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M5 5H19C20.1046 5 21 5.89543 21 7V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7C3 5.89543 3.89543 5 5 5Z"/><path d="M3 7L12 13L21 7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7C6.46957 3 5.96086 3.21071 5.58579 3.58579C5.21071 3.96086 5 4.46957 5 5V19C5 19.5304 5.21071 20.0391 5.58579 20.4142C5.96086 20.7893 6.46957 21 7 21H17C17.5304 21 18.0391 20.7893 18.4142 20.4142C18.7893 20.0391 19 19.5304 19 19V8L14 3Z"/><path d="M14 3V8H19"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5H20V16H9L4 20V5Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7C3 6.46957 3.21071 5.96086 3.58579 5.58579C3.96086 5.21071 4.46957 5 5 5H9L11 7H19C19.5304 7 20.0391 7.21071 20.4142 7.58579C20.7893 7.96086 21 8.46957 21 9V17C21 17.5304 20.7893 18.0391 20.4142 18.4142C20.0391 18.7893 19.5304 19 19 19H5C4.46957 19 3.96086 18.7893 3.58579 18.4142C3.21071 18.0391 3 17.5304 3 17V7Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5.5 4H9.5C10.3284 4 11 4.67157 11 5.5V9.5C11 10.3284 10.3284 11 9.5 11H5.5C4.67157 11 4 10.3284 4 9.5V5.5C4 4.67157 4.67157 4 5.5 4Z"/><path d="M14.5 4H18.5C19.3284 4 20 4.67157 20 5.5V9.5C20 10.3284 19.3284 11 18.5 11H14.5C13.6716 11 13 10.3284 13 9.5V5.5C13 4.67157 13.6716 4 14.5 4Z"/><path d="M5.5 13H9.5C10.3284 13 11 13.6716 11 14.5V18.5C11 19.3284 10.3284 20 9.5 20H5.5C4.67157 20 4 19.3284 4 18.5V14.5C4 13.6716 4.67157 13 5.5 13Z"/><path d="M14.5 13H18.5C19.3284 13 20 13.6716 20 14.5V18.5C20 19.3284 19.3284 20 18.5 20H14.5C13.6716 20 13 19.3284 13 18.5V14.5C13 13.6716 13.6716 13 14.5 13Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M18 11C18 14.866 14.866 18 11 18C7.13401 18 4 14.866 4 11C4 7.13401 7.13401 4 11 4C14.866 4 18 7.13401 18 11Z"/><path d="M20 20L16 16"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20V13M22 20H2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4H16L14 8L16 12H5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+  </svg>
+
+  <!-- 桌面版上方導覽（寬度 1024 以上才出現，對應 Figma「Screen / Desktop」的 Top nav） -->
+  <header id="top-nav" class="top-nav" hidden>
+    <div class="top-nav-inner">
+      <div class="top-logo">
+        <span class="top-mark"><svg class="icon icon-24"><use href="#i-tasks"/></svg></span>
+        <span class="type-section-title" data-app-name>工作室任務</span>
+      </div>
+      <nav class="top-links" aria-label="主要導覽（桌面）">
+        <button class="top-link" type="button" data-tab="list-screen">總覽</button>
+        <button class="top-link" type="button" data-tab="tasks-screen">任務</button>
+        <button class="top-link" type="button" data-tab="calendar-screen">行事曆</button>
+        <button class="top-link" type="button" data-tab="report-screen">報表</button>
+      </nav>
+      <label class="top-search input">
+        <svg class="icon icon-20 muted"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="搜尋任務、專案" aria-label="搜尋任務、專案">
+      </label>
+      <button class="icon-button" type="button" aria-label="通知" data-notify><svg class="icon icon-24"><use href="#i-bell"/></svg></button>
+      <button class="avatar avatar-48 avatar-button" type="button" aria-label="我的" data-tab="profile-screen" data-user-initial>晴</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ① 登入 -->
+    <section id="login-screen" class="screen login" aria-labelledby="login-title">
+      <div class="hero">
+        <div class="hero-logo"><svg class="icon icon-32"><use href="#i-tasks"/></svg></div>
+        <h1 class="hero-name" data-app-name>工作室任務</h1>
+        <p class="hero-tagline" data-tagline>今天要交的，一眼就看到。</p>
+      </div>
+      <form id="login-form" class="sheet">
+        <div class="stack-4">
+          <h2 id="login-title" class="type-page-title">登入工作室</h2>
+          <p class="type-body muted">登入後檢視待處理的任務。</p>
+        </div>
+        <div class="fields">
+          <label class="field">
+            <span class="type-label-small">帳號</span>
+            <span class="input">
+              <svg class="icon icon-20"><use href="#i-mail"/></svg>
+              <input type="email" value="xiaoqing@studio.tw" autocomplete="off" readonly data-user-email>
+            </span>
+          </label>
+          <label class="field">
+            <span class="type-label-small">密碼</span>
+            <span class="input">
+              <svg class="icon icon-20 muted"><use href="#i-lock"/></svg>
+              <input id="password" type="password" value="demo-only" autocomplete="off" readonly>
+              <button id="toggle-password" class="input-trailing" type="button" aria-label="顯示密碼" aria-pressed="false"><svg class="icon icon-20"><use href="#i-eye"/></svg></button>
+            </span>
+          </label>
+        </div>
+        <div class="options">
+          <label class="check-label"><input class="checkbox" type="checkbox" checked> 記住我</label>
+          <button id="forgot-button" class="text-link" type="button">忘記密碼？</button>
+        </div>
+        <div class="stack-16">
+          <button id="login-button" class="btn btn-primary btn-block" type="submit">登入</button>
+          <div class="divider"><span>或</span></div>
+          <button id="sso-button" class="btn btn-secondary btn-block" type="button"><svg class="icon icon-20"><use href="#i-grid"/></svg>用公司帳號登入</button>
+        </div>
+        <p class="login-footer"><span class="muted">還沒有帳號？</span><button id="contact-button" class="text-link" type="button">聯絡管理員</button></p>
+      </form>
+    </section>
+
+    <!-- ② 待處理清單 -->
+    <section id="list-screen" class="screen list" aria-labelledby="greeting" hidden>
+      <header class="list-header">
+        <div class="stack-4">
+          <p class="type-supporting muted" data-today>11 月 25 日 · 星期三</p>
+          <h1 id="greeting" class="type-page-title" data-greeting>早安，小晴</h1>
+        </div>
+        <div class="header-actions">
+          <button id="notify-button" class="icon-button" type="button" aria-label="通知" data-notify><svg class="icon icon-24"><use href="#i-bell"/></svg></button>
+          <span class="avatar avatar-48" aria-label="小晴" data-user-initial>晴</span>
+        </div>
+      </header>
+
+      <div class="summary-card">
+        <div class="summary-row">
+          <span class="type-supporting">本週進度</span>
+          <span class="week-pill" data-week>第 48 週</span>
+        </div>
+        <p class="summary-number"><span id="done-count" class="type-number">5</span><span id="total-count" class="summary-total">/ 8 件已完成</span></p>
+        <div class="progress progress-on-primary" aria-hidden="true"><span id="week-progress"></span></div>
+        <div class="stats">
+          <div class="stat"><span id="stat-today" class="stat-number">1</span><span class="type-caption">今天到期</span></div>
+          <div class="stat"><span id="stat-overdue" class="stat-number">1</span><span class="type-caption">已逾期</span></div>
+          <div class="stat"><span id="stat-progress" class="stat-number">1</span><span class="type-caption">進行中</span></div>
+        </div>
+      </div>
+
+      <div id="task-section" class="section">
+        <div class="section-header">
+          <h2 class="type-section-title">待處理</h2>
+          <button id="view-all" class="text-link" type="button">查看全部</button>
+        </div>
+        <div id="filters" class="chips" role="group" aria-label="篩選任務"></div>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+      <p id="empty-message" class="empty muted" hidden>目前沒有這個狀態的任務。</p>
+
+      <!-- 桌面版總覽（寬度 1024 以上才出現，對應 Figma「Screen / Desktop」） -->
+      <div class="desk-dash">
+        <div class="desk-header">
+          <div class="stack-4">
+            <h1 class="type-page-title" data-greeting>早安，小晴</h1>
+            <p id="desk-sub" class="type-supporting muted"></p>
+          </div>
+          <div class="desk-actions">
+            <button class="btn btn-secondary" type="button" data-export>匯出報表</button>
+            <button class="btn btn-primary" type="button" data-new-task><svg class="icon icon-20"><use href="#i-plus"/></svg>新增任務</button>
+          </div>
+        </div>
+        <div class="desk-stats">
+          <div class="desk-stat is-primary">
+            <div class="desk-stat-top"><span class="type-supporting">本週完成</span><span class="icon-box"><svg class="icon icon-20"><use href="#i-chart"/></svg></span></div>
+            <p id="desk-done" class="type-number"></p>
+            <div class="progress progress-on-primary" aria-hidden="true"><span id="desk-progress"></span></div>
+          </div>
+          <div class="desk-stat">
+            <div class="desk-stat-top"><span class="type-supporting muted">今天到期</span><span class="icon-box is-warning"><svg class="icon icon-20"><use href="#i-clock"/></svg></span></div>
+            <p id="desk-today" class="type-number"></p>
+            <p id="desk-today-note" class="type-caption muted desk-note"></p>
+          </div>
+          <div class="desk-stat">
+            <div class="desk-stat-top"><span class="type-supporting muted">已逾期</span><span class="icon-box is-error"><svg class="icon icon-20"><use href="#i-flag"/></svg></span></div>
+            <p id="desk-overdue" class="type-number"></p>
+            <p id="desk-overdue-note" class="type-caption muted desk-note"></p>
+          </div>
+          <div class="desk-stat">
+            <div class="desk-stat-top"><span class="type-supporting muted">進行中</span><span class="icon-box"><svg class="icon icon-20"><use href="#i-tasks"/></svg></span></div>
+            <p id="desk-progress-count" class="type-number"></p>
+            <p id="desk-progress-note" class="type-caption muted desk-note"></p>
+          </div>
+        </div>
+        <div class="desk-columns">
+          <div class="desk-main">
+            <div class="desk-main-header">
+              <h2 class="type-section-title">待處理任務</h2>
+              <div id="desk-filters" class="chips" role="group" aria-label="篩選任務（桌面）"></div>
+            </div>
+            <div class="desk-table-head" aria-hidden="true">
+              <span>任務</span><span>負責人</span><span>期限</span><span>狀態</span>
+            </div>
+            <div id="desk-rows"></div>
+            <p id="desk-empty" class="empty muted" hidden>沒有符合的任務。</p>
+          </div>
+          <aside class="desk-aside">
+            <div class="desk-card">
+              <h2 class="type-section-title">今日提醒</h2>
+              <div id="desk-reminders"></div>
+            </div>
+            <div class="desk-card is-soft">
+              <h2 class="type-section-title">本週團隊</h2>
+              <div id="desk-team" class="stack-12"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 任務詳情 -->
+    <section id="detail-screen" class="screen detail" aria-labelledby="detail-title" hidden>
+      <header class="nav-bar">
+        <button id="back-button" class="icon-button" type="button" aria-label="返回清單"><svg class="icon icon-24"><use href="#i-back"/></svg></button>
+        <p class="type-label">任務詳情</p>
+        <button id="more-button" class="icon-button" type="button" aria-label="更多動作"><svg class="icon icon-24"><use href="#i-more"/></svg></button>
+      </header>
+      <div class="detail-content">
+        <div class="meta"><span id="detail-badge"></span><span id="detail-id" class="type-caption muted"></span></div>
+        <div class="stack-8">
+          <h1 id="detail-title" class="type-page-title"></h1>
+          <p id="detail-description" class="type-body muted"></p>
+        </div>
+        <div class="info-card">
+          <div class="info-row"><svg class="icon icon-20 muted"><use href="#i-clock"/></svg><span class="info-label">期限</span><span id="detail-due" class="type-label-small"></span></div>
+          <div class="info-row"><svg class="icon icon-20 muted"><use href="#i-user"/></svg><span class="info-label">負責人</span><span id="detail-avatars" class="avatars"></span><span id="detail-people" class="type-label-small"></span></div>
+          <div class="info-row"><svg class="icon icon-20 muted"><use href="#i-folder"/></svg><span class="info-label">專案</span><span id="detail-project" class="project-tag"></span></div>
+        </div>
+        <div class="stack-12">
+          <div class="section-header">
+            <h2 class="type-section-title">檢查清單</h2>
+            <span id="checklist-count" class="type-caption muted"></span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="checklist-progress"></span></div>
+          <div id="checklist" class="checklist"></div>
+        </div>
+        <div id="attachments" class="stack-12">
+          <h2 class="type-section-title">附件</h2>
+          <div id="files" class="files"></div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button id="comment-button" class="icon-button" type="button" aria-label="留言"><svg class="icon icon-24"><use href="#i-message"/></svg></button>
+        <button id="complete-task" class="btn btn-primary btn-grow" type="button"><svg class="icon icon-20"><use href="#i-check"/></svg><span id="complete-label">標記為完成</span></button>
+      </div>
+    </section>
+    <!-- 底部導覽：任務 -->
+    <section id="tasks-screen" class="screen list" aria-labelledby="tasks-title" hidden>
+      <header class="page-header">
+        <h1 id="tasks-title" class="type-page-title">全部任務</h1>
+        <p class="type-supporting muted">點任務看詳情，完成的會移到下面。</p>
+      </header>
+      <div class="section">
+        <div class="section-header"><h2 class="type-section-title">待處理</h2><span id="tasks-pending-count" class="type-caption muted"></span></div>
+      </div>
+      <div id="tasks-pending" class="task-list"></div>
+      <div class="section">
+        <div class="section-header"><h2 class="type-section-title">已完成</h2><span id="tasks-done-count" class="type-caption muted"></span></div>
+      </div>
+      <div id="tasks-done" class="task-list"></div>
+    </section>
+
+    <!-- 底部導覽：行事曆 -->
+    <section id="calendar-screen" class="screen list" aria-labelledby="calendar-title" hidden>
+      <header class="page-header">
+        <p class="type-supporting muted" data-today>11 月 25 日 · 星期三</p>
+        <h1 id="calendar-title" class="type-page-title">行事曆</h1>
+      </header>
+      <div class="section">
+        <h2 class="type-section-title">今日提醒</h2>
+        <div id="reminders" class="card-list"></div>
+      </div>
+      <div class="section">
+        <h2 class="type-section-title">本週期限</h2>
+        <div id="deadlines" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 底部導覽：我的 -->
+    <section id="profile-screen" class="screen list" aria-labelledby="profile-title" hidden>
+      <header class="page-header">
+        <h1 id="profile-title" class="type-page-title">我的</h1>
+      </header>
+      <div class="profile-card">
+        <span class="avatar avatar-64" data-user-initial>晴</span>
+        <p class="type-section-title" data-user-name>小晴</p>
+        <p class="type-supporting muted" data-user-line>xiaoqing@studio.tw · 工作室成員</p>
+        <p id="profile-summary" class="type-label-small"></p>
+      </div>
+      <div class="section">
+        <h2 class="type-section-title">本週團隊</h2>
+        <div id="team" class="card-list"></div>
+      </div>
+      <div class="section">
+        <button class="btn btn-secondary btn-block" type="button" data-tab="report-screen"><svg class="icon icon-20"><use href="#i-chart"/></svg>查看本週報表</button>
+        <button id="logout-button" class="btn btn-secondary btn-block" type="button">登出</button>
+      </div>
+    </section>
+
+    <!-- 報表（桌面版上方導覽；手機從「我的」進入） -->
+    <section id="report-screen" class="screen list" aria-labelledby="report-title" hidden>
+      <header class="page-header">
+        <button class="text-link back-link" type="button" data-tab="profile-screen">← 返回我的</button>
+        <p class="type-supporting muted" data-week-range>第 48 週 · 11 月 23 日～29 日</p>
+        <h1 id="report-title" class="type-page-title">本週報表</h1>
+      </header>
+      <div class="profile-card report-total">
+        <p class="type-supporting muted">完成率</p>
+        <p id="report-rate" class="type-number"></p>
+        <div class="progress report-progress" aria-hidden="true"><span id="report-progress"></span></div>
+        <p id="report-count" class="type-label-small"></p>
+      </div>
+      <div class="section">
+        <h2 class="type-section-title">依狀態</h2>
+        <div id="report-status" class="card-list"></div>
+      </div>
+      <div class="section">
+        <h2 class="type-section-title">依成員</h2>
+        <div id="report-people" class="card-list"></div>
+      </div>
+      <div class="section">
+        <button class="btn btn-secondary btn-block" type="button" data-export><svg class="icon icon-20"><use href="#i-file"/></svg>匯出報表（CSV）</button>
+      </div>
+    </section>
+
+    <!-- 通知 -->
+    <section id="notify-screen" class="screen detail" aria-labelledby="notify-title" hidden>
+      <header class="nav-bar">
+        <button class="icon-button" type="button" aria-label="返回" data-back><svg class="icon icon-24"><use href="#i-back"/></svg></button>
+        <h1 id="notify-title" class="type-label">通知</h1>
+        <span class="nav-spacer"></span>
+      </header>
+      <div class="detail-content">
+        <div id="notifications" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 新增任務 -->
+    <section id="new-task-screen" class="screen detail" aria-labelledby="new-task-title" hidden>
+      <header class="nav-bar">
+        <button class="icon-button" type="button" aria-label="返回" data-back><svg class="icon icon-24"><use href="#i-back"/></svg></button>
+        <h1 id="new-task-title" class="type-label">新增任務</h1>
+        <span class="nav-spacer"></span>
+      </header>
+      <form id="new-task-form" class="detail-content" novalidate>
+        <div class="field">
+          <label for="new-title" class="type-label-small">任務名稱</label>
+          <span id="new-title-box" class="input"><input id="new-title" type="text" placeholder="例如：整理交付包給客戶" autocomplete="off" aria-describedby="new-title-error"></span>
+          <span id="new-title-error" class="field-error" hidden>請輸入任務名稱</span>
+        </div>
+        <div class="field">
+          <label for="new-desc" class="type-label-small">說明</label>
+          <span class="input input-multiline"><textarea id="new-desc" rows="3" placeholder="做到什麼程度才算完成"></textarea></span>
+        </div>
+        <fieldset class="field">
+          <legend class="type-label-small">期限</legend>
+          <div class="chips">
+            <label class="chip chip-option"><input type="radio" name="due" value="today" checked>今天 18:00</label>
+            <label class="chip chip-option"><input type="radio" name="due" value="tomorrow">明天 18:00</label>
+            <label class="chip chip-option"><input type="radio" name="due" value="friday">週五 18:00</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend class="type-label-small">負責人</legend>
+          <div id="people-options" class="chips">
+            <label class="chip chip-option"><input type="checkbox" name="people" value="小晴" checked>小晴</label>
+            <label class="chip chip-option"><input type="checkbox" name="people" value="小安">小安</label>
+            <label class="chip chip-option"><input type="checkbox" name="people" value="小宇">小宇</label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="action-bar">
+        <button id="create-task" class="btn btn-primary btn-grow" type="submit" form="new-task-form"><svg class="icon icon-20"><use href="#i-plus"/></svg>建立任務</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottom-nav" class="tab-bar" aria-label="主要導覽" hidden>
+    <button class="tab-item" type="button" data-tab="list-screen" aria-current="page"><svg class="icon icon-24"><use href="#i-home"/></svg><span>首頁</span></button>
+    <button class="tab-item" type="button" data-tab="tasks-screen"><svg class="icon icon-24"><use href="#i-tasks"/></svg><span>任務</span></button>
+    <button class="tab-item" type="button" data-tab="calendar-screen"><svg class="icon icon-24"><use href="#i-calendar"/></svg><span>行事曆</span></button>
+    <button class="tab-item" type="button" data-tab="profile-screen"><svg class="icon icon-24"><use href="#i-user"/></svg><span>我的</span></button>
+  </nav>
+  <button id="fab" class="fab" type="button" aria-label="新增任務" data-new-task hidden><svg class="icon icon-28"><use href="#i-plus"/></svg></button>
+
+  <div id="feedback" class="toast" role="status" aria-live="polite" hidden><svg class="icon icon-20"><use href="#i-check"/></svg><span id="feedback-text"></span></div>
+
+  <!-- ④ 確認完成 -->
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <div class="dialog-icon"><svg class="icon icon-32"><use href="#i-check"/></svg></div>
+    <div class="stack-8 center">
+      <h2 id="dialog-title" class="type-section-title">把這件任務標記為完成？</h2>
+      <p id="dialog-text" class="type-body muted"></p>
+    </div>
+    <div class="dialog-summary">
+      <svg class="icon icon-20 muted"><use href="#i-file"/></svg>
+      <span id="dialog-task" class="type-label-small"></span>
+      <span id="dialog-progress" class="type-caption muted"></span>
+    </div>
+    <div class="actions">
+      <button id="cancel-button" class="btn btn-secondary" type="button">取消</button>
+      <button id="confirm-button" class="btn btn-primary" type="button">標記完成</button>
+    </div>
+  </dialog>
+
+  <!-- 其他按鈕共用的對話框：內容由 app.js 依按鈕填入 -->
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <div id="info-icon" class="dialog-icon"></div>
+    <div class="stack-8 center">
+      <h2 id="info-title" class="type-section-title"></h2>
+      <p id="info-text" class="type-body muted"></p>
+    </div>
+    <div id="info-body" class="info-body"></div>
+    <div id="info-actions" class="actions"></div>
+  </dialog>
+</body>
+</html>

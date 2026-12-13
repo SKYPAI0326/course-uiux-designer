@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用格線安排手機與桌面版面：起始材料｜UI/UX課程</title><meta name="description" content="用格線安排手機與桌面版面：起始材料：材料、操作起點與可保存的完成紀錄。"><link rel="stylesheet" href="../asset-start.css"><style>main{max-width:880px;margin:auto;padding:32px 24px}h1{font-size:1.7rem}section{margin:24px 0}table{width:100%;border-collapse:collapse}td,th{vertical-align:top;text-align:left;padding:12px;border-bottom:1px solid #DEE7EF}input,textarea,button{font:inherit}input:not([type=checkbox]),textarea{width:100%;padding:8px;border:1px solid #8A9CAC;border-radius:4px}textarea{min-height:82px}button,.button{display:inline-block;padding:10px 14px;margin:5px;background:#167D8D;color:white;border:0;border-radius:4px;text-decoration:none;cursor:pointer}.toolbar{position:sticky;top:0;background:#F7FAFC;padding:8px 0;z-index:1}.table-wrap{overflow:auto}img{max-width:100%;height:auto}@media(max-width:600px){td,th{padding:8px}.records th:first-child,.records td:first-child{min-width:180px}.records td:nth-child(2){min-width:220px}}@media print{.toolbar,button,input[type=file]{display:none}textarea{border:0}}</style></head><body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#6b7fa3;background:#fff}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#5c6f91}
+#_gate-err{font-size:.75rem;color:#b5703a;margin-top:10px;min-height:16px}
+</style>
+<div id="_gate">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <div id="_gate-sub">課程專屬講義<br>請輸入課程密碼</div>
+    <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="off">
+    <button id="_gate-btn" onclick="_gc()">進入課程</button>
+    <div id="_gate-err"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
+<main data-record-key=""><a href="../../index.html">返回課程總覽</a><h1>用格線安排手機與桌面版面：起始材料</h1><p>本頁提供本堂所需的材料與起點，具體操作步驟請見講義；請在自己的設計檔中操作，本堂沒有提供預先建立的 Figma 檔案。</p><p>工作室的登入內容要在手機與桌面都能對齊。本堂完成物是一個有共同邊界的手機版面、一個分成清單與提醒區的桌面版面，以及兩種手機寬度的響應式比較。主線將 Screen / Login 從 402 拉寬到 440；自己的題目則依講義比較 360 與 412。</p><p><a href="../../index.html#overview" target="_blank" rel="noopener noreferrer">課程總目錄</a>提供第一次登入、建立設計檔、選圖層及保存方式。請沿用前一堂完成物；若缺少，請依講義的重建路徑補齊。</p><h2>本堂會使用的規格／資料</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">畫面</th><th scope="col">寬度</th><th scope="col">左右邊界</th><th scope="col">欄數</th><th scope="col">溝槽</th><th scope="col">每欄寬度</th></tr></thead><tbody><tr><td>手機登入畫面 Screen / Login</td><td>402；Constraints 比較時拉寬到 440</td><td>各 24</td><td>4</td><td>12</td><td><code>(402−48−36)÷4＝79.5</code></td></tr><tr><td>桌面參考畫面 Screen / Desktop reference</td><td>1440</td><td>各 120</td><td>12</td><td>24</td><td><code>(1440−240−264)÷12＝78</code></td></tr></tbody></table></div><p><a href="../shared/screens-reference.svg" target="_blank" rel="noopener noreferrer">畫面視覺參考（SVG）</a>：先比對內容與閱讀順序。SVG是示意圖，匯入後不含Auto Layout、主元件或Prototype連線；這些設定依講義建立。</p><p><a href="../shared/TASK-DATA.csv" download>任務資料 TASK-DATA.csv</a>：十二筆示範任務，用來建立清單、測試長標題與捲動。缺網路時可直接複製講義表格內容。</p><h2>接著開始</h2><p><a class="button" href="../../index.html#overview">開啟課程總目錄</a></p><p>完成講義操作後，才前往下方檢查表，先閱讀預期結果，再填寫實際結果。</p><p><a href="reference/EXPECTED-CHECK.html" target="_blank" rel="noopener noreferrer">本堂完成檢查表：保存紀錄與下載JSON</a></p></main></body></html>

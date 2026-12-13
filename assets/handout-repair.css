@@ -1,0 +1,14 @@
+.hero .title .keep-phrase{white-space:nowrap}
+.lesson-body{max-width:780px;margin:0 auto;overflow-wrap:anywhere}.lesson-body .lesson-section{padding:30px 48px;max-width:780px;border-bottom:1px solid #EEF3F9}.lesson-body h2{font-size:1.45rem;line-height:1.5;margin:0 0 22px}.lesson-body h3{font-size:1.1rem;margin:24px 0 12px}.lesson-body p{margin:14px 0;line-height:1.9;color:#344552}.lesson-body li{margin:10px 0;line-height:1.9}.lesson-body ul,.lesson-body ol{padding-left:1.45rem;margin:18px 0}.lesson-body .table-wrap{max-width:100%;overflow-x:auto;margin:20px 0}.lesson-body table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:440px}.lesson-body th,.lesson-body td{vertical-align:top;text-align:left;border-bottom:1px solid #DEE7EF;padding:11px 10px;word-break:normal}.lesson-body th{background:#EEF3F9;color:#344552}.lesson-body pre{max-width:100%;overflow:auto;background:#EEF3F9;border:1px solid #DEE7EF;padding:18px;margin:20px 0;font-size:.83rem;line-height:1.65;white-space:pre;overflow-wrap:normal}.lesson-body pre code{padding:0;background:none}.lesson-body a{color:#167D8D;text-underline-offset:3px}.lesson-body figure{margin:24px 0}.lesson-body img{display:block;width:100%;height:auto;border:1px solid #DEE7EF}.lesson-body figcaption{font-size:.8rem;color:#586C80;line-height:1.6;margin-top:8px}.lesson-body details{background:#EEF3F9;padding:14px 18px;margin:16px 0}.lesson-body summary{cursor:pointer;font-weight:500}.lesson-body [id]{scroll-margin-top:80px}.outcome-item{font-size:.9rem;line-height:1.8}.nav,.nav-footer{flex-wrap:wrap}.nav a,.nav-footer a{overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){.lesson-body .lesson-section{padding:24px}.lesson-body h2{font-size:1.3rem}.lesson-body p,.lesson-body li{font-size:.94rem}.lesson-body .table-wrap{margin:16px 0}.lesson-body pre{padding:12px}}
+
+/* 冷色主題連結狀態：低 specificity 保留 logo 與按鈕的元件配色。 */
+a{color:#167D8D;text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:#2D5669}
+a:where(:hover,:active){color:#116775}
+a:focus-visible{outline:2px solid #167D8D;outline-offset:3px}
+.lesson-body a:where(:visited){color:#2D5669}
+.lesson-body a:where(:hover,:active){color:#116775}
+
+/* 操作截圖：以原始寬度顯示、不放大，窄長的選單圖限制高度並置中。 */
+.lesson-body figure img[src*="shared/ui/"]{width:auto;max-width:100%;max-height:560px;margin:0 auto}
+.lesson-body figure:has(img[src*="shared/ui/"]) figcaption{text-align:center}

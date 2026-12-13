@@ -1,0 +1,46 @@
+/* 共用起始材料頁：固定學員先後路徑，內容仍由各單元提供。 */
+:root{--asset-bg:#F7FAFC;--asset-paper:#FCFDFE;--asset-ink:#344552;--asset-muted:#586C80;--asset-line:#DEE7EF;--asset-soft:#EEF3F9;--asset-accent:#167D8D;--asset-dark:#116775}
+*{box-sizing:border-box}
+body{margin:0;background:var(--asset-bg);color:var(--asset-ink);font-family:'Noto Sans TC',system-ui,-apple-system,sans-serif;line-height:1.8}
+main{max-width:900px;margin:0 auto;padding:48px 24px 72px;background:var(--asset-paper);min-height:100vh}
+a{color:var(--asset-dark)}
+h1,h2{font-family:'Shippori Mincho','Noto Serif TC',Georgia,serif;line-height:1.4}
+h1{margin:0 0 14px;font-size:2.1rem}
+h2{margin:34px 0 10px;font-size:1.35rem}
+p{color:var(--asset-muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--asset-paper)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--asset-line)}
+th{color:var(--asset-dark);font-weight:600}
+code{background:var(--asset-soft);padding:2px 5px;border-radius:2px}
+.asset-back{display:inline-block;margin-bottom:22px;color:var(--asset-muted);text-decoration:none;font-size:.88rem}
+.asset-kicker{color:var(--asset-dark);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.asset-lead{font-size:1.05rem;color:var(--asset-muted);max-width:760px;margin:0 0 22px}
+.asset-section{margin-top:28px;padding-top:22px;border-top:1px solid var(--asset-line)}
+.asset-section p{margin:8px 0}
+.asset-card{padding:18px 20px;background:var(--asset-soft);border-left:3px solid var(--asset-accent);margin:16px 0}
+.asset-card strong{color:var(--asset-dark)}
+.asset-steps{margin:10px 0;padding-left:1.35rem}
+.asset-steps li{margin:7px 0}
+.asset-footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--asset-line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.asset-footer a{display:inline-block;padding:9px 14px;border:1px solid var(--asset-dark);text-decoration:none}
+.asset-footer a.primary{background:var(--asset-accent);border-color:var(--asset-accent);color:#FCFDFE}
+.learner-contract{margin:24px 0;padding:20px 22px;background:#173B4E;color:#FCFDFE;border-left:4px solid #167D8D}
+.learner-contract h2{margin:0 0 12px;color:#D7ECEB;font-size:1.18rem}
+.learner-contract p{margin:7px 0;color:#F7FAFC}
+.learner-contract-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.learner-contract-item{padding:12px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.learner-contract-item strong{display:block;color:#D7ECEB;font-size:.82rem;margin-bottom:4px}
+.learner-contract-item span{display:block;color:#F7FAFC;font-size:.9rem;line-height:1.7}
+.learner-route{margin:20px 0;padding:16px 18px;background:#EEF3F9;border-left:3px solid #167D8D}
+.learner-route strong{color:#116775}
+.learner-route a,.learner-contract a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.learner-route a{color:#116775}
+.learner-action{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;background:#167D8D;color:#FCFDFE!important;text-decoration:none!important;border-radius:3px}
+.learner-action.secondary{background:transparent;border:1px solid #116775;color:#116775!important}
+@media(max-width:640px){main{padding:34px 18px 56px}h1{font-size:1.8rem}.learner-contract-grid{grid-template-columns:1fr}.learner-contract{padding:17px 18px}.asset-footer{display:block}.asset-footer a{display:block;margin:8px 0}}
+
+/* 冷色主題連結狀態：低 specificity 保留 logo 與按鈕的元件配色。 */
+a{color:#167D8D;text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:#2D5669}
+a:where(:hover,:active){color:#116775}
+a:focus-visible{outline:2px solid #167D8D;outline-offset:3px}
