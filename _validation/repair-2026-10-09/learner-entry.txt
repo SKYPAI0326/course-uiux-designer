@@ -1,1 +1,0 @@
-LEARNER_ENTRY_SMOKE: PASS (16 learner pages; required first-use checks: 3)

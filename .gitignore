@@ -1,0 +1,5 @@
+# Ignore AI backup/review artifacts (M-03)
+_backup/
+_repair/
+_review/
+_validation/
