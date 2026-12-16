@@ -106,7 +106,7 @@
 <p data-kind="段">做錯了怎麼退</p>
 <p><strong>完成後還是捲不動</strong>：選起 Screen / Tasks · 完成後，看 Prototype 分頁的 Scroll overflow 是不是 Vertical。</p>
 <p><strong>捲到底，第三張被底部導覽蓋住</strong>：底部導覽可能沒固定，或空白還在畫面上。選起那張畫面的 Tab bar，看 Position 是不是 Fixed；再看畫面和清單右下那一格的內距，完成前照第 1、2 步，完成後照第 4、5 步。</p>
-<p><strong>搜尋格寫著 No results</strong>：貼進去的字和規則表上的差了一點。重新複製下面那一段，整段貼上，不要自己打。也可能這一處已經換過了，看一眼規則表那一行。</p>
+<p><strong>搜尋格寫著 No results</strong>：貼進去的字和規則表上的差了一點。重新複製第 8 步或第 9 步標著「找」的那一段，整段貼上，不要自己打。也可能這一處已經換過了，看一眼規則表那一行。</p>
 <p><strong>換錯了，或改了好幾下想退回去</strong>：按 Cmd+Z（Windows 是 Ctrl+Z），一下退一步。</p>
 
 <p data-kind="段">動手</p>
@@ -200,11 +200,13 @@
 <ul>
 <li>右側切到 Design 分頁。</li>
 <li>在畫布空白處點一下，按 Cmd+F（Windows 是 Ctrl+F），左邊打開搜尋格。如果沒出來，再按一次。</li>
-<li>複製下面第一段，貼進搜尋格，按 Return（Windows 是 Enter）。</li>
+<li>複製「找：」下面那一段，貼進搜尋格，按 Return（Windows 是 Enter）。</li>
 <li>照第十二章第 2 節第 7 步，點搜尋格右邊的設定圖示，選 Replace。</li>
-<li>複製下面第二段，貼進 Replace with，點 Replace。</li>
+<li>複製「換成：」下面那一段，貼進 Replace with，點 Replace。</li>
 </ul>
+<p>找：</p>
 <pre data-kind="複製">超出的先藏起來｜畫面下內距 204（見「浮動按鈕」），之後滑到最底</pre>
+<p>換成：</p>
 <pre data-kind="複製">超出的往下捲｜清單下內距 204（見「浮動按鈕」），滑到最底</pre>
 <p data-kind="看到">做完會看到：畫面下方出現 Replaced 1 result on this page。規則表「任務清單」那一行，中間那段換成新的，其他字沒變。</p>
 </section>
@@ -212,15 +214,19 @@
 <section data-kind="步驟" data-label="9">
 <h3>「浮動按鈕」那一行換兩處</h3>
 <ul>
-<li>搜尋格還開著。把搜尋格裡的字換成下面第一段，按 Return（Windows 是 Enter）。</li>
-<li>Replace with 裡的字換成第二段，點 Replace。</li>
-<li>搜尋格換成第三段，按 Return（Windows 是 Enter）。</li>
-<li>Replace with 換成第四段，點 Replace。</li>
+<li>搜尋格還開著。把搜尋格裡的字換成「第一處，找：」下面那一段，按 Return（Windows 是 Enter）。</li>
+<li>Replace with 裡的字換成「第一處，換成：」下面那一段，點 Replace。</li>
+<li>搜尋格換成「第二處，找：」下面那一段，按 Return（Windows 是 Enter）。</li>
+<li>Replace with 換成「第二處，換成：」下面那一段，點 Replace。</li>
 <li>做完點搜尋格右邊的 ×，關掉搜尋。</li>
 </ul>
+<p>第一處，找：</p>
 <pre data-kind="複製">（排在 Tab bar 後面）</pre>
+<p>第一處，換成：</p>
 <pre data-kind="複製">，捲動時 Fixed</pre>
+<p>第二處，找：</p>
 <pre data-kind="複製">畫面下內距 204，滑到最底</pre>
+<p>第二處，換成：</p>
 <pre data-kind="複製">清單下內距 204，滑到最底</pre>
 <p data-kind="看到">做完會看到：兩次都出現 Replaced 1 result on this page。「浮動按鈕」那一行寫著「放在畫面這一層，捲動時 Fixed」，後面是「清單下內距 204，滑到最底」。</p>
 </section>
@@ -282,6 +288,6 @@
 <p>第十四章開始測試你的原型：照著任務走一遍，看哪裡卡住、哪裡看不懂，再回來改。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH13-3.html">← 上一節：讓標題停在頂端，比較換行和左右滑</a><a class="primary" href="index.html">這一章做完了，回到第十三章目錄 →</a></nav>
-<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-14">共學講義</small></footer>
+<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-16">共學講義</small></footer>
 </body>
 </html>
