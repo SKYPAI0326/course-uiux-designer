@@ -143,11 +143,18 @@
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>卡片設成 Left + Right，按鈕設成 Center</h3>
+<h3>卡片設成 Left + Right</h3>
 <ul>
 <li>在 Layers 點 <strong>Login / Card</strong>。</li>
 <li>在右側 Constraints 點水平的下拉。</li>
 <li>在選單點 <strong>Left + Right</strong>。</li>
+</ul>
+<p data-kind="看到">做完會看到：下拉顯示 <strong>L + R</strong>，右邊小圖左右兩條線都亮起來，和標題一樣。</p>
+</section>
+
+<section data-kind="步驟" data-label="4">
+<h3>按鈕設成 Center</h3>
+<ul>
 <li>點 Login / Card 左邊的小箭頭，展開它（已經展開就跳過）。</li>
 <li>點 <strong>Button / Draft</strong>。</li>
 <li>在右側 Constraints 點水平的下拉。</li>
@@ -157,7 +164,7 @@
 <p data-kind="看到">做完會看到：選按鈕時，下拉顯示 Center（字可能被切成「Cente」），右邊小圖中間那條線亮起來。</p>
 </section>
 
-<section data-kind="步驟" data-label="4">
+<section data-kind="步驟" data-label="5">
 <h3>登入畫面拉寬看看，再改回 402</h3>
 <ul>
 <li>在 Layers 點 <strong>Screen / Login</strong>。</li>
@@ -174,7 +181,7 @@
 </section>
 
 <p>登入畫面照設定變了。接著套用到手機待處理畫面。</p>
-<section data-kind="步驟" data-label="5">
+<section data-kind="步驟" data-label="6">
 <h3>手機待處理畫面的五塊，一起設成 Left + Right</h3>
 <ul>
 <li>在 Layers 點 <strong>Screen / Tasks</strong>，按 <strong>Shift+2</strong>，畫面會移到手機待處理畫面。</li>
@@ -188,7 +195,7 @@
 <p data-kind="看到">做完會看到：Layers 裡五塊都反白；右側 X、Y、W、H 都顯示 Mixed，因為五塊的位置和大小不一樣；Constraints 水平顯示 L + R。</p>
 </section>
 
-<section data-kind="步驟" data-label="6">
+<section data-kind="步驟" data-label="7">
 <h3>手機待處理畫面拉寬看看，再改回 402</h3>
 <ul>
 <li>在 Layers 點 <strong>Screen / Tasks</strong>。</li>
@@ -205,7 +212,7 @@
 
 <p data-kind="段">寫下拉寬檢查</p>
 <p>最後，把設定和檢查過的寬度寫進規則表第 5 行。之後畫面上如果多了新的東西，翻規則表就知道誰該跟著拉寬、誰該待在中間，也知道要用哪兩個寬度來檢查。做法和第 7 節寫第 4 行一樣，只是這次要接在第 4 行最後的「處理任務」後面。</p>
-<section data-kind="步驟" data-label="7">
+<section data-kind="步驟" data-label="8">
 <h3>寫第 5 行：拉寬檢查</h3>
 <ul>
 <li>在講義上選取下面這一行，按 <strong>Cmd+C</strong>（Windows 是 Ctrl+C）複製。</li>
@@ -236,9 +243,9 @@
 <h3>常見問題</h3>
 <details><summary>改了 W，標題、卡片或區塊還是沒變寬</summary><p>先看 Constraints 有沒有設好：點它，水平要顯示 L + R。再來，看改的是不是整張畫面（Screen / Login 或 Screen / Tasks）的 W：要是改的是卡片或區塊的 W，就只會改到它自己。</p></details>
 <details><summary>拉寬後，標題的文字框沒有變成 392</summary><p>標題的 Resizing 可能還是 Auto width。先點 Screen / Login，把 W 改回 402；再點 Screen / Heading，在 Resizing 點第二個圖示 Auto height，W 填 354，再重新拉寬檢查。這是第 2 節的做法。</p></details>
-<details><summary>改回 402 後，數字和原本不一樣</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z），一路復原到拉寬之前；確認 Constraints 都設好了，再重新做拉寬那一步（登入畫面是第 4 步，手機待處理畫面是第 6 步）。</p></details>
-<details><summary>按住 Shift 點的時候，多選到了框裡的小字</summary><p>點到了「問候」「任務卡」這些小字那一行。按 Esc 取消選取，從第 5 步第 3 項重新點，只點 Tasks / 開頭的那五行。</p></details>
-<details><summary>貼上的是第 4 行的字，不是拉寬檢查</summary><p>貼上之前沒有先複製講義上的這一行，貼出來的是上一節複製的內容。按 Cmd+Z（Windows 是 Ctrl+Z）復原，回第 7 步第 1 項，先複製講義上的字。</p></details>
+<details><summary>改回 402 後，數字和原本不一樣</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z），一路復原到拉寬之前；確認 Constraints 都設好了，再重新做拉寬那一步（登入畫面是第 5 步，手機待處理畫面是第 7 步）。</p></details>
+<details><summary>按住 Shift 點的時候，多選到了框裡的小字</summary><p>點到了「問候」「任務卡」這些小字那一行。按 Esc 取消選取，從第 6 步第 3 項重新點，只點 Tasks / 開頭的那五行。</p></details>
+<details><summary>貼上的是第 4 行的字，不是拉寬檢查</summary><p>貼上之前沒有先複製講義上的這一行，貼出來的是上一節複製的內容。按 Cmd+Z（Windows 是 Ctrl+Z）復原，回第 8 步第 1 項，先複製講義上的字。</p></details>
 <details><summary>貼上之後，整段字只剩新的這一行</summary><p>雙擊後整段是反白的，還沒點到「處理任務」右邊就貼上，整段字就被換掉了。按 Cmd+Z（Windows 是 Ctrl+Z）復原，從雙擊那一項重做；這次先點「處理任務」右邊，讓反白消失再貼。</p></details>
 
 <section data-kind="讀完之後">
@@ -266,6 +273,6 @@
 <p>這一章管的是寬度。下一章，要處理另一個方向：文字變長、東西變多時，卡片要跟著長高，按鈕要自己往下排。第一章規則表裡記過的「長句會蓋到提示」，還有剛才拉寬時按鈕和說明不再切齊，都會在下一章解決。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH2-7.html">← 上一節：換到手機，誰先出現</a><a class="primary" href="index.html">這一章做完了，回到第二章目錄 →</a></nav>
-<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-14">共學講義</small></footer>
+<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-16">共學講義</small></footer>
 </body>
 </html>
