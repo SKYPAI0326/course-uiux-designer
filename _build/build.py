@@ -8,6 +8,8 @@
     選定的版本若有文案修飾稿 <章>/修飾/<篇>.v<N>.m<M>.html（同一個 N），改用 M 最大的修飾稿（格式同定稿）。
     該章只開放一部分時設 "partial": true，最後一份的下一頁按鈕不說「這一章做完了」。
   同一篇兩種都有就失敗。目錄一律是 _src/目錄.tpl（導覽，不在定稿範圍）。
+  附錄「附-*」（定稿）：列在目錄，輸出成 CH{n}-appendix.html；不進上一節／下一節的順序，也不列在課程首頁，只有回目錄。
+  下載檔：正文的 href="下載/<檔名>" 指向 <章>/下載/<檔名>，原樣複製到輸出的 <章輸出資料夾>/下載/，連結不改寫、只加 download 屬性；來源缺檔就失敗。
 
 用法（在本倉 course-uiux-designer 根目錄執行）：
   python3 _build/build.py                 # 輸出到本倉根目錄
@@ -26,7 +28,7 @@
 色票依 data-value 產生樣式；互動元件依名稱附上執行時的 script。正文不加任何字。
 不會修改 UIUX共學講義 資料夾內任何檔案。
 """
-import argparse, base64, datetime, html, io, json, re, sys, unicodedata
+import argparse, base64, datetime, html, io, json, re, shutil, sys, unicodedata
 from pathlib import Path
 from PIL import Image
 
@@ -282,13 +284,15 @@ def parse_toc(main):
 def out_name(stem, ch_no):
     if stem == "目錄":
         return "index.html"
+    if stem.startswith("附-"):
+        return f"CH{ch_no}-appendix.html"
     m = re.match(r"^R0-", stem)
     if m:
         return f"CH{ch_no}-0.html"
     m = re.match(r"^L(\d+)-", stem)
     if m:
         return f"CH{ch_no}-{int(m.group(1))}.html"
-    fail(f"不認得的講義檔名：{stem}（只支援 R0-*、L<數字>-*、目錄）")
+    fail(f"不認得的講義檔名：{stem}（只支援 R0-*、L<數字>-*、附-*、目錄）")
 
 
 def rewrite_links(main, name_map, where):
@@ -300,6 +304,11 @@ def rewrite_links(main, name_map, where):
             return f'href="{name_map[href]}"'
         fail(f"{where} 有對不上的站內連結：{href}")
     return re.sub(r'href="([^"]*)"', sub, main)
+
+
+def mark_download(main):
+    """下載檔的連結加上 download 屬性（點了直接下載，不開分頁）；只加屬性，正文的字不動。"""
+    return re.sub(r'href="(下載/[^"]*)"', r'href="\1" download', main)
 
 
 def text_of(fragment):
@@ -376,6 +385,8 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
     name_map = {"目錄.html": "index.html"}
     for stem in tpls:
         name_map[f"{stem}.html"] = out_name(stem, n)
+    if len([s for s in tpls if s.startswith("附-")]) > 1:
+        fail(f"{ch['src']} 只支援一篇附錄（附-*），輸出檔名 CH{n}-appendix.html")
     toc_stems = [it["href"][:-5] for it in toc]
     missing = [s for s in toc_stems if s not in tpls]
     extra = [s for s in tpls if s != "目錄" and s not in toc_stems]
@@ -387,8 +398,8 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
     ch_label = f"第{cn_num(n)}章"
     dest = out_dir / ch["dir"]
     dest.mkdir(parents=True, exist_ok=True)
-    order = ["目錄"] + toc_stems
-    for idx, stem in enumerate(order):
+    chain = [it for it in toc if not it["href"].startswith("附-")]  # 上一節／下一節的順序，不含附錄
+    for idx, stem in enumerate(["目錄"] + toc_stems):
         kind, path = tpls[stem]
         if kind == "tpl":
             tpl = parse_tpl(path)
@@ -396,7 +407,15 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         else:
             tpl = parse_draft(path, theme)
             where = f"{ch['src']}/{path.parent.name}/{path.name}"
-        main = rewrite_links(tpl["main"], name_map, where)
+        for href in sorted(set(re.findall(r'href="(下載/[^"]*)"', nfc(tpl["main"])))):
+            fn = href[len("下載/"):]
+            srcf = chap_dir / "下載" / fn
+            if not fn or "/" in fn or fn.startswith(".") or not srcf.is_file():
+                fail(f"{where} 的下載連結找不到來源檔：{chap_dir.name}/{href}")
+            (dest / "下載").mkdir(exist_ok=True)
+            shutil.copyfile(srcf, dest / "下載" / fn)
+            name_map[href] = href  # 連結不改寫
+        main = mark_download(rewrite_links(tpl["main"], name_map, where))
         if kind == "tpl":
             imgs = re.findall(r"\{\{IMG:([^}]+)\}\}", main)
             main = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: embed(chap_dir / m.group(1)), main)
@@ -419,19 +438,23 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         title = f"{tpl['title']}｜{cfg['short']}"
         if stem == "目錄":
             tag = f"{ch_label}目錄"
-            first = toc[0]
+            first = chain[0]
             prev = ("../index.html", "課程總目錄")
             nxt = (name_map[first["href"]], f"從{first['no']}開始：{first['t']}")
+        elif stem.startswith("附-"):
+            tag = f"{ch_label} · {toc[idx - 1]['no']}"
+            prev, nxt = ("index.html", f"{ch_label}目錄"), None
         else:
-            it = toc[idx - 1]
+            k = chain.index(toc[idx - 1])
+            it = chain[k]
             tag = f"{ch_label} · {it['no']}"
-            if idx == 1:
+            if k == 0:
                 prev = ("index.html", f"{ch_label}目錄")
             else:
-                p = toc[idx - 2]
+                p = chain[k - 1]
                 prev = (name_map[p["href"]], f"上一節：{p['t']}")
-            if idx < len(order) - 1:
-                q = toc[idx]
+            if k < len(chain) - 1:
+                q = chain[k + 1]
                 nxt = (name_map[q["href"]], f"下一節：{q['t']}")
             else:
                 nxt = ("index.html", f"目前開放到這一節，回到{ch_label}目錄" if ch.get("partial")
@@ -447,7 +470,7 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         report.append((f"{ch['dir']}/{fname}", f"{stem}（{path.parent.name + ' ' + path.name if kind != 'tpl' else 'tpl'}）",
                        len(imgs), out.stat().st_size))
     lead = re.search(r'<p class="lead">(.*?)</p>', toc_tpl["main"], re.S)
-    return (lead.group(1).strip() if lead else ""), [(name_map[it["href"]], it) for it in toc]
+    return (lead.group(1).strip() if lead else ""), [(name_map[it["href"]], it) for it in chain]
 
 
 DRAFT_IMG = r'<img\b[^>]*?\ssrc="([^"]+)"'
@@ -467,6 +490,7 @@ def verify_main(out, tpl_main, name_map, where):
     exp = re.sub(r"\{\{IMG:[^}]+\}\}", "{{IMG}}", tpl_main)
     exp = re.sub(DRAFT_IMG, lambda m: m.group(0).replace(m.group(1), "{{IMG}}"), exp)
     exp = re.sub(r'href="([^"]*)"', lambda m: f'href="{name_map.get(nfc(m.group(1)), m.group(1))}"', exp)
+    exp = mark_download(exp)
     if got != exp:
         i = next(k for k in range(min(len(got), len(exp))) if got[k] != exp[k]) if got[:len(exp)] != exp[:len(got)] else min(len(got), len(exp))
         fail(f"{where} 的 <main> 內容和來源不同，位置 {i}：\n來源：{exp[i-40:i+60]!r}\n輸出：{got[i-40:i+60]!r}")
