@@ -295,15 +295,18 @@ def out_name(stem, ch_no):
     fail(f"不認得的講義檔名：{stem}（只支援 R0-*、L<數字>-*、附-*、目錄）")
 
 
+HREF_ATTR = r'(<[A-Za-z][^<>]*?\s)href="([^"]*)"'  # 只認標籤裡的 href；正文 <code>href="styles.css"</code> 這類展示用的字不算連結
+
+
 def rewrite_links(main, name_map, where):
     def sub(m):
-        href = nfc(m.group(1))
+        href = nfc(m.group(2))
         if re.match(r"^(https?:|mailto:|#)", href):
             return m.group(0)
         if href in name_map:
-            return f'href="{name_map[href]}"'
+            return f'{m.group(1)}href="{name_map[href]}"'
         fail(f"{where} 有對不上的站內連結：{href}")
-    return re.sub(r'href="([^"]*)"', sub, main)
+    return re.sub(HREF_ATTR, sub, main)
 
 
 def mark_download(main):
@@ -489,7 +492,7 @@ def verify_main(out, tpl_main, name_map, where):
     got = re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "{{IMG}}", got)
     exp = re.sub(r"\{\{IMG:[^}]+\}\}", "{{IMG}}", tpl_main)
     exp = re.sub(DRAFT_IMG, lambda m: m.group(0).replace(m.group(1), "{{IMG}}"), exp)
-    exp = re.sub(r'href="([^"]*)"', lambda m: f'href="{name_map.get(nfc(m.group(1)), m.group(1))}"', exp)
+    exp = re.sub(HREF_ATTR, lambda m: f'{m.group(1)}href="{name_map.get(nfc(m.group(2)), m.group(2))}"', exp)
     exp = mark_download(exp)
     if got != exp:
         i = next(k for k in range(min(len(got), len(exp))) if got[k] != exp[k]) if got[:len(exp)] != exp[:len(got)] else min(len(got), len(exp))
@@ -530,9 +533,10 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
              f'<a class="secondary-action" href="{ch["dir"]}/index.html">{ch_label}目錄</a>'
              f'<a class="secondary-action" href="#overview">查看總目錄</a></div></div></section>')
     n_open = sum(1 for c in chapters if c["status"] == "open")
+    open_lead = f"全部 {n_open} 章都已開放。" if n_open == len(chapters) else f"目前開放 {n_open} 章，其餘章節陸續開放中。"  # 838A
     overview = (f'<section class="section" id="overview" aria-labelledby="overview-title">'
                 f'<h2 id="overview-title">課程總目錄：{len(chapters)} 章</h2>'
-                f'<p class="section-lead">目前開放 {n_open} 章，其餘章節陸續開放中。從第一章開始，一章做完再進下一章。</p>'
+                f'<p class="section-lead">{open_lead}從第一章開始，一章做完再進下一章。</p>'
                 f'<table class="overview-table"><thead><tr><th scope="col">章</th><th scope="col">名稱</th><th scope="col">狀態</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table></section>')
     main = (f'<section class="hero"><div class="kicker">{e(cfg["kicker"])}</div><h1>{e(cfg["title"])}</h1>'
