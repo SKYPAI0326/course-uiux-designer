@@ -78,7 +78,7 @@
 
 <p data-kind="段">換 App 名和任務：照設定區的規則寫</p>
 <p>app.js 最上面的設定區，第 1 節看過。這一節照你的 Figma 換三樣：App 名和分頁名稱、登入的人和今日提醒，還有清單上的任務。</p>
-<p>App 名是第 11 行的 appName，登入頁左邊和桌面版左上角都用它。把引號裡的「工作室任務」換成你 Figma 裡的 App 名。講師示範換成「小隊任務」。</p>
+<p>App 名是第 11 行的 appName，登入頁左邊和桌面版左上角都用它。把引號裡的「工作室任務」換成你 Figma 登入畫面上的 App 名，就是第六章第 2 節在 Logo 下面打的那一行。講師示範換成「小隊任務」。</p>
 <p>分頁名稱是第 10 行的 pageTitle，就是 Chrome 分頁上顯示的字。它不會跟著 App 名變，要一起換。講師示範換成「小隊待處理清單」。</p>
 <p>登入的人寫在第 13 行的 me 裡。name 是桌面版問候語「早安，小晴」裡的名字，email 是登入頁帳號欄裡的字。照你 Figma 畫面上的換；換了 name，也要把這個名字加進下一行的 team。</p>
 <p>今日提醒寫在第 21 行的 REMINDERS 裡，一則一行，方括號裡是時間和內容。最後多寫一個 true 的那則，會用警示色顯示。照你 Figma 桌面畫面上的今日提醒換。</p>
@@ -95,7 +95,7 @@
 </table>
 <p>people 裡的名字，要先寫在第 14 行的 team 裡。team 是團隊成員的名單，任務的負責人要從這份名單裡挑。你的任務換了負責人，先把他的名字加進 team。</p>
 <p>每一筆任務還有一行 detail，是點進任務後詳情頁上的說明。換了標題，detail 也跟著換成這件任務的說明，詳情頁才不會講到別的事。下面的 checklist、files、comments 不用動。</p>
-<p>你的 Screen / Tasks 如果用的是成品展示的三件任務，網站上已經是一樣的字，任務就不用換，只換 App 名。</p>
+<p>你的 Screen / Tasks 如果用的是成品展示的三件任務，網站上已經是一樣的字，任務就不用換。</p>
 <p>改設定區的時候，只換引號中間的字。字都放在一對引號裡，引號要成對；每一項後面的逗號也不要刪。設定區最上面的註解寫的就是這兩件事。</p>
 <p data-kind="範例">改之前：title: '整理交付包給客戶',<br>改之後：title: '你的任務標題',<br>前面的 title:、後面的引號和逗號都留著。</p>
 
@@ -204,6 +204,7 @@ git restore styles.css</pre>
 <li>在 VS Code 的 Explorer 點 app.js。</li>
 <li>第 11 行 appName 的引號裡，把「工作室任務」換成你的 App 名。引號和引號後面的逗號都留著。</li>
 <li>第 10 行 pageTitle 的引號裡，把「工作室待處理清單」換成你的 App 用的分頁名稱。</li>
+<li>App 名沒改過，還是「工作室任務」的話，appName 不用動，分頁名稱照樣換成你自己取的。</li>
 <li>按 Cmd+S（Windows 是 Ctrl+S）存檔。</li>
 </ul>
 <p data-kind="範例">講師示範：<br>pageTitle: '小隊待處理清單',<br>appName: '小隊任務',</p>
@@ -288,7 +289,7 @@ git restore styles.css</pre>
 <li>如果最下面一行只有一個冒號，按 q 回到提示字。</li>
 </ul>
 <pre data-kind="複製">git diff --cached</pre>
-<p data-kind="看到">做完會看到：放進清單之前，清單只有一行 M app.js。差異裡，- 開頭的是原本的字，+ 開頭的是你換的字；appName 那一行是 - '工作室任務' 和 + 你的 App 名，pageTitle 那一行也一樣。講師示範只換了這兩項，差異就是兩行 - 和兩行 +。appName 那兩行的引號後面都有逗號。</p>
+<p data-kind="看到">做完會看到：放進清單之前，清單只有一行 M app.js。差異裡，- 開頭的是原本的字，+ 開頭的是你換的字；appName 那一行是 - '工作室任務' 和 + 你的 App 名，pageTitle 那一行也一樣；App 名沒改的，只會看到 pageTitle 那一行。講師示範只換了這兩項，差異就是兩行 - 和兩行 +。appName 那兩行的引號後面都有逗號。</p>
 </section>
 
 <section data-kind="步驟" data-label="16">
