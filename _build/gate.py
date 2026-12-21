@@ -12,27 +12,33 @@ GATE_HASH = "df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a"
 
 GATE_TEMPLATE = '''\
 <style id="_gs">
-#_gate{{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}}
-#_gate-box{{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}}
-#_gate-title{{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}}
-#_gate-sub{{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}}
-#_gate-input{{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}}
-#_gate-input:focus{{border-color:#1e736b;background:#fcfdfe}}
-#_gate-btn{{margin-top:12px;width:100%;padding:11px;background:#1e736b;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}}
-#_gate-btn:hover{{background:#155953}}
-#_gate-err{{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}}
+#_gate{{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}}
+#_gate-box{{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}}
+#_gate-title{{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}}
+#_gate-sub{{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}}
+#_gate-field{{position:relative;display:flex;align-items:center}}
+#_gate-input{{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}}
+#_gate-input:focus-visible{{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}}
+#_gate-eye{{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}}
+#_gate-eye:hover{{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}}
+#_gate-btn{{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}}
+#_gate-btn:hover{{background:var(--accent-dark,#155953)}}
+#_gate-err{{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}}
 </style>
-<div id="_gate">
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
   <div id="_gate-box">
     <div id="_gate-title">弄一下工作室</div>
-    <div id="_gate-sub">課程專屬講義<br>請輸入課程密碼</div>
-    <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="off">
-    <button id="_gate-btn" onclick="_gc()">進入課程</button>
-    <div id="_gate-err"></div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
   </div>
 </div>
 <script>
-(function(){{const K='{key}',H='{hash}';try{{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}}catch(e){{}}if(sessionStorage.getItem(K)==='1'){{var g=document.getElementById('_gate');if(g)g.style.display='none';return}}async function _gc(){{var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){{sessionStorage.setItem(K,'1');try{{localStorage.setItem(K,'1')}}catch(e){{}}document.getElementById('_gate').style.display='none'}}else{{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){{if(e.key==='Enter')_gc()}})}})()</script>
+(function(){{const K='{key}',H='{hash}';try{{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}}catch(e){{}}if(sessionStorage.getItem(K)==='1'){{var g=document.getElementById('_gate');if(g)g.style.display='none';return}}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){{try{{inp.focus()}}catch(e){{}}inp.addEventListener('keydown',function(e){{if(e.key==='Enter')_gc()}})}}if(eye&&inp){{eye.addEventListener('click',function(){{var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()}})}}async function _gc(){{var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){{sessionStorage.setItem(K,'1');try{{localStorage.setItem(K,'1')}}catch(e){{}}document.getElementById('_gate').style.display='none'}}else{{err.textContent='密碼錯誤，請再試一次';inp.focus()}}}}window._gc=_gc}})()</script>
 '''
 
 def inject(html_path: Path, key: str, hash_val: str) -> bool:
@@ -54,7 +60,7 @@ def inject(html_path: Path, key: str, hash_val: str) -> bool:
     content = re.sub(r'<style id="_gs">[\s\S]*?</style>\s*', '', content)
     # 2. 移除舊 gate div（包含 nested div—— 用 _gate-err 當鎖點，後接 2 個閉合 </div>）
     content = re.sub(
-        r'<div id="_gate">[\s\S]*?<div id="_gate-err"></div>\s*</div>\s*</div>\s*',
+        r'<div id="_gate"[^>]*>[\s\S]*?<div id="_gate-err"[^>]*></div>\s*</div>\s*</div>\s*',
         '',
         content,
     )

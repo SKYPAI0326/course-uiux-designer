@@ -18,8 +18,8 @@
 做的事：
   1. 依 chapters.json 產生課程首頁 index.html（已開放的章可點，其餘標「即將開放」）。
   2. 每個 status=open 的章：讀 _src/目錄.tpl 決定順序與檔名，R0→CH{n}-0、L{k}→CH{n}-{k}、目錄→index。
-  3. 講義 <main> 內容原封不動，只做兩件事：{{IMG:路徑}} 換成內嵌 JPEG（與 UIUX共學講義/工具/build_page.py
-     同參數：寬 >1200 縮到 1200、JPEG 品質 82），以及站內連結改成新檔名。
+  3. 講義 <main> 內容原封不動，只做兩件事：圖片轉出至 <章>/img/*.webp（寬 >1440 縮到 1440、WebP 品質 88，
+     加上 width/height/loading/decoding 避免 CLS 與加速開啟），以及站內連結改成新檔名。
   4. 各頁 <style> 裡的示意圖、複製框等專屬規則保留；通用外觀規則改由 theme.css 提供。
   5. 建完自動比對每頁 <main>（去掉圖片資料、還原連結後）和來源完全相同，不同就失敗。
   6. 每頁寫出後，只對這一頁注入密碼關卡（_build/gate.py 的 inject，key 與雜湊取自同一檔），
@@ -28,7 +28,7 @@
 色票依 data-value 產生樣式；互動元件依名稱附上執行時的 script。正文不加任何字。
 不會修改 UIUX共學講義 資料夾內任何檔案。
 """
-import argparse, base64, datetime, html, io, json, re, shutil, sys, unicodedata
+import argparse, datetime, hashlib, html, json, re, shutil, sys, unicodedata
 from pathlib import Path
 from PIL import Image
 
@@ -145,16 +145,64 @@ def minify(css):
     return css.strip()
 
 
-# ── 圖片 ─────────────────────────────────────────────
-def embed(path):
-    if not path.is_file():
-        fail(f"找不到圖片：{path}")
-    im = Image.open(path).convert("RGB")
-    if im.width > 1200:
-        im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=82)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+# ── 圖片（外部 WebP，保留清晰解析度最高 1440px，避免 Base64 拖慢開啟） ──
+IMG_MAX_WIDTH = 1440
+IMG_WEBP_QUALITY = 88
+
+
+def export_webp(src_path, rel_key, img_dir, cache):
+    """將來源圖轉為 WebP 輸出到 <章>/img/，回傳 (相對路徑, width, height)。同章重複引圖自動共用。"""
+    if rel_key in cache:
+        return cache[rel_key]
+    if not src_path.is_file():
+        fail(f"找不到圖片：{src_path}")
+    h = hashlib.sha1(nfc(rel_key).encode("utf-8")).hexdigest()[:8]
+    stem_ascii = re.sub(r"[^A-Za-z0-9_-]+", "", Path(rel_key).stem)[:24].strip("_-")
+    fname = f"{stem_ascii}-{h}.webp" if stem_ascii else f"img-{h}.webp"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    out_path = img_dir / fname
+    with Image.open(src_path) as im:
+        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+            im = im.convert("RGBA")
+        else:
+            im = im.convert("RGB")
+        if im.width > IMG_MAX_WIDTH:
+            im = im.resize((IMG_MAX_WIDTH, round(im.height * IMG_MAX_WIDTH / im.width)), Image.LANCZOS)
+        w, ht = im.size
+        im.save(out_path, "WEBP", quality=IMG_WEBP_QUALITY, method=4)
+    res = (f"img/{fname}", w, ht)
+    cache[rel_key] = res
+    return res
+
+
+def rewrite_images(main_html, chap_dir, img_dir, cache, is_tpl):
+    """替換 <img ...> 裡的圖片為外部 WebP，補上 width/height/loading/decoding，回傳 (新 HTML, 圖片數)。"""
+    count = [0]
+    if is_tpl:
+        def sub_tpl(m):
+            tag_open, rel, tag_close = m.group(1), m.group(2), m.group(3)
+            src, w, h = export_webp(chap_dir / rel, rel, img_dir, cache)
+            idx = count[0]
+            count[0] += 1
+            loading = "" if idx == 0 else ' loading="lazy"'
+            return f'{tag_open}src="{src}" width="{w}" height="{h}"{loading} decoding="async"{tag_close}'
+        out = re.sub(r'(<img\b[^>]*?\s)src="\{\{IMG:([^}]+)\}\}"([^>]*>)', sub_tpl, main_html)
+        left = re.findall(r"\{\{[^}]+\}\}", out)
+        if left:
+            fail(f"有沒替換的佔位符：{left}")
+        return out, count[0]
+    else:
+        def sub_draft(m):
+            tag_open, rel, tag_close = m.group(1), m.group(2), m.group(3)
+            if re.match(r"^(https?:|data:)", rel):
+                fail(f"圖片要用相對路徑（圖/…）：{rel[:60]}")
+            src, w, h = export_webp(chap_dir / rel, rel, img_dir, cache)
+            idx = count[0]
+            count[0] += 1
+            loading = "" if idx == 0 else ' loading="lazy"'
+            return f'{tag_open}src="{src}" width="{w}" height="{h}"{loading} decoding="async"{tag_close}'
+        out = re.sub(r'(<img\b[^>]*?\s)src="([^"]+)"([^>]*>)', sub_draft, main_html)
+        return out, count[0]
 
 
 # ── 解析 .tpl ─────────────────────────────────────────
@@ -351,6 +399,7 @@ def head(cfg, title, desc, url, css):
 <link rel="canonical" href="{e(url)}">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>{css}</style>
+<script>(function(){{try{{var p=JSON.parse(localStorage.getItem('uiux_prefs_v1')||'{{}}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}}catch(e){{}}}})()</script>
 </head>
 <body>
 <a href="#main" class="skip-link">跳至主要內容</a>
@@ -370,21 +419,28 @@ def foot(cfg, built, note):
             f'<small data-platform-version="{cfg["platform_version"]}" data-built-at="{built}">{note}</small></footer>\n')
 
 
-def pager(prev, nxt):
-    """舊版 .nav：左邊外框按鈕回上一份，右邊實心按鈕到下一份。prev/nxt = (href, 文字)。"""
-    if not prev and not nxt:
+def pager(prev, nxt, extra=None):
+    """舊版 .nav：左邊外框按鈕回上一份，右邊實心按鈕到下一份（可附次要按鈕）。prev/nxt/extra = (href, 文字)。"""
+    if not prev and not nxt and not extra:
         return ""
     out = ['<nav class="nav" aria-label="上一節與下一節">']
     if prev:
         out.append(f'<a href="{prev[0]}">← {prev[1]}</a>')
-    if nxt:
+    if extra and nxt:
+        out.append('<span class="nav-right">')
+        out.append(f'<a href="{extra[0]}">{extra[1]}</a>')
         out.append(f'<a class="primary" href="{nxt[0]}">{nxt[1]} →</a>')
+        out.append('</span>')
+    elif nxt:
+        out.append(f'<a class="primary" href="{nxt[0]}">{nxt[1]} →</a>')
+    elif extra:
+        out.append(f'<a href="{extra[0]}">{extra[1]}</a>')
     out.append("</nav>\n")
     return "".join(out)
 
 
 # ── 建置 ─────────────────────────────────────────────
-def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
+def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None):
     n = ch["no"]
     src = src_root / ch["src"] / "_src"
     chap_dir = src_root / ch["src"]
@@ -412,6 +468,8 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
     ch_label = f"第{cn_num(n)}章"
     dest = out_dir / ch["dir"]
     dest.mkdir(parents=True, exist_ok=True)
+    img_dir = dest / "img"
+    img_cache = {}
     chain = [it for it in toc if not it["href"].startswith("附-")]  # 上一節／下一節的順序，不含附錄
     ch_items = {}
     for idx, stem in enumerate(["目錄"] + toc_stems):
@@ -432,38 +490,34 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
             name_map[href] = href  # 連結不改寫
         main = mark_download(rewrite_links(tpl["main"], name_map, where))
         if kind == "tpl":
-            imgs = re.findall(r"\{\{IMG:([^}]+)\}\}", main)
-            main = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: embed(chap_dir / m.group(1)), main)
-            left = re.findall(r"\{\{[^}]+\}\}", main)
-            if left:
-                fail(f"{where} 有沒替換的佔位符：{left}")
+            main, nimg = rewrite_images(main, chap_dir, img_dir, img_cache, is_tpl=True)
             css = minify(theme + "\n/* page */\n" + page_css(tpl["style"], where))
             lead = re.search(r'<p class="lead">(.*?)</p>', tpl["main"], re.S)
             desc = text_of(lead.group(1))[:150] if lead else tpl["title"]
         else:
-            imgs = re.findall(DRAFT_IMG, main)
-            for rel in imgs:
-                if re.match(r"^(https?:|data:)", rel):
-                    fail(f"{where} 的圖片要用相對路徑（圖/…）：{rel[:60]}")
-            main = re.sub(DRAFT_IMG, lambda m: m.group(0).replace(m.group(1), embed(chap_dir / m.group(1))), main)
+            main, nimg = rewrite_images(main, chap_dir, img_dir, img_cache, is_tpl=False)
             css = minify(theme + "\n/* page */\n" + tpl["css"])
             desc = tpl["desc"]
         fname = name_map[f"{stem}.html"]
         url = f"{cfg['site_url']}{ch['dir']}/{'' if fname == 'index.html' else fname}"
         title = f"{tpl['title']}｜{cfg['short']}"
+        chars = len(re.sub(r"\s+", "", text_of(tpl["main"])))
+        nav_extra = None
         if stem == "目錄":
             tag = f"{ch_label}目錄"
             first = chain[0]
             prev = ("../index.html", "課程總目錄")
             nxt = (name_map[first["href"]], f"從{first['no']}開始：{first['t']}")
+            if next_ch:
+                nav_extra = (f"../{next_ch['dir']}/index.html", f"下一章：第{cn_num(next_ch['no'])}章")
             page_meta = {"type": "toc", "ch": n}
         elif stem.startswith("附-"):
             steps = count_steps(tpl["main"])
             tag = f"{ch_label} · {toc[idx - 1]['no']}"
             prev, nxt = ("index.html", f"{ch_label}目錄"), None
             page_meta = {"type": "appendix", "key": f"{ch['dir']}/{fname}", "ch": n, "les": -1,
-                         "steps": steps, "label": f"{ch_label} {toc[idx - 1]['no']}"}
-            ch_items["appendix"] = {"f": fname, "no": toc[idx - 1]["no"], "t": toc[idx - 1]["t"], "s": steps}
+                         "steps": steps, "chars": chars, "label": f"{ch_label} {toc[idx - 1]['no']}"}
+            ch_items["appendix"] = {"f": fname, "no": toc[idx - 1]["no"], "t": toc[idx - 1]["t"], "s": steps, "c": chars}
         else:
             steps = count_steps(tpl["main"])
             k = chain.index(toc[idx - 1])
@@ -471,8 +525,8 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
             tag = f"{ch_label} · {it['no']}"
             les_no = 0 if stem.startswith("R0-") else int(re.match(r"^L(\d+)-", stem).group(1))
             page_meta = {"type": "lesson", "key": f"{ch['dir']}/{fname}", "ch": n, "les": les_no,
-                         "steps": steps, "label": f"{ch_label} {it['no']}：{it['t']}"}
-            ch_items[str(les_no)] = {"f": fname, "no": it["no"], "t": it["t"], "s": steps}
+                         "steps": steps, "chars": chars, "label": f"{ch_label} {it['no']}：{it['t']}"}
+            ch_items[str(les_no)] = {"f": fname, "no": it["no"], "t": it["t"], "s": steps, "c": chars}
             if k == 0:
                 prev = ("index.html", f"{ch_label}目錄")
             else:
@@ -481,12 +535,15 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
             if k < len(chain) - 1:
                 q = chain[k + 1]
                 nxt = (name_map[q["href"]], f"下一節：{q['t']}")
+            elif not ch.get("partial") and next_ch:
+                nav_extra = ("index.html", f"回到{ch_label}目錄")
+                nxt = (f"../{next_ch['dir']}/index.html", f"下一章：第{cn_num(next_ch['no'])}章｜{next_ch['title']}")
             else:
                 nxt = ("index.html", f"目前開放到這一節，回到{ch_label}目錄" if ch.get("partial")
                        else f"這一章做完了，回到{ch_label}目錄")
         main_open = '<main id="main">' if kind == "tpl" else '<main id="main" data-正文>'
         page = (head(cfg, title, desc, url, css) + topbar(HUB_URL, "../index.html", cfg, tag)
-                + f'{main_open}{main}</main>\n' + pager(prev, nxt) + foot(cfg, built, "共學講義")
+                + f'{main_open}{main}</main>\n' + pager(prev, nxt, nav_extra) + foot(cfg, built, "共學講義")
                 + "".join(s + "\n" for s in tpl["scripts"])
                 + ux_scripts(page_meta, "../") + "</body>\n</html>\n")
         out = dest / fname
@@ -494,7 +551,13 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         add_gate(out)
         verify_main(out, tpl["main"], name_map, where)
         report.append((f"{ch['dir']}/{fname}", f"{stem}（{path.parent.name + ' ' + path.name if kind != 'tpl' else 'tpl'}）",
-                       len(imgs), out.stat().st_size))
+                       nimg, out.stat().st_size))
+    # 清理本章 img/ 裡已不再引用的舊檔
+    if img_dir.is_dir():
+        used = {v[0].split("/", 1)[1] for v in img_cache.values()}
+        for old in img_dir.glob("*.webp"):
+            if old.name not in used:
+                old.unlink()
     lead = re.search(r'<p class="lead">(.*?)</p>', toc_tpl["main"], re.S)
     return (lead.group(1).strip() if lead else ""), [(name_map[it["href"]], it) for it in chain], ch_items
 
@@ -505,13 +568,18 @@ DRAFT_IMG = r'<img\b[^>]*?\ssrc="([^"]+)"'
 def add_gate(out):
     """只對剛寫出的這一頁注入本課的密碼關卡，並確認剛好一個。"""
     inject_gate(out, GATE_KEY, GATE_HASH)
-    n = out.read_text(encoding="utf-8").count('<div id="_gate">')
+    n = len(re.findall(r'<div id="_gate"[\s>]', out.read_text(encoding="utf-8")))
     if n != 1:
         fail(f"{out.name} 的密碼關卡應該剛好 1 個，現在 {n} 個")
 
 
 def verify_main(out, tpl_main, name_map, where):
     got = re.search(r'<main id="main"(?: data-正文)?>(.*)</main>', out.read_text(encoding="utf-8"), re.S).group(1)
+    got = re.sub(
+        r'src="img/[^"]+\.webp" width="\d+" height="\d+"(?: loading="lazy")? decoding="async"',
+        'src="{{IMG}}"',
+        got,
+    )
     got = re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "{{IMG}}", got)
     exp = re.sub(r"\{\{IMG:[^}]+\}\}", "{{IMG}}", tpl_main)
     exp = re.sub(DRAFT_IMG, lambda m: m.group(0).replace(m.group(1), "{{IMG}}"), exp)
@@ -594,9 +662,13 @@ def main():
     theme = (HERE / "theme.css").read_text(encoding="utf-8")
     built = datetime.date.today().isoformat()
     report, opened, course_map = [], {}, {}
+    open_list = [c for c in manifest["chapters"] if c["status"] == "open"]
+    next_by_no = {open_list[i]["no"]: open_list[i + 1] for i in range(len(open_list) - 1)}
     for ch in manifest["chapters"]:
         if ch["status"] == "open":
-            lead, toc, ch_items = build_chapter(cfg, ch, src_root, out_dir, theme, built, report)
+            lead, toc, ch_items = build_chapter(
+                cfg, ch, src_root, out_dir, theme, built, report, next_ch=next_by_no.get(ch["no"])
+            )
             opened[ch["no"]] = (ch, lead, toc)
             course_map[str(ch["no"])] = {"dir": ch["dir"], "title": ch["title"], "items": ch_items}
         elif ch["status"] != "soon":
