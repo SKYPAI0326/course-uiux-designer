@@ -318,6 +318,17 @@ def text_of(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
 
 
+def count_steps(main_html):
+    """計算本節實作步驟數。"""
+    return len(re.findall(r'<section\b[^>]*\bdata-kind="步驟"|<div\b[^>]*\bclass="[^"]*\bstep\b', main_html))
+
+
+def ux_scripts(page_meta, rel_prefix):
+    payload = json.dumps(page_meta, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f'<script>window.__UIUX_PAGE={payload};</script>\n'
+            f'<script src="{rel_prefix}assets/shared/course-ux.js" defer></script>\n')
+
+
 # ── 外殼 ─────────────────────────────────────────────
 def head(cfg, title, desc, url, css):
     e = html.escape
@@ -402,6 +413,7 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
     dest = out_dir / ch["dir"]
     dest.mkdir(parents=True, exist_ok=True)
     chain = [it for it in toc if not it["href"].startswith("附-")]  # 上一節／下一節的順序，不含附錄
+    ch_items = {}
     for idx, stem in enumerate(["目錄"] + toc_stems):
         kind, path = tpls[stem]
         if kind == "tpl":
@@ -444,13 +456,23 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
             first = chain[0]
             prev = ("../index.html", "課程總目錄")
             nxt = (name_map[first["href"]], f"從{first['no']}開始：{first['t']}")
+            page_meta = {"type": "toc", "ch": n}
         elif stem.startswith("附-"):
+            steps = count_steps(tpl["main"])
             tag = f"{ch_label} · {toc[idx - 1]['no']}"
             prev, nxt = ("index.html", f"{ch_label}目錄"), None
+            page_meta = {"type": "appendix", "key": f"{ch['dir']}/{fname}", "ch": n, "les": -1,
+                         "steps": steps, "label": f"{ch_label} {toc[idx - 1]['no']}"}
+            ch_items["appendix"] = {"f": fname, "no": toc[idx - 1]["no"], "t": toc[idx - 1]["t"], "s": steps}
         else:
+            steps = count_steps(tpl["main"])
             k = chain.index(toc[idx - 1])
             it = chain[k]
             tag = f"{ch_label} · {it['no']}"
+            les_no = 0 if stem.startswith("R0-") else int(re.match(r"^L(\d+)-", stem).group(1))
+            page_meta = {"type": "lesson", "key": f"{ch['dir']}/{fname}", "ch": n, "les": les_no,
+                         "steps": steps, "label": f"{ch_label} {it['no']}：{it['t']}"}
+            ch_items[str(les_no)] = {"f": fname, "no": it["no"], "t": it["t"], "s": steps}
             if k == 0:
                 prev = ("index.html", f"{ch_label}目錄")
             else:
@@ -465,7 +487,8 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         main_open = '<main id="main">' if kind == "tpl" else '<main id="main" data-正文>'
         page = (head(cfg, title, desc, url, css) + topbar(HUB_URL, "../index.html", cfg, tag)
                 + f'{main_open}{main}</main>\n' + pager(prev, nxt) + foot(cfg, built, "共學講義")
-                + "".join(s + "\n" for s in tpl["scripts"]) + "</body>\n</html>\n")
+                + "".join(s + "\n" for s in tpl["scripts"])
+                + ux_scripts(page_meta, "../") + "</body>\n</html>\n")
         out = dest / fname
         out.write_text(page, encoding="utf-8")
         add_gate(out)
@@ -473,7 +496,7 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report):
         report.append((f"{ch['dir']}/{fname}", f"{stem}（{path.parent.name + ' ' + path.name if kind != 'tpl' else 'tpl'}）",
                        len(imgs), out.stat().st_size))
     lead = re.search(r'<p class="lead">(.*?)</p>', toc_tpl["main"], re.S)
-    return (lead.group(1).strip() if lead else ""), [(name_map[it["href"]], it) for it in chain]
+    return (lead.group(1).strip() if lead else ""), [(name_map[it["href"]], it) for it in chain], ch_items
 
 
 DRAFT_IMG = r'<img\b[^>]*?\ssrc="([^"]+)"'
@@ -543,9 +566,20 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
             f'<p class="hero-lead">{e(cfg["lead"])}</p></section>{start}{overview}')
     page = (head(cfg, cfg["title"], cfg["lead"], cfg["site_url"], minify(theme))
             + topbar(HUB_URL, None, cfg, f"{n_open}／{len(chapters)} 章已開放")
-            + f'<main id="main" class="home">{main}</main>\n' + foot(cfg, built, "課程總目錄") + "</body>\n</html>\n")
+            + f'<main id="main" class="home">{main}</main>\n' + foot(cfg, built, "課程總目錄")
+            + ux_scripts({"type": "home"}, "") + "</body>\n</html>\n")
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     add_gate(out_dir / "index.html")
+
+
+def write_course_ux(out_dir, course_map):
+    src = (HERE / "course-ux.js").read_text(encoding="utf-8")
+    payload = "window.__UIUX_MAP=" + json.dumps(course_map, ensure_ascii=False, separators=(",", ":")) + ";"
+    if "/*__UIUX_MAP__*/" not in src:
+        fail("_build/course-ux.js 缺 /*__UIUX_MAP__*/ 佔位符")
+    dest = out_dir / "assets" / "shared" / "course-ux.js"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(src.replace("/*__UIUX_MAP__*/", payload, 1), encoding="utf-8")
 
 
 def main():
@@ -559,15 +593,17 @@ def main():
     src_root = (REPO / manifest["source_root"]).resolve()
     theme = (HERE / "theme.css").read_text(encoding="utf-8")
     built = datetime.date.today().isoformat()
-    report, opened = [], {}
+    report, opened, course_map = [], {}, {}
     for ch in manifest["chapters"]:
         if ch["status"] == "open":
-            lead, toc = build_chapter(cfg, ch, src_root, out_dir, theme, built, report)
+            lead, toc, ch_items = build_chapter(cfg, ch, src_root, out_dir, theme, built, report)
             opened[ch["no"]] = (ch, lead, toc)
+            course_map[str(ch["no"])] = {"dir": ch["dir"], "title": ch["title"], "items": ch_items}
         elif ch["status"] != "soon":
             fail(f"第 {ch['no']} 章 status 只能是 open 或 soon")
     if not opened:
         fail("至少要有一章 status=open")
+    write_course_ux(out_dir, course_map)
     build_home(cfg, manifest, out_dir, theme, built, opened)
     print(f"輸出到：{out_dir}")
     print(f"{'檔案':<22}{'圖片':>4}{'大小':>10}  來源")  # 每頁都已注入本課密碼關卡
