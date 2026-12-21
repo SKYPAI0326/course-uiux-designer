@@ -94,18 +94,18 @@
 <p>PSD 是給後續要改圖的人。這一節雖然沒有修改圖案，仍要透過 Export 另存一份，先熟悉用 Affinity 交付 PSD 的流程。存檔時請把名字改成 status-badge-layers（layers 是「圖層」的意思，一看就知道保留分層），之所以一定要改名，是因為下載資料夾（Mac 稱「下載項目」，Windows 稱「下載」）裡已經有剛下載、正在開啟的 status-badge.psd，不改名直接存會跳出取代警告，蓋掉課程原檔。</p>
 <p>PNG 則是給網站使用，檔名維持 status-badge，直接放進交付包的 exports 裡，與 Icon、Overlay、Screen 三個資料夾並列（第十六章替換網站圖片時找的就是這個檔名）。至於 status-badge-layers.psd 先留在下載資料夾，等第 6 節在交付包建好 source 資料夾後再放進去。</p>
 
-<p data-kind="段">匯出不是存檔，關檔時選 Don't Save</p>
-<p>匯出只是另外產出新檔案，正在開啟的徽章檔本身沒有存過，標題後面的「*」仍在。即使你只匯出、沒更動圖層，關檔時 Affinity 還是會問要不要存檔。這時請選 Don't Save：一來讓課程原檔維持原樣，二來按 Save 存下去也只會變成 Affinity 專屬格式。</p>
+<p data-kind="段">匯出不是存檔，關檔時選 Don't Save（Windows 選 No）</p>
+<p>匯出只是另外產出新檔案，正在開啟的徽章檔本身沒有存過，標題後面的「*」仍在。即使你只匯出、沒更動圖層，關檔時 Affinity 還是會問要不要存檔。這時請選 Don't Save（Windows 視窗標題為 Close Document，請點 No）：一來讓課程原檔維持原樣，二來按 Save／Yes 存下去也只會變成 Affinity 專屬格式。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
 <p>眼睛點錯，或點到其他圖層：再點一次那一層的眼睛就會恢復原狀。</p>
-<p>存 PSD 時跳出「already exists. Do you want to replace it?」：代表檔名還是 status-badge。請按 ① Cancel 回到存檔視窗，把名字改成 status-badge-layers 再存，不要按 ② Replace。</p>
+<p>存 PSD 時跳出「already exists. Do you want to replace it?」：代表檔名還是 status-badge。Mac 請按 ① Cancel（Windows 視窗標題為「另存新檔」，請按「否(N)」）回到存檔視窗，把名字改成 status-badge-layers 再存，不要按 ② Replace（Windows 不要按「是(Y)」）。</p>
 <figure><img src="img/L4-08-Replace-01b6224b.webp" width="860" height="946" loading="lazy" decoding="async" alt="存檔時跳出的提示：status-badge.psd already exists. Do you want to replace it?。下面兩個按鈕，Cancel 標 ①，紅字的 Replace 標 ②"></figure>
-<p data-kind="圖說">還沒改名就按下儲存會跳出這個提示，請按 ① Cancel。</p>
-<p>如果不小心按了 Replace：代表下載資料夾裡的課程原檔被覆蓋了。先照第 12 步關閉徽章不存檔，把下載資料夾裡的 status-badge.psd 刪掉，再照第 3 步重新下載，從第 4 步重做。</p>
+<p data-kind="圖說">還沒改名就按下儲存會跳出這個提示，Mac 請按 ① Cancel，Windows 請按「否(N)」。</p>
+<p>如果不小心按了 Replace（Windows 按了「是(Y)」）：代表下載資料夾裡的課程原檔被覆蓋了。先照第 12 步關閉徽章不存檔，把下載資料夾裡的 status-badge.psd 刪掉，再照第 3 步重新下載，從第 4 步重做。</p>
 <p>匯出 PNG 時，預覽四周是白的：表示 Background 還開著。按 Cancel 關掉 Export 視窗，把 Background 的眼睛關掉後從第 10 步重來。</p>
 <p>白底 PNG 已經放進 exports 了：直接把它刪掉，關掉 Background 重新匯出再放入。</p>
-<p>關檔時誤按 Save 跳出存檔視窗：按 Cancel 回到徽章，重新選 File → Close，這次改選 Don't Save。</p>
+<p>關檔時誤按 Save（Windows 誤按 Yes）跳出存檔視窗：按 Cancel（Windows 按「取消」）回到徽章，重新選 File → Close，這次改選 Don't Save（Windows 選 No）。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
@@ -122,10 +122,10 @@
 <h3>把選單切成英文（選單不是英文才需要做）</h3>
 <ul>
 <li>如果選單已經顯示 File、Edit、Document 等英文字，直接跳到第 3 步。</li>
-<li>Mac：點螢幕最上方 <strong>Affinity</strong> → <strong>Settings…</strong>。Windows：點 <strong>Edit</strong> → <strong>Settings…</strong>（若選單為其他語言，Mac 在最上方寫著 Affinity 的選單裡、Windows 在左邊數來第二個選單裡，找名字後方帶有「…」的項目）。</li>
+<li>Mac：點螢幕最上方 <strong>Affinity</strong> → <strong>Settings…</strong>（若選單為其他語言，在寫著 Affinity 的選單裡找後方帶有「…」的項目）。Windows：點 <strong>Edit</strong> → <strong>Settings</strong>（無「…」；若為簡體中文是左邊數來第二個選單「编辑」最底項的「设置」）。</li>
 <li>在 Settings 視窗左欄點第一項 <strong>General</strong>（下圖 ①）。</li>
-<li>右欄往下捲到 General 區塊的最後一列 <strong>Language</strong>，點右邊的下拉選單（下圖 ②；若捲到下方的 Machine Learning Models 區塊就代表捲過頭了）。選取 <strong>English (United Kingdom)</strong>（選項裡的英文不會隨介面語言改變）。</li>
-<li>關閉 Affinity 再重新打開。</li>
+<li>右欄往下捲到最底一列 <strong>Language</strong>（簡體中文為「语言」），點右邊的下拉選單（下圖 ②；Mac 若捲到下方的 Machine Learning Models 區塊代表捲過頭了，Windows 右欄只顯示目前分頁，捲到底即是）。選取 <strong>English (United Kingdom)</strong>（選項裡的英文不會隨介面語言改變）。</li>
+<li>關閉 Settings 視窗並重開 Affinity（Windows 關閉設定視窗時會自動跳出「需要重新启动」，按「是[Y]」即可自動重開；Mac 則手動關閉 Affinity 再重新打開）。</li>
 </ul>
 <figure><img src="img/L4-00-Settings-ba2b8c80.webp" width="1400" height="1090" loading="lazy" decoding="async" alt="Affinity 的 Settings 視窗。左邊選取 General，標 ①；右邊捲到 General 這一段最後的 Language 一列，下拉選單寫 Default，標 ②；下拉選單下面的小字 * Requires restart，標 ③；再下面是 Machine Learning Models 那一段的標題"></figure>
 <p data-kind="圖說">Language 位在 General 區塊最下方，要往下捲才看得到；③ 的小字表示改完須重開 Affinity 才會生效。</p>
@@ -148,7 +148,7 @@
 <li>到下載資料夾選取 status-badge.psd，按 <strong>Open</strong>（Windows 是「開啟」）。</li>
 <li>右上角如果跳出提示小框，不用理它，幾秒後會自動消失。</li>
 </ul>
-<p data-kind="看到">做完會看到：視窗頂端顯示 status-badge.psd、右上角寫 512 × 512px；右側 Layers 由上到下是 Check、Card、Background（Background 的眼睛閉著），畫布四周是灰白格子。</p>
+<p data-kind="看到">做完會看到：視窗頂端顯示 status-badge.psd（Mac 工具列右上角寫 512 × 512px，Windows 工具列右上角不一定顯示尺寸）；右側 Layers 由上到下是 Check、Card、Background（Background 的眼睛閉著），畫布四周是灰白格子。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
@@ -187,13 +187,13 @@
 <li>確認右上角顯示 PSD (preserve accuracy)，點右下角的 <strong>Export…</strong>。</li>
 </ul>
 <figure><img src="img/L4-05-PSD-3c4f6624.webp" width="1440" height="1012" loading="lazy" decoding="async" alt="Export 視窗左邊的格式清單，PSD 標 ①，展開後的 PSD (preserve accuracy) 標 ②；右上角寫 PSD (preserve accuracy)，標 ③；右下角的 Export… 按鈕，標 ④"></figure>
-<p data-kind="看到">做完會看到：跳出存檔視窗，檔名欄寫著 status-badge。</p>
+<p data-kind="看到">做完會看到：跳出存檔視窗，檔名欄寫著 status-badge（Windows 預設會帶副檔名 status-badge.psd）。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
 <h3>改名 status-badge-layers，存到下載資料夾</h3>
 <ul>
-<li>Mac：把 Save As 欄位改成 <strong>status-badge-layers</strong>。Windows：修改「檔案名稱」欄位。</li>
+<li>Mac：把 Save As 欄位改成 <strong>status-badge-layers</strong>。Windows：修改「檔案名稱」欄位（欄位已整串反白，直接輸入 <strong>status-badge-layers</strong> 會自動補上 .psd）。</li>
 <li>確認存檔位置是下載資料夾（英文介面寫 Downloads），按 <strong>Save</strong>（Windows 是「存檔」）。</li>
 </ul>
 <p><code data-kind="複製">status-badge-layers</code></p>
@@ -216,7 +216,7 @@
 <h3>按 Export…，存成 status-badge</h3>
 <ul>
 <li>點右下角的 <strong>Export…</strong>。</li>
-<li>確認名稱輸入格寫的是 <strong>status-badge</strong>；如果不是，就改成 <strong>status-badge</strong>。</li>
+<li>確認名稱輸入格寫的是 <strong>status-badge</strong>（Windows 可能顯示 <strong>status-badge.png</strong>）；如果不是，就改成 <strong>status-badge</strong>。</li>
 <li>確認位置是下載資料夾，按 <strong>Save</strong>（Windows 是「存檔」）。</li>
 </ul>
 <p><code data-kind="複製">status-badge</code></p>
@@ -227,7 +227,7 @@
 <h3>關掉徽章，不存檔</h3>
 <ul>
 <li>點 <strong>File</strong> → <strong>Close</strong>。</li>
-<li>跳出「Save the document?」時，點 <strong>Don't Save</strong>。</li>
+<li>跳出存檔確認視窗時，Mac（標題 Save the document?）點 <strong>Don't Save</strong>，Windows（標題 Close Document）點 <strong>No</strong>。</li>
 </ul>
 <figure><img src="img/L4-07-ec2e9cb9.webp" width="860" height="928" loading="lazy" decoding="async" alt="關檔時跳出的小視窗，寫 Save the document? status-badge.psd has been modified.，下面三個按鈕 Save、Don't Save、Cancel；Don't Save 標 ①"></figure>
 <p data-kind="看到">做完會看到：徽章關閉、Affinity 裡沒有開啟的檔案；下載資料夾裡的 status-badge.psd 保持原樣。</p>
@@ -249,7 +249,7 @@
 <ol>
 <li>交付包的 exports 最外層有 status-badge.png，與三個資料夾並列。</li>
 <li>status-badge.png 尺寸為 512 × 512（Mac 在 Finder 選取檔案按 Cmd+I，Windows 是按右鍵選「內容」看「詳細資料」，查看尺寸那一行）。</li>
-<li>用 Affinity 的 File → Open… 打開 exports 裡的 status-badge.png，四周呈現灰白格子。此時 Layers 只有一層且名叫 Background，這是 Affinity 替單層圖片取的預設名稱，不代表白底；看完按 File → Close，問要不要存就選 Don't Save。</li>
+<li>用 Affinity 的 File → Open… 打開 exports 裡的 status-badge.png，四周呈現灰白格子。此時 Layers 只有一層且名叫 Background，這是 Affinity 替單層圖片取的預設名稱，不代表白底；看完按 File → Close，問要不要存就選 Don't Save（Windows 選 No）。</li>
 <li>用 Affinity 打開下載資料夾裡的 status-badge-layers.psd，Layers 有 Check、Card、Background 三層且 Background 關閉；看完同樣關掉不存檔。</li>
 <li>下載資料夾裡原本的 status-badge.psd 仍在，沒有被取代。</li>
 </ol>
@@ -258,7 +258,7 @@
 <h3>常見問題</h3>
 <details><summary>點兩下 PSD 檔，打開的卻是別的程式</summary><p>電腦預設會用其他程式開 PSD（例如 Mac 的「預覽程式」），它們只能看圖、不能開關圖層。關掉它，改從 Affinity 的 File → Open… 開啟。</p></details>
 <details><summary>Export 視窗一打開，選取的不是我要的格式</summary><p>Export 視窗會記住上一次選的格式。只要照步驟在左欄點選正確的格式，確認右上角名稱無誤後再按 Export… 即可。</p></details>
-<details><summary>選單是簡體中文或其他語言</summary><p>照第 2 步切回英文：Mac 點螢幕最上方寫著 Affinity 的選單，Windows 點左邊數來第二個選單，點進去開 Settings（名稱後方帶有「…」）。打開後點左欄第一項，右邊往下捲到底會看到該段最後一列的下拉選單（它下面緊接著是第二區塊的標題），在下拉選單選 English (United Kingdom)，最後關閉並重開 Affinity。</p></details>
+<details><summary>選單是簡體中文或其他語言</summary><p>照第 2 步切回英文：Mac 點螢幕最上方寫著 Affinity 的選單，找後方帶有「…」的項目；Windows 點左邊數來第二個選單（簡體中文為「编辑」），點最底項「设置」（無「…」）。打開後點左欄第一項（簡體中文為「常规」），右欄往下捲到底會看到語言下拉選單（Mac 下方緊接著 Machine Learning Models 標題，Windows 則在最底列），選 English (United Kingdom)，最後重開 Affinity（Windows 關設定視窗時會跳「需要重新启动」，按「是[Y]」即可）。</p></details>
 <details><summary>打開 status-badge.png 時，Layers 裡的那一層叫 Background</summary><p>PNG 合併後只有一層，Affinity 打開時會替它取名 Background。只要畫布四周呈現灰白格子，就代表背景是透明的。</p></details>
 
 <section data-kind="讀完之後">
@@ -270,7 +270,7 @@
 <li>徽章為什麼存成 PNG，而不是 JPEG？</li>
 <li>要另存一份 PSD，為什麼得用 Export 而不用 Save As？</li>
 <li>匯出 PSD 時，檔名為什麼要改成 status-badge-layers？</li>
-<li>關檔時為什麼選 Don't Save？</li>
+<li>關檔時為什麼選 Don't Save（Windows 選 No）？</li>
 </ol>
 </section>
 
@@ -278,7 +278,7 @@
 <p>給工程師的規格表和標註在 Figma 的 Handoff / 交付 裡，圖檔也都在交付包裡了。第 5 節換一群讀者——看作品的人：用自己的原型做出兩張作品集，先呈現成果，再說明過程與設計理由。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH15-3.html">← 上一節：照用途匯出畫面和圖示</a><a class="primary" href="CH15-5.html">下一節：把自己的原型做成兩張作品集 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-4.html","ch":15,"les":4,"steps":13,"chars":6105,"label":"第十五章 第 4 節：打開分層的徽章，匯出透明背景的 PNG"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-4.html","ch":15,"les":4,"steps":13,"chars":6655,"label":"第十五章 第 4 節：打開分層的徽章，匯出透明背景的 PNG"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

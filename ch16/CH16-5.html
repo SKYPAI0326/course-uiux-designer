@@ -79,7 +79,7 @@
 <p><code>-u</code> 只需在第一次推送時加，第 6 節再推直接打 <code>git push</code> 即可。注意推送只會送出已存成版本紀錄的內容，修改後尚未存檔的不會跟著上去，所以推送前先確認檔案狀態為空，確保五筆紀錄全都包含在內。</p>
 
 <p data-kind="段">首次推送透過瀏覽器登入驗證</p>
-<p>為了避免任何人隨意往你的 repo 推送檔案，首次推送時 GitHub 會要求確認身分：在 Mac 的 VS Code 終端機裡會跳出提示 <code>The extension 'GitHub' wants to sign in using GitHub.</code>，點允許後在瀏覽器確認授權即可；Windows 的 Git 則會跳出內建登入視窗，選擇以瀏覽器登入並完成授權，推送就會接續完成。登入憑證通常會被記住，第 6 節再推時一般不會再問。</p>
+<p>為了避免任何人隨意往你的 repo 推送檔案，首次推送時 GitHub 會要求確認身分，Mac 與 Windows 的視窗不同：Mac 在 VS Code 終端機推送時，由 VS Code 內建的 GitHub 擴充套件接手，會跳出 <code>The extension 'GitHub' wants to sign in using GitHub.</code>，點允許後在瀏覽器授權並點打開回 VS Code；Windows 則由 Git for Windows 內建的 <strong>Git Credential Manager</strong> 接手，會跳出 <strong>Connect to GitHub</strong> 視窗，點 <strong>Sign in with your browser</strong> 後在瀏覽器授權 <code>Git Credential Manager</code>（不會詢問是否開啟 VS Code），推送就會自動接續完成。登入憑證通常會被記住，第 6 節再推時一般不會再問。</p>
 <p>出處：VS Code 說明〈Working with GitHub〉的 Sign in to GitHub for Git operations；GitHub 說明〈Caching your GitHub credentials in Git〉。</p>
 
 <p data-kind="段">開啟 GitHub Pages，等待部署完成</p>
@@ -171,9 +171,8 @@
 <section data-kind="步驟" data-label="8">
 <h3>首次推送：透過瀏覽器登入 GitHub</h3>
 <ul>
-<li>Mac：VS Code 跳出 <code>The extension 'GitHub' wants to sign in using GitHub.</code> 時，點允許按鈕。</li>
-<li>Windows：跳出連線視窗時選擇透過瀏覽器登入。</li>
-<li>在開啟的瀏覽器頁面登入第 2 節帳號並確認授權；若瀏覽器詢問是否開啟 Visual Studio Code，點打開。</li>
+<li>Mac：VS Code 跳出 <code>The extension 'GitHub' wants to sign in using GitHub.</code> 時，點允許按鈕；在開啟的瀏覽器登入第 2 節帳號並確認授權，若瀏覽器詢問是否開啟 Visual Studio Code，點打開。</li>
+<li>Windows：跳出 <strong>Connect to GitHub</strong> 視窗時，點 <strong>Sign in with your browser</strong>；在開啟的瀏覽器登入第 2 節帳號並確認授權（頁面顯示 <code>to continue to Git Credential Manager</code>，授權完成後不會詢問開啟 VS Code）。</li>
 <li>回到 VS Code 終端機。</li>
 </ul>
 <p data-kind="看到">做完會看到：終端機自動接續完成推送，出現第 9 步的結果。</p>
@@ -269,8 +268,8 @@
 <details><summary>推送被拒絕，出現 rejected</summary><p>建 repo 時誤將 Add README 開成 On，導致雲端多出一筆衝突紀錄。把該 repo 刪掉重建即可：</p><ol><li>在 repo 點 Settings，捲到最下方 Danger Zone，點 Delete this repository。</li><li>依序點 I want to delete this repository → I have read and understand these effects。</li><li>輸入視窗提示的「帳號/studio-tasks-web」，再點 Delete this repository（若要求 Confirm access，依畫面驗證身分）。</li><li>回第 2 步重建同名 repo，確認 Add README 為 Off。</li><li>因網址不變，第 6 步不必重做，直接從第 7 步再推一次即可。</li></ol></details>
 <details><summary>repo 的網址貼錯了</summary><p>若出現 <code>Repository not found</code> 或 <code>git remote -v</code> 網址不對，回 GitHub 重新複製網址，在終端機執行 <code>git remote set-url origin </code> 貼上正確網址按 Enter，用 <code>git remote -v</code> 確認無誤後再跑 <code>git push -u origin main</code>。</p></details>
 <details><summary>出現 error: remote origin already exists</summary><p>表示資料夾已設定過 <code>origin</code>，改用上一則的 <code>git remote set-url origin </code> 更新網址即可。</p></details>
-<details><summary>登入視窗誤按 Cancel，或沒有跳出來</summary><p>此時推送未成功，確認在 VS Code 內建終端機重新執行 <code>git push -u origin main</code>，跳出視窗時點允許。</p></details>
-<details><summary>終端機出現 Username for 'https://github.com':</summary><p>通常是在 VS Code 以外的終端機推送所致。按 Control+C（Windows 是 Ctrl+C）中止，切回 VS Code 內建終端機再執行 <code>git push -u origin main</code>。</p></details>
+<details><summary>登入視窗誤關掉、按到 Cancel，或沒有跳出來</summary><p>此時推送未成功，確認在 VS Code 內建終端機重新執行 <code>git push -u origin main</code>。Mac 跳出提示時點允許；Windows 跳出 <strong>Connect to GitHub</strong> 時點 <strong>Sign in with your browser</strong>（若剛才點右上角 ✕ 關掉視窗導致終端機退回問帳密，先照下一則按 Ctrl+C 中止再重跑）。</p></details>
+<details><summary>終端機出現 Username for 'https://github.com':</summary><p>Mac 通常是在 VS Code 以外的終端機推送所致；Windows 則是誤點右上角 ✕ 關掉了 <strong>Connect to GitHub</strong> 視窗，使 Git 退回終端機問帳密。直接按 Control+C（Windows 是 Ctrl+C）中止，確認在 VS Code 內建終端機重跑 <code>git push -u origin main</code>，再照第 8 步透過瀏覽器完成登入即可。</p></details>
 <details><summary>登入頁面不是用 Chrome 打開</summary><p>系統會以預設瀏覽器開啟授權頁，直接在那個瀏覽器登入並同意授權即可，結果相同。</p></details>
 <details><summary>Settings 的 Pages 只有 None，沒有 main</summary><p>表示推送尚未成功、repo 還是空的。先回終端機檢查第 9 步推送結果，成功推上去後重新整理此頁就會出現 main。</p></details>
 <details><summary>打開公開網址出現 404</summary><p>部署還在進行中。到 Actions 等 <code>pages build and deployment</code> 出現綠色勾勾後，回公開網址按 Cmd+R（Windows 是 Ctrl+R）重新整理，同時確認網址帳號為小寫且結尾為 <code>/studio-tasks-web/</code>。</p></details>
@@ -291,7 +290,7 @@
 <p>網站已經有了公開網址。最後一節（第 6 節）會在 README.md 補上 Figma、repo 與網站三個連結，實際修改一個地方再推送一次，到公開網址驗證更新生效，正式把專案交出去。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-4.html">← 上一節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方</a><a class="primary" href="CH16-6.html">下一節：補上連結，改一次再放上去，把網站交出去 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":6653,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":7070,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

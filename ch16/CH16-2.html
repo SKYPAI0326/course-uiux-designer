@@ -61,11 +61,11 @@
 
 <p data-kind="段">終端機怎麼用：輸入指令、按 Enter、看回應</p>
 <p>Git 沒有圖形按鈕，要在 VS Code 下方的終端機打指令操作。打開終端機後，最後一行會有一段結尾是你目前資料夾名稱的提示字——看到 <code>studio-tasks-web</code>，就表示接下來的指令都會作用在這個資料夾上：</p>
-<p data-kind="範例">Mac 的提示字像這樣：名字@電腦名稱 studio-tasks-web %<br>Windows 的提示字像這樣：PS C:\Users\名字\Downloads\studio-tasks-web&gt;</p>
+<p data-kind="範例">Mac 的提示字像這樣：名字@電腦名稱 studio-tasks-web %<br>Windows 的提示字像這樣：PS C:\Users\名字\Downloads\studio-tasks-web&gt;（若用 Windows 預設「解壓縮全部」，路徑結尾常會多一層變 <code>studio-tasks-web\studio-tasks-web&gt;</code>，只要開的是裡面有 index.html 的那一層就正確）</p>
 <p>在提示字後面輸入指令按 Enter，終端機就會執行並印出結果，跑完再出現新一行提示字（有些指令完成時不會印任何字，直接跳出新提示字也代表成功）。指令的大小寫、空格和引號都必須一字不差，建議直接按講義複製框右側按鈕複製，再到終端機按 Cmd+V（Windows 是 Ctrl+V）貼上執行。</p>
 
 <p data-kind="段">先確認有 Git 和 GitHub 帳號</p>
-<p>在終端機打 <code>git --version</code>，若印出 <code>git version</code> 加版本號就代表已安裝。若還沒安裝：Mac 在終端機執行 <code>xcode-select --install</code>，照跳出的視窗安裝 Apple 開發工具（內含 Git）；Windows 到官網下載 Git for Windows，一路保持預設按 Next 裝完。安裝完畢後要<strong>關閉並重開 VS Code</strong>，再重開終端機測一次 <code>git --version</code>——因為終端機只在剛打開時偵測電腦裡有哪些工具，在安裝前打開的終端機看不到新裝好的 Git。</p>
+<p>在終端機打 <code>git --version</code>，若印出 <code>git version</code> 加版本號就代表已安裝。若還沒安裝：Mac 在終端機執行 <code>xcode-select --install</code>，照跳出的視窗安裝 Apple 開發工具（內含 Git）；Windows 到官網下載 Git for Windows，執行安裝檔時會跳出 Windows「使用者帳戶控制（UAC）」系統管理員權限視窗，點「是」後一路保持預設按 Next 裝完（若在教室或公司受限電腦被權限擋下，請改用個人電腦或請管理員協助）。安裝完畢後要<strong>關閉並重開 VS Code</strong>，再重開終端機測一次 <code>git --version</code>——因為終端機只在剛打開時偵測電腦裡有哪些工具，在安裝前打開的終端機看不到新裝好的 Git。</p>
 <p><a data-kind="按鈕" href="https://git-scm.com/install/windows">打開 Git for Windows 下載頁</a></p>
 <p>另外第 5 節會用到 GitHub，這一節則會先用到它提供的專用信箱。還沒註冊的人可由下方按鈕註冊（須收信驗證，也可用 Google 帳號註冊）：</p>
 <p><a data-kind="按鈕" href="https://github.com/signup">打開 GitHub 註冊頁</a></p>
@@ -193,7 +193,7 @@
 <li>再輸入一次 <code>git status --short</code> 按 Enter。</li>
 </ul>
 <pre data-kind="複製">git add .</pre>
-<p data-kind="看到">做完會看到：<code>git add .</code> 不會印出文字；再看檔案狀態時，六行開頭全變成 <code>A</code>，且 <code>assets/</code> 展開成 <code>assets/status-badge.png</code>。</p>
+<p data-kind="看到">做完會看到：Mac 跑 <code>git add .</code> 不會印出文字，Windows 則會印出 5 行 <code>LF will be replaced by CRLF</code> 換行提示（屬正常提醒而非錯誤，詳見頁尾常見問題）；再看檔案狀態時，六行開頭全變成 <code>A</code>，且 <code>assets/</code> 展開成 <code>assets/status-badge.png</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
@@ -265,7 +265,7 @@
 <details><summary>存完才發現名字或信箱設錯了</summary><p>先回第 6 或第 7 步重設正確的名字或信箱，再執行下面這行把最後一筆的作者換成剛改好的身分（說明不變）：</p><pre data-kind="複製">git commit --amend --reset-author --no-edit</pre><p>跑完再打 <code>git log</code> 確認 Author 已更新。注意這個做法只限第 5 節推上 GitHub 之前使用，一旦公開就別再回頭修改舊紀錄。</p></details>
 <details><summary>git commit 出現 Please tell me who you are</summary><p>名字或信箱還沒設定，該筆尚未存入。請照第 6、7 步設好身分再重跑第 13 步（畫面提示裡帶 <code>--global</code> 的指令會改動整台電腦設定，這一章照第 6、7 步設在本資料夾即可）。</p></details>
 <details><summary>git status --short 多了一行 .DS_Store</summary><p><code>.DS_Store</code> 是 Mac Finder 自動產生的隱藏檔，只記錄資料夾顯示方式，存進去不會影響網站，照常往下做即可。此時看到的行數與檔案數會多 1：第 9、10 步為七行，第 12 步為八行，第 13 步為七行 <code>create mode</code>，且第 12、13 步顯示 <code>7 files changed</code>（因它和圖片一樣只記檔案大小，新增行數仍是 <code>2003 insertions(+)</code>）。</p></details>
-<details><summary>Windows：git add . 後出現 LF will be replaced by CRLF</summary><p>這是 Windows 版 Git 提醒換行格式會自動轉成 Windows 慣用寫法，屬於正常提醒而非錯誤，檔案已順利放進暫存區，照常往下做即可。</p></details>
+<details><summary>Windows：git add . 後出現 LF will be replaced by CRLF</summary><p>這是 Windows 版 Git 提醒換行格式會自動轉成 Windows 慣用寫法，屬於正常提醒而非錯誤（第 3、4 節每次執行 <code>git add .</code> 也會出現），檔案已順利放進暫存區，照常往下做即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
@@ -282,7 +282,7 @@
 <p>第 3 節開始改網站：依序換成你的品牌色、App 名稱與任務、以及透明徽章；每換一樣都先看差異，確認只動到目標位置再存一筆版本紀錄。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-1.html">← 上一節：打開下載的網站，找到要改的地方</a><a class="primary" href="CH16-3.html">下一節：換成自己的品牌、任務和徽章，每換一樣存一筆 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-2.html","ch":16,"les":2,"steps":15,"chars":6356,"label":"第十六章 第 2 節：存第一筆版本紀錄，留下網站原本的樣子"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-2.html","ch":16,"les":2,"steps":15,"chars":6611,"label":"第十六章 第 2 節：存第一筆版本紀錄，留下網站原本的樣子"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
