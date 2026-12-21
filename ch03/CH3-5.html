@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第三章｜第 5 節：桌面排成隊伍，寬度聽誰的｜UI/UX 設計師</title>
-<meta name="description" content="上一節把手機待處理畫面排成了隊伍。這一節換到桌面。">
+<meta name="description" content="上一節把手機待處理畫面排成了隊伍，這一節換到桌面。我們會把統計卡排成一列、主區和側區排成一列，再把這兩列和問候列一起由上往下排好；做完之後，每個區塊的寬度都會照自己該遵循的規則走。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第三章｜第 5 節：桌面排成隊伍，寬度聽誰的｜UI/UX 設計師">
-<meta property="og:description" content="上一節把手機待處理畫面排成了隊伍。這一節換到桌面。">
+<meta property="og:description" content="上一節把手機待處理畫面排成了隊伍，這一節換到桌面。我們會把統計卡排成一列、主區和側區排成一列，再把這兩列和問候列一起由上往下排好；做完之後，每個區塊的寬度都會照自己該遵循的規則走。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch03/CH3-5.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第三章｜第 5 節：桌面排成隊伍，寬度聽誰的｜UI/UX 設計師">
-<meta name="twitter:description" content="上一節把手機待處理畫面排成了隊伍。這一節換到桌面。">
+<meta name="twitter:description" content="上一節把手機待處理畫面排成了隊伍，這一節換到桌面。我們會把統計卡排成一列、主區和側區排成一列，再把這兩列和問候列一起由上往下排好；做完之後，每個區塊的寬度都會照自己該遵循的規則走。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch03/CH3-5.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,239 +53,221 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第三章 · 第 5 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第三章｜第 5 節</p>
 <h1>第三章｜第 5 節：桌面排成隊伍，寬度聽誰的</h1>
-<p data-kind="導言">上一節把手機待處理畫面排成了隊伍。這一節換到桌面。</p>
-<p>統計卡排成一列，主區和側區排成一列，這兩列再和問候列一起，由上往下排好。做完之後，每一塊的寬都聽該聽的那一個。</p>
+<p data-kind="導言">上一節把手機待處理畫面排成了隊伍，這一節換到桌面。我們會把統計卡排成一列、主區和側區排成一列，再把這兩列和問候列一起由上往下排好；做完之後，每個區塊的寬度都會照自己該遵循的規則走。</p>
 <p><strong>學完第 5 節，你會</strong>：</p>
 <ul>
-<li>選好幾樣東西，包成一個新的隊伍；包錯了，知道怎麼拆回去。</li>
-<li>分得出寬度的三種：填滿（Fill）、固定（Fixed）、跟著內容（Hug）。</li>
-<li>看一樣東西在畫面上的角色，決定它的寬聽誰的。</li>
+<li>同時選取多個元素並包成新的隊伍，以及包錯時怎麼拆回原狀。</li>
+<li>分辨三種寬度模式：填滿（Fill）、固定（Fixed）、跟著內容（Hug）。</li>
+<li>依照元素在畫面上的角色，決定它的寬度該設成哪一種。</li>
 </ul>
 
-<p data-kind="段">問題：桌面每一塊都是一個一個填的</p>
-<p>第二章排桌面的時候，每一塊的寬和位置都是算出來、一個一個填的。</p>
-<p>統計卡的寬是算出來的，4 張的位置一張一張填。主區和側區的位置，也是算好再填。</p>
-<p>如果哪天只要 3 張統計卡，每張的寬和 X 都要重算、重填。</p>
-<p>如果統計卡裡的字變多、卡片變高，主區和側區不會往下讓。統計卡會蓋到它們。</p>
+<p data-kind="段">問題：桌面每個區塊都是手動填的</p>
+<p>第二章排桌面時，每個區塊的寬度與位置都是算好再逐一填入的：4 張統計卡的寬度和位置一張一張填，主區和側區也是如此。</p>
+<p>一旦哪天改成只要 3 張統計卡，每張的寬度和 X 座標都得重新計算、重填；如果統計卡裡的文字變多導致卡片變高，下方的雙欄列也不會自動讓位，直接就會被統計卡蓋住。</p>
 
 <p data-kind="段">三種寬度</p>
-<p>手機的聊天 App 最下面那一列，剛好有三種寬度：</p>
+<p>手機聊天 App 最下方那一列，剛好一次展現了三種寬度：</p>
 <ul>
-<li><strong>Fill（填滿）</strong>：輸入訊息的框。手機多寬，它就多長。</li>
-<li><strong>Fixed（固定）</strong>：傳送按鈕。手機寬窄，它都一樣大。</li>
-<li><strong>Hug（跟著內容）</strong>：聊天泡泡。字多，泡泡就寬。</li>
+<li><strong>Fill（填滿）</strong>：輸入訊息的欄位，手機多寬就拉多長。</li>
+<li><strong>Fixed（固定）</strong>：傳送按鈕，不管手機寬窄尺寸都維持不變。</li>
+<li><strong>Hug（跟著內容）</strong>：聊天泡泡，文字越多泡泡就越寬。</li>
 </ul>
-<p>其實前面幾節都用過了：第 1 節的按鈕先是 Hug、後來固定；第 2 節卡片裡的東西是 Fill。</p>
+<p>其實前幾節已經都遇過了：第 1 節的按鈕先是 Hug、後來改為固定，第 2 節卡片裡的文字和按鈕則是 Fill。</p>
 
-<p data-kind="段">第一列：統計卡自己平分</p>
-<p>把 4 張統計卡選起來，按 Shift+A，加上 Auto layout。一次選好幾樣東西再按，Figma 會先把它們包成一個新的框，再排成由左往右的一列，間距 24。</p>
-<p>這是隨時都能用的做法：<strong>選好幾樣東西，按 Shift+A，就包成一個新的框</strong>。想把哪幾樣排成一組，就先選哪幾樣。這一節會用它包出三個框。包錯了怎麼退，在動手之前會說。</p>
-<p>這個新的框，就是統計列。統計列要從左邊界排到右邊界，跨滿 12 欄，所以先把它的寬固定在 1200。</p>
-<p>至於 4 張統計卡的寬，改成 <strong>Fill</strong>。統計列扣掉間距後，4 張平分：</p>
+<p data-kind="段">第一列：統計卡自動平分</p>
+<p>同時選取 4 張統計卡再按 Shift+A 加上 Auto layout。一次選取多個元素後再按 Shift+A，Figma 會先把它們包進一個新外框，再排成由左往右的一列，間距 24。這是隨時都能派上用場的做法：<strong>選取多個元素後按 Shift+A，就能包成新外框</strong>；這一節會用它包出三個外框，至於包錯了怎麼復原，動手前會一起說明。</p>
+<p>這個新外框就是統計列。統計列要從左邊界一路排到右邊界、跨滿 12 欄，所以先把它的寬度固定在 1200，再把 4 張統計卡的寬度改為 <strong>Fill</strong>。統計列扣掉間距後，4 張卡片會自動平分：</p>
 <p data-kind="範例">1200 − 24 × 3 ＝ 1128<br>1128 ÷ 4 ＝ 282</p>
-<p>這和第二章算出來的 282 一樣。差別是：現在不用你算，統計列自己分。</p>
-<p>少一張的時候，剩下 3 張就自己平分：</p>
+<p>這和第二章算出來的 282 完全相同，差別在於現在不用自己心算，統計列會自動分配。就算少掉一張，剩下的 3 張也會自動重新平分：</p>
 <p data-kind="範例">(1200 − 24 × 2) ÷ 3 ＝ 384</p>
-<p>384 剛好是 12 欄裡跨 4 欄的寬。數字還是對得上格線。</p>
+<p>384 剛好是 12 欄裡跨 4 欄的寬度，依然完美對齊格線。</p>
 
-<p data-kind="段">第二列：主區、側區照格線</p>
-<p>主區和側區也選起來，按 Shift+A，包成由左往右的一列，間距 24。這一列叫做 <strong>Desktop / Columns</strong>，Columns 是英文「欄」的意思。</p>
-<p>這一列和統計列不一樣：兩區不平分。主區跨 8 欄，寬 792；側區跨 4 欄，寬 384。它們的寬由格線決定，所以維持 <strong>Fixed</strong>。</p>
-<p>兩區之間本來就是 24，所以包起來，位置也不會動。</p>
+<p data-kind="段">第二列：主區和側區照格線固定</p>
+<p>接著選取主區和側區，按 Shift+A 包成由左往右的一列、間距 24，這列命名為 <strong>Desktop / Columns</strong>（雙欄列，Columns 是英文「欄」的意思）。</p>
+<p>雙欄列和統計列不同，兩區不是平分寬度：主區跨 8 欄寬 792，側區跨 4 欄寬 384，寬度由格線決定，因此維持 <strong>Fixed</strong>。兩區原本就相距 24，包起來後位置也不會移動。</p>
 
-<p data-kind="段">外面再包一層：Body</p>
-<p>現在桌面有三樣東西由上往下排著：問候列、統計列、兩區那一列。它們彼此之間都是 24。</p>
-<p>把這三樣選起來，按 Shift+A，包成由上往下的隊伍。這一層叫做 <strong>Desktop / Body</strong>，Body 是英文「主體」的意思，就是畫面放內容的地方。</p>
-<p>包好之後，統計卡變高的時候，兩區那一列會自己往下讓，不會被蓋住。</p>
-<p>Body 從左邊界排到右邊界，跨滿 12 欄，寬 1200。包好時，它的寬就是固定的 1200，不用改。</p>
-<p>框裡又有框，是因為排的方向不一樣。統計卡、主區和側區是由左往右排；問候列和這兩列是由上往下排。一條隊伍只有一個方向，所以要分兩層。</p>
+<p data-kind="段">外層再包一層：Body</p>
+<p>現在桌面上有三組由上往下排的元素：問候列、統計列和雙欄列（Desktop / Columns），彼此相距都是 24。同時選取這三項後按 Shift+A，包成由上往下的隊伍，命名為 <strong>Desktop / Body</strong>（Body 是「主體」的意思，指畫面的主要內容區）。</p>
+<p>包好後，只要統計卡變高，雙欄列就會自動往下讓位、不會被蓋住。Body 跨滿 12 欄，包好時寬度就是固定的 1200，不用另外調整。之所以需要外框裡再包外框，是因為排列方向不同：統計卡與雙欄列是由左往右排，問候列和這兩列則是由上往下排；一條隊伍只能有一個方向，所以要拆成兩層。</p>
+
 <p data-kind="段">為什麼不像手機畫面那樣整張一起排</p>
-<p>上一節是把整張手機畫面直接排成隊伍。桌面不這樣做，因為上方導覽和其他東西不一樣。</p>
-<p>上方導覽要貼滿整個畫面寬 1440。問候列、統計卡、主區和側區，卻要留左右邊界，只在中間的 1200 裡面。</p>
-<p>所以只把問候列、統計列、兩區那一列這三樣包成 Body，上方導覽留在外面。</p>
+<p>上一節是把整張手機畫面直接設成隊伍，但桌面不能這麼做，因為上方導覽的寬度規則和其他區塊不同：上方導覽要貼滿整個 1440 的畫面寬度，而問候列、統計列與雙欄列需要保留左右邊界，限制在中間 1200 的範圍內。因此只把這三項包進 Body，讓上方導覽留在外面。</p>
 
-<p data-kind="段">統計列的寬，改聽 Body</p>
-<p>包進 Body 之後，問候列、統計列、兩區那一列的寬，都會自己變成 <strong>Fill</strong>。統計列原本是第 3 步填的固定 1200，也一樣變成 Fill。</p>
-<p>這不是做錯。「跨滿 12 欄、寬 1200」這件事，現在由 Body 決定。裡面的列，填滿 Body 就好。</p>
+<p data-kind="段">統計列的寬度改聽 Body</p>
+<p>包進 Body 之後，問候列、統計列和雙欄列（Desktop / Columns）的寬度都會自動變成 <strong>Fill</strong>，連第 3 步把統計列設的固定 1200 也一樣會變成 Fill。這不是出錯——「跨滿 12 欄、寬 1200」的責任現在交給外層的 Body，裡面的各列只需填滿 Body 就夠了。</p>
 <figure><img src="img/L5-0s-6fb1a0ba.webp" width="1440" height="782" decoding="async" alt="桌面三層示意：外面藍框是 Desktop / Body，固定 1200、跨 12 欄、由上往下間距 24；裡面問候列、統計列、兩區那一列都是 Fill，填滿 Body；4 張統計卡 Fill 282；主區固定 792、跨 8 欄，側區固定 384、跨 4 欄；上方導覽貼滿 1440，不包進 Body"></figure>
 
 <p data-kind="段">誰該 Fill，誰該 Fixed</p>
-<p>看它在畫面上的角色決定。</p>
+<p>決定寬度模式時，看的是元素在畫面上的角色：</p>
 <ul>
-<li>Body：要跨滿 12 欄，寬度由格線決定。用 Fixed。</li>
-<li>問候列、統計列、兩區那一列：填滿 Body 就好。用 Fill。</li>
-<li>統計卡：一列裡大家一樣寬，平分就好。用 Fill。</li>
-<li>主區、側區：跨 8 欄、跨 4 欄，寬度由格線決定。用 Fixed。</li>
+<li>Body：跨滿 12 欄，寬度由格線決定，用 Fixed。</li>
+<li>問候列、統計列、雙欄列（Desktop / Columns）：填滿 Body 即可，用 Fill。</li>
+<li>統計卡：同一列裡大家等寬平分，用 Fill。</li>
+<li>主區、側區：分別跨 8 欄與 4 欄，寬度由格線決定，用 Fixed。</li>
 </ul>
-<p>成品展示的桌面畫面也是這樣排的：統計卡一列、主區和側區一列，外面一層由上往下，間距都是 24。</p>
+<p>成品展示的桌面畫面也是這套結構：統計卡一列、主區和側區一列，外層再由上往下排，間距全部都是 24。</p>
 
 <p data-kind="段">包錯了怎麼辦</p>
-<p>按 Shift+A 包起來，就像拿一個盒子，把選好的東西裝進去，讓它們在盒子裡排好隊。這個新的框，就是那個盒子。</p>
-<p>包的時候，東西不會亂跑。Figma 會照它們現在的位置排。這 4 張統計卡之間本來就是 24，所以按下去，位置完全沒變。</p>
-<p>如果原本的間距不一樣，Figma 只能選一個間距，東西就會被移動一點。</p>
-<p>只選其中幾樣時要小心：<strong>沒選到的東西，不會讓位</strong>。</p>
-<p>例如 4 張卡片只選了第 1、2、4 張就按 Shift+A。Figma 會把這三張排成一列、平均分開，第 2 張會往右移。沒選到的第 3 張停在原處，就被第 2 張蓋住了。</p>
-<p>遇到這種情況，按 Cmd+Z（Windows 是 Ctrl+Z）回去，把要排的東西全部選好，再按一次。</p>
-<p>包錯了也不用怕，看你想要哪一種結果：</p>
+<p>按 Shift+A 打包，就像拿一個外框把選取的元素裝進去、讓它們在外框裡排好隊。打包當下元素不會亂跑，Figma 會照它們原本的位置排列；例如 4 張統計卡原本就相距 24，按下 Shift+A 後位置完全不變。只有原本間距不一致時，Figma 才需要挑一個統一數值，元素也才會微幅移動。</p>
+<p>只選取部分元素時要特別注意：<strong>沒選到的元素不會讓位</strong>。假設 4 張卡片只選了第 1、2、4 張就按 Shift+A，Figma 會把這三張平均排成一列，第 2 張往右移後就會直接蓋住停在原地的第 3 張。遇到這種狀況，按 Cmd+Z（Windows 是 Ctrl+Z）退回，把要排的元素全部選齊再按一次即可。</p>
+<p>包錯了也不用緊張，依照你要的結果選擇復原方式：</p>
 <table>
 <thead><tr><th>你想要</th><th>怎麼做</th><th>結果</th></tr></thead>
 <tbody>
-<tr><td>回到包之前的樣子</td><td>按 Cmd+Z（Windows 是 Ctrl+Z）</td><td>就像沒包過</td></tr>
-<tr><td>不要這個盒子</td><td>在盒子上按右鍵，選 <strong>Ungroup</strong></td><td>盒子拆掉。東西停在現在的位置，不再排隊</td></tr>
-<tr><td>盒子留著，但不要自動排</td><td>在盒子上按右鍵，選 <strong>Remove auto layout</strong></td><td>盒子還在，像一個群組把東西裝著。東西停在現在的位置，刪掉一張，旁邊的也不會補上來</td></tr>
+<tr><td>回到包之前的樣子</td><td>按 Cmd+Z（Windows 是 Ctrl+Z）</td><td>完全退回，就像沒包過</td></tr>
+<tr><td>不要這個外框</td><td>在外框上按右鍵，選 <strong>Ungroup</strong></td><td>外框拆掉，元素停在目前位置，不再排隊</td></tr>
+<tr><td>外框留著，但不要自動排</td><td>在外框上按右鍵，選 <strong>Remove auto layout</strong></td><td>外框保留，像一般群組裝著元素；刪掉一張時，旁邊不會自動補位</td></tr>
 </tbody>
 </table>
-<p>「停在現在的位置」的意思是：包起來之後如果改過間距，拆掉時，東西會停在改過的位置，不會自己跳回原本的地方。想回到原本的樣子，就用 Cmd+Z（Windows 是 Ctrl+Z）。</p>
-<p>下面第 2 步，會真的拆一次、再包回來。</p>
+<p>這裡「停在目前位置」的意思是：如果包好後有調整過間距，拆掉外框時元素會留在調整後的位置，不會自動跳回原本座標；想回到還沒包之前的狀態，請直接按 Cmd+Z（Windows 是 Ctrl+Z）。下面的第 2 步會實際練習拆掉再包回來。</p>
 
 <p data-kind="段">動手</p>
 
 <section data-kind="步驟" data-label="1">
 <h3>4 張統計卡排成一列</h3>
 <ul>
-<li>在 Layers 點 <strong>Screen / Desktop</strong>，按 <strong>Shift+2</strong>。</li>
-<li>在 Screen / Desktop 底下點 <strong>Stat / 1</strong>，按住 Shift，再點 Stat / 2、Stat / 3、Stat / 4。</li>
+<li>在 Layers 點選 <strong>Screen / Desktop</strong>，按 <strong>Shift+2</strong>。</li>
+<li>在 Screen / Desktop 底下點選 <strong>Stat / 1</strong>，按住 Shift 依序點選 Stat / 2、Stat / 3、Stat / 4。</li>
 <li>按 <strong>Shift+A</strong>。</li>
 </ul>
 <figure><img src="img/L5-1n-3ec5af41.webp" width="1440" height="825" loading="lazy" decoding="async" alt="Layers 裡 Screen / Desktop 底下多了一個由左往右圖示的 Frame 1；畫布上 4 張統計卡被一個框包住，寫著 1200 Hug × 170 Hug；右側 Auto layout 區 Flow 選由左往右、W 1200 Hug、Gap 24"></figure>
-<p data-kind="看到">做完會看到：① Layers 多了一個框，名字是 Frame 1，前面是左右並排的圖示，4 張統計卡在它裡面。② 畫布上，4 張被一個框包住，位置沒變。③ Gap 是 24，W 是 1200 Hug。Hug 就是跟著內容：框的寬剛好包住 4 張。</p>
+<p data-kind="看到">做完會看到：① Layers 多了一個叫 Frame 1 的外框，前面是左右並排圖示，裡面裝著 4 張統計卡。② 畫布上 4 張卡片被外框包住，位置沒變。③ Gap 是 24，W 是 1200 Hug（外框寬度剛好包住 4 張卡片）。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
 <h3>拆掉再包回來</h3>
 <ul>
-<li>在 Layers 對 <strong>Frame 1</strong> 按右鍵，選 <strong>Ungroup</strong>，看 Layers。</li>
-<li>4 張還選著，按 <strong>Shift+A</strong>，再包一次。</li>
+<li>在 Layers 對 <strong>Frame 1</strong> 按右鍵，選 <strong>Ungroup</strong>，觀察 Layers。</li>
+<li>保持選取這 4 張卡片，按 <strong>Shift+A</strong> 重新包一次。</li>
 </ul>
 <figure><img src="img/L5-1u-97729f71.webp" width="1440" height="838" loading="lazy" decoding="async" alt="Ungroup 後，Layers 裡 Stat / 1～4 回到 Screen / Desktop 底下，4 張都還選著；畫布上統計卡位置沒變"></figure>
-<p data-kind="看到">做完會看到：Ungroup 後，Frame 1 不見了，4 張回到 Screen / Desktop 底下，位置沒變，而且還選著。再按 Shift+A，又包成一個新的框，名字是 Frame 加一個數字。</p>
+<p data-kind="看到">做完會看到：Ungroup 後 Frame 1 消失，4 張卡片回到 Screen / Desktop 底下，位置不變且仍保持選取；再按 Shift+A 又會包成一個新外框（名稱為 Frame 加一個數字）。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>改名，寬度固定 1200</h3>
 <ul>
-<li>雙擊剛包好的框（Frame 加一個數字），改名成 <strong>Desktop / Stats</strong>。</li>
-<li>在 W 填 <strong>1200</strong>，讓它從 Hug 變成固定。</li>
-<li>照第 3 節的做法，Gap 接上 <strong>24</strong>。</li>
+<li>在剛包好的外框名稱（Frame 加一個數字）上點兩下，改名為 <strong>Desktop / Stats</strong>。</li>
+<li>把 W 改成 <strong>1200</strong>，讓寬度從 Hug 改為固定。</li>
+<li>照第 3 節的做法，Gap 套用變數 <strong>24</strong>。</li>
 </ul>
 <p><code data-kind="複製">Desktop / Stats</code></p>
-<p data-kind="看到">做完會看到：W 旁邊的 Hug 不見了，只剩 1200。Gap 的 24 有淺灰色小框。</p>
+<p data-kind="看到">做完會看到：W 旁邊的 Hug 消失，只剩 1200；Gap 的 24 外面出現淺灰色小框。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>4 張改成 Fill</h3>
 <ul>
-<li>在 Layers 展開 Desktop / Stats，點 Stat / 1，按住 Shift，再點 Stat / 2、Stat / 3、Stat / 4。</li>
+<li>在 Layers 展開 Desktop / Stats，點選 Stat / 1，按住 Shift 依序點選 Stat / 2、Stat / 3、Stat / 4。</li>
 <li>點 W 旁邊的小箭頭，選 <strong>Fill container</strong>。</li>
 </ul>
 <figure><img src="img/L5-2n-Fill-d70cdbde.webp" width="1440" height="857" loading="lazy" decoding="async" alt="Stat / 1 選取中，寬 282 Fill；畫布上寫 282 Fill × 170"></figure>
-<p data-kind="看到">做完會看到：每張的 W 都是 282 Fill。畫面看起來沒變。</p>
+<p data-kind="看到">做完會看到：每張卡片的 W 都顯示 282 Fill，畫面外觀沒有變化。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
 <h3>刪掉一張試試，再加回來</h3>
 <ul>
-<li>在 Layers 點 <strong>Stat / 4</strong>，按 <strong>Delete</strong>。</li>
-<li>點 Stat / 1，看 W。</li>
-<li>按 Cmd+Z（Windows 是 Ctrl+Z），直到 Stat / 4 回來。</li>
+<li>在 Layers 點選 <strong>Stat / 4</strong>，按 <strong>Delete</strong>。</li>
+<li>點選 Stat / 1，查看 W 的數字。</li>
+<li>按 Cmd+Z（Windows 是 Ctrl+Z），直到 Stat / 4 恢復回來。</li>
 </ul>
 <figure><img src="img/L5-3n-7421c0ed.webp" width="1440" height="857" loading="lazy" decoding="async" alt="剩下三張統計卡，每張 384 Fill，排滿統計列"></figure>
-<p data-kind="看到">做完會看到：剩下 3 張，每張自己變成 384，還是排滿整列。Stat / 4 回來後，又變回每張 282。</p>
+<p data-kind="看到">做完會看到：剩下 3 張時，每張自動變成寬 384 並排滿整列；Stat / 4 復原後，又自動回到每張 282。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>主區、側區排成一列</h3>
+<h3>主區和側區排成雙欄列</h3>
 <ul>
-<li>在 Layers 的 Screen / Desktop 底下，點 <strong>Desktop / Main</strong>，按住 Shift，再點 <strong>Desktop / Aside</strong>。</li>
+<li>在 Layers 的 Screen / Desktop 底下點選 <strong>Desktop / Main</strong>，按住 Shift 再點選 <strong>Desktop / Aside</strong>。</li>
 <li>按 <strong>Shift+A</strong>。</li>
-<li>雙擊剛包好的框，改名成 <strong>Desktop / Columns</strong>。</li>
-<li>照第 3 節的做法，Gap 接上 <strong>24</strong>。</li>
+<li>在剛包好的外框名稱點兩下，改名為 <strong>Desktop / Columns</strong>。</li>
+<li>照第 3 節的做法，Gap 套用變數 <strong>24</strong>。</li>
 </ul>
 <p><code data-kind="複製">Desktop / Columns</code></p>
 <figure><img src="img/L5-4v-8a50ccd4.webp" width="1440" height="981" loading="lazy" decoding="async" alt="Layers 裡 Screen / Desktop 底下多了一個由左往右圖示的 Frame 1，裡面是 Desktop / Main、Desktop / Aside；畫布上兩區被一個框包住，寫著 1200 Hug × 540 Hug；右側 Auto layout 區 Flow 選由左往右、W 1200 Hug、H 540 Hug、Gap 24"></figure>
-<p data-kind="看到">做完會看到：① Layers 多了一個框，前面是左右並排的圖示，主區和側區在它裡面，主區排在側區上面。② 畫布上，兩區被一個框包住，位置沒變。③ Gap 是 24。點主區看 W，還是 792；側區還是 384。</p>
+<p data-kind="看到">做完會看到：① Layers 多了一個前面帶左右並排圖示的外框；在 Layers 裡，主區和側區都在它底下，且主區排在側區上方。② 畫布上兩區被外框包住，位置沒變。③ Gap 是 24，點選主區看 W 仍是 792，側區仍是 384。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>外面再包一層 Body</h3>
+<h3>外層再包一層 Body</h3>
 <ul>
-<li>在 Layers 的 Screen / Desktop 底下，點 <strong>Desktop / Greeting</strong>，按住 Shift，再點 <strong>Desktop / Stats</strong>、<strong>Desktop / Columns</strong>。</li>
+<li>在 Layers 的 Screen / Desktop 底下點選 <strong>Desktop / Greeting</strong>，按住 Shift 再點選 <strong>Desktop / Stats</strong> 與 <strong>Desktop / Columns</strong>。</li>
 <li>按 <strong>Shift+A</strong>。</li>
-<li>雙擊剛包好的框，改名成 <strong>Desktop / Body</strong>。</li>
-<li>照第 3 節的做法，Gap 接上 <strong>24</strong>。</li>
+<li>在剛包好的外框名稱點兩下，改名為 <strong>Desktop / Body</strong>。</li>
+<li>照第 3 節的做法，Gap 套用變數 <strong>24</strong>。</li>
 </ul>
 <p><code data-kind="複製">Desktop / Body</code></p>
 <figure><img src="img/L5-5v-Body-fde1545a.webp" width="1440" height="981" loading="lazy" decoding="async" alt="Layers 裡 Screen / Desktop 底下多了一個上下疊著圖示的 Frame 1，裡面依序是 Desktop / Greeting、Desktop / Stats、Desktop / Columns，Desktop / Top nav 在它外面；畫布上問候列到兩區被一個框包住，寫著 1200 × 816 Hug；右側 Flow 選由上往下、W 1200、H 816 Hug、Gap 24"></figure>
-<p data-kind="看到">做完會看到：① Layers 多了一個框，前面是上下疊著的圖示，裡面由上往下是問候列、統計列、兩區那一列；上方導覽在它外面。② 畫布上，三樣被一個框包住，位置沒變。③ 由上往下，W 是 1200（沒有 Hug），H 是 816 Hug，Gap 是 24。</p>
+<p data-kind="看到">做完會看到：① Layers 多了一個前面帶上下疊著圖示的外框，裡面由上往下依序是問候列、統計列和雙欄列（Desktop / Columns），上方導覽留在它外面。② 畫布上這三項被外框包住，位置沒變。③ Flow 方向是由上往下，W 是 1200（沒有 Hug），H 是 816 Hug，Gap 是 24。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>看統計列的寬</h3>
+<h3>檢查統計列的寬度</h3>
 <ul>
-<li>在 Layers 依序展開 Screen / Desktop、Desktop / Body，點 <strong>Desktop / Stats</strong>，看 W。</li>
+<li>在 Layers 依序展開 Screen / Desktop → Desktop / Body，點選 <strong>Desktop / Stats</strong>，觀察 W。</li>
 </ul>
 <figure><img src="img/L5-6v-Fill-b3450e1c.webp" width="1440" height="981" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Body 底下的 Desktop / Stats 選取中；畫布上寫著 1200 Fill × 170 Hug；右側 W 1200 Fill，X、Y 變成灰色"></figure>
-<p data-kind="看到">做完會看到：① 統計列在 Desktop / Body 裡面。② 畫布上寫著 1200 Fill。③ W 是 1200 Fill，不再是第 3 步填的固定 1200。X、Y 變成灰色，因為位置現在由 Body 排。</p>
+<p data-kind="看到">做完會看到：① 統計列位在 Desktop / Body 裡面。② 畫布標示 1200 Fill。③ W 變成 1200 Fill，不再是第 3 步設定的固定 1200；X、Y 呈灰色，因為位置現在由 Body 管理。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
 <h3>統計卡變高試試，再改回來</h3>
 <ul>
-<li>在 Layers 依序展開 Screen / Desktop、Desktop / Body、Desktop / Stats，點 <strong>Stat / 1</strong>。</li>
-<li>把 H 改成 <strong>210</strong>，看兩區那一列。</li>
-<li>按 Cmd+Z（Windows 是 Ctrl+Z），回到 170。</li>
+<li>在 Layers 依序展開 Screen / Desktop → Desktop / Body → Desktop / Stats，點選 <strong>Stat / 1</strong>。</li>
+<li>把 H 改成 <strong>210</strong>，觀察下方的雙欄列（Desktop / Columns）。</li>
+<li>按 Cmd+Z（Windows 是 Ctrl+Z），恢復成 170。</li>
 </ul>
 <figure><img src="img/L5-7v-db2a3943.webp" width="1440" height="981" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Stats 底下的 Stat / 1 選取中；畫布上 Stat / 1 寫著 282 Fill × 210，統計列變高，下面的主區和側區往下移；右側 H 是 210"></figure>
-<p data-kind="看到">做完會看到：① Stat / 1 選著。② 統計列跟著變高，下面的主區和側區整列往下移，沒有被蓋住。另外 3 張統計卡會往下一點，因為它們在統計列裡上下置中。③ H 是 210。按 Cmd+Z（Windows 是 Ctrl+Z）之後，全部回到原本的位置。</p>
+<p data-kind="看到">做完會看到：① 保持選取 Stat / 1。② 統計列跟著變高，下方的雙欄列整列自動往下移動，沒有被蓋住；另外 3 張統計卡會稍微下移，因為它們在統計列裡預設上下置中。③ H 是 210，按 Cmd+Z（Windows 是 Ctrl+Z）後全部恢復原位。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
 <h3>寫第 3 行：寬度</h3>
 <ul>
 <li>複製下面這一行。</li>
-<li>雙擊規則表「間距　只用 Space……」那段字，在第 2 行最後點一下，按 Enter，貼上，按 Esc。</li>
+<li>在規則表「間距　只用 Space……」那段文字點兩下，在第 2 行結尾點一下，按 Enter 換行後貼上，再按 Esc。</li>
 </ul>
 <p><code data-kind="複製">寬度　Desktop / Body 固定 1200；統計列、兩區那一列 Fill；統計卡 Fill 平分 282；主區 792、側區 384 固定；登入按鈕、Screen / Tasks 四塊改用 Fill</code></p>
-<p data-kind="看到">做完會看到：「間距與排列」下面有三行，第 3 行是「寬度」，折成兩行。</p>
+<p data-kind="看到">做完會看到：「間距與排列」下方共有三行，第 3 行是「寬度」，會自動換成兩行。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Screen / Desktop 底下有 Desktop / Top nav 和 Desktop / Body 兩樣。</li>
-<li>Desktop / Body 前面是上下疊著的圖示，W 1200（沒有 Hug），Gap 是有小框的 24。</li>
-<li>Desktop / Body 底下由上往下是 Desktop / Greeting、Desktop / Stats、Desktop / Columns。</li>
+<li>Screen / Desktop 底下有 Desktop / Top nav 和 Desktop / Body 兩項。</li>
+<li>Desktop / Body 前面是上下疊著的圖示，W 1200（沒有 Hug），Gap 是帶小框的 24。</li>
+<li>Desktop / Body 底下由上往下依序是 Desktop / Greeting、Desktop / Stats、Desktop / Columns。</li>
 <li>Desktop / Stats 的 W 是 1200 Fill；4 張統計卡都是 282 Fill。</li>
-<li>Desktop / Columns 的 Gap 是有小框的 24；主區 W 792、側區 W 384。</li>
-<li>規則表「間距與排列」有三行。</li>
+<li>Desktop / Columns 的 Gap 是帶小框的 24；主區 W 792、側區 W 384。</li>
+<li>規則表「間距與排列」共有三行。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>包錯了，想拆掉</summary><p>在那個框上按右鍵，選 Ungroup。框拆掉，東西停在現在的位置。</p></details>
-<details><summary>按 Shift+A 後，排的方向不對</summary><p>Flow 選錯了。點剛包好的框，統計列和兩區那一列在 Flow 點由左往右那一個；Body 點由上往下那一個。</p></details>
-<details><summary>選單裡找不到 Fill container</summary><p>選到的不是統計列裡的卡片。在 Layers 展開 Desktop / Stats，從裡面點 Stat / 1。</p></details>
-<details><summary>改成 Fill 後，統計列變窄了</summary><p>統計列的寬還是 Hug。點 Desktop / Stats，把 W 改成 1200。</p></details>
-<details><summary>包 Body 時，有一樣東西移動了，或蓋到別的</summary><p>少選了一樣。沒選到的東西不會讓位。按 Cmd+Z（Windows 是 Ctrl+Z）回去，把問候列、統計列、兩區那一列三樣都選好，再按一次 Shift+A。</p></details>
-<details><summary>找不到 Desktop / Main</summary><p>它現在在兩層框裡面。在 Layers 依序展開 Screen / Desktop、Desktop / Body、Desktop / Columns，就會看到 Desktop / Main 和 Desktop / Aside。</p></details>
+<details><summary>包錯了，想把外框拆掉</summary><p>在那個外框上按右鍵，選 Ungroup，外框就會拆掉，元素停在目前的位置。</p></details>
+<details><summary>按 Shift+A 後，排列方向不對</summary><p>Flow 選錯了。點選剛包好的外框：統計列和雙欄列（Desktop / Columns）的 Flow 要選由左往右，Body 則選由上往下。</p></details>
+<details><summary>選單裡找不到 Fill container</summary><p>選到的不是統計列裡的卡片。在 Layers 展開 Desktop / Stats，從裡面點選 Stat / 1 再設定。</p></details>
+<details><summary>改成 Fill 後，統計列變窄了</summary><p>統計列的寬度還停在 Hug。點選 Desktop / Stats，把 W 改成 1200 即可。</p></details>
+<details><summary>包 Body 時，有元素移位或蓋到其他區塊</summary><p>少選了其中一項，沒選到的元素不會讓位。按 Cmd+Z（Windows 是 Ctrl+Z）復原，把問候列、統計列與雙欄列（Desktop / Columns）三項都選齊，再按一次 Shift+A。</p></details>
+<details><summary>找不到 Desktop / Main</summary><p>它現在包在兩層外框裡面。在 Layers 依序展開 Screen / Desktop → Desktop / Body → Desktop / Columns，就能看到 Desktop / Main 和 Desktop / Aside。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>聊天 App 的輸入框、傳送按鈕、聊天泡泡，各是哪一種寬度？</li>
-<li>統計卡為什麼用 Fill，主區和側區為什麼用 Fixed？</li>
-<li>包進 Body 之後，統計列的寬為什麼從 Fixed 變成 Fill？</li>
+<li>聊天 App 的輸入框、傳送按鈕、聊天泡泡，分別對應哪一種寬度？</li>
+<li>統計卡為什麼設為 Fill，主區和側區為什麼維持 Fixed？</li>
+<li>包進 Body 之後，統計列的寬度為什麼會從 Fixed 自動變成 Fill？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>手機畫面和桌面的內容都排成了隊伍。主區和側區裡面的東西，這一節沒有排，還是放在原本的位置。</p>
-<p>到了最後一節，換到桌面主區的清單卡：卡片裡再包一組，讓標題和說明靠在一起。</p>
+<p>手機畫面和桌面主體都已經排成隊伍，主區和側區裡面的內容這一節先維持原位。最後一節輪到桌面主區的清單卡：在卡片裡再包一層小隊伍，讓標題和說明靠在一起。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH3-4.html">← 上一節：手機待處理畫面排成隊伍</a><a class="primary" href="CH3-6.html">下一節：卡片裡再包一組 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch03/CH3-5.html","ch":3,"les":5,"steps":10,"chars":5026,"label":"第三章 第 5 節：桌面排成隊伍，寬度聽誰的"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch03/CH3-5.html","ch":3,"les":5,"steps":10,"chars":5262,"label":"第三章 第 5 節：桌面排成隊伍，寬度聽誰的"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

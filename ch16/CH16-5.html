@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十六章｜第 5 節：把網站放上 GitHub，拿到一個公開網址｜UI/UX 設計師</title>
-<meta name="description" content="到第 4 節為止，網站換成了你的品牌和任務，也在手機和桌面的寬度上檢查過，版本紀錄有五筆。可是它還只在你的電腦裡。開場說過，別人要看你的網站，只要點一個網址最方便。這一節在 GitHub 建一個專案，把網站資料夾連同五筆版本紀錄放上去，再打開 GitHub Pages，拿到一個別人點了就能打開的公開">
+<meta name="description" content="到第 4 節為止，網站已換成你的品牌與任務、完成寬度檢查並存有五筆版本紀錄，但目前仍只在你的電腦裡。這一節會在 GitHub 建立專案，把網站資料夾連同五筆版本紀錄推上去，開啟 GitHub Pages 取得公開網址，最後親自到公開網址走一遍主流程。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十六章｜第 5 節：把網站放上 GitHub，拿到一個公開網址｜UI/UX 設計師">
-<meta property="og:description" content="到第 4 節為止，網站換成了你的品牌和任務，也在手機和桌面的寬度上檢查過，版本紀錄有五筆。可是它還只在你的電腦裡。開場說過，別人要看你的網站，只要點一個網址最方便。這一節在 GitHub 建一個專案，把網站資料夾連同五筆版本紀錄放上去，再打開 GitHub Pages，拿到一個別人點了就能打開的公開">
+<meta property="og:description" content="到第 4 節為止，網站已換成你的品牌與任務、完成寬度檢查並存有五筆版本紀錄，但目前仍只在你的電腦裡。這一節會在 GitHub 建立專案，把網站資料夾連同五筆版本紀錄推上去，開啟 GitHub Pages 取得公開網址，最後親自到公開網址走一遍主流程。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-5.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十六章｜第 5 節：把網站放上 GitHub，拿到一個公開網址｜UI/UX 設計師">
-<meta name="twitter:description" content="到第 4 節為止，網站換成了你的品牌和任務，也在手機和桌面的寬度上檢查過，版本紀錄有五筆。可是它還只在你的電腦裡。開場說過，別人要看你的網站，只要點一個網址最方便。這一節在 GitHub 建一個專案，把網站資料夾連同五筆版本紀錄放上去，再打開 GitHub Pages，拿到一個別人點了就能打開的公開">
+<meta name="twitter:description" content="到第 4 節為止，網站已換成你的品牌與任務、完成寬度檢查並存有五筆版本紀錄，但目前仍只在你的電腦裡。這一節會在 GitHub 建立專案，把網站資料夾連同五筆版本紀錄推上去，開啟 GitHub Pages 取得公開網址，最後親自到公開網址走一遍主流程。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-5.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,27 +53,22 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十六章 · 第 5 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十六章｜第 5 節</p>
 <h1>第十六章｜第 5 節：把網站放上 GitHub，拿到一個公開網址</h1>
-<p data-kind="導言">到第 4 節為止，網站換成了你的品牌和任務，也在手機和桌面的寬度上檢查過，版本紀錄有五筆。可是它還只在你的電腦裡。開場說過，別人要看你的網站，只要點一個網址最方便。這一節在 GitHub 建一個專案，把網站資料夾連同五筆版本紀錄放上去，再打開 GitHub Pages，拿到一個別人點了就能打開的公開網址，最後到那個網址上走一遍。</p>
-<p><strong>學完第 5 節，你會</strong>：在 GitHub 建一個空的專案，知道為什麼要空的；把電腦裡的網站資料夾接上這個專案，把版本紀錄推上去；第一次推送時用瀏覽器登入 GitHub；打開 GitHub Pages，看它把網站部署好；到公開網址上確認網站是你的版本；建錯專案、網址貼錯時，知道怎麼退回來。</p>
+<p data-kind="導言">到第 4 節為止，網站已換成你的品牌與任務、完成寬度檢查並存有五筆版本紀錄，但目前仍只在你的電腦裡。這一節會在 GitHub 建立專案，把網站資料夾連同五筆版本紀錄推上去，開啟 GitHub Pages 取得公開網址，最後親自到公開網址走一遍主流程。</p>
+<p><strong>學完第 5 節，你會</strong>：在 GitHub 建立空專案並理解為何要留空；把本機資料夾連上遠端專案並完成首次瀏覽器登入推送；開啟 GitHub Pages 等待部署完成；在公開網址驗收網站；遇到建錯專案或網址貼錯時知道如何處理。</p>
 
 <p data-kind="段">GitHub 上的專案叫 repository</p>
-<p>開場說過，GitHub 是放程式專案的網站。你在 GitHub 上建的每一個專案，叫做 repository，常常簡稱 repo。一個 repo 放一個資料夾裡的所有檔案，還有這個資料夾的整份版本紀錄。</p>
-<p>這一節建一個 repo，名字和網站資料夾一樣，叫做 studio-tasks-web。repo 的名字會變成公開網址的一部分，所以用英文小寫和 -，不用中文和空格。</p>
-<p>repo 要選 Public，也就是公開的。GitHub 的說明寫著，免費帳號要用公開的 repo，才能開 GitHub Pages。</p>
-<p>公開的意思，是任何人都看得到 repo 裡的檔案和版本紀錄。第 2 節用 noreply 信箱設身分，就是為了這時候。第 4 節也提醒過，README.md 只寫網站的事。</p>
+<p>你在 GitHub 上建立的每個專案都叫 repository（簡稱 repo），用來存放一整個資料夾的檔案與完整版本紀錄。這一節要建的 repo 名稱與本機資料夾一致，叫 <code>studio-tasks-web</code>（它會成為公開網址的一部分，所以只用英文小寫與 <code>-</code>，不用中文和空格）。</p>
+<p>可見度需選擇 <strong>Public</strong>（公開），因為 GitHub 規定免費帳號必須使用公開 repo 才能開啟 GitHub Pages。公開代表任何人都看得到裡面的檔案與版本紀錄——第 2 節改用 noreply 信箱、第 4 節提醒 README.md 只寫網站相關內容，正是為了這一步。</p>
 
-<p data-kind="段">建空的 repo：README 保持 Off</p>
-<p>建 repo 的頁面上有一個 Add README 的開關，預設是 Off。這一節要讓它保持 Off，建一個什麼都沒有的空 repo。</p>
-<p>原因是你的電腦裡已經有 README.md，也已經有五筆版本紀錄。打開 Add README，GitHub 會在 repo 裡先替你存一筆，裡面放它自己做的 README.md。這樣一來，GitHub 上的第一筆和你電腦裡的第一筆是兩條不同的紀錄，接不起來，推上去的時候會被拒絕。</p>
-<p>被拒絕的時候，終端機會印出這幾行：</p>
+<p data-kind="段">建立空 repo：Add README 保持 Off</p>
+<p>建立頁面裡有一個 <strong>Add README</strong> 開關，預設為 Off，請保持 Off 建出一個完全空的 repo。因為你的電腦裡已經有 README.md 和五筆版本紀錄；若把 Add README 開成 On，GitHub 會先自動存一筆它產生的初始紀錄，導致雲端與本機變成兩條接不起來的紀錄線，推送時就會被拒絕並出現以下錯誤：</p>
 <p data-kind="範例">! [rejected]        main -&gt; main (fetch first)<br>error: failed to push some refs to 'https://github.com/xiaoqing/studio-tasks-web.git'<br>hint: Updates were rejected because the remote contains work that you do not<br>hint: have locally.</p>
-<p>意思是 GitHub 上有你電腦裡沒有的紀錄，所以不讓你推。遇到了不用慌，常見問題寫了怎麼退：把那個 repo 刪掉，照這一節重建一個空的。這一章的資料夾都在你的電腦裡，刪掉 GitHub 上的 repo 不會少任何東西。</p>
+<p>萬一誤開了也不用慌，照常見問題把那個剛建好的 repo 刪掉重建即可——網站檔案和紀錄都完整保存在你的電腦裡，刪掉雲端空殼不會遺失任何東西。</p>
 
-<p data-kind="段">告訴資料夾 repo 在哪，再推上去</p>
-<p>空的 repo 建好，GitHub 會給一個網址，結尾是 .git，例如 https://github.com/xiaoqing/studio-tasks-web.git。這是 repo 的地址，不是網站的網址。</p>
-<p>你電腦裡的網站資料夾還不知道這個地址。第一件事是把地址告訴它，指令是 git remote add。remote 是遠端的意思，指放在別的地方的那一份。origin 是替這個地址取的名字，之後打 origin 就是指 GitHub 上的那個 repo。GitHub 給的指令也是用 origin 這個名字。</p>
+<p data-kind="段">綁定 repo 網址並推送上去</p>
+<p>空 repo 建好後，GitHub 會提供一串以 <code>.git</code> 結尾的網址（例如 <code>https://github.com/xiaoqing/studio-tasks-web.git</code>），這是 repo 的遠端地址（還不是瀏覽網站用的公開網址）。先用 <code>git remote add</code> 把這個遠端（remote）地址告訴本機資料夾，並依 GitHub 慣例命名為 <code>origin</code>：</p>
 <p data-kind="範例">git remote add origin https://github.com/xiaoqing/studio-tasks-web.git</p>
-<p>第二件事是推上去，叫做 push，指令是 git push。後面要接三樣東西：</p>
+<p>接著用 <code>git push</code> 把版本紀錄推上去，後方三個參數意義如下：</p>
 <p data-kind="範例">git push -u origin main</p>
 <table>
 <tr><th>字</th><th>意思</th></tr>
@@ -81,236 +76,222 @@
 <tr><td>origin</td><td>推到哪裡：GitHub 上的那個 repo</td></tr>
 <tr><td>main</td><td>推哪一條紀錄：第 2 節 git init 時取的名字</td></tr>
 </table>
-<p>-u 只有第一次要打。第 6 節再推的時候，只打 git push 就好。</p>
-<p>推上去的是存過的版本紀錄。改了還沒存成一筆的檔，不會跟著上去。所以推之前先看一次清單，要是空的，五筆就是全部。</p>
+<p><code>-u</code> 只需在第一次推送時加，第 6 節再推直接打 <code>git push</code> 即可。注意推送只會送出已存成版本紀錄的內容，修改後尚未存檔的不會跟著上去，所以推送前先確認檔案狀態為空，確保五筆紀錄全都包含在內。</p>
 
-<p data-kind="段">第一次推送，用瀏覽器登入</p>
-<p>誰都可以往你的 repo 推東西，就麻煩了。所以第一次推送的時候，GitHub 要確認推的人是你。</p>
-<p>在 Mac 的 VS Code 終端機推送，VS Code 會跳出一個視窗，寫著 The extension 'GitHub' wants to sign in using GitHub.，意思是 VS Code 要用你的 GitHub 帳號登入。按下允許的那顆按鈕，瀏覽器會打開 GitHub 的頁面。照頁面上的說明確認授權，再回到 VS Code，推送就會接著跑完。</p>
-<p>Windows 的 Git 自己帶了一個登入工具。推送的時候會跳出一個連到 GitHub 的視窗，選用瀏覽器登入，一樣在瀏覽器確認之後，推送接著跑完。</p>
-<p>登入通常只要第一次，電腦會記住。第 6 節再推的時候，一般不會再問。</p>
+<p data-kind="段">首次推送透過瀏覽器登入驗證</p>
+<p>為了避免任何人隨意往你的 repo 推送檔案，首次推送時 GitHub 會要求確認身分：在 Mac 的 VS Code 終端機裡會跳出提示 <code>The extension 'GitHub' wants to sign in using GitHub.</code>，點允許後在瀏覽器確認授權即可；Windows 的 Git 則會跳出內建登入視窗，選擇以瀏覽器登入並完成授權，推送就會接續完成。登入憑證通常會被記住，第 6 節再推時一般不會再問。</p>
 <p>出處：VS Code 說明〈Working with GitHub〉的 Sign in to GitHub for Git operations；GitHub 說明〈Caching your GitHub credentials in Git〉。</p>
 
-<p data-kind="段">打開 GitHub Pages，等它部署</p>
-<p>推上去之後，repo 裡有你的檔案，但還不是網站。開場說過，GitHub Pages 是 GitHub 把 repo 裡的檔案做成公開網址的功能。打開 repo 的 Settings，左邊的 Pages，告訴 GitHub 要拿哪一條紀錄、哪一個資料夾做成網站。</p>
-<p>畫面上選紀錄的那一格叫做 Branch，選 main；資料夾選 / (root)。root 是最上層的意思，因為 index.html 就放在網站資料夾的最上層。按 Save 之後，GitHub 會自己把網站做好、放上去，這件事叫做部署。</p>
-<p>部署要跑一段時間。repo 上方的 Actions 分頁，是 GitHub 替 repo 自動跑工作的地方，這時會多一筆 pages build and deployment，前面先是黃色的點，跑完變成綠色的勾，大約一分鐘。這一筆是 GitHub 自己產生的，你不用寫任何東西。</p>
-<p>綠色的勾出現後，回到 Settings 的 Pages，最上面會寫 Your site is live at，後面就是你的公開網址。網址是你的帳號名稱換成小寫，接 .github.io/，再接 repo 名稱：</p>
+<p data-kind="段">開啟 GitHub Pages，等待部署完成</p>
+<p>推上去後檔案已經在 repo 裡，但還沒有公開網址。進入 repo 的 Settings → Pages，把 Branch 選為 <code>main</code>、資料夾選為 <code>/ (root)</code>（root 代表最上層，因為 <code>index.html</code> 就放在最外層）並按 Save，GitHub 就會自動把網站建置上線，這個過程叫做「部署」。</p>
+<p>部署約需一分鐘，可切到 repo 上方的 <strong>Actions</strong> 分頁追蹤進度：這裡會多出一條 <code>pages build and deployment</code> 的部署紀錄（由 GitHub 自動產生，不需手動設定），圖示會從黃點轉成綠色勾勾。變綠後回到 Settings → Pages，最上方就會顯示 <code>Your site is live at</code> 與你的公開網址（由小寫帳號名、<code>.github.io/</code> 與 repo 名稱組成）：</p>
 <p data-kind="範例">https://xiaoqing.github.io/studio-tasks-web/</p>
 
-<p data-kind="段">到公開網址上再看一次</p>
-<p>公開網址上的網站，是 GitHub 照你推上去的紀錄做出來的。在自己電腦上看起來對，不代表網址上也對。例如漏存了一個檔，你的電腦上是新的，網址上卻還是舊的。</p>
-<p>所以最後一定要用網址打開，照第 1 節走過的主流程再走一次：登入、點表格第一列、標記為完成、確認。顏色、App 名稱、徽章都要是你的。手邊有手機的話，把網址傳到手機上打開，就是別人看到的樣子。</p>
+<p data-kind="段">到公開網址上實際走一遍</p>
+<p>公開網址上的網站是照你推上去的版本紀錄建置的——在自己電腦看到沒問題，不代表線上也無誤（例如漏存某個檔案時，本機是新的但線上仍是舊的）。因此最後務必用公開網址打開網站，照第 1 節主流程（登入 → 點表格第一列 → 標記為完成 → 確認）實際走一遍，有手機也可以傳到手機上確認別人看到的樣子。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
-<h3>確認清單是空的，有五筆</h3>
+<h3>確認檔案狀態為空，且已有五筆紀錄</h3>
 <ul>
-<li>照第 2 節第 1、2 步，用 VS Code 打開 studio-tasks-web，再打開終端機。</li>
-<li>打 <code>git status --short</code>，按 Enter。</li>
-<li>打 <code>git log --oneline</code>，按 Enter。</li>
-<li>如果清單上有檔，而且是你要的改動，照第 4 節第 16、17 步看差異、存成一筆。</li>
-<li>如果清單上的檔不是你要的改動，照第 3 節「還沒存的檔改壞了」退回去。</li>
+<li>照第 2 節第 1、2 步用 VS Code 打開 studio-tasks-web 並開啟終端機。</li>
+<li>輸入 <code>git status --short</code> 按 Enter，再輸入 <code>git log --oneline</code> 按 Enter。</li>
+<li>若檔案狀態裡還有檔案：是要保留的修改就照第 4 節存成一筆；不是要保留的修改就照第 3 節用 <code>git restore</code> 復原。</li>
 </ul>
 <pre data-kind="複製">git status --short</pre>
 <pre data-kind="複製">git log --oneline</pre>
-<p data-kind="看到">做完會看到：<code>git status --short</code> 什麼字都沒印。<code>git log --oneline</code> 五行，最上面是寬度檢查，最下面是基準。第 3 節跳過換徽章的是四行。</p>
+<p data-kind="看到">做完會看到：<code>git status --short</code> 沒有印出任何文字；<code>git log --oneline</code> 顯示五行，最上面是「寬度檢查」，最下面是「基準」（第 3 節跳過換徽章者為四行）。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>打開 GitHub 建 repo 的頁面</h3>
+<h3>打開 GitHub 建立 repo 的頁面</h3>
 <ul>
-<li>用 Chrome 打開下面的按鈕，到 GitHub 建 repo 的頁面。</li>
-<li>如果出現登入頁，登入你第 2 節用的 GitHub 帳號。</li>
+<li>用 Chrome 點下面的按鈕，打開 GitHub 建立 repo 的頁面。</li>
+<li>若出現登入頁，登入第 2 節使用的 GitHub 帳號。</li>
 </ul>
 <p><a data-kind="按鈕" href="https://github.com/new">打開 GitHub 的 Create a new repository</a></p>
-<p data-kind="看到">做完會看到：頁面最上面寫著 Create a new repository，Owner 那一格是你的帳號名稱。</p>
+<p data-kind="看到">做完會看到：頁面頂端寫著 Create a new repository，Owner 顯示你的帳號名稱。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>repo 取名 studio-tasks-web</h3>
+<h3>repo 命名為 studio-tasks-web</h3>
 <ul>
-<li>點 Repository name 的格子 ①，打 studio-tasks-web。</li>
+<li>點 Repository name 欄位 ①，輸入 <strong>studio-tasks-web</strong>。</li>
 </ul>
 <pre data-kind="複製">studio-tasks-web</pre>
 <figure><img src="img/L5-01-studio-tasks-web-94789e26.webp" width="1400" height="669" decoding="async" alt="GitHub 的 Create a new repository 頁面。Repository name 格子裡打了 studio-tasks-web，標 ①；格子下面綠色的字 studio-tasks-web is available，標 ②"></figure>
-<p data-kind="看到">做完會看到：格子下面出現綠色的勾和 studio-tasks-web is available ②。</p>
+<p data-kind="看到">做完會看到：欄位下方出現綠色勾勾與 <code>studio-tasks-web is available</code> ②。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>保持 Public、README 保持 Off，按 Create repository</h3>
+<h3>確認 Public 與 Add README 為 Off，按下建立</h3>
 <ul>
-<li>往下捲到 Configuration。</li>
-<li>確認 Choose visibility ① 是 Public。如果不是，點它，選 Public。</li>
-<li>確認 Add README ② 是 Off。如果是 On，點那個開關，變回 Off。</li>
-<li>其他的不用動。按右下角綠色的 Create repository ③。</li>
+<li>往下捲到 Configuration 區塊。</li>
+<li>確認 Choose visibility ① 為 Public（若非則點開改選 Public）。</li>
+<li>確認 Add README ② 為 Off（若是 On 就點開關切回 Off）。</li>
+<li>其餘設定不動，點右下角綠色的 <strong>Create repository</strong> ③。</li>
 </ul>
 <figure><img src="img/L5-02-READMEOff-2d55d49c.webp" width="1400" height="1042" loading="lazy" decoding="async" alt="Configuration 一段。Choose visibility 右邊是 Public，標 ①；Add README 右邊的開關是 Off，標 ②；下面還有 Add .gitignore、Add license、Choose hash algorithm 都保持預設；右下角綠色按鈕 Create repository，標 ③"></figure>
-<p data-kind="看到">做完會看到：頁面換成 repo 的頁面，左上是 studio-tasks-web，旁邊一個 Public 的小標籤。中間一塊淺藍色的 Quick setup。</p>
+<p data-kind="看到">做完會看到：跳轉到新 repo 頁面，左上顯示 <code>studio-tasks-web</code> 與 Public 標籤，中間有淺藍色的 Quick setup 區塊。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>複製 repo 的網址</h3>
+<h3>複製 repo 網址</h3>
 <ul>
-<li>在 Quick setup 那一塊，確認選的是 HTTPS ①。如果選的是 SSH，點 HTTPS。</li>
+<li>在 Quick setup 區塊確認選取的是 <strong>HTTPS</strong> ①（若選到 SSH 請點回 HTTPS）。</li>
 <li>點網址 ② 最右邊的複製圖示 ③。</li>
 </ul>
-<figure><img src="img/L5-03-4ef20f7b.webp" width="1400" height="241" loading="lazy" decoding="async" alt="Quick setup 那一塊。HTTPS 按鈕是選著的，標 ①；右邊的網址 https://github.com/帳號/studio-tasks-web.git，標 ②；網址最右邊的複製圖示，標 ③"></figure>
-<p data-kind="看到">做完會看到：網址已經複製起來，開頭是 https://github.com/，結尾是 /studio-tasks-web.git。</p>
+<figure><img src="img/L5-03-4ef20f7b.webp" width="1400" height="241" loading="lazy" decoding="async" alt="Quick setup 那一塊。HTTPS 按鈕是選取的，標 ①；右邊的網址 https://github.com/帳號/studio-tasks-web.git，標 ②；網址最右邊的複製圖示，標 ③"></figure>
+<p data-kind="看到">做完會看到：已複製以 <code>https://github.com/</code> 開頭、<code>/studio-tasks-web.git</code> 結尾的網址。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>把網址告訴資料夾</h3>
+<h3>把遠端網址綁定到本機資料夾</h3>
 <ul>
-<li>回到 VS Code 的終端機，打 <code>git remote add origin </code>，origin 後面空一格，貼上第 5 步複製的網址，按 Enter。</li>
-<li>打 <code>git remote -v</code>，按 Enter。</li>
-<li>如果印出來的網址和 GitHub 上的不一樣，照常見問題「repo 的網址貼錯了」改。</li>
+<li>回 VS Code 終端機，輸入 <code>git remote add origin </code>（origin 後空一格），貼上第 5 步複製的網址並按 Enter。</li>
+<li>輸入 <code>git remote -v</code> 按 Enter 核對（若網址有誤請看常見問題「repo 的網址貼錯了」）。</li>
 </ul>
 <p data-kind="範例">例如帳號是 xiaoqing，打的就是：<br>git remote add origin https://github.com/xiaoqing/studio-tasks-web.git</p>
 <pre data-kind="複製">git remote -v</pre>
-<p data-kind="看到">做完會看到：<code>git remote add</code> 什麼字都沒印。<code>git remote -v</code> 印出兩行，開頭都是 origin，後面是你的 repo 網址；第一行結尾是 (fetch)，第二行結尾是 (push)。</p>
+<p data-kind="看到">做完會看到：<code>git remote add</code> 不會印字；<code>git remote -v</code> 會印出兩行以 <code>origin</code> 開頭、接你的 repo 網址的資訊，結尾分別是 <code>(fetch)</code> 與 <code>(push)</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>推上去</h3>
+<h3>執行推送</h3>
 <ul>
-<li>打下面這行，按 Enter。</li>
+<li>輸入下面這行並按 Enter。</li>
 </ul>
 <pre data-kind="複製">git push -u origin main</pre>
 <ul>
-<li>如果跳出登入的視窗，照第 8 步做。</li>
-<li>如果沒有跳出視窗，直接印出幾行字，跳到第 9 步。</li>
+<li>若跳出登入視窗，繼續第 8 步；若直接印出結果，跳到第 9 步。</li>
 </ul>
-<p data-kind="看到">做完會看到：第一次推送，會跳出登入的視窗。這台電腦登入過 GitHub 的，不會跳。</p>
+<p data-kind="看到">做完會看到：首次推送會跳出登入視窗（這台電腦若已登入過 GitHub 則會直接推送）。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>第一次推送：用瀏覽器登入 GitHub</h3>
+<h3>首次推送：透過瀏覽器登入 GitHub</h3>
 <ul>
-<li>如果是 Mac：VS Code 跳出 The extension 'GitHub' wants to sign in using GitHub.，按允許的那顆按鈕。</li>
-<li>如果是 Windows：跳出連到 GitHub 的視窗，選用瀏覽器登入。</li>
-<li>瀏覽器打開 GitHub 的頁面。如果要你登入，登入第 2 節用的帳號。</li>
-<li>照頁面上的說明確認授權。</li>
-<li>如果瀏覽器問要不要打開 Visual Studio Code，按打開。</li>
-<li>回到 VS Code 的終端機。</li>
+<li>Mac：VS Code 跳出 <code>The extension 'GitHub' wants to sign in using GitHub.</code> 時，點允許按鈕。</li>
+<li>Windows：跳出連線視窗時選擇透過瀏覽器登入。</li>
+<li>在開啟的瀏覽器頁面登入第 2 節帳號並確認授權；若瀏覽器詢問是否開啟 Visual Studio Code，點打開。</li>
+<li>回到 VS Code 終端機。</li>
 </ul>
-<p data-kind="看到">做完會看到：終端機的推送接著跑完，出現第 9 步寫的那幾行。</p>
+<p data-kind="看到">做完會看到：終端機自動接續完成推送，出現第 9 步的結果。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>看推送的結果</h3>
+<h3>檢查推送結果</h3>
 <ul>
-<li>看終端機最後幾行。</li>
-<li>如果出現 [rejected]，照常見問題「推送被拒絕，出現 rejected」做。</li>
-<li>如果出現 Repository not found，照常見問題「repo 的網址貼錯了」做。</li>
+<li>檢查終端機最後幾行。</li>
+<li>若出現 <code>[rejected]</code>，照常見問題「推送被拒絕，出現 rejected」處理。</li>
+<li>若出現 <code>Repository not found</code>，照常見問題「repo 的網址貼錯了」處理。</li>
 </ul>
-<p data-kind="看到">做完會看到：最後三行是 To 加上你的 repo 網址；* [new branch]      main -&gt; main；branch 'main' set up to track 'origin/main'.。</p>
+<p data-kind="看到">做完會看到：最後三行分別是 <code>To</code> 加你的 repo 網址、<code>* [new branch]      main -&gt; main</code>，以及 <code>branch 'main' set up to track 'origin/main'.</code></p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>回 GitHub 看推上去的東西</h3>
+<h3>回 GitHub 檢查推上去的檔案與紀錄</h3>
 <ul>
-<li>切到 Chrome，在 repo 的頁面按 Cmd+R（Windows 是 Ctrl+R）重新整理。</li>
-<li>點檔案清單最上面那一列 ① 最右邊的時鐘圖示 ②。</li>
-<li>看完按瀏覽器的上一頁，回到 repo 的頁面。</li>
+<li>切回 Chrome 在 repo 頁面按 Cmd+R（Windows 是 Ctrl+R）重新整理。</li>
+<li>點檔案清單最上方那一列 ① 最右邊的時鐘圖示 ② 查看 Commits 紀錄。</li>
+<li>看完按瀏覽器上一頁回到 repo 首頁。</li>
 </ul>
 <figure><img src="img/L5-04-repo-62ff6f90.webp" width="1400" height="921" loading="lazy" decoding="async" alt="推上去之後的 repo 頁面。上方一排分頁 Code、Issues、Pull requests、Agents、Actions、Projects、Wiki、Security and quality、More，其中 Actions 標 ④、最右邊的 More 標 ⑤。檔案清單最上面一列是帳號名稱和「寬度檢查：README 記下和 Figma 不一樣的地方」，標 ①；那一列最右邊的時鐘圖示，標 ②；下面列著 assets、README.md、app.js、index.html、my-screen.html、styles.css，每個檔右邊是最後改到它的那一筆說明；最下面 README 一塊，排成大標題「工作室待處理清單：可修改網站」，標 ③"></figure>
-<p data-kind="看到">做完會看到：repo 裡有 assets、README.md、app.js、index.html、my-screen.html、styles.css。每個檔的右邊，是最後改到它的那一筆的說明，例如 styles.css 右邊是換品牌色。下面的 README ③ 排成有標題、有項目的樣子。點時鐘圖示後，是 Commits 頁，列著你的五筆（第 3 節跳過換徽章的是四筆），每一筆都是你的帳號名稱。</p>
+<p data-kind="看到">做完會看到：repo 裡出現網站全部檔案，右側標示最後修改該檔的版本說明，下方 README ③ 已排成標題與條列格式；點時鐘進入 Commits 頁可看到五筆紀錄（跳過換徽章者四筆），作者皆為你的帳號名稱。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
-<h3>打開 Settings 的 Pages</h3>
+<h3>進入 Settings → Pages</h3>
 <ul>
-<li>點 repo 頁面上方那一排分頁裡的 Settings。如果看不到 Settings，點那一排最右邊的 More（第 10 步圖上的 ⑤），再點 Settings。</li>
-<li>點左邊選單裡的 Pages，在選單比較下面的地方，位置見下一步圖上的 ①。</li>
+<li>點 repo 上方分頁裡的 <strong>Settings</strong>（若看不到，先點最右側 More，即第 10 步圖 ⑤，再點 Settings）。</li>
+<li>點左欄選單偏下方的 <strong>Pages</strong>（位置見下圖 ①）。</li>
 </ul>
-<p data-kind="看到">做完會看到：頁面最上面是 GitHub Pages。Build and deployment 底下，Source 是 Deploy from a branch；Branch 寫著 GitHub Pages is currently disabled，下面一顆 None 和一顆 Save。</p>
+<p data-kind="看到">做完會看到：頁面顯示 GitHub Pages，Build and deployment 底下 Source 為 Deploy from a branch，Branch 顯示 <code>GitHub Pages is currently disabled</code> 並附有 None 與 Save 按鈕。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>選 main 和 / (root)，按 Save</h3>
+<h3>選取 main 與 / (root) 並儲存</h3>
 <ul>
-<li>Source 保持 Deploy from a branch。</li>
-<li>點 Branch 下面的 None，在清單裡點 main ②。</li>
-<li>確認旁邊多出來的資料夾 ③ 是 / (root)。</li>
-<li>按 Save ④。</li>
+<li>保持 Source 為 Deploy from a branch。</li>
+<li>點 Branch 底下的 <strong>None</strong>，改選 <strong>main</strong> ②。</li>
+<li>確認旁邊出現的資料夾選單 ③ 為 <strong>/ (root)</strong>。</li>
+<li>點 <strong>Save</strong> ④。</li>
 </ul>
-<figure><img src="img/L5-05-Pagesmain-db3c54f8.webp" width="1400" height="832" loading="lazy" decoding="async" alt="Settings 的 GitHub Pages 頁面。左邊選單最下面的 Pages 是選著的，標 ①；右邊 Build and deployment 的 Source 是 Deploy from a branch；Branch 下面三顆：main 標 ②、/ (root) 標 ③、Save 標 ④"></figure>
-<p data-kind="看到">做完會看到：頁面最上面一條淺藍色底的字 GitHub Pages source saved.。Branch 那一段變成 Your GitHub Pages site is currently being built from the main branch.。</p>
+<figure><img src="img/L5-05-Pagesmain-db3c54f8.webp" width="1400" height="832" loading="lazy" decoding="async" alt="Settings 的 GitHub Pages 頁面。左邊選單最下面的 Pages 是選取的，標 ①；右邊 Build and deployment 的 Source 是 Deploy from a branch；Branch 下面三顆：main 標 ②、/ (root) 標 ③、Save 標 ④"></figure>
+<p data-kind="看到">做完會看到：頁面頂端出現淺藍底提示 <code>GitHub Pages source saved.</code>，Branch 區塊則更新為 <code>Your GitHub Pages site is currently being built from the main branch.</code></p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>在 Actions 等部署跑完</h3>
+<h3>到 Actions 等待部署完成</h3>
 <ul>
-<li>點 repo 頁面上方那一排分頁裡的 Actions（第 10 步圖上的 ④）。</li>
-<li>等 pages build and deployment 前面的黃點 ① 變成綠色的勾 ②。清單上方寫著 Auto-refresh: 30s，這一頁每 30 秒會自己更新。</li>
+<li>點 repo 上方分頁裡的 <strong>Actions</strong>（第 10 步圖 ④）。</li>
+<li>等待 <code>pages build and deployment</code> 前方的黃點 ① 變成綠色勾勾 ②（清單上方有 Auto-refresh: 30s，每 30 秒會自動更新）。</li>
 </ul>
 <figure><img src="img/L5-06-Actions-b1113f84.webp" width="1400" height="376" loading="lazy" decoding="async" alt="左右並排的 Actions 頁面。左邊剛存好：pages build and deployment 前面是一個黃點，標 ①，下面寫 Queued；右邊大約一分鐘後：前面變成綠色的勾，標 ②，下面寫 1m 3s"></figure>
-<p data-kind="看到">做完會看到：pages build and deployment 前面是綠色的勾，下面的時間大約一分鐘。講師示範是 1m 3s。</p>
+<p data-kind="看到">做完會看到：<code>pages build and deployment</code> 前方出現綠色勾勾，耗時約一分鐘（講師示範為 1m 3s）。</p>
 </section>
 
 <section data-kind="步驟" data-label="14">
-<h3>拿到公開網址</h3>
+<h3>取得並記下公開網址</h3>
 <ul>
-<li>點 Settings，再點左邊的 Pages。</li>
-<li>看最上面那一塊 Your site is live at 後面的網址 ①。</li>
-<li>把這個網址複製下來，貼在備忘錄裡。第 6 節要寫進 README.md。</li>
+<li>回到 <strong>Settings</strong> → <strong>Pages</strong>。</li>
+<li>查看最上方 <code>Your site is live at</code> 後方的公開網址 ①。</li>
+<li>把這串網址複製存進備忘錄（第 6 節要填進 README.md）。</li>
 </ul>
 <figure><img src="img/L5-07-5f7613b1.webp" width="1400" height="461" loading="lazy" decoding="async" alt="Settings 的 GitHub Pages 頁面最上面一塊：Your site is live at，後面的網址 https://帳號.github.io/studio-tasks-web/ 標 ①；下面一行 Last deployed by 帳號 1 minute ago；再下面兩顆按鈕 Visit site 和 Unpublish site"></figure>
-<p data-kind="看到">做完會看到：網址是你的帳號名稱換成小寫，接 .github.io/studio-tasks-web/。</p>
+<p data-kind="看到">做完會看到：網址格式為小寫帳號名稱接 <code>.github.io/studio-tasks-web/</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
-<h3>用公開網址打開網站，走一遍</h3>
+<h3>用公開網址打開網站走一遍</h3>
 <ul>
-<li>在 Chrome 開一個新分頁，貼上第 14 步的網址，按 Enter。</li>
+<li>在 Chrome 開新分頁，貼上第 14 步網址並按 Enter。</li>
 <li>按「登入」。</li>
-<li>在待處理任務的表格裡，點第一列，按「標記為完成」，在確認視窗按「標記完成」。</li>
-<li>如果手邊有手機，把網址傳到手機，用手機打開再看一次。</li>
+<li>點待處理任務表格第一列 → 按「標記為完成」→ 在確認視窗按「標記完成」。</li>
+<li>手邊有手機的話，把網址傳到手機上打開看一次。</li>
 </ul>
 <figure><img src="img/L5-08-8728b1f9.webp" width="1400" height="875" loading="lazy" decoding="async" alt="公開網址上的網站，桌面版，講師示範的藍色。左上小隊任務。標記完成之後：本週完成 6 / 8，標 ①；待處理任務表格第一列整理交付包給客戶，最左邊的方框變成勾，狀態已完成，標 ②；表格下方一條深色提示「已標記完成，已通知小安」，標 ③"></figure>
-<p data-kind="看到">做完會看到：登入頁的顏色和 App 名稱是你的，和你電腦上打開的一樣。標記完成之後，本週完成 ① 多 1 件，講師示範是 5 / 8 變成 6 / 8；第一列 ② 變成已完成；下方出現「已標記完成，已通知」接負責人名字的提示 ③。視窗比較窄的，看到的是手機版的任務卡，一樣點第一張。</p>
+<p data-kind="看到">做完會看到：登入頁顏色與 App 名稱皆為你的版本；標記完成後本週完成 ① 增加 1 件（講師示範由 5 / 8 變 6 / 8）、第一列 ② 變為已完成、下方跳出通知提示 ③（若視窗較窄呈現手機版，同樣點第一張卡片）。</p>
 </section>
 
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>GitHub 上有一個 Public 的 repo，名字是 studio-tasks-web，裡面有網站的檔案。</li>
-<li><code>git remote -v</code> 印出的網址，和 GitHub 上 repo 的網址一樣。</li>
-<li>repo 的 Commits 頁有你的五筆（跳過換徽章的是四筆），每一筆都是你的帳號名稱。</li>
-<li>Actions 的 pages build and deployment 是綠色的勾。</li>
-<li>用公開網址打開，是你的品牌和 App 名稱，從登入走到標記完成都正常。</li>
+<li>GitHub 上有 Public 的 <code>studio-tasks-web</code> repo，包含全部網站檔案。</li>
+<li><code>git remote -v</code> 印出的網址與 GitHub repo 網址相符。</li>
+<li>repo 的 Commits 頁列有你的五筆紀錄（跳過換徽章者四筆），作者皆為你的帳號名稱。</li>
+<li>Actions 裡的 <code>pages build and deployment</code> 部署紀錄顯示綠色勾勾。</li>
+<li>透過公開網址打開呈現你的品牌與 App 名稱，登入到標記完成皆正常。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>推送被拒絕，出現 rejected</summary><p>建 repo 時 Add README 開成 On 了，GitHub 上多了一筆你電腦裡沒有的。把這個 repo 刪掉重建：</p><ol><li>在 repo 點 Settings，捲到最下面的 Danger Zone，按 Delete this repository。</li><li>按 I want to delete this repository。</li><li>按 I have read and understand these effects。</li><li>在格子裡打出視窗上寫的「帳號/studio-tasks-web」，按 Delete this repository。</li><li>回到第 2 步重建，這次 README 保持 Off。</li><li>名字一樣，網址就一樣，第 6 步不用重做，直接從第 7 步再推一次。</li></ol><p>按了刪除，如果出現 Confirm access，照畫面用手機或驗證碼確認。這是 GitHub 在做重要動作前，確認是你本人。</p></details>
-<details><summary>repo 的網址貼錯了</summary><p>推送時出現 Repository not found，或 <code>git remote -v</code> 印出的網址和 GitHub 上的不一樣，就是貼錯了。回到 GitHub 的 repo 頁面重新複製網址，在終端機打 <code>git remote set-url origin </code>，後面空一格貼上網址，按 Enter，再打 <code>git remote -v</code> 確認。改好之後，再打一次 <code>git push -u origin main</code>。</p></details>
-<details><summary>出現 error: remote origin already exists.</summary><p>這個資料夾已經記過一個叫 origin 的網址了，可能是剛才打過一次。不用再 add，改用 <code>git remote set-url origin </code> 加網址，照上一則做。</p></details>
-<details><summary>登入的視窗按到 Cancel，或沒有跳出來</summary><p>推送沒有成功，最後幾行不是第 9 步寫的那三行。再打一次 <code>git push -u origin main</code>，視窗跳出來時按允許的那顆按鈕。要在 VS Code 的終端機推送，VS Code 才會跳出登入的視窗。</p></details>
-<details><summary>終端機出現 Username for 'https://github.com':</summary><p>這是 Git 自己在問帳號，表示沒有走 VS Code 的登入，常見的原因是在 VS Code 以外的終端機推送。按 Ctrl+C（Mac 也是 Ctrl+C，按的是 Control 鍵，不是 Cmd）停下來，回到 VS Code 的終端機，再打一次 <code>git push -u origin main</code>。</p></details>
-<details><summary>瀏覽器打開的不是 Chrome</summary><p>登入的頁面會用電腦預設的瀏覽器打開，不一定是 Chrome。在那個瀏覽器登入你的 GitHub 帳號、按授權就好，結果一樣。</p></details>
-<details><summary>Settings 的 Pages 只有 None，沒有 main</summary><p>repo 裡還沒有東西，推送沒成功。回到終端機看第 9 步的結果，推上去之後重新整理這一頁，就會有 main。</p></details>
-<details><summary>打開公開網址，出現 404</summary><p>部署還沒跑完。到 Actions 看 pages build and deployment，等它變成綠色的勾，再回到網址按 Cmd+R（Windows 是 Ctrl+R）重新整理。網址也要確認結尾是 /studio-tasks-web/，帳號名稱是小寫。</p></details>
-<details><summary>網址上的網站和自己電腦上的不一樣</summary><p>有改過的檔沒存成一筆，或存了還沒推。在終端機打 <code>git status --short</code> 看清單，有檔就照第 3 節的做法存成一筆，再打 <code>git push</code>，等 Actions 跑完再看。推上去之後網址上還是舊的，第 6 節會講怎麼處理。</p></details>
+<details><summary>推送被拒絕，出現 rejected</summary><p>建 repo 時誤將 Add README 開成 On，導致雲端多出一筆衝突紀錄。把該 repo 刪掉重建即可：</p><ol><li>在 repo 點 Settings，捲到最下方 Danger Zone，點 Delete this repository。</li><li>依序點 I want to delete this repository → I have read and understand these effects。</li><li>輸入視窗提示的「帳號/studio-tasks-web」，再點 Delete this repository（若要求 Confirm access，依畫面驗證身分）。</li><li>回第 2 步重建同名 repo，確認 Add README 為 Off。</li><li>因網址不變，第 6 步不必重做，直接從第 7 步再推一次即可。</li></ol></details>
+<details><summary>repo 的網址貼錯了</summary><p>若出現 <code>Repository not found</code> 或 <code>git remote -v</code> 網址不對，回 GitHub 重新複製網址，在終端機執行 <code>git remote set-url origin </code> 貼上正確網址按 Enter，用 <code>git remote -v</code> 確認無誤後再跑 <code>git push -u origin main</code>。</p></details>
+<details><summary>出現 error: remote origin already exists</summary><p>表示資料夾已設定過 <code>origin</code>，改用上一則的 <code>git remote set-url origin </code> 更新網址即可。</p></details>
+<details><summary>登入視窗誤按 Cancel，或沒有跳出來</summary><p>此時推送未成功，確認在 VS Code 內建終端機重新執行 <code>git push -u origin main</code>，跳出視窗時點允許。</p></details>
+<details><summary>終端機出現 Username for 'https://github.com':</summary><p>通常是在 VS Code 以外的終端機推送所致。按 Control+C（Windows 是 Ctrl+C）中止，切回 VS Code 內建終端機再執行 <code>git push -u origin main</code>。</p></details>
+<details><summary>登入頁面不是用 Chrome 打開</summary><p>系統會以預設瀏覽器開啟授權頁，直接在那個瀏覽器登入並同意授權即可，結果相同。</p></details>
+<details><summary>Settings 的 Pages 只有 None，沒有 main</summary><p>表示推送尚未成功、repo 還是空的。先回終端機檢查第 9 步推送結果，成功推上去後重新整理此頁就會出現 main。</p></details>
+<details><summary>打開公開網址出現 404</summary><p>部署還在進行中。到 Actions 等 <code>pages build and deployment</code> 出現綠色勾勾後，回公開網址按 Cmd+R（Windows 是 Ctrl+R）重新整理，同時確認網址帳號為小寫且結尾為 <code>/studio-tasks-web/</code>。</p></details>
+<details><summary>公開網址上的畫面與電腦上不同</summary><p>通常是修改後漏存或漏推。輸入 <code>git status --short</code> 檢查檔案狀態，有未存檔就照第 3 節存成一筆並執行 <code>git push</code>，等 Actions 跑完再看；若推上去仍看到舊畫面，第 6 節會教你如何處理。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>repo 是什麼？它和網站的公開網址有什麼不一樣？</li>
-<li>建 repo 時，為什麼 Add README 要保持 Off？</li>
-<li>git remote add 和 git push 各做了什麼？</li>
-<li>打開 GitHub Pages 時，為什麼選 main 和 / (root)？</li>
-<li>在自己電腦上看過了，為什麼還要用公開網址再走一遍？</li>
+<li>repo 是什麼？它和網站的公開網址有什麼差別？</li>
+<li>建立 repo 時，為什麼 Add README 要保持 Off？</li>
+<li><code>git remote add</code> 和 <code>git push</code> 各自在做什麼？</li>
+<li>設定 GitHub Pages 時，為什麼選 <code>main</code> 和 <code>/ (root)</code>？</li>
+<li>在自己電腦看過沒問題了，為什麼還要到公開網址再走一遍？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>網站有了公開網址。第 6 節在 README.md 補上 Figma、repo、網站三個連結，改一個字再推一次，到公開網址上確認真的換了，把整個網站專案交出去。</p>
-</main>
+<p>網站已經有了公開網址。最後一節（第 6 節）會在 README.md 補上 Figma、repo 與網站三個連結，實際修改一個地方再推送一次，到公開網址驗證更新生效，正式把專案交出去。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-4.html">← 上一節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方</a><a class="primary" href="CH16-6.html">下一節：補上連結，改一次再放上去，把網站交出去 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":7687,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":6653,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

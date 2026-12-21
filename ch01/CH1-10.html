@@ -65,8 +65,8 @@
   <li>把按鈕上「登入」的字色，從 <b>Card</b> 改成 <b>On Primary</b>。</li>
   <li>把規則表「色彩角色」的清單從五行改成六行。</li>
 </ol>
-<p>為什麼要做這件事？因為第 5 節做按鈕時，色卡裡的白色只有 Card 一個，所以「登入」借用了 Card 當字色。但 Card 的用途是「卡片底色」。假設主管說「卡片換成淡黃色比較溫暖」，你改了 Card，按鈕上的字也會跟著變黃，這不是你要的。這一節我們先親眼看看這個問題，再把它修好。</p>
-<p>為什麼現在就修？因為現在只有一個「登入」借用 Card，改一次就好。下一節會把按鈕複製成好幾顆，如果到那時才修，每一顆按鈕上的字都要一個一個找出來改。一開始偷懶省下的一步，之後要花好幾倍的力氣補回來。</p>
+<p>第 5 節做按鈕時，色卡裡的白色只有 Card 一個，所以「登入」暫時借用了 Card 當字色。但 Card 的用途是「卡片底色」，假設主管說「卡片換成淡黃色比較溫暖」，你一改 Card，按鈕上的字也會跟著變黃，這不是我們要的。這一節我們先親眼驗證這個問題，再把它修好。</p>
+<p>趁現在只有一顆「登入」按鈕借用 Card，改一次就能解決；下一節會把按鈕複製成好幾顆，如果到那時才修，每一顆按鈕上的字都要一個一個找出來改。一開始偷懶省下的一步，之後反而要花好幾倍的力氣補回來。</p>
 <div class="box">
 <p><b>做完這一節，你會有：</b>色卡裡六個顏色；「登入」的字色是 On Primary；規則表的色彩清單有六行。畫面看起來和現在一樣。</p>
 <p><b>需要先有：</b>第 9 節做完的檔案。</p>
@@ -105,14 +105,14 @@
 <span class="copy">On Primary</span>
 <p>新顏色的 Value 預設就是 <b>FFFFFF</b>（白色），所以這裡不用改。</p>
 <p class="see">做完會看到：色卡第六列是 <b>On Primary</b>，Value 是 FFFFFF（上面第 1 步的圖就是這個樣子）。</p>
-<p>為什麼叫 On Primary？因為和其他五個顏色一樣，名字寫的是用途，不是顏色。On Primary 的意思是「放在 Primary（主色）上面的字」。以後主色上的字都用它。</p>
+<p>和其他五個顏色一樣，名字寫的是用途而非顏色本身。「On Primary」的意思是「放在 Primary（主色）上面的字」，以後主色上的字都統一套用它。</p>
 </div>
 
 <h2 class="sub">第三段：「登入」改用 On Primary</h2>
 
 <div class="step">
 <h3><span class="num">5</span>在 Layers 選到「登入」這段字</h3>
-<p>點色卡右上角的 × 關掉色卡，再到 Layers 依序點小箭頭展開 主線、Screen / Login、Login / Card、Button / Draft，點 <b>Label</b>。</p>
+<p>點色卡右上角的 × 關掉色卡，再到 Layers 依序點小箭頭展開 主線 → Screen / Login → Login / Card → Button / Draft，點 <b>Label</b>。</p>
 <img src="img/L10-4-Label-4d6566c5.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="選 Label">
 <p class="see">做完會看到：按鈕上的「登入」出現藍色選取框；右邊 Fill 顯示 <b>Card</b>。</p>
 </div>
@@ -122,7 +122,7 @@
 <p>點 Fill 右邊的四點圖示，清單裡目前的 Card 會反白，點最下面的 <b>On Primary</b>。點清單右上的 × 關掉。</p>
 <img src="img/L10-5-On-Primary-94ddf17f.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="選 On Primary">
 <img src="img/L10-6-On-Primary-5a0b6067.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="改成 On Primary">
-<p class="see">做完會看到：Fill 顯示 <b>On Primary</b>。畫面上「登入」還是白色，看起來沒變，這是正常的，因為兩個顏色都是 FFFFFF；不同的是它現在接到自己的顏色了。</p>
+<p class="see">做完會看到：Fill 顯示 <b>On Primary</b>。畫面上「登入」還是白色，看起來沒變，這是正常的，因為兩個顏色都是 FFFFFF；不同的是它現在改用專屬的顏色變數了。</p>
 </div>
 
 <h2 class="sub">第四段：驗證問題修好了</h2>
@@ -139,7 +139,7 @@
 
 <div class="step">
 <h3><span class="num">8</span>讓色彩清單整段反白</h3>
-<p>在 Layers 點 <b>Rules</b>，再點左上角 Figma 圖示，選 <b>View</b> 裡的 <b>Zoom to selection</b>，把規則表放大。在畫布上「色彩角色」下面那五行字上<b>連點兩下</b>。</p>
+<p>在 Layers 點 <b>Rules</b>，再點左上角 Figma 圖示，選 <b>View</b> 裡的 <b>Zoom to selection</b>，把規則表放大。在畫布上對「色彩角色」下面那五行字<b>點兩下</b>。</p>
 <img src="img/L10-8-b390b7ed.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="清單整段反白">
 <p class="see">做完會看到：五行字全部藍底反白，接下來打的字會整段取代它們。</p>
 </div>
@@ -187,7 +187,7 @@ On Primary　FFFFFF　主色上的字：登入按鈕上的字</span>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-9.html">← 上一節：閱讀順序與主色</a><a class="primary" href="CH1-11.html">下一節：主色的四種用法 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-10.html","ch":1,"les":10,"steps":9,"chars":2633,"label":"第一章 第 10 節：按鈕上的字要有自己的顏色"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-10.html","ch":1,"les":10,"steps":9,"chars":2613,"label":"第一章 第 10 節：按鈕上的字要有自己的顏色"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

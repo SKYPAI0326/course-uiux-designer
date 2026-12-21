@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十六章｜第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方｜UI/UX 設計師</title>
-<meta name="description" content="第 3 節把網站換成了你的品牌和任務。到現在，你都是在筆電的 Chrome 上看它，看到的是桌面版。真的打開網站的人，可能拿 360 寬的手機，也可能用 1440 寬的螢幕。這一節把網站放到幾種寬度上，對照你 Figma 裡的手機和桌面畫面，再用一筆很長的任務名稱測一次。看到不一樣的地方，記進網站的">
+<meta name="description" content="第 3 節把網站換成了你的品牌和任務，但目前都只在筆電寬的桌面版看過。真實使用者可能拿 360 寬的手機，也可能用 1440 寬的大螢幕。這一節會在多種寬度下對照你的 Figma 畫面，並用超長任務名稱做壓力測試，把發現的差異記進 README.md 並存成一筆版本紀錄。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十六章｜第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方｜UI/UX 設計師">
-<meta property="og:description" content="第 3 節把網站換成了你的品牌和任務。到現在，你都是在筆電的 Chrome 上看它，看到的是桌面版。真的打開網站的人，可能拿 360 寬的手機，也可能用 1440 寬的螢幕。這一節把網站放到幾種寬度上，對照你 Figma 裡的手機和桌面畫面，再用一筆很長的任務名稱測一次。看到不一樣的地方，記進網站的">
+<meta property="og:description" content="第 3 節把網站換成了你的品牌和任務，但目前都只在筆電寬的桌面版看過。真實使用者可能拿 360 寬的手機，也可能用 1440 寬的大螢幕。這一節會在多種寬度下對照你的 Figma 畫面，並用超長任務名稱做壓力測試，把發現的差異記進 README.md 並存成一筆版本紀錄。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-4.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十六章｜第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方｜UI/UX 設計師">
-<meta name="twitter:description" content="第 3 節把網站換成了你的品牌和任務。到現在，你都是在筆電的 Chrome 上看它，看到的是桌面版。真的打開網站的人，可能拿 360 寬的手機，也可能用 1440 寬的螢幕。這一節把網站放到幾種寬度上，對照你 Figma 裡的手機和桌面畫面，再用一筆很長的任務名稱測一次。看到不一樣的地方，記進網站的">
+<meta name="twitter:description" content="第 3 節把網站換成了你的品牌和任務，但目前都只在筆電寬的桌面版看過。真實使用者可能拿 360 寬的手機，也可能用 1440 寬的大螢幕。這一節會在多種寬度下對照你的 Figma 畫面，並用超長任務名稱做壓力測試，把發現的差異記進 README.md 並存成一筆版本紀錄。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-4.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,30 +53,24 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十六章 · 第 4 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十六章｜第 4 節</p>
 <h1>第十六章｜第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方</h1>
-<p data-kind="導言">第 3 節把網站換成了你的品牌和任務。到現在，你都是在筆電的 Chrome 上看它，看到的是桌面版。真的打開網站的人，可能拿 360 寬的手機，也可能用 1440 寬的螢幕。這一節把網站放到幾種寬度上，對照你 Figma 裡的手機和桌面畫面，再用一筆很長的任務名稱測一次。看到不一樣的地方，記進網站的說明檔 README.md，存一筆版本紀錄。</p>
-<p><strong>學完第 4 節，你會</strong>：用 Chrome 的裝置模式，把網站放到指定的寬度上看；說得出網站在哪個寬度換成桌面版，這個寬度寫在哪裡；對照自己 Figma 的畫面和第八章定下的寬度規則，找出網站不一樣的地方；用很長的內容測出排版的問題；把看到的寫進 README.md，存成一筆。</p>
+<p data-kind="導言">第 3 節把網站換成了你的品牌和任務，但目前都只在筆電寬的桌面版看過。真實使用者可能拿 360 寬的手機，也可能用 1440 寬的大螢幕。這一節會在多種寬度下對照你的 Figma 畫面，並用超長任務名稱做壓力測試，把發現的差異記進 README.md 並存成一筆版本紀錄。</p>
+<p><strong>學完第 4 節，你會</strong>：用 Chrome 裝置模式檢視指定寬度；找到網站切換成桌面版的斷點位置；對照 Figma 與寬度規則找出差異；用超長內容測出排版瓶頸並復原測試資料；把檢查結果記進 README.md 並存一筆版本紀錄。</p>
 
-<p data-kind="段">Figma 只畫了兩種寬，網站每一種寬都會遇到</p>
-<p>第八章第 7 節說過，同一個畫面不只一種寬。Figma 裡每張畫面只畫一種寬：手機 402，桌面 1440。其他寬度要怎麼排，當時是在 Figma 裡把畫面拉寬、縮窄看過，決定好規則，寫進規則表。</p>
-<p>網站會跟著螢幕的寬度變，你沒畫過的寬度，它都會遇到。這一節就在網站上看一次，看它在每一種寬度排得好不好，有沒有照你定的規則。</p>
-<p>這個網站是照成品展示寫的，你的 Figma 可能有幾個地方和它不一樣。看到不一樣的地方，這一章不改程式，只記下來。排版要改，常常要動 styles.css 裡好幾段，不像第 3 節換顏色只改一行；改完，每一種寬度都要再看一次。這一章先把看到的記清楚，網站照現在的樣子放上網路。記在 README.md 裡，之後交給工程師，或你自己回來改，都知道要改哪裡。README.md 是網站資料夾裡的說明檔，第 1 節看過。</p>
+<p data-kind="段">Figma 只畫兩種寬，網站每種寬度都會遇到</p>
+<p>第八章第 7 節在 Figma 裡只畫了手機 402 與桌面 1440 兩種寬度，其他寬度的縮放規則則寫進規則表。但網站會隨視窗寬度即時流動，任何寬度都會遇到，這一節就實際逐一檢視是否符合規則。</p>
+<p>因為網站是照成品展示實作的，可能和你自己的 Figma 有些微落差。這一章看到差異時<strong>只記錄、不改版面程式</strong>——調整響應式排版常要連動修改 styles.css 好幾段，改完還得把每種寬度全重測一遍。把觀察結果清楚寫進 README.md，日後交給工程師或自己回來調整時，馬上有明確依據。</p>
 
-<p data-kind="段">網站在 1024 換成桌面版</p>
-<p>第二章第 7 節說過，網站可以寫成「螢幕窄於某個寬度，就改成上下排」。這個網站寫這件事的那一行，在 styles.css 的第 551 行：</p>
+<p data-kind="段">網站在 1024 寬度切換成桌面版</p>
+<p>第二章第 7 節提過，網站能設定在特定寬度切換排法；這個網站的切換規則寫在 styles.css 第 551 行：</p>
 <p data-kind="範例">@media (min-width: 1024px) {</p>
-<p>意思是寬度在 1024 以上，就照這一行下面大括號裡的樣式，排成桌面版；1023 以下，維持手機版。styles.css 在這一行上面寫的是手機版，下面寫的是桌面版。這種換排法的寬度，叫做斷點。</p>
-<p>第 1 節的常見問題提過，Chrome 視窗比 1024 窄，登入之後看到的會是一張一張的任務卡。動手的時候，先在 VS Code 找到這一行，再把 Chrome 視窗拉窄，親眼看網站在哪裡換版。</p>
+<p>意思是寬度達到 1024 以上就套用下方大括號裡的桌面版樣式，1023 以下則維持上方的手機版樣式；這種切換版面的寬度門檻叫做「斷點」。等一下動手時，我們先在 VS Code 找到這一行，再把 Chrome 視窗拉窄親眼驗證。</p>
 
-<p data-kind="段">拉不到手機的寬，用裝置模式</p>
-<p>Chrome 的視窗最窄只能拉到 500 左右，到不了手機的 360、402。要看手機的寬，用 Chrome 開發者工具裡的裝置模式。</p>
-<p>開發者工具是 Chrome 給寫網站的人用的一組工具，第 3 節打開的 Console 就是其中一個分頁。打開裝置模式，網頁上方會多一條工具列，可以直接打要看的寬度，網頁就照這個寬度排。</p>
-<p>開關裝置模式的圖示，在開發者工具的左上角。工具列最左邊的 Dimensions 要是 Responsive，才能自己打寬度；右邊第一個數字是寬度，旁邊那一格是高度，這一節只改寬度。第 4 步有圖。</p>
-<p>打的寬度比 Chrome 能放的地方寬的時候，例如 1440，裝置模式會把整頁縮小放進來，字會變小，排法還是 1440 的樣子。工具列上的 Fit to window，說的就是這件事。</p>
-<p>裝置模式是照手機的寬度排網頁，不是真的手機。Chrome 的官方說明也提醒，它只是大概的樣子。第 5 節把網站放上網路之後，也可以用自己的手機打開看看。</p>
-<p>裝置模式不只能看這個網站。在 Chrome 打開任何網站，都可以用同樣的方法，看它在手機的寬度上長什麼樣子。</p>
+<p data-kind="段">視窗拉不到手機寬度時，用裝置模式</p>
+<p>一般 Chrome 視窗最窄只能縮到約 500，看不到 360 或 402 的手機寬度，這時要靠 Chrome 開發者工具裡的「裝置模式」（第 3 節開過的 Console 也是開發者工具的分頁之一）。打開裝置模式（開關在開發者工具左上角）後，網頁上方會出現工具列：確認最左邊 Dimensions 為 Responsive，就能在右側第一格直接輸入想測試的寬度（高度暫不動）。</p>
+<p>如果輸入的寬度超過視窗可用空間（例如 1440），裝置模式會自動縮小整頁放進來（工具列顯示 Fit to window），字變小但排版完全照 1440 呈現。要留意裝置模式只是依寬度模擬排版、不等同實機，第 5 節上線後也可以拿自己手機打開看看；平常逛任何網站也都能用這招看手機版排版。</p>
 
-<p data-kind="段">看哪幾種寬，各看什麼</p>
-<p>這一節看六種寬，每一種寬都有它要看的理由。</p>
+<p data-kind="段">測試這六種寬度，各自看什麼</p>
+<p>這一節會依序檢查六種寬度，各有對應的目標：</p>
 <table>
 <tr><th>寬度</th><th>為什麼看這個寬</th><th>和什麼對照</th></tr>
 <tr><td>402</td><td>你 Figma 手機畫面的寬</td><td>Screen / Tasks</td></tr>
@@ -85,268 +79,247 @@
 <tr><td>1023、1024</td><td>換版的前後兩邊</td><td>1023 是手機版，1024 是桌面版</td></tr>
 <tr><td>1440</td><td>你 Figma 桌面畫面的寬</td><td>Screen / Desktop</td></tr>
 </table>
-<p>每一種寬，都看第八章第 7 節縮到 360 的時候看的三件事：有沒有東西超出畫面、字有沒有擠到多折一行、排法有沒有亂掉。</p>
-<p>到了 402 和 1440，再把網站和你的 Figma 從上往下一塊一塊比。比的是順序一不一樣、有沒有多一塊或少一塊、上面的字一不一樣。</p>
+<p>每種寬度都先檢查第八章第 7 節看過的三件事：有沒有元素超出畫面、文字有沒有擠到多換一行、版面有沒有亂掉。在 402 和 1440 時，再把網站和你的 Figma 由上到下逐區比對——順序是否一致、有沒有增減區塊、文案是否相同。</p>
 <figure><img src="img/L4-02-402Figma-8fd8f7f6.webp" width="1400" height="990" decoding="async" alt="左右並排。左邊是 Figma 的 Screen / Tasks，綠色；右邊是網站寬 402，藍色。兩邊從上往下都是日期、早安小晴、本週進度卡、待處理和四顆篩選、任務卡。左邊第一顆篩選「待處理 3」標 ①，右邊第一顆篩選「全部 8」也標 ①。右邊的本週進度卡多了「第 48 週」，待處理右邊多了「查看全部」"></figure>
-<p>左邊是講師的 Figma，右邊是講師示範的網站。顏色不同，是因為講師示範換了藍色；你的網站和你的 Figma 會是同一個顏色。</p>
-<p>顏色以外，圖上標 ① 的第一顆篩選就不一樣。其他不一樣的地方，動手的時候你自己一塊一塊比。</p>
-<p>網站還另外補了幾個 Figma 沒畫的畫面，例如報表畫面、忘記密碼。README.md 中間「與設計稿的關係」那一段已經列出來，這些不用再記。要記的，是你 Figma 畫了、網站卻做得不一樣的地方。</p>
+<p>上圖左邊是講師的 Figma（綠）、右邊是示範網站（藍）；你的網站與 Figma 會是同一主色。除了顏色外，標 ① 的第一顆篩選就不一樣，其他細節動手時由你逐區找出來。至於網站額外補上的畫面（例如報表、忘記密碼），README.md 中段「與設計稿的關係」已經列出，不必重複記；重點放在「你 Figma 有畫，但網站做得不同」的地方。</p>
 
-<p data-kind="段">用很長的內容測一次</p>
-<p>Figma 裡的任務名稱，都是剛好放得下的字。真的用起來，有人會打很長的名稱。第八章第 7 節讓任務欄跟著畫面變寬、替主區訂最窄 792，防的就是這種情況。</p>
-<p>這一節換一筆很長的任務名稱，到 360 和 1024 各看一次，看它讀不讀得完、有沒有被切掉、那一塊會不會被撐得很高。1024 是桌面版最窄的時候，桌面版最容易擠的就是這裡。</p>
-<p>這只是測試，看完就退回去，不存成一筆。測試用的名稱不是你網站真的要的內容；存成一筆，版本紀錄裡就多一筆之後還得改回來的改動，第 5 節放上網路的時候，別人看到的也會是這串測試的字。退的方法，是第 3 節「還沒存的檔改壞了」那兩行。</p>
+<p data-kind="段">用超長任務名稱做一次壓力測試</p>
+<p>設計稿裡的標題通常字數剛好，真實使用時卻可能出現很長的任務名稱（第八章第 7 節把主區最小寬度定在 792 正是為了防這件事）。我們會暫時把第一筆任務換成超長名稱，在 360、1024（桌面版最窄、最容易擠壓處）與 1440 下檢視是否能讀完、有沒有被截斷或撐得過高。</p>
+<p>因為這串字只是測試資料、不是網站真正要呈現的內容，測完後直接用第 3 節那兩行 <code>git restore</code> 退回原狀，不存成版本紀錄，免得版本歷史多出無意義的修改，或第 5 節上線時把測試字一起公開出去。</p>
 
 <section data-kind="重點">
 <p><strong>UX 常識：斷點照內容排不下的地方定</strong></p>
-<p>web.dev 是 Google 給寫網站的人看的教學網站，MDN 是 Mozilla 維護的網頁技術文件。兩邊談到斷點，都建議看內容來定：不要照某一款手機、某一種裝置的寬度定斷點，而是把畫面從窄慢慢拉寬，內容在哪裡開始排不好，就在那裡換排法。</p>
-<p>第八章第 7 節你在 Figma 看過，桌面畫面窄到 1280 時，主區守在 792，側區被擠成 224，再窄側區就太窄了，所以桌面最窄只做到 1280。這個網站卻從 1024 就換成桌面版，主區比 792 窄得多，任務欄也跟著變窄。在 1024 到 1279 之間看到的擠，就是要記進 README.md 的事。</p>
+<p>Google 教學站 web.dev 與 Mozilla 技術文件 MDN 談到斷點時都建議以「內容」為準：不要照特定手機或裝置型號切斷點，而是把畫面由窄慢慢拉寬，內容在哪裡開始排不好，就在那裡切換版面。</p>
+<p>第八章第 7 節在 Figma 試過，桌面窄到 1280 時主區守在 792、側區已縮成 224，再窄就不夠放，因此設計稿桌面最窄做到 1280；但這個網站從 1024 就提早切進桌面版，導致主區與任務欄在 1024～1279 之間過於狹窄。這個現象就很值得記進 README.md。</p>
 <p>出處：web.dev，〈Responsive web design basics〉；MDN，〈Media query fundamentals〉。</p>
 </section>
 
-<p data-kind="段">把看到的記進 README.md</p>
-<p>README.md 用的是一種叫 Markdown 的寫法。一行用 ## 加空格開頭，是一個標題；一行用 - 加空格開頭，是一項。第 5 節放上 GitHub 之後，GitHub 會把它排成有標題、有項目的樣子。</p>
-<p>記在 README.md 的最後面，標題寫「寬度檢查」。第一項寫你看過哪些寬度，後面一項寫一件看到的事。</p>
-<p>和 Figma 不一樣的，用「和 Figma 不一樣：」開頭，之後找起來快。和 Figma 一樣、但值得記的，例如 360 的時候篩選標籤換到第二行，也可以寫一項。</p>
-<p>第 6 節還會在 README.md 補上連結。</p>
-<p>README.md 放上網路後，任何人都看得到。只寫網站的事，不寫私人資料。</p>
-<p>存成一筆的做法和第 3 節一樣，先看清單、放進清單、看差異，再存一筆。這一次只在 README.md 最後面加字，差異裡只會有 + 開頭的行。</p>
+<p data-kind="段">把檢查結果記進 README.md</p>
+<p>README.md 採用 Markdown 語法：行首用 <code>## </code> 表示標題，用 <code>- </code> 表示條列項目，第 5 節推上 GitHub 後會自動排版成易讀的頁面。請記在檔案最尾端，標題寫「寬度檢查」，第一項列出看過的寬度，後面逐條寫觀察；凡是與設計稿不同處，開頭統一加上「和 Figma 不一樣：」方便未來檢索（和 Figma 一致但值得留意的細節，例如 360 時篩選標籤自動換行，也可以補一項）。</p>
+<p>第 6 節還會在 README.md 補上三個連結；請牢記它上線後是公開的，只寫網站相關資訊。存檔一樣走「看檔案狀態 → 放進暫存區 → 看差異 → 存一筆」，由於只在檔尾新增內容，差異裡應該全都是 <code>+</code> 開頭的行。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
 <h3>打開網站、VS Code 和終端機</h3>
 <ul>
-<li>照第 1 節第 3 步，用 Chrome 打開 studio-tasks-web 裡的 index.html。</li>
-<li>照第 2 節第 1、2 步，用 VS Code 打開 studio-tasks-web，再打開終端機。</li>
-<li>在終端機打 <code>git status --short</code>，按 Enter。</li>
+<li>照第 1 節第 3 步用 Chrome 打開 studio-tasks-web 裡的 index.html。</li>
+<li>照第 2 節第 1、2 步用 VS Code 打開 studio-tasks-web 並開啟終端機。</li>
+<li>在終端機輸入 <code>git status --short</code> 按 Enter。</li>
 <li>在 Chrome 按「登入」。</li>
 </ul>
 <pre data-kind="複製">git status --short</pre>
-<p data-kind="看到">做完會看到：終端機的清單什麼字都沒印。Chrome 是你品牌色的網站；視窗夠寬的話，是上方導覽加任務表格的桌面版。</p>
+<p data-kind="看到">做完會看到：終端機的檔案狀態沒印任何字；Chrome 顯示你品牌色的網站（視窗夠寬時為桌面版）。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>在 styles.css 找到換版的那一行</h3>
+<h3>在 styles.css 找到換版的斷點行</h3>
 <ul>
 <li>在 VS Code 的 Explorer 點 styles.css。</li>
-<li>按 Ctrl+G（Mac 也是 Ctrl+G，按的是 Control 鍵，不是 Cmd），上方出現一個輸入框，打 551，按 Enter。</li>
-<li>只看，不改。</li>
+<li>按 Control+G（Windows 是 Ctrl+G），在上方跳出的輸入框打 <code>551</code> 按 Enter。</li>
+<li>只看不改。</li>
 </ul>
-<p data-kind="看到">做完會看到：游標跳到第 551 行 @media (min-width: 1024px) {。上一行第 550 行是一行註解，寫著「桌面版（寬度 1024 以上，對應 Figma「Screen / Desktop」）」。分頁上的檔名旁邊沒有白色圓點。</p>
+<p data-kind="看到">做完會看到：游標跳到第 551 行 <code>@media (min-width: 1024px) {</code>，上一行註解寫著「桌面版（寬度 1024 以上，對應 Figma「Screen / Desktop」）」，分頁檔名旁沒有白色圓點。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>把 Chrome 視窗拉窄，看它換版</h3>
+<h3>拉窄 Chrome 視窗，親眼看換版</h3>
 <ul>
-<li>如果 Chrome 是全螢幕，看不到選單列和其他視窗，把滑鼠移到螢幕最上面，按左上角的綠色按鈕，離開全螢幕。Windows 的 Chrome 放到最大時，按右上角中間的還原按鈕。</li>
-<li>滑鼠移到 Chrome 視窗的右邊邊上，游標變成左右箭頭時，按住往左拖，拖到表格變成一張一張的任務卡。</li>
-<li>按住再往右拖回來，拖到表格出現。</li>
+<li>若 Chrome 目前為全螢幕，先離開全螢幕（Mac 移到螢幕最上方按左上角綠鈕；Windows 按右上角中間的還原鈕）。</li>
+<li>把滑鼠移到 Chrome 視窗右邊緣，待游標變成左右箭頭後往左拖，直到表格切換成任務卡片。</li>
+<li>再往右拖回，直到表格重新出現。</li>
 </ul>
-<p data-kind="看到">做完會看到：拉窄到某個地方，上方導覽和表格不見，換成一張一張的任務卡和底部導覽。拉回來，又變回表格。換版的地方就是 1024。</p>
+<p data-kind="看到">做完會看到：拖窄經過 1024 時，上方導覽與表格切換為任務卡片與底部導覽；拉寬又會變回桌面表格。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>打開開發者工具和裝置模式</h3>
+<h3>打開開發者工具與裝置模式</h3>
 <ul>
-<li>在 Chrome 按 Cmd+Option+J（Windows 是 Ctrl+Shift+J），打開 Console。</li>
-<li>如果開發者工具最上面有一條 DevTools is now available in Chinese，按那一條右邊的 ✕ 關掉。</li>
-<li>點開發者工具左上角的 ①，左邊數來第二個、像一支手機疊在平板上的圖示。</li>
-<li>如果 ② 的 Dimensions 不是 Responsive，點它，選 Responsive。</li>
+<li>在 Chrome 按 Cmd+Option+J（Windows 是 Ctrl+Shift+J）開啟開發者工具。</li>
+<li>若最上方出現 DevTools is now available in Chinese 橫條，點右側 ✕ 關閉。</li>
+<li>點開發者工具左上角左數第二個圖示 ①（手機疊在平板上的裝置模式圖示）。</li>
+<li>確認 ② 的 Dimensions 為 Responsive（不是的話點開改選 Responsive）。</li>
 </ul>
 <figure><img src="img/L4-01-9b9729f9.webp" width="1400" height="217" loading="lazy" decoding="async" alt="Chrome 打開裝置模式的樣子。網頁上方一條深色工具列，最左邊 Dimensions: Responsive 標 ②，右邊的數字格 400 標 ③，再右邊是 626、Fit to window、No throttling。右邊的開發者工具最上面有一條 DevTools is now available in Chinese 的提示，下面一排圖示，左邊第二個像手機疊在平板上的圖示是藍色的，標 ①，右邊是 Elements、Console、Sources、Network"></figure>
-<p data-kind="看到">做完會看到：圖示變成藍色，網頁上方多一條工具列，最左邊是 Dimensions: Responsive，右邊是寬度和高度兩個數字。網頁變窄，排成手機版。</p>
+<p data-kind="看到">做完會看到：裝置模式圖示變藍，網頁上方出現 Dimensions: Responsive 與寬高數字工具列，網頁切換成手機版。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>寬度改成 402，和 Screen / Tasks 比</h3>
+<h3>寬度改為 402，對照 Screen / Tasks</h3>
 <ul>
-<li>點 ③，工具列上 Responsive 右邊的第一個數字，把它改成 402，按 Enter。</li>
+<li>點工具列 Responsive 右側第一格寬度 ③，改成 <strong>402</strong> 按 Enter。</li>
 <li>打開你的 Figma 設計檔，點 Screen / Tasks。</li>
-<li>從上往下，把網站和 Screen / Tasks 一塊一塊比。</li>
-<li>看到不一樣的地方，記在紙上或備忘錄裡。</li>
+<li>由上往下逐區比對網站與 Screen / Tasks，把不同之處記在紙上或備忘錄。</li>
 </ul>
-<p data-kind="看到">做完會看到：網頁是 402 寬的手機版，從上往下是日期和問候、本週進度、待處理和篩選標籤、任務卡，最下面是底部導覽。你手上有一份和 Screen / Tasks 不一樣的地方。</p>
+<p data-kind="看到">做完會看到：網頁呈現寬 402 的手機版（日期問候 → 本週進度 → 篩選標籤 → 任務卡 → 底部導覽），你手上記下了一份與 Screen / Tasks 不同的差異筆記。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>寬度改成 360</h3>
+<h3>寬度改為 360</h3>
 <ul>
-<li>點寬度那一格，把數字改成 360，按 Enter。</li>
-<li>看三件事：有沒有東西超出畫面右邊、字有沒有擠到多折一行、排法有沒有亂掉。</li>
+<li>把寬度格改成 <strong>360</strong> 按 Enter。</li>
+<li>檢查三件事：有無元素超出右邊、文字是否擠到多換一行、排法有沒有亂掉。</li>
 </ul>
-<p data-kind="看到">做完會看到：四顆篩選標籤一排放不下，最後一顆換到第二行，第八章第 7 節在 Figma 縮到 360 時也是這樣。網頁沒有東西超出右邊。本週進度的長條變短了，亮起來的那一段跟著縮，比例和 402 時一樣。</p>
+<p data-kind="看到">做完會看到：四顆篩選標籤一排放不下、第四顆自動換到第二行（與第八章第 7 節在 Figma 縮到 360 時一致），無元素超出右側，本週進度條依比例縮短。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>寬度改成 430</h3>
+<h3>寬度改為 430</h3>
 <ul>
-<li>點寬度那一格，把數字改成 430，按 Enter。</li>
-<li>一樣看那三件事。</li>
+<li>把寬度格改成 <strong>430</strong> 按 Enter，同樣檢查那三件事。</li>
 </ul>
-<p data-kind="看到">做完會看到：四顆篩選標籤回到同一行，任務卡變寬。</p>
+<p data-kind="看到">做完會看到：四顆篩選標籤回到同一排，任務卡片隨畫面變寬。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>寬度改成 1023，再改成 1024</h3>
+<h3>寬度改為 1023，再改為 1024</h3>
 <ul>
-<li>點寬度那一格，把數字改成 1023，按 Enter。</li>
-<li>再把數字改成 1024，按 Enter。</li>
+<li>把寬度格改成 <strong>1023</strong> 按 Enter。</li>
+<li>再改成 <strong>1024</strong> 按 Enter。</li>
 </ul>
 <figure><img src="img/L4-03-10231024-f296195f.webp" width="1400" height="570" loading="lazy" decoding="async" alt="左右並排。左邊寬 1023：手機版的清單排成一欄放在中間，兩邊是灰底，最下面是導覽。右邊寬 1024：桌面版，上方導覽有小隊任務、總覽、任務、行事曆、報表和搜尋框，下面是四張統計卡、待處理任務表格和今日提醒"></figure>
-<p data-kind="看到">做完會看到：1023 還是手機版，一欄放在中間，兩邊是灰底。1024 換成桌面版，上方導覽、四張統計卡、任務表格和今日提醒都出現。差 1 就換版，這就是 styles.css 第 551 行寫的 1024。</p>
+<p data-kind="看到">做完會看到：1023 仍維持置中單欄手機版（兩側灰底），1024 立刻切換為桌面版（上方導覽、四張統計卡、任務表格與今日提醒）——差 1 px 就換版，正是 styles.css 第 551 行的斷點。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>寬度改成 1440，和 Screen / Desktop 比</h3>
+<h3>寬度改為 1440，對照 Screen / Desktop</h3>
 <ul>
-<li>點寬度那一格，把數字改成 1440，按 Enter。</li>
-<li>在 Figma 點 Screen / Desktop，和網站從上往下一塊一塊比。</li>
-<li>看到不一樣的地方記下來。</li>
+<li>把寬度格改成 <strong>1440</strong> 按 Enter。</li>
+<li>在 Figma 點 Screen / Desktop，由上往下逐區比對並記下差異。</li>
 </ul>
-<p data-kind="看到">做完會看到：網頁縮小，整個放進 Chrome 裡，排法是 1440 寬的桌面版。你手上多了一份和 Screen / Desktop 不一樣的地方。</p>
+<p data-kind="看到">做完會看到：網頁自動縮放以完整塞進視窗，版面呈現寬 1440 的桌面版；你手上多記了一份與 Screen / Desktop 不同的差異筆記。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>第一筆任務換成很長的名稱，存檔</h3>
+<h3>把第一筆任務暫時換成超長名稱並存檔</h3>
 <ul>
-<li>回到 VS Code，在 Explorer 點 app.js。</li>
-<li>第 41 行 title 的引號裡，把你第一筆任務的名稱，換成下面這串很長的名稱。引號和引號後面的逗號都留著。</li>
+<li>回 VS Code，在 Explorer 點 app.js。</li>
+<li>把第 41 行 <code>title</code> 引號裡的名稱換成下面這串超長文字（保留引號和結尾逗號）。</li>
 <li>按 Cmd+S（Windows 是 Ctrl+S）存檔。</li>
 </ul>
 <pre data-kind="複製">確認首頁格線與跨欄並整理手機版和桌面版的所有差異寫成給工程師的說明文件</pre>
-<p data-kind="看到">做完會看到：第 41 行是 title: '確認首頁格線與跨欄並整理手機版和桌面版的所有差異寫成給工程師的說明文件',。分頁上的檔名旁邊沒有白色圓點。</p>
+<p data-kind="看到">做完會看到：第 41 行成為 <code>title: '確認首頁格線與跨欄並整理手機版和桌面版的所有差異寫成給工程師的說明文件',</code>，分頁檔名旁沒有白色圓點。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
-<h3>在 360 看長名稱</h3>
+<h3>在 360 檢視長名稱</h3>
 <ul>
-<li>切到 Chrome，按 Cmd+R（Windows 是 Ctrl+R）重新整理。</li>
-<li>按「登入」。</li>
-<li>點寬度那一格，把數字改成 360，按 Enter。</li>
+<li>切回 Chrome 按 Cmd+R（Windows 是 Ctrl+R）重新整理，按「登入」。</li>
+<li>把寬度格改成 <strong>360</strong> 按 Enter。</li>
 </ul>
-<figure><img src="img/L4-04-360-99ed311a.webp" width="700" height="583" loading="lazy" decoding="async" alt="寬 360 的清單。四顆篩選標籤排成兩行，第二行的「已完成 5」標 ①；第一張任務卡的標題「確認首頁格線與跨欄並整理手機版和桌面版的所有差異寫成給工程師的說明文件」折成三行，標 ②"></figure>
-<p data-kind="看到">做完會看到：第一張任務卡的名稱折成三行，每個字都讀得到。重新整理之後網站回到登入頁，這是正常的，網站不會記住登入。</p>
+<figure><img src="img/L4-04-360-99ed311a.webp" width="700" height="583" loading="lazy" decoding="async" alt="寬 360 的清單。四顆篩選標籤排成兩行，第二行的「已完成 5」標 ①；第一張任務卡的標題「確認首頁格線與跨欄並整理手機版和桌面版的所有差異寫成給工程師的說明文件」換成三行，標 ②"></figure>
+<p data-kind="看到">做完會看到：第一張任務卡名稱自動換成三行，每個字都完整可讀（重新整理退回登入頁是示範網站的正常現象）。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>在 1024 和 1440 看長名稱</h3>
+<h3>在 1024 和 1440 檢視長名稱</h3>
 <ul>
-<li>點寬度那一格，把數字改成 1024，按 Enter。</li>
-<li>看任務表格裡這筆任務的那一列。如果這筆任務的 status 是逾期，也看「已逾期」那張統計卡下面的小字。</li>
-<li>再把數字改成 1440，按 Enter。</li>
-<li>看同樣的地方。</li>
-<li>看到的記下來。</li>
+<li>把寬度格改成 <strong>1024</strong> 按 Enter，觀察任務表格該列（若該任務為逾期狀態，也一併看「已逾期」統計卡下方小字）。</li>
+<li>把寬度格改成 <strong>1440</strong> 按 Enter，檢查相同位置並記下觀察。</li>
 </ul>
-<figure><img src="img/L4-05-1024-b63513c4.webp" width="1400" height="684" loading="lazy" decoding="async" alt="寬 1024 的桌面版。「已逾期」統計卡下面的小字「確認首頁格線與跨欄並整理手…」只有一行，後面是三個點，標 ①；任務表格第一列的名稱擠在窄窄的任務欄裡，折成四行，標 ②"></figure>
-<p data-kind="看到">做完會看到：1024 時，任務欄很窄，名稱折成四行，這一列比別列高很多。這筆任務是逾期的話，「已逾期」卡片下面的字只顯示一行，後面變成「…」，看不到完整的名稱。1440 時，名稱折成兩行，卡片下面還是「…」。</p>
+<figure><img src="img/L4-05-1024-b63513c4.webp" width="1400" height="684" loading="lazy" decoding="async" alt="寬 1024 的桌面版。「已逾期」統計卡下面的小字「確認首頁格線與跨欄並整理手…」只有一行，後面是三個點，標 ①；任務表格第一列的名稱擠在窄窄的任務欄裡，換成四行，標 ②"></figure>
+<p data-kind="看到">做完會看到：1024 時任務欄偏窄，名稱被擠成四行、該列比其他列高出許多；若為逾期任務，「已逾期」統計卡下方只顯示一行並以「…」截斷。1440 時表格名稱縮為兩行，但統計卡下方仍顯示「…」。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>把長名稱退回去</h3>
+<h3>把測試用的長名稱退回原狀</h3>
 <ul>
-<li>回到 VS Code，在終端機打下面兩行，每打一行按一次 Enter。</li>
-<li>再打 <code>git status --short</code>，按 Enter。</li>
+<li>回 VS Code 終端機依序輸入下面兩行（每行按一次 Enter）。</li>
+<li>再輸入 <code>git status --short</code> 按 Enter。</li>
 </ul>
 <pre data-kind="複製">git restore --staged app.js
 git restore app.js</pre>
-<p data-kind="看到">做完會看到：清單什麼字都沒印。app.js 第 41 行回到你原本的任務名稱。</p>
+<p data-kind="看到">做完會看到：檔案狀態沒印任何字，app.js 第 41 行自動恢復成你原本的任務名稱。</p>
 </section>
 
 <section data-kind="步驟" data-label="14">
-<h3>關掉裝置模式和開發者工具</h3>
+<h3>關掉裝置模式與開發者工具</h3>
 <ul>
-<li>切到 Chrome，點開發者工具左上角那個藍色的圖示，關掉裝置模式。</li>
-<li>按 Cmd+Option+J（Windows 是 Ctrl+Shift+J），關掉開發者工具。也可以點 Elements、Console 那一排最右邊的 ✕。</li>
-<li>按 Cmd+R（Windows 是 Ctrl+R）重新整理。</li>
-<li>按「登入」。</li>
+<li>切回 Chrome，點開發者工具左上角藍色圖示關掉裝置模式。</li>
+<li>按 Cmd+Option+J（Windows 是 Ctrl+Shift+J）或點開發者工具最右側 ✕ 關閉開發者工具。</li>
+<li>按 Cmd+R（Windows 是 Ctrl+R）重新整理並按「登入」。</li>
 </ul>
-<p data-kind="看到">做完會看到：網頁上方的工具列不見了，網站回到 Chrome 視窗的寬度。任務名稱是你原本的。</p>
+<p data-kind="看到">做完會看到：上方寬度工具列消失、網站回到視窗實際寬度，任務名稱恢復為你原本的內容。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
-<h3>在 README.md 最後加上「寬度檢查」，存檔</h3>
+<h3>在 README.md 尾端加上「寬度檢查」並存檔</h3>
 <ul>
-<li>回到 VS Code，在 Explorer 點 README.md。</li>
-<li>捲到最後一行，點在最後一個字的後面，按兩次 Enter，空出一行。</li>
-<li>打 ## 寬度檢查，按兩次 Enter。</li>
-<li>打 - 加一個空格，寫你看過的寬度，按 Enter。</li>
-<li>照同樣的寫法，一行寫一件你看到的事。和 Figma 不一樣的，用「和 Figma 不一樣：」開頭。</li>
+<li>回 VS Code，在 Explorer 點 README.md，捲到最後一行字尾按兩次 Enter 空出一行。</li>
+<li>輸入 <code>## 寬度檢查</code> 按兩次 Enter。</li>
+<li>每條用 <code>- </code>（減號加空格）開頭：第一條寫看過的寬度，接著逐條寫下觀察（與設計稿不同處以「和 Figma 不一樣：」開頭）。</li>
 <li>按 Cmd+S（Windows 是 Ctrl+S）存檔。</li>
 </ul>
 <p data-kind="範例">講師示範加的（講師的網站和講師的 Figma 比出來的，你照自己看到的寫）：<br>## 寬度檢查<br><br>- 看過的寬度：手機 360、402、430、1023，桌面 1024、1440。<br>- 360：篩選標籤換到第二行，和 Figma 縮到 360 時一樣。<br>- 和 Figma 不一樣：1024 到 1279 已經換成桌面版，任務欄太窄，長的任務名稱換成四行。Figma 的桌面最窄只做到 1280。<br>- 和 Figma 不一樣：「已逾期」統計卡裡的任務名稱太長時，後面變成「…」，看不完整。<br>- 和 Figma 不一樣：清單第一顆篩選是「全部 8」，Figma 是「待處理 3」。</p>
-<p data-kind="看到">做完會看到：README.md 最後多了「## 寬度檢查」和你寫的幾行，每一項都是 - 加空格開頭。分頁上的檔名旁邊沒有白色圓點，Explorer 的 README.md 右邊多了一個 M。</p>
+<p data-kind="看到">做完會看到：README.md 尾端多了「## 寬度檢查」與數條項目，分頁檔名旁沒有白色圓點，Explorer 的 README.md 右側多了一個 M。</p>
 </section>
 
 <section data-kind="步驟" data-label="16">
-<h3>看清單、放進清單、看差異</h3>
+<h3>看檔案狀態、放進暫存區、看差異</h3>
 <ul>
-<li>在終端機打 <code>git status --short</code>，按 Enter。</li>
-<li>如果清單上還有別的檔前面是 M，照第 3 節「還沒存的檔改壞了」把它退回去，再看一次。</li>
-<li>打 <code>git add .</code>，按 Enter。</li>
-<li>打 <code>git diff --cached</code>，按 Enter。</li>
-<li>如果最下面一行只有一個冒號，按 q 回到提示字。</li>
+<li>在終端機輸入 <code>git status --short</code> 按 Enter（若有其他帶 M 的檔案先復原再查）。</li>
+<li>輸入 <code>git add .</code> 按 Enter。</li>
+<li>輸入 <code>git diff --cached</code> 按 Enter（若最底行停在冒號就按 <code>q</code> 離開）。</li>
 </ul>
 <pre data-kind="複製">git diff --cached</pre>
-<p data-kind="看到">做完會看到：放進清單之前，清單只有一行 M README.md，M 前面空一格。差異裡，前面幾行沒有 + 也沒有 -，是 README.md 原本最後的幾行；下面都是 + 開頭，是你加的空行、## 寬度檢查和每一項。沒有 - 開頭的行。</p>
+<p data-kind="看到">做完會看到：放進暫存區前，檔案狀態只有一行 <code>M README.md</code>（M 前空一格）；差異中除了用來對照位置的幾行原文外，下方全為 <code>+</code> 開頭的新增行，沒有任何 <code>-</code> 行。</p>
 </section>
 
 <section data-kind="步驟" data-label="17">
 <h3>存一筆：寬度檢查</h3>
 <ul>
-<li>說明寫「寬度檢查：README 記下和 Figma 不一樣的地方」。打下面這行，按 Enter。</li>
+<li>說明寫「寬度檢查：README 記下和 Figma 不一樣的地方」，輸入下面指令按 Enter。</li>
 </ul>
 <pre data-kind="複製">git commit -m "寬度檢查：README 記下和 Figma 不一樣的地方"</pre>
-<p data-kind="看到">做完會看到：第一行有「寬度檢查：README 記下和 Figma 不一樣的地方」，第二行是 1 file changed，後面是加了幾行，沒有拿掉的行。講師示範是 8 insertions(+)。</p>
+<p data-kind="看到">做完會看到：第一行顯示該筆說明，第二行顯示 <code>1 file changed</code> 與新增行數（無刪除行，講師示範為 <code>8 insertions(+)</code>）。</p>
 </section>
 
 <section data-kind="步驟" data-label="18">
-<h3>看版本紀錄</h3>
+<h3>檢視版本紀錄</h3>
 <ul>
-<li>打 <code>git log --oneline</code>，按 Enter。</li>
+<li>輸入 <code>git log --oneline</code> 按 Enter。</li>
 </ul>
 <pre data-kind="複製">git log --oneline</pre>
-<p data-kind="看到">做完會看到：五行，最上面是寬度檢查，下面是第 3 節的換徽章、設定區、換品牌色，最下面是基準。第 3 節跳過換徽章的是四行。</p>
+<p data-kind="看到">做完會看到：五行紀錄，最上面是「寬度檢查」，底下依序為第 3 節的三筆與「基準」（跳過換徽章者為四行）。</p>
 </section>
 
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>說得出網站在哪個寬度換成桌面版，寫在 styles.css 的哪一行。</li>
-<li>在 402、360、430、1023、1024、1440 都看過網站，記下了和 Figma 不一樣的地方。</li>
-<li>app.js 的任務名稱是你原本的，<code>git status --short</code> 什麼字都沒印。</li>
-<li>README.md 最後有「寬度檢查」，寫了看過的寬度和看到的事。</li>
-<li><code>git log --oneline</code> 有五行（跳過換徽章的是四行），最上面是寬度檢查。</li>
+<li>說得出網站在哪個寬度切換成桌面版，以及它寫在 styles.css 的哪一行。</li>
+<li>已在 402、360、430、1023、1024、1440 六種寬度檢查網站並記錄差異。</li>
+<li>app.js 已恢復原任務名稱，<code>git status --short</code> 沒有印出任何字。</li>
+<li>README.md 尾端有「寬度檢查」，記下測試寬度與觀察結果。</li>
+<li><code>git log --oneline</code> 共五行（跳過換徽章者四行），最上方為「寬度檢查」。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>Chrome 視窗拖不動，或拉不到表格變成任務卡</summary><p>Chrome 可能是全螢幕。把滑鼠移到螢幕最上面，按左上角的綠色按鈕離開全螢幕；Windows 按右上角中間的還原按鈕，變成一般的視窗再拖。視窗最窄只到 500 左右，拉到底一定會換成手機版；再窄的寬度，用裝置模式看。</p></details>
-<details><summary>找不到裝置模式的圖示，或點了沒反應</summary><p>圖示在開發者工具左上角，左邊第一個是箭頭，第二個才是像手機疊在平板上的那一個。也可以點一下開發者工具裡的任何地方，再按 Cmd+Shift+M（Windows 是 Ctrl+Shift+M），一樣會打開或關掉裝置模式。</p></details>
-<details><summary>按了 Switch DevTools to Chinese，開發者工具變成中文</summary><p>選單的名字變成中文，位置不變。照講義的位置點就好。</p></details>
-<details><summary>Dimensions 變成一款手機的名字，寬度格不能改</summary><p>點到了別的選項。點 Dimensions，選 Responsive，寬度格就能打數字了。</p></details>
-<details><summary>網頁變得很小，字看不清楚</summary><p>打的寬度比 Chrome 能放的地方寬，裝置模式把整頁縮小放進來。排法還是照你打的寬度。</p></details>
-<details><summary>重新整理之後回到登入頁</summary><p>網站不會記住登入，重新整理就回到登入頁。按「登入」就好。</p></details>
-<details><summary>打開開發者工具，網頁又變成手機的樣子</summary><p>先看網頁上方有沒有 Dimensions 那一條工具列。有，是裝置模式還開著：點開發者工具左上角那個藍色的圖示，關掉裝置模式。沒有，是開發者工具佔了視窗的右邊，網頁變窄到 1024 以下，就換成手機版；關掉開發者工具，網頁就變回來。</p></details>
-<details><summary>長名稱已經存成一筆了</summary><p>不用退。把第 41 行 title 改回你原本的任務名稱，存檔，照第 16、17 步看清單、放進清單、看差異，再存一筆，說明寫「改回任務名稱」。</p></details>
-<details><summary>差異裡有一行 - 開頭的字</summary><p>README.md 原本的字被改到了。看那一行 - 和下面的 +，找到改到的地方改回來，存檔，再打 <code>git add .</code> 和 <code>git diff --cached</code> 看一次。</p></details>
+<details><summary>Chrome 視窗拖不動，或拉不到表格切換成卡片</summary><p>Chrome 可能處於全螢幕模式。先離開全螢幕（Mac 按左上綠鈕、Windows 按右上還原鈕）就能拖曳；視窗最窄可拉到約 500 並切換成手機版，更窄的寬度則用裝置模式看。</p></details>
+<details><summary>找不到裝置模式圖示，或點了沒反應</summary><p>圖示位在開發者工具左上角左數第二個（手機疊平板圖示）。也可以先點一下開發者工具內部任一處，再按 Cmd+Shift+M（Windows 是 Ctrl+Shift+M）切換開關。</p></details>
+<details><summary>按了 Switch DevTools to Chinese，開發者工具變成中文</summary><p>只是介面字改成中文，按鈕與分頁位置完全不變，照講義位置點即可。</p></details>
+<details><summary>Dimensions 變成某支手機型號，寬度格不能輸入</summary><p>誤選了預設機型。點 Dimensions 下拉選單改回 Responsive，寬度格就能自由輸入數字。</p></details>
+<details><summary>網頁縮得很小、字看不清楚</summary><p>當輸入寬度大於 Chrome 視窗空間時，裝置模式會自動縮小整頁顯示，排版結構仍完全照你輸入的寬度運作。</p></details>
+<details><summary>重新整理後又退回登入頁</summary><p>示範網站不會保留登入狀態，重新整理後再點一次「登入」即可。</p></details>
+<details><summary>打開開發者工具後，網頁又變成手機版</summary><p>先看網頁上方有沒有出現 Dimensions 工具列：如果有，表示裝置模式還開著，點開發者工具左上角的藍色圖示關掉即可；如果沒有，則是因為開發者工具佔據了視窗右側，讓網頁寬度被擠到 1024 以下而切換成手機版，關掉開發者工具就會變回來。</p></details>
+<details><summary>不小心把測試用的長名稱存成一筆了</summary><p>不用退回舊紀錄。把第 41 行 <code>title</code> 改回原本任務名稱存檔，再照第 16、17 步看檔案狀態、放進暫存區、看差異並存一筆，說明寫「改回任務名稱」。</p></details>
+<details><summary>差異裡出現 - 開頭的行</summary><p>代表誤改到 README.md 原本的文字。對照 <code>-</code> 與下方的 <code>+</code> 改回原貌並存檔，再跑一次 <code>git add .</code> 和 <code>git diff --cached</code> 核對。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>Figma 已經畫了手機和桌面，為什麼還要把網站放到不同的寬度上看？</li>
-<li>這個網站在哪個寬度換成桌面版？這個寬度寫在哪裡？</li>
-<li>Chrome 視窗拉不到 360，要怎麼看 360 寬的網站？</li>
-<li>為什麼要用很長的任務名稱測一次？測完為什麼要退回去，不存成一筆？</li>
-<li>看到網站和 Figma 不一樣，這一節為什麼只記進 README.md，不改程式？</li>
+<li>Figma 已經畫了手機與桌面版，為什麼還要在多種寬度下檢查網站？</li>
+<li>這個網站在哪個寬度切換成桌面版？寫在 styles.css 的哪一行？</li>
+<li>Chrome 視窗拉不到 360，該怎麼檢視 360 寬的網站？</li>
+<li>為什麼要用超長任務名稱測一次？測完為什麼要退回而不存成一筆？</li>
+<li>發現網站和 Figma 不一樣時，這一節為什麼只記進 README.md 而不直接改程式？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>網站在你的電腦上換好、也檢查好了。第 5 節在 GitHub 建一個專案，把網站和版本紀錄放上去，拿到一個別人點了就能打開的公開網址。</p>
-</main>
+<p>網站在本機已替換並檢查完成。第 5 節會在 GitHub 建立專案，把網站與版本紀錄推上去，拿到一個別人點了就能打開的公開網址。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-3.html">← 上一節：換成自己的品牌、任務和徽章，每換一樣存一筆</a><a class="primary" href="CH16-5.html">下一節：把網站放上 GitHub，拿到一個公開網址 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-4.html","ch":16,"les":4,"steps":18,"chars":7834,"label":"第十六章 第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-4.html","ch":16,"les":4,"steps":18,"chars":6820,"label":"第十六章 第 4 節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

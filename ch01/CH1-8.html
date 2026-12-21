@@ -71,14 +71,14 @@
 <p>多建一種文字樣式 Type/Section title，18/28 Bold，用在規則表每一區的小標題。</p>
 <p>第 4 節說過，第五種區段標題做規則表時再加。規則表本身就分成好幾區，每區需要一個小標題：要比畫面標題小、比內文大而且粗。這正是區段標題的用途。</p>
 
-<h3>這一節會遇到的新事情：新打的字不會自己長對</h3>
+<h3>這一節會遇到的新事情：新打的字不會自動套對樣式和顏色</h3>
 <p>前面幾節的字，都是先打好再一個一個設定。這一節要打很多段新字，你會發現 Figma 新打的字有兩個特性，每段字都要自己處理：</p>
 <table>
   <tr><th style="width:24%">設定</th><th>新打的字會怎樣</th><th style="width:30%">要做的事</th></tr>
   <tr><td><b>文字樣式</b></td><td>有時是 Figma 預設的英文字型 Inter 12，有時會沿用你上一次用過的樣式。不管是哪一種，都不一定是你要的。</td><td>從樣式清單選對的那一種</td></tr>
   <tr><td><b>顏色</b></td><td>一律是黑色 <code>000000</code>，不會用色卡的顏色。</td><td>Fill 改選 Text</td></tr>
 </table>
-<p>看起來黑色和 Text 的深藍灰差不多，為什麼還要改？因為黑色沒有接上色卡。哪天 Text 的顏色要改，這段字不會跟著變，就回到開場說的「漏一個就穿幫」。</p>
+<p>黑色和 Text 的深藍灰看起來很接近，但黑色沒有套用色卡；哪天 Text 的顏色要改，這段字不會跟著變，又會回到開場說的「漏一個就穿幫」。</p>
 
 <span class="part">跟著做</span>
 <h2>第一段：準備規則表的紙</h2>
@@ -92,9 +92,13 @@
 
 <div class="step">
 <h3><span class="num">2</span>改名 Rules，填位置和大小，底色選 Card</h3>
-<p>在 Layers 雙擊這個 Frame 的名字，改成 <b>Rules</b>。右邊填 <b>X 480、Y 0、W 600、H 720</b>。最後點 Fill 右邊的四點圖示，選 <b>Card</b>。</p>
+<ul>
+  <li>在 Layers 對這個 Frame 的名字點兩下，改成 <b>Rules</b>，按 Enter。</li>
+  <li>在右邊設定位置和大小：<b>Position</b> 填 X <b>480</b>、Y <b>0</b>；<b>Dimensions</b> 填 W <b>600</b>、H <b>720</b>。</li>
+  <li>點 Fill 右邊的四點圖示，選 <b>Card</b>。</li>
+</ul>
 <img src="img/L8-2-Rules-235566d6.webp" width="1440" height="1136" loading="lazy" decoding="async" alt="Rules 位置大小">
-<p><b>為什麼是這些數字？</b>因為手機畫面寬 402，從 X 480 開始，兩者中間留一點空，並排看得清楚。600 × 720 是先留夠的大小，之後幾節還會往表裡加東西。</p>
+<p>手機畫面寬 402，規則表從 X 480 開始放，兩者中間就能留出一點空白，並排看得清楚；600 × 720 是先預留足夠的大小，方便後面幾節繼續補充內容。</p>
 <p class="see">做完會看到：手機畫面右邊一張白色的紙，Fill 顯示 <b>Card</b>。如果畫面跑掉了也不用慌：在 Layers 點 Rules，再點左上 Figma 圖示，選 View 裡的 Zoom to selection。</p>
 </div>
 
@@ -110,7 +114,7 @@
 
 <div class="step">
 <h3><span class="num">4</span>從樣式清單選 Page title</h3>
-<p>這段字還選著。把這段字套上 Page title 樣式：先照下表打開 Text styles 清單，再在 <b>Type</b> 底下點 <b>Page title</b>。打開清單的方法，看你的 Typography 現在顯示什麼：</p>
+<p>保持這段字處於選取狀態，替它套上 Page title 樣式：先照下表打開 Text styles 清單，再在 <b>Type</b> 底下點 <b>Page title</b>。打開清單的方法，看你的 Typography 現在顯示什麼：</p>
 <table>
   <tr><th style="width:40%">Typography 顯示</th><th>怎麼打開樣式清單</th></tr>
   <tr><td>字型名稱（例如 Inter、12），還沒套樣式</td><td>點 Typography 標題列最右邊的<b>四點圖示</b></td></tr>
@@ -120,13 +124,13 @@
 <img src="img/L8-4-5fcf119a.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="樣式清單">
 <img src="img/L8-5-Page-title-ef5210b0.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="套用 Page title">
 <p class="see">做完會看到：字變大變粗，Typography 顯示 <b>Type/Page title · 24/32</b>。按清單右上的 × 關掉它。</p>
-<p>這就是「套用已經建好的樣式」：不用再一項一項設定字型、大小、粗細，從清單點一下就好。之後每段新字都這樣做。</p>
+<p>套用已經建好的樣式後，就不用再逐項設定字型、大小、粗細，直接從清單點一下就好，之後每段新字都照這樣做。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">5</span>顏色改成 Text，放到 X 32、Y 32</h3>
 <p>點 Fill 右邊的<b>四點圖示</b>，選 <b>Text</b>。再到最上面 Position 填 <b>X 32、Y 32</b>。</p>
-<p>改之前 Fill 顯示 <code>000000</code>，這是新字預設的黑色，還沒接上色卡，所以要改選 Text。</p>
+<p>改之前 Fill 顯示 <code>000000</code>，這是新字預設的黑色，還沒套用色卡，所以要改選 Text。</p>
 <img src="img/L8-6-e9417224.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="字是黑色">
 <p class="see">做完會看到：Fill 顯示 <b>Text</b>；標題在白紙左上角，離左邊和上面各 32。</p>
 </div>
@@ -144,7 +148,7 @@
 <div class="step">
 <h3><span class="num">7</span>先斷開樣式，才能改大小</h3>
 <p>把這段字和 Page title 樣式<b>斷開</b>：滑鼠移到 Typography 的「Type/Page title」那一行上，右邊會出現一個斷開圖示（見下圖紅框），點它。</p>
-<p>為什麼要斷開？因為現在要把這段字改小，做成新的樣式。但它套著 Page title 時，Typography 只顯示樣式名，看不到字級、行高可以改。</p>
+<p>現在要把這段字改小做成新樣式，但它目前套著 Page title 時，Typography 只會顯示樣式名，看不到字級和行高欄位，所以得先斷開樣式。</p>
 <img src="img/L8-8-96d6fcb0.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="斷開樣式">
 <img src="img/L8-9-19ee773b.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="斷開後可改">
 <p class="see">做完會看到：Typography 不再顯示樣式名，而是展開成字型 Noto Sans TC、粗細 Bold、字級 24、行高 32，可以直接改。別擔心，斷開只影響這段字，Page title 樣式本身和標題都不會變。</p>
@@ -154,7 +158,7 @@
 <h3><span class="num">8</span>改成 18 / 28</h3>
 <p>粗細維持 <b>Bold</b>。點字級欄，把 24 改成 <b>18</b>，按 Enter；點 Line height 欄，把 32 改成 <b>28</b>，按 Enter。</p>
 <img src="img/L8-10-18-28-0faf4b23.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="改成 18/28">
-<p><b>為什麼是 18/28？</b>因為要比畫面標題（24）小、比內文（16）大，一眼看得出「這是一區的開頭」。行高 28 和其他樣式一樣，比字級多留一點空間，讀起來不擠。</p>
+<p>18 號字比畫面標題（24）小、比內文（16）大，一眼就能看出「這是一區的開頭」；行高 28 和其他樣式一樣，比字級多留一點空間，讀起來才不會擁擠。</p>
 </div>
 
 <div class="step">
@@ -189,7 +193,7 @@ Muted　5F6C80　次要文字：提示</span>
 <div class="step">
 <h3><span class="num">12</span>套 Body、顏色 Text、放到 X 32、Y 132</h3>
 <p>把這段字改成 Body 樣式：點 Typography 裡的<b>樣式名那一行</b>，清單打開後點 <b>Body</b>。接著點 Fill 右邊的<b>四點圖示</b>，選 <b>Text</b>。再到 Position 填 <b>X 32、Y 132</b>。</p>
-<p>為什麼是點樣式名那一行？因為這段字現在套著 Section title，Typography 標題列沒有四點圖示，要直接點樣式名打開清單。</p>
+<p>這段字目前套著 Section title，Typography 標題列不會出現四點圖示，所以要直接點樣式名打開清單。</p>
 <img src="img/L8-15-1e6b7edd.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="點樣式名換樣式">
 <p class="see">做完會看到：五行字變成內文大小，排在「色彩角色」下面，Typography 顯示 <b>Type/Body · 16/24</b>。</p>
 </div>
@@ -205,7 +209,7 @@ Muted　5F6C80　次要文字：提示</span>
   <li>點 Fill 右邊的<b>四點圖示</b>，選 <b>Text</b>。</li>
   <li>在 Position 填 X <b>32</b>、Y 填表裡的數字。</li>
 </ol>
-<p>新字會沿用上一段的樣式，所以每段都要看一下 Typography 顯示的是不是表裡那一種。最後一段是四行（第四行比較長，在下面的框裡會折成兩行顯示，照樣打成一行）。</p>
+<p>新字會沿用上一段的樣式，所以每段都要看一下 Typography 顯示的是不是表裡那一種。最後一段共有四行（第四行文字較長，複製框寬度不夠會顯示成兩行，但它其實是同一行，打字時不用按 Enter 換行）。</p>
 <table>
   <tr><th>要打的字</th><th style="width:18%">樣式</th><th style="width:9%">Y</th></tr>
   <tr><td><span class="copy">文字樣式</span></td><td>Section title</td><td>284</td></tr>
@@ -229,7 +233,7 @@ Supporting　14/22 Regular　提示、輔助資訊</span></td><td>Body</td><td>3
 <div class="box">
 <ol>
   <li><b>五種樣式</b>：按 Esc 取消選取，右邊 Styles 的 Type 底下有 5 種：Page title、Body、Supporting、Label、Section title。</li>
-  <li><b>每段字都接上色卡</b>：在 Layers 一個一個點 Rules 底下的 7 段字，Fill 都顯示 <b>Text</b>，沒有 000000。</li>
+  <li><b>每段字都套用色卡</b>：在 Layers 一個一個點 Rules 底下的 7 段字，Fill 都顯示 <b>Text</b>，沒有 000000。</li>
   <li><b>樣式對</b>：標題是 Page title，三個小標題是 Section title，三段清單是 Body。</li>
 </ol>
 </div>
@@ -238,7 +242,7 @@ Supporting　14/22 Regular　提示、輔助資訊</span></td><td>Body</td><td>3
 
 <h3>常見問題</h3>
 <details><summary>打的字沒有縮排在 Rules 底下</summary><p>表示點下去的位置不在白紙上。在 Layers 把那段字拖到 Rules 那一行上放開（跟第 5 節把字拖進卡片一樣），再重填 X、Y。</p></details>
-<details><summary>清單變成很長的一行</summary><p>打字時沒有按 Enter 換行。雙擊這段字進入編輯，在每一行的結尾按 Enter；或刪掉重打。</p></details>
+<details><summary>清單變成很長的一行</summary><p>打字時沒有按 Enter 換行。點兩下這段字進入編輯，在每一行的結尾按 Enter；或刪掉重打。</p></details>
 <details><summary>Text styles 清單裡沒有 Type</summary><p>先確認選到的是一段字（Layers 那一行有 T 圖示），而不是 Rules 這張紙。</p></details>
 
 <h2 class="sub">這一節學到的事</h2>
@@ -263,7 +267,7 @@ Supporting　14/22 Regular　提示、輔助資訊</span></td><td>Body</td><td>3
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-7.html">← 上一節：對比檢查</a><a class="primary" href="CH1-9.html">下一節：閱讀順序與主色 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-8.html","ch":1,"les":8,"steps":13,"chars":4730,"label":"第一章 第 8 節：規則表"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-8.html","ch":1,"les":8,"steps":13,"chars":4767,"label":"第一章 第 8 節：規則表"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

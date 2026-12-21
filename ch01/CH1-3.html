@@ -61,7 +61,7 @@
 <h2>這一節在做什麼、為什麼現在做</h2>
 <p>這一節要在你檔案的 Variables 裡建一張叫 <b>Studio</b> 的色卡，放進 Primary、Surface、Card、Text、Muted 五個顏色，再把手機畫面 Screen / Login 的背景換成色卡裡的 Surface。</p>
 <p>開場講過，顏色變數就是一張<b>有名字的色票</b>，好處是一致、好改、好溝通。這一節就是在你的檔案裡，真的建出這張色卡。</p>
-<p>為什麼要在畫東西之前先做？因為接下來畫的標題、卡片、按鈕，每一樣都要從色卡拿顏色。色卡沒先建好，你就只能直接填色碼，之後想統一或修改都得一個一個找，就回到開場講的那個麻煩了。</p>
+<p>接下來畫的標題、卡片、按鈕，每一樣都要從色卡拿顏色。如果色卡沒先建好，就只能直接填色碼，之後想統一或修改都得一個一個找，又會回到開場講的那個麻煩。</p>
 <p>回到工作室的故事：成員每天都會打開這個 App，每張畫面的顏色要讓他一眼認出「這是標題」「這是可以按的按鈕」，這要靠一套固定的顏色規則。</p>
 <div class="box">
 <p><b>做完這一節，你會有：</b></p>
@@ -83,7 +83,7 @@
   <tr><td><b>Muted</b></td><td><code>5F6C80</code></td><td>次要文字：提示、日期（較淡的灰）</td></tr>
 </table>
 <p class="cap">名字要照表打，英文大小寫一樣。之後的講義都會用這些名字指稱顏色。</p>
-<p>範例的色卡有 17 個顏色，但登入畫面現在只用得到這 5 個。其他像「按鈕被滑過時的顏色」「錯誤訊息的紅色」，現在先不用管，等這一章後面真的用到時再加，那時你會知道它們為什麼存在。</p>
+<p>範例的色卡有 17 個顏色（包含後面章節才會用到的 3 個），但登入畫面現在只用得到這 5 個。其他像「按鈕被滑過時的顏色」「錯誤訊息的紅色」，現在先不用管，等這一章後面真的用到時再加，那時你會知道它們為什麼存在。</p>
 
 <span class="part">第一段：建第一個顏色 Primary</span>
 
@@ -96,7 +96,7 @@
 <div class="step">
 <h3><span class="num">2</span>選「Color」</h3>
 <p>點了 Create 之後會跳出一個選單，點選單裡的 <b>Color</b>。</p>
-<p>為什麼選 Color：Figma 的變數可以存很多種東西，顏色、數字、文字都可以。這次我們要存的是顏色。</p>
+<p>Figma 的變數可以存顏色、數字、文字等多種資料，這次我們要存的是顏色，所以選 Color。</p>
 <img src="img/L3-2-Color-9f8f9c56.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選 Color">
 <p class="see">做完會看到：表格出現第一列，名字暫時叫 Color，顏色是白色 FFFFFF。</p>
 </div>
@@ -120,9 +120,9 @@
 
 <div class="step">
 <h3><span class="num">5</span>把 Collection 1 改成 Studio</h3>
-<p>在左邊「Collection 1」上<b>連點兩下</b>，改成 <b>Studio</b>，按 Enter。</p>
+<p>在左邊「Collection 1」上<b>點兩下</b>，改成 <b>Studio</b>，按 Enter。</p>
 <img src="img/L3-6-Studio-2e3d2bc6.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="色卡改名 Studio">
-<p>為什麼：「Collection 1」看不出是什麼。Studio 指的是這個「工作室任務清單」App，之後看到 Studio，就知道是這個 App 專用的色卡。</p>
+<p>「Collection 1」看不出用途；改成 Studio 代表這個「工作室任務清單」App 專用的色卡，之後一眼就能認出來。</p>
 <p class="see">做完會看到：左邊顯示 Studio，上方標題也變成 Studio。</p>
 </div>
 
@@ -151,7 +151,7 @@
 </div>
 
 <span class="part">第四段：把顏色用到畫面上</span>
-<p>這一段我們要把手機畫面 Screen / Login 的背景，從直接填上去的 FFFFFF 換成色卡裡的 Surface。色卡建好還不會自動改變畫面，要把顏色「套用」到東西上，手機畫面就是第一個。</p>
+<p>這一段我們要把手機畫面 Screen / Login 的背景，從直接填上去的 FFFFFF 換成色卡裡的 Surface。色卡建好後還不會自動改變畫面，要把顏色「套用」到畫面上的元素，手機畫面就是第一個要套用的對象。</p>
 
 <div class="step">
 <h3><span class="num">8</span>選取手機畫面，打開顏色選單</h3>
@@ -168,10 +168,10 @@
 <p class="see">做完會看到：手機畫面變成淺灰色，Fill 顯示名字 <b>Surface</b>，不再是色碼。</p>
 <img src="img/L3-11-9206a7e6.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="套用完成">
 </div>
-<p>這就是「套用顏色變數」：手機背景現在記住的不是「F5F7FA 這個顏色」，而是「Surface 這個名字」。之後如果在色卡把 Surface 換成別的顏色，這個背景會自動跟著變。說了不如試一次，下一段我們就來試。</p>
+<p>套用顏色變數後，手機背景現在記住的不再是「F5F7FA」這個色碼，而是「Surface」這個名字。之後如果在色卡把 Surface 換成別的顏色，這個背景就會自動跟著變。說了不如試一次，下一段我們就來驗證。</p>
 
 <span class="part">第五段：馬上試試看，改一次全部跟著變</span>
-<p>這一段要在色卡裡把 Surface 暫時改成黃色 FDE68A，看手機畫面自己變黃，再改回原本的 F5F7FA。過程中我們不碰手機畫面，只改色卡，用來親眼確認開場說的「好改」。</p>
+<p>這一段要在色卡裡把 Surface 暫時改成黃色 FDE68A，看手機畫面自動變黃，再改回原本的 F5F7FA。過程中我們不碰手機畫面，只改色卡，用來親眼確認開場說的「好改」。</p>
 
 <div class="step">
 <h3><span class="num">10</span>把色卡縮成小視窗</h3>
@@ -186,7 +186,7 @@
 <p>在小視窗裡點 Surface 的 Value，打 <b>FDE68A</b>（一個很明顯的黃色），按 Enter。</p>
 <img src="img/L3-14-1654dd81.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="Surface 改成黃色">
 <p class="see">做完會看到：你沒有碰手機畫面，它卻立刻變黃了；而且它的 Fill 仍然寫著 Surface。</p>
-<p>這就是顏色變數的價值。現在只有一個畫面用到 Surface，看起來差別不大；等整門課有十幾個畫面都用 Surface 當背景時，改這一格，十幾個畫面會同時變。如果當初每個畫面都是直接填 F5F7FA，就得一個一個找出來改。</p>
+<p>現在只有一個畫面用到 Surface，看起來差別不大；等整門課有十幾個畫面都用 Surface 當背景時，改這一格，十幾個畫面會同時更新。如果當初每個畫面都是直接填 F5F7FA，就得一個一個找出來改。</p>
 </div>
 
 <div class="step">
@@ -205,8 +205,8 @@
 </ol>
 </div>
 <h3>常見問題</h3>
-<details><summary>色碼或名字打錯了</summary><p>回到 Variables：色碼打錯就點那一格 Value 重打；名字打錯就在名字上連點兩下重打。</p></details>
-<details><summary>Fill 顯示的是 F5F7FA，不是 Surface</summary><p>這代表顏色是直接填的，沒有接上色卡。重做第 8、9 步，一定要從<b>四點圖示</b>打開的選單裡選 Surface。</p></details>
+<details><summary>色碼或名字打錯了</summary><p>回到 Variables：色碼打錯就點那一格 Value 重打；名字打錯就在名字上點兩下重打。</p></details>
+<details><summary>Fill 顯示的是 F5F7FA，不是 Surface</summary><p>這代表顏色是直接填的，沒有套用色卡。重做第 8、9 步，一定要從<b>四點圖示</b>打開的選單裡選 Surface。</p></details>
 <details><summary>Fill 顯示的名字不是 Surface（例如 Gray、Background）</summary><p>選到 Figma 內建的顏色了。重做第 9 步，選最上方你自己建的 Surface。</p></details>
 <details><summary>找不到 Create variable</summary><p>它在色卡表格的最下方。如果表格很長，往下捲到底。</p></details>
 
@@ -224,7 +224,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-2.html">← 上一節：建立你自己的設計檔</a><a class="primary" href="CH1-4.html">下一節：建立文字樣式 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-3.html","ch":1,"les":3,"steps":12,"chars":3322,"label":"第一章 第 3 節：建立色卡"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-3.html","ch":1,"les":3,"steps":12,"chars":3300,"label":"第一章 第 3 節：建立色卡"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

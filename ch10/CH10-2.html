@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十章｜第 2 節：清單接到詳情，再接返回｜UI/UX 設計師</title>
-<meta name="description" content="第 1 節接好了第一條連線：按「登入」，到待處理清單。這一節接下一條：點清單上的任務卡，到這件工作的詳情。進了詳情還要出得來，所以也接返回。最後替第二張卡做一張自己的詳情，播放時檢查點哪張到哪張。">
+<meta name="description" content="第 1 節已經把「登入」連到待處理清單，這一節接著串下一段：點清單上的任務卡進入對應工作的詳情，並加上返回按鈕讓使用者退得回清單。最後還會替第二張卡做一張專屬詳情，播放時確認點哪張任務卡就能進到哪張詳情。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十章｜第 2 節：清單接到詳情，再接返回｜UI/UX 設計師">
-<meta property="og:description" content="第 1 節接好了第一條連線：按「登入」，到待處理清單。這一節接下一條：點清單上的任務卡，到這件工作的詳情。進了詳情還要出得來，所以也接返回。最後替第二張卡做一張自己的詳情，播放時檢查點哪張到哪張。">
+<meta property="og:description" content="第 1 節已經把「登入」連到待處理清單，這一節接著串下一段：點清單上的任務卡進入對應工作的詳情，並加上返回按鈕讓使用者退得回清單。最後還會替第二張卡做一張專屬詳情，播放時確認點哪張任務卡就能進到哪張詳情。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch10/CH10-2.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十章｜第 2 節：清單接到詳情，再接返回｜UI/UX 設計師">
-<meta name="twitter:description" content="第 1 節接好了第一條連線：按「登入」，到待處理清單。這一節接下一條：點清單上的任務卡，到這件工作的詳情。進了詳情還要出得來，所以也接返回。最後替第二張卡做一張自己的詳情，播放時檢查點哪張到哪張。">
+<meta name="twitter:description" content="第 1 節已經把「登入」連到待處理清單，這一節接著串下一段：點清單上的任務卡進入對應工作的詳情，並加上返回按鈕讓使用者退得回清單。最後還會替第二張卡做一張專屬詳情，播放時確認點哪張任務卡就能進到哪張詳情。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch10/CH10-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,19 +53,15 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十章 · 第 2 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十章｜第 2 節</p>
 <h1>第十章｜第 2 節：清單接到詳情，再接返回</h1>
-<p data-kind="導言">第 1 節接好了第一條連線：按「登入」，到待處理清單。這一節接下一條：點清單上的任務卡，到這件工作的詳情。進了詳情還要出得來，所以也接返回。最後替第二張卡做一張自己的詳情，播放時檢查點哪張到哪張。</p>
-<p><strong>學完第 2 節，你會</strong>：把一張卡接到它自己的詳情；用 Back 接返回，說得出它和 Navigate to 哪裡不一樣；複製一張畫面給第二張卡用；播放時檢查點哪張到哪張、返回回不回得去。</p>
+<p data-kind="導言">第 1 節已經把「登入」連到待處理清單，這一節接著串下一段：點清單上的任務卡進入對應工作的詳情，並加上返回按鈕讓使用者退得回清單。最後還會替第二張卡做一張專屬詳情，播放時確認點哪張任務卡就能進到哪張詳情。</p>
+<p><strong>學完第 2 節，你會</strong>：把每張任務卡連到專屬詳情頁；用 Back 做出返回並說明它和 Navigate to 的差異；複製出一張新詳情頁給第二張卡，播放驗證兩張卡各自對應與返回順暢。</p>
 
 <p data-kind="段">流程圖上的下一條箭頭：點任務卡</p>
-<p>第九章第 3 節的流程圖，Screen / Tasks 往右有一條箭頭，寫著「點任務卡」，指到 Screen / Detail。這一節把它變成真的連線。</p>
-<p>箭頭只畫了一條，清單上卻有好幾張卡。每一張點下去，都該看到自己那件工作，不是每張都看到同一件。</p>
-<p>你的檔裡只有一張詳情，內容是第一張卡的。所以這一節，替第二張卡多做一張詳情。第一張卡接第一張詳情，第二張卡接第二張。</p>
-<p>第三張卡不接。原型示範兩張，就看得出點哪張到哪張對不對。播放的時候，清單下面被底部導覽蓋住，也只看得到前兩張。</p>
+<p>第九章第 3 節的流程圖裡，<code>Screen / Tasks</code> 往右有一條標著「點任務卡」的箭頭指向 <code>Screen / Detail</code>。雖然流程圖只畫了一條線，但清單上有多張卡片，使用者點哪張卡就該看到哪件工作的詳情，而不是每一張都打開同一件。</p>
+<p>目前你的檔案裡只有第一張卡的詳情頁，因此這一節會替第二張卡多做一張專屬詳情，讓第一張卡接第一張詳情、第二張卡接第二張。第三張卡先不接，一來原型示範兩張就足以確認對應正確，二來播放時畫面底部被導覽列遮住，原本也只看得到前兩張。</p>
 
 <p data-kind="段">卡片的熱區：要往外兩層</p>
-<p>第 1 節說過，選到哪一個圖層，哪一個圖層就是熱區。卡片也一樣，先選對再接。</p>
-<p>在畫布上點一下卡片，選到的是外面一大塊：整個清單 Tasks / Task list。接在這裡，就像第 1 節接在整塊 Sheet 上，點清單哪裡都會走。</p>
-<p>卡片比按鈕多包了一層。標題和說明兩段字，先包在 Text 裡，Text 才在卡片裡。所以點完要往外兩層：</p>
+<p>如同第 1 節，連線綁在哪個圖層，那個圖層就是熱區。在畫布上直接點卡片會選到整個清單 <code>Tasks / Task list</code>，接在這裡就會像接在 Sheet 上一樣，點清單任何地方都跳頁。卡片結構比按鈕多包了一層（標題與說明先包在 Text 裡，Text 才在卡片裡），所以點選文字後要往外選兩層：</p>
 <table>
 <tr><th>怎麼選</th><th>選到的圖層</th><th>當成熱區</th></tr>
 <tr><td>在畫布上點一下卡片</td><td>Tasks / Task list</td><td>太大：整個清單</td></tr>
@@ -73,25 +69,21 @@
 <tr><td>再按一次 Shift+Return（Windows 是 Shift+Enter）</td><td>Text</td><td>還不夠：標籤和期限那兩列不在裡面</td></tr>
 <tr><td>再按一次 Shift+Return（Windows 是 Shift+Enter）</td><td>Card / Task</td><td>整張卡</td></tr>
 </table>
-<p>選到 Card / Task 的時候，右側最上面是 Task，下面有 Title、Description、Due、ID 四格。第七章第 2 節換成自己的任務的時候，就是改這四格。</p>
+<p>選到 <code>Card / Task</code> 時，右側最上方會顯示 Task，底下有 Title、Description、Due、ID 四個欄位，也就是第七章第 2 節替換成自己任務時修改的那四格。</p>
 
 <p data-kind="段">返回：不指定去哪，回到上一張</p>
-<p>開場說過，返回的目的地不是指定哪一張，而是剛剛從哪裡來，就回哪裡。像瀏覽網頁時的上一頁。</p>
-<p>為什麼不直接指定回哪一張？因為同一頁，常常不只一個入口。</p>
-<p>在購物 App 裡，同一個商品頁，可能從搜尋結果點進來，也可能從首頁的推薦點進來。看完按返回，從搜尋來的，要回到搜尋結果；從首頁來的，要回到首頁。</p>
-<p>社群 App 也一樣。同一個人的個人頁，可以從貼文點頭像進去，也可以從通知點進去。按返回，要回到剛剛在看的貼文或通知。</p>
-<p>如果返回寫死成「回到首頁」，從搜尋點進來的人，一按返回，剛剛的搜尋結果就不見了。所以返回不指定去哪，只記得剛剛從哪裡來。</p>
-<p>你的 App 現在只有清單通到詳情，用返回或指定回清單，播起來看不出差別。但返回本來的意思，就是回到剛剛那一頁。照這個意思接，之後詳情多了別的入口，返回也不用改。</p>
-<p>在 Interaction 小視窗裡，這個動作叫做 <strong>Back</strong>（返回）。它和第 1 節用的 Navigate to 在同一個清單裡，差在兩個地方：</p>
+<p>返回的設計就像瀏覽器的「上一頁」，不寫死目的地，而是記住剛剛從哪裡來就退回哪裡。之所以不直接指定固定畫面，是因為同一頁往往不只一個入口——例如購物 App 的商品頁可能從搜尋結果點進去，也可能從首頁推薦點進去；社群 App 的個人頁可能從貼文頭像點進去，也可能從通知點進去。</p>
+<p>如果把返回寫死成「回到首頁」，從搜尋點進來的使用者按返回時，剛才的搜尋結果就會不見。雖然你的 App 目前只有清單連向詳情，用返回或指定回清單看起來沒差別，但照原本語意用返回來接，以後詳情頁增加新入口時就完全不用回頭改線。</p>
+<p>在 Interaction 小視窗裡，這個動作叫做 <strong>Back</strong>（返回），位置跟 Navigate to 在同一個清單裡，有兩個明顯差異：</p>
 <table>
 <tr><th></th><th>Navigate to（換到另一張）</th><th>Back（返回）</th></tr>
 <tr><td>小視窗裡</td><td>要選 Destination</td><td>沒有 Destination，選完就好</td></tr>
 <tr><td>畫布上</td><td>拉一條藍線到目的地</td><td>沒有藍線，返回箭頭旁多一個小標記</td></tr>
 </table>
-<p>沒有藍線，是因為它沒有固定的目的地。那個小標記長這樣：</p>
+<p>因為沒有固定目的地，畫布上不會出現長藍線，只會在返回箭頭旁邊顯示一個小標記：</p>
 <figure><img src="img/L2-04-cba02400.webp" width="1440" height="1080" decoding="async" alt="放大後的詳情畫面左上角：返回箭頭〈右邊，一個小圓點接一小段線，到一個藍色小方塊，裡面是返回的符號，蓋在「任務詳情」的左上，標 ①"></figure>
-<p data-kind="圖說">這張放大到 200%。小標記只在 Prototype 分頁看得到，切回 Design 分頁就不見。</p>
-<p>返回箭頭也要選對。它只包了一層，往外一次就好：</p>
+<p data-kind="圖說">這張放大到 200%。這個小標記只在 Prototype 分頁看得見，切回 Design 分頁會隱藏。</p>
+<p>返回箭頭同樣要選對熱區，它只包了一層，往外選一次就好：</p>
 <table>
 <tr><th>怎麼選</th><th>選到的圖層</th><th>當成熱區</th></tr>
 <tr><td>在畫布上點一下〈</td><td>Nav bar</td><td>太大：連「任務詳情」那幾個字都在裡面</td></tr>
@@ -100,19 +92,14 @@
 </table>
 
 <p data-kind="段">返回要有「上一張」</p>
-<p>Back 回到的是上一張。所以播放的時候，要從登入開始，一路點進詳情，按返回才回得到清單。</p>
-<p>如果選著詳情按 Shift+Space（Windows 也是 Shift+Space），播放會直接從詳情開始。這時沒有上一張，按返回什麼都不會發生：</p>
+<p>既然 Back 退回的是「上一張」，播放時就必須從登入畫面一路點進詳情，按返回才回得去清單。如果選取詳情頁直接按 Shift+Space（Windows 也是 Shift+Space），預覽從詳情直接開始、沒有上一頁紀錄，按返回自然沒反應：</p>
 <figure><img src="img/L2-10-115358de.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="播放的小視窗直接打開第二件的詳情：小視窗左上角的〈是灰色的，標 ①；畫面裡「任務詳情」左邊的返回箭頭，標 ②"></figure>
-<p data-kind="圖說">這張是做完第二件之後拍的，所以是第二件的詳情。第一件也一樣。</p>
-<p>這不是接錯。點畫布的空白處，什麼都不選，再按 Shift+Space（Windows 也是 Shift+Space），從登入播起。</p>
-<p>播放小視窗裡有兩個〈，別弄混。小視窗左上角那個（①），是第 1 節說的小視窗自己的上一張，沒接也按得回去。畫面裡「任務詳情」左邊那個（②），才是你接的返回。檢查返回時，點畫面裡的那一個。</p>
+<p data-kind="圖說">這張是做完第二件後截的，第一件詳情也是一樣的情況。</p>
+<p>遇到這個狀況不是接錯，只要點畫布空白處取消選取，再按 Shift+Space（Windows 也是 Shift+Space）從登入畫面開始播放即可。另外別把預覽視窗裡的兩個〈搞混：小視窗最左上角（①）是預覽器內建的返回，畫面裡「任務詳情」左邊（②）才是你接的返回連線，驗證時記得點畫面裡那一個。</p>
 
 <p data-kind="段">第二張詳情：先接返回，再複製</p>
-<p>第二張詳情用複製的：複製 Screen / Detail，換成第二張卡的內容。</p>
-<p>順序上，先把第一張詳情的返回接好，再複製。複本裡的返回箭頭，會帶著 Back 一起過去，不用再接一次。</p>
-<p>複製出來之後，兩張詳情就是各自的畫面。之後要改詳情的版面，兩張都要改。裡面的標籤、按鈕、勾選框是元件，改主元件，兩張會一起變。</p>
-<p>複製畫面、移到空的地方、把主線的寬度改回來，第九章第 5 節做過。這一次放在 Screen / Detail 的正下方，X、Y 是 5560、960。</p>
-<p>複本要換掉的，是這件工作自己的東西：</p>
+<p>第二張詳情用複製的：先在 <code>Screen / Detail</code> 接好返回再複製，這樣複本的返回箭頭就會自動帶著 Back 一起過去，省下重接一次的工夫。複製出來後，兩張詳情就是各自獨立的畫面——以後改版面要兩張都改，但裡面的標籤、按鈕、勾選框都是元件，改主元件兩張會同步更新。</p>
+<p>複製後把新畫面移到 <code>Screen / Detail</code> 正下方的空位（X 5560、Y 960），再把主線寬度改回 7480，操作跟第九章第 5 節一樣。複本需要改掉這件工作專屬的內容：</p>
 <figure><img src="img/L2-12-4554651f.webp" width="1440" height="1440" loading="lazy" decoding="async" alt="兩張詳情左右並排，中間一個紅色箭頭。左邊是 Screen / Detail（第一張卡）：紅色標籤逾期 1 天、#A-102、整理交付包給客戶、紅字期限週二 18:00（已逾期 1 天）、檢查清單 2 / 4 完成、前兩項打勾。右邊是 Screen / Detail · 第二件（範例）：① 黃色標籤今天到期、#A-097；② 標題確認首頁格線與跨欄和說明；③ 期限今天 17:00，字是黃褐色；④ 檢查清單 1 / 4 完成和四分之一長的進度條；⑤ 四項：第一項手機套四欄格線打勾、字淡灰加刪除線，下面三項沒勾。負責人和專案兩邊一樣"></figure>
 <table>
 <tr><th>要換的</th><th>講義的範例（第二張卡 #A-097）</th></tr>
@@ -122,39 +109,35 @@
 <tr><td>④ 完成數、進度條</td><td>1 / 4 完成，進度條四分之一</td></tr>
 <tr><td>⑤ 檢查清單</td><td>手機套四欄格線（勾）、桌面套十二欄格線、主區跨 8 欄、側區跨 4 欄</td></tr>
 </table>
-<p>表裡是講義的範例。你照自己的第二張卡寫。</p>
-<p>標籤、編號、標題、期限，和清單上你的第二張卡一樣。說明可以寫長一點，檢查清單寫做這件工作的步驟。</p>
-<p>負責人和專案，同一個專案就不用換。</p>
-<p>期限的字色，跟著標籤走。第一件逾期了，標籤和期限都是紅色的 Error。範例的第二件今天到期，標籤是 Warning，期限也改成 Warning。</p>
-<p>檢查清單的項數、勾了幾項，照你的第二件。完成數和進度條，照第七章第 6 節的算法改：</p>
+<p>上表是講義的示範內容，請換成你自己的第二張卡。標籤、編號、標題和期限請對齊清單上的第二張卡，說明可寫得更完整，檢查清單寫執行步驟；負責人和專案若沒變則不用動。期限文字的顏色跟著標籤狀態走——第一件逾期所以標籤和期限都是 Error 紅色，範例第二件是今天到期，標籤和期限就一併改成 Warning 黃褐色。</p>
+<p>檢查清單的項數與勾選數依你的第二件任務調整，完成數和進度條比照第七章第 6 節的算法：</p>
 <p data-kind="範例">四項勾一項：寫「1 / 4 完成」<br>進度條裡面那一條的 W：354*1/4</p>
-<p>換檢查清單的字的時候，會遇到一個坑：打了勾的那一項，整段換字之後，刪除線會不見。換完要照第七章第 6 節，在 Type settings 把刪除線加回來。</p>
+<p>替換已打勾項目的文字時有個常見小坑：整段改字會讓原本的刪除線一起消失，改完後再到 Type settings 把刪除線加回來即可。</p>
 
 <p data-kind="段">畫面清單補一行，流程圖不用動</p>
-<p>畫面清單列的，是主線裡的每一張畫面。多了一張，就補一行，「十三張畫面」改成「十四張畫面」。</p>
-<p>流程圖畫的，是使用者怎麼走。第二件也是點任務卡走到的詳情，那條路沒變。所以流程圖不加方框，也不加箭頭。</p>
+<p>畫面清單記錄主線裡的每一張正式畫面，多了一張就補一行，並把「十三張畫面」改成「十四張畫面」。流程圖畫的是使用者的操作路線，第二件一樣屬於「點任務卡進詳情」，動線並沒有改變，因此流程圖不需要新增方框或箭頭。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>改目的地、刪掉連線，和第 1 節一樣。這一節多了幾種會接錯的地方：</p>
-<p><strong>第二張卡接到 Screen / Detail</strong>：Destination 清單裡，Screen / Detail 和 Screen / Detail · 第二件上下相鄰，很容易點到上面那一個。選回第二張卡，點 Interactions 底下那一列，在 Destination 重選第二件。</p>
-<p><strong>卡片的連線接在整個清單上</strong>：選起 Tasks / Task list，滑鼠移到 Interactions 底下那一列，點右邊的 −。再照第 1 步選到 Card / Task 重接。</p>
-<p><strong>返回接在整條 Nav bar 上</strong>：播放的時候點「任務詳情」那幾個字，也會回到清單。選起 Nav bar，照上面的做法點 − 刪掉，再照第 3 步選到 Icon / back 重接。</p>
-<p><strong>先複製了，才接返回</strong>：第二件的返回箭頭是空的。照第 3 步，在第二件的 Icon / back 上再接一次 Back。</p>
-<p><strong>改字改到第一張詳情</strong>：兩張詳情長得一樣，容易點到上面那一張。按 Cmd+Z（Windows 是 Ctrl+Z）退回去，看清楚框名是 Screen / Detail · 第二件，再改。</p>
-<p><strong>複製後主線變寬、或按了 Resize to fit</strong>：和第九章第 5 節一樣。把主線的 W 改回 7480；按了 Resize to fit，按 Cmd+Z（Windows 是 Ctrl+Z）退回去。</p>
+<p>修改目的地與刪除連線的操作同第 1 節，這一節有幾種常見錯誤：</p>
+<p><strong>第二張卡誤接到 Screen / Detail</strong>：Destination 清單裡兩張詳情上下緊鄰，很容易點錯。選回第二張卡，點開 Interactions 那一列把 Destination 改選成第二件即可。</p>
+<p><strong>卡片連線接在整個清單上</strong>：選取 <code>Tasks / Task list</code>，把滑鼠移到 Interactions 那一列點右邊的 − 刪除，再照第 1 步選到 <code>Card / Task</code> 重接。</p>
+<p><strong>返回接在整條 Nav bar 上</strong>：播放時點「任務詳情」文字也會觸發返回。選取 <code>Nav bar</code> 點 − 刪掉連線，再照第 3 步選回 <code>Icon / back</code> 重接。</p>
+<p><strong>先複製了才接返回</strong>：代表第二件的返回箭頭是空的，照第 3 步補接一次 Back 就好。</p>
+<p><strong>改字改到第一張詳情</strong>：兩張詳情外觀幾乎相同，不小心改錯時按 Cmd+Z（Windows 是 Ctrl+Z）退回，看清框名是 <code>Screen / Detail · 第二件</code> 再動手。</p>
+<p><strong>複製後主線變寬或誤按 Resize to fit</strong>：和第九章第 5 節一樣，把主線 W 改回 7480；誤按 Resize to fit 則按 Cmd+Z（Windows 是 Ctrl+Z）退回。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
 <h3>選到第一張卡本身</h3>
 <ul>
 <li>在畫布上找到 Screen / Tasks。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第一張卡的說明字。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第一張卡的說明文字。</li>
 <li>按兩次 Shift+Return（Windows 是 Shift+Enter）。</li>
-<li>看 Layers，選起的要是 Card / Task，在 Tasks / Task list 底下的第一個。</li>
-<li>如果選起的是 Text 或 Description，再按一次 Shift+Return（Windows 是 Shift+Enter）。如果是 Tasks / Task list，在 Layers 展開它，點第一個 Card / Task。</li>
+<li>看一眼 Layers，確認選取的是 Tasks / Task list 底下的第一個 Card / Task。</li>
+<li>如果選取的仍是 Text 或 Description，再按一次 Shift+Return（Windows 是 Shift+Enter）；如果選到了整個 Tasks / Task list，直接在 Layers 展開它點第一個 Card / Task。</li>
 </ul>
 <figure><img src="img/L2-01-3fe30249.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上 Screen / Tasks 的第一張卡被選起，選框框住整張卡，下面標 354 Fill × 162 Hug，標 ①；左側 Layers 裡選起的 Card / Task，在 Tasks / Task list 底下，標 ②；右側最上面是 Task，下面有 Title、Description、Due、ID，標 ③"></figure>
-<p data-kind="看到">做完會看到：選框框住整張卡，從標籤那一列到期限那一列。右側最上面是 Task，Title 是第一張卡的標題。</p>
+<p data-kind="看到">做完會看到：選框框住整張任務卡（從上方標籤到下方期限），右側最上方顯示 Task，Title 為第一張卡的標題。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
@@ -162,173 +145,168 @@
 <ul>
 <li>右側切到 Prototype 分頁，點 Interactions 右邊的 ＋。</li>
 <li>Action 選 Navigate to。</li>
-<li>點 Destination 右邊的 None，在清單上往下捲，點 Screen / Detail。</li>
-<li>點小視窗右上角的 ✕ 關掉。</li>
+<li>點 Destination 右邊的 None，在清單往下捲並點選 Screen / Detail。</li>
+<li>點小視窗右上角的 ✕ 關閉。</li>
 </ul>
 <figure><img src="img/L2-02-DestinationScreenD-d36925de.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Destination 打開的清單，已經往下捲：反白的 Screen / Detail，標 ①。上面是 Rules、Screen / Confirm、Screen / Desktop，下面是 Screen / Login 開頭的幾張"></figure>
 <figure><img src="img/L2-03-b242cd0d.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫面縮小後的主線上排：Screen / Tasks 的第一張卡被選起，標 ①；一條淡藍色的線從卡片往右拉，經過幾張畫面，接到最右邊的 Screen / Detail，標 ②"></figure>
-<p data-kind="圖說">這張是縮小畫面後拍的。你的畫面看得到卡片右邊拉出藍線就好。</p>
-<p data-kind="看到">做完會看到：卡片右邊拉出一條藍線。右側 Interactions 底下多一列 Click → Screen / …，名字太長，後面被截掉了。</p>
+<p data-kind="圖說">這張是縮小畫面後截的，你只要看到卡片右邊拉出藍線即可。</p>
+<p data-kind="看到">做完會看到：卡片右側拉出一條藍線，右側 Interactions 底下多出一列 Click → Screen / …（名稱過長被截斷）。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>選到返回箭頭，接 Back</h3>
 <ul>
 <li>在畫布上找到 Screen / Detail。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點左上角的〈。</li>
-<li>按一次 Shift+Return（Windows 是 Shift+Enter）。</li>
-<li>看 Layers，選起的要是 Icon / back，在 Screen / Detail、Nav bar 底下。如果不是，在 Layers 展開 Screen / Detail、Nav bar，直接點 Icon / back。</li>
-<li>點 Interactions 右邊的 ＋。</li>
-<li>點 Action 右邊的 None，在清單的第二組選 Back。</li>
-<li>點小視窗右上角的 ✕ 關掉。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點左上角的〈，再按一次 Shift+Return（Windows 是 Shift+Enter）。</li>
+<li>看一眼 Layers，確認選取的是 Screen / Detail → Nav bar 底下的 Icon / back；若不是，直接在 Layers 展開並點選 Icon / back。</li>
+<li>點 Interactions 右邊的 ＋，再點 Action 右邊的 None，在選單第二組點選 Back。</li>
+<li>點小視窗右上角的 ✕ 關閉。</li>
 </ul>
 <figure><img src="img/L2-05-84004b1a.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上 Screen / Detail 左上角的〈被選起，選框只框住箭頭，標 ①；左側 Layers 裡選起的 Icon / back，在 Nav bar 底下，標 ②"></figure>
 <figure><img src="img/L2-06-ActionBack-58cd456a.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Action 打開的清單：最上面打勾的 None；下面一組 Navigate to、Change to（灰色）、Back，反白的 Back，標 ①"></figure>
 <figure><img src="img/L2-07-Back-f9f01a03.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選好之後的 Interaction 小視窗：Trigger 是 On click，Action 是 Back，標 ①；下面只有一行收起來的 State，沒有 Destination。右側 Interactions 底下那一列 Click ↩ Back，標 ②；畫布上返回箭頭旁多了藍色的小標記，標 ③"></figure>
-<p data-kind="看到">做完會看到：小視窗只有 Trigger、Action 兩行和收起來的 State，沒有 Destination。右側那一列寫著 Click ↩ Back。畫布上沒有藍線，返回箭頭旁多了一個小標記。</p>
+<p data-kind="看到">做完會看到：小視窗只有 Trigger、Action 兩行和收合的 State，沒有 Destination；右側顯示 Click ↩ Back，畫布上沒有藍線，但返回箭頭旁多出藍色小標記。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>播放：清單到詳情，再返回</h3>
 <ul>
-<li>點畫布的空白處，什麼都不選。</li>
-<li>按 Shift+Space（Windows 也是 Shift+Space），開出播放的小視窗。</li>
-<li>點「登入」，到待處理清單。</li>
-<li>點第一張卡，到它的詳情。</li>
-<li>點畫面裡「任務詳情」左邊的〈，回到清單。</li>
-<li>看完，點小視窗右上角的 ✕ 關掉。</li>
+<li>點畫布空白處取消選取，按 Shift+Space（Windows 也是 Shift+Space）開出預覽小視窗。</li>
+<li>點「登入」進到待處理清單，再點第一張卡進到詳情頁。</li>
+<li>點畫面裡「任務詳情」左邊的〈，退回清單。</li>
+<li>確認完畢，點小視窗右上角的 ✕ 關閉。</li>
 </ul>
 <figure><img src="img/L2-08-bef37cf1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="播放的小視窗裡是待處理清單：第一張卡「整理交付包給客戶」，標 ①；小視窗左上角的〈，標 ②"></figure>
 <figure><img src="img/L2-09-7b15849d.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="點了第一張卡之後，小視窗換成任務詳情：畫面裡「任務詳情」和它左邊的〈，標 ①；小視窗左上角的〈，標 ②。詳情是紅色標籤逾期 1 天、#A-102、整理交付包給客戶"></figure>
-<p data-kind="圖說">要點的是 ①，畫面裡的那一個。② 是小視窗自己的，沒接返回也按得回去。</p>
-<p data-kind="看到">做完會看到：點第一張卡，換成「整理交付包給客戶」的詳情。點畫面裡的〈，回到待處理清單。</p>
+<p data-kind="圖說">記得點 ①（畫面裡的那一個）；② 是預覽小視窗內建的上一頁，沒接返回也按得回去。</p>
+<p data-kind="看到">做完會看到：點第一張卡順利切到「整理交付包給客戶」詳情，點畫面裡的〈則退回待處理清單。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>複製詳情，放到它下面，改名</h3>
+<h3>複製詳情，放到它下面並改名</h3>
 <ul>
 <li>右側切回 Design 分頁。</li>
-<li>點畫布上 Screen / Detail 的框名，選起這張畫面。</li>
-<li>按 Cmd+D（Windows 是 Ctrl+D）。</li>
+<li>點畫布上 Screen / Detail 的框名選取這張畫面，按 Cmd+D（Windows 是 Ctrl+D）。</li>
 <li>在右側把複本的 X、Y 改成 5560、960。</li>
-<li>在 Layers 點「主線」，把右側的 W 改回 7480。</li>
-<li>雙擊複本的框名，貼上「Screen / Detail · 第二件」，按 Return（Windows 是 Enter）。</li>
+<li>在 Layers 點選「主線」，把右側的 W 改回 7480。</li>
+<li>點兩下複本的框名，貼上「Screen / Detail · 第二件」，按 Return（Windows 是 Enter）。</li>
 </ul>
 <p><code data-kind="複製">Screen / Detail · 第二件</code></p>
 <figure><img src="img/L2-11-428aa10b.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Screen / Detail 正下方多了一張詳情，框名是 Screen / Detail · 第二件，標 ①；左側 Layers 主線底下多了 Screen / Detail · 第二件 一列，標 ②；右側 X 5560、Y 960，標 ③"></figure>
-<p data-kind="看到">做完會看到：Screen / Detail 下面多了一張一模一樣的詳情，框名是 Screen / Detail · 第二件。主線的右邊緣回到原位。</p>
+<p data-kind="看到">做完會看到：Screen / Detail 正下方多出一張相同的詳情畫面，框名為 Screen / Detail · 第二件，主線右邊緣縮回原位。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
 <h3>換成第二張卡的標籤和字</h3>
 <ul>
-<li>這一步和下一步，都在 Screen / Detail · 第二件 上改，不是上面那一張。</li>
-<li>在 Layers 展開 Screen / Detail · 第二件、Content、Meta，點 Badge。</li>
-<li>右側的 Tone 和 Label，換成你第二張卡的標籤。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第二件的編號，按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）讓整段選起，打你第二張卡的編號，按 Esc。</li>
-<li>標題、說明、期限，用同一個做法換成你的。</li>
-<li>如果期限的顏色和標籤不同，選起期限的字，點右側 Fill 那一列左邊的色塊，在 Libraries 搜尋標籤的顏色（例如 Warning），點它。</li>
+<li>這一步和下一步都在 Screen / Detail · 第二件 上改，別改到上面那一張。</li>
+<li>在 Layers 依序展開 Screen / Detail · 第二件 → Content → Meta，點選 Badge，將右側 Tone 和 Label 改成你第二張卡的標籤。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第二件的編號，按 Return（Windows 是 Enter）進入編輯。</li>
+<li>按 Cmd+A（Windows 是 Ctrl+A）全選整段文字，輸入你第二張卡的編號後按 Esc；標題、說明和期限用同樣方式替換。</li>
+<li>如果期限顏色和標籤不同，選取期限文字，點右側 Fill 左邊的色塊，在 Libraries 搜尋並點選對應顏色（例如 Warning）。</li>
 </ul>
 <figure><img src="img/L2-13-Warning-6d8ef887.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上第二件的標籤變成黃色「今天到期」，標 ①；左側 Layers 裡選起的 Badge，在 Screen / Detail · 第二件、Content、Meta 底下，標 ②；右側 Tone 是 Warning、Label 是今天到期，標 ③"></figure>
-<p data-kind="看到">做完會看到：第二件上半的標籤、編號、標題、說明、期限，和清單上第二張卡對得上。負責人和專案沒動。</p>
+<p data-kind="看到">做完會看到：第二件上半部的標籤、編號、標題、說明和期限都和清單上的第二張卡一致，負責人與專案維持不動。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
 <h3>換成第二件的檢查清單</h3>
-<p>下面照範例寫：四項、勾第一項。你的項數或勾的項不同，照你的增減。</p>
+<p>下面以講義範例（共四項、勾選第一項）示範；如果你的清單項數或已勾選的項目不同，可依實際內容增減。</p>
 <ul>
-<li>按住 Cmd（Windows 是 Ctrl）點第二件檢查清單第二項的字，按一次 Shift+Return（Windows 是 Shift+Enter），看 Layers 選起的是 Item，按 Delete（Windows 是 Delete 或 Backspace）。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第二件最後一項的字，按一次 Shift+Return（Windows 是 Shift+Enter），看 Layers 選起的是最後一個 Item，按 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>如果 Items 底下沒有多一個 Item，再按一次 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>四項的字，照第 6 步的做法換成你的。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第二件第一項的字，點右側 Typography 最下面那一排最右邊的 Type settings，在 Decoration 那一列點 S，點右上角的 × 關掉。</li>
-<li>第二件的「2 / 4 完成」照第 6 步的做法，換成「1 / 4 完成」。</li>
-<li>在 Layers 展開 Screen / Detail · 第二件、Content、Checklist、Progress，點 Rectangle 2，把 W 改成 354*1/4。</li>
-<li>如果你的第二件要勾的項不同：要勾的項，勾選框的 Checked 打開、字改 Muted、加刪除線；不勾的項，Checked 關掉、字改 Text、拿掉刪除線。做法照第七章第 6 節。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第二件檢查清單第二項的文字，再按一次 Shift+Return（Windows 是 Shift+Enter）。</li>
+<li>確認 Layers 選取的是 Item 後，按 Delete（Windows 是 Delete 或 Backspace）刪掉這一項。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第二件最後一項的文字，再按一次 Shift+Return（Windows 是 Shift+Enter）選取最後一個 Item。</li>
+<li>按 Cmd+D（Windows 是 Ctrl+D）複製一項（如果 Items 底下沒多出一個 Item，再按一次 Cmd+D（Windows 是 Ctrl+D））。</li>
+<li>四項文字都照第 6 步做法換成你的內容。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第二件第一項的文字，點右側 Typography 最右下角的 Type settings，在 Decoration 那一列點 S 補回刪除線，再點 × 關閉。</li>
+<li>將「2 / 4 完成」照第 6 步改為「1 / 4 完成」。</li>
+<li>在 Layers 依序展開 Screen / Detail · 第二件 → Content → Checklist → Progress，點選 Rectangle 2，把 W 改成 354*1/4。</li>
+<li>若你勾選的項目不同：要打勾的項目把勾選框 Checked 打開、文字改 Muted 並加刪除線；不打勾的項目把 Checked 關閉、文字改 Text 並移除刪除線（操作比照第七章第 6 節）。</li>
 </ul>
-<p data-kind="看到">做完會看到：檢查清單和上面對照圖的右邊一樣：第一項打勾、字淡灰加刪除線，下面三項沒勾；右上角是 1 / 4 完成，進度條的深色只到四分之一。</p>
+<p data-kind="看到">做完會看到：檢查清單和上方對照圖右側一致——第一項打勾且淡灰加刪除線，底下三項未勾；右上角顯示 1 / 4 完成，進度條深色佔四分之一。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
 <h3>把第二張卡接到第二件</h3>
 <ul>
-<li>回到 Screen / Tasks，按住 Cmd（Windows 是 Ctrl）點第二張卡的說明字，按兩次 Shift+Return（Windows 是 Shift+Enter）。</li>
-<li>看 Layers，選起的要是 Tasks / Task list 底下的第二個 Card / Task；右側 Title 是你第二張卡的標題。</li>
+<li>回到 Screen / Tasks，按住 Cmd（Windows 是 Ctrl）點第二張卡的說明文字，再按兩次 Shift+Return（Windows 是 Shift+Enter）。</li>
+<li>確認 Layers 選取的是 Tasks / Task list 底下的第二個 Card / Task，且右側 Title 為你第二張卡的標題。</li>
 <li>右側切到 Prototype 分頁，點 Interactions 右邊的 ＋，Action 選 Navigate to。</li>
-<li>點 Destination 右邊的 None，往下捲，點 Screen / Detail · 第二件。</li>
-<li>點小視窗右上角的 ✕ 關掉。</li>
+<li>點 Destination 右邊的 None，往下捲點選 Screen / Detail · 第二件，再點 ✕ 關閉。</li>
 </ul>
 <figure><img src="img/L2-14-Destination-8b53f100.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Destination 打開的清單：反白的 Screen / Detail · 第二件，標 ①；它上面一列 Screen / Detail，標 ②；左側 Layers 裡選起的是第二個 Card / Task，標 ③"></figure>
-<p data-kind="圖說">② 是第一張卡的詳情，和 ① 上下相鄰，選的時候看清楚名字後面有沒有「· 第二件」。</p>
+<p data-kind="圖說">② 是第一張卡的詳情，和 ① 上下緊鄰，點選時看清楚名稱後面有沒有「· 第二件」。</p>
 <figure><img src="img/L2-15-cef54835.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選好之後的 Interaction 小視窗：Destination 寫著 Screen / Detail · …，名字後面被截掉，標 ①；左側 Layers 選起的第二個 Card / Task，標 ②"></figure>
-<p data-kind="看到">做完會看到：Destination 寫著 Screen / Detail · …，後面被截掉。要確認是哪一張，播放時點點看。</p>
+<p data-kind="看到">做完會看到：Destination 顯示 Screen / Detail · …（後方被截斷），下一步播放實測就能確認有沒有選對。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
 <h3>播放：兩張卡各到自己的詳情</h3>
 <ul>
-<li>點畫布的空白處，按 Shift+Space（Windows 也是 Shift+Space）。</li>
-<li>點「登入」，再點第一張卡，看是不是第一張卡的詳情。點畫面裡的〈回到清單。</li>
-<li>點第二張卡的標題，看是不是第二件。點畫面裡的〈回到清單。</li>
-<li>看完，點小視窗右上角的 ✕ 關掉。</li>
+<li>點畫布空白處，按 Shift+Space（Windows 也是 Shift+Space）開出預覽。</li>
+<li>點「登入」進清單，點第一張卡確認進入第一件詳情，再點畫面裡的〈退回清單。</li>
+<li>點第二張卡標題確認進入第二件詳情，再點畫面裡的〈退回清單。</li>
+<li>確認完畢，點小視窗右上角的 ✕ 關閉。</li>
 </ul>
 <figure><img src="img/L2-16-40b59df9.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="播放的小視窗換成第二件的詳情：黃色標籤今天到期、#A-097、確認首頁格線與跨欄和說明，標 ①；畫面裡「任務詳情」左邊的〈，標 ②"></figure>
-<p data-kind="看到">做完會看到：點第一張卡，到第一件；點第二張卡，到第二件。兩張詳情按畫面裡的〈，都回到待處理清單。</p>
+<p data-kind="看到">做完會看到：點第一張卡進第一件、點第二張卡進第二件，兩張詳情按畫面裡的〈都能退回待處理清單。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
 <h3>畫面清單補一行</h3>
 <ul>
 <li>右側切回 Design 分頁。</li>
-<li>在 IA / 工作室 裡的畫面清單，按住 Cmd（Windows 是 Ctrl）點第一列那一大段字，按 Return（Windows 是 Enter）。</li>
-<li>在「Screen / Detail：看一件工作的標題、說明、期限 → 任務詳情」那一行點一下，按 Cmd+→（Windows 是 End），游標跳到行尾。</li>
-<li>按 Return（Windows 是 Enter）換行，貼上下面這一行，按 Esc。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第一列的小標「十三張畫面」，按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）讓整段選起，貼上「十四張畫面」，按 Esc。</li>
+<li>在 IA / 工作室 的畫面清單裡，按住 Cmd（Windows 是 Ctrl）點第一列那一大段文字，按 Return（Windows 是 Enter）進入編輯。</li>
+<li>在「Screen / Detail：看一件工作的標題、說明、期限 → 任務詳情」那一行點一下，按 Cmd+→（Windows 是 End）將游標移到行尾。</li>
+<li>按 Return（Windows 是 Enter）換行，貼上底下新行文字後按 Esc。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點第一列的小標「十三張畫面」，按 Return（Windows 是 Enter）進入編輯。</li>
+<li>按 Cmd+A（Windows 是 Ctrl+A）全選整段文字，貼上「十四張畫面」後按 Esc。</li>
 </ul>
 <p><code data-kind="複製">Screen / Detail · 第二件：看第二件工作的標題、說明、期限 → 任務詳情</code></p>
 <p><code data-kind="複製">十四張畫面</code></p>
 <figure><img src="img/L2-17-6c5436e9.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫面清單的上半：標題 Screen List｜畫面清單，下面小標十四張畫面，標 ①；Screen / Detail 那一行下面，多了 Screen / Detail · 第二件：看第二件工作的標題、說明、期限 → 任務詳情，標 ②"></figure>
-<p data-kind="看到">做完會看到：第一列的小標是十四張畫面，新的一行在 Screen / Detail 那一行下面，字的樣子和其他行一樣。</p>
+<p data-kind="看到">做完會看到：第一列小標更新為「十四張畫面」，新補的那一行落在 Screen / Detail 底下，格式和其他行一致。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>選起第一個 Card / Task，Prototype 分頁 Interactions 底下是 Click → Screen / …，點開是 Screen / Detail。</li>
-<li>選起第二個 Card / Task，點開那一列，Destination 是 Screen / Detail · 第二件。</li>
-<li>兩張詳情的 Icon / back，Interactions 底下都是 Click ↩ Back。</li>
-<li>在 Layers 點 Tasks / Task list 和兩張詳情的 Nav bar，Interactions 底下都是空的。</li>
-<li>從登入播起：兩張卡各到自己的詳情，按畫面裡的〈都回到清單。</li>
-<li>畫面清單是十四張畫面，第二件那行在 Screen / Detail 下面；主線的 W 是 7480。</li>
+<li>選取第一個 Card / Task，Prototype 分頁的 Interactions 顯示 Click → Screen / …，點開 Destination 為 Screen / Detail。</li>
+<li>選取第二個 Card / Task，點開那一列確認 Destination 為 Screen / Detail · 第二件。</li>
+<li>兩張詳情的 Icon / back，Interactions 底下皆為 Click ↩ Back。</li>
+<li>在 Layers 點選 Tasks / Task list 與兩張詳情的 Nav bar，確認 Interactions 底下都是空的。</li>
+<li>從登入畫面開始播放，兩張卡各自切進對應詳情，按畫面裡的〈都能回到清單。</li>
+<li>畫面清單更新為「十四張畫面」，第二件排在 Screen / Detail 底下；主線的 W 維持 7480。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>按了兩次 Shift+Return（Windows 是 Shift+Enter），選到的不是 Card / Task</summary><p>Cmd（Windows 是 Ctrl）點的可能是標籤或期限那一列，那裡往外的層數不一樣。在 Layers 展開 Tasks / Task list，直接點那張卡的 Card / Task。</p></details>
-<details><summary>播放時按畫面裡的〈，沒有反應</summary><p>先看播放是不是從詳情開始的：小視窗左上角的〈是灰的，就是沒有上一張。點畫布的空白處，什麼都不選，按 Shift+Space（Windows 也是 Shift+Space）從登入播起。從登入播起還是沒反應，選起那張詳情的 Icon / back，看 Interactions 底下有沒有 Click ↩ Back，沒有就照第 3 步接。</p></details>
-<details><summary>點第二張卡，到的是第一件</summary><p>第二張卡的目的地選到了 Screen / Detail。選起第二個 Card / Task，點 Interactions 底下那一列，Destination 重選 Screen / Detail · 第二件。</p></details>
-<details><summary>按 Cmd+D（Windows 是 Ctrl+D）沒有反應</summary><p>Item 還選著時，再按一次 Cmd+D（Windows 是 Ctrl+D）。看 Layers 的 Items 底下，多了一個 Item 就好。</p></details>
-<details><summary>刪掉第二項後，選到的不是想要的那一項</summary><p>刪掉一項，下面的會往上補，原本的位置變成另一項。每次選完，都看 Layers 反白的是哪一個 Item、裡面是哪一段字。</p></details>
-<details><summary>第一項換完字，刪除線不見了</summary><p>整段換字，刪除線會跟著不見。照第 7 步，在 Type settings 的 Decoration 點 S 加回來。</p></details>
+<details><summary>按了兩次 Shift+Return（Windows 是 Shift+Enter），選到的不是 Card / Task</summary><p>一開始按住 Cmd（Windows 是 Ctrl）點的位置可能落在標籤或期限列，往上跳的層數不同。直接在 Layers 展開 Tasks / Task list，點選對應那張卡的 Card / Task 最準確。</p></details>
+<details><summary>播放時按畫面裡的〈，沒有反應</summary><p>先確認是不是直接從詳情頁開始播放（小視窗左上角的〈呈灰色就代表沒有上一頁紀錄）。點畫布空白處取消選取，再按 Shift+Space（Windows 也是 Shift+Space）從登入畫面開始播放；如果還是沒反應，選取該詳情的 Icon / back 檢查是否有 Click ↩ Back，缺少就照第 3 步補接。</p></details>
+<details><summary>點第二張卡，到的是第一件</summary><p>第二張卡的 Destination 選成了 Screen / Detail。選取第二個 Card / Task，點開 Interactions 那一列把 Destination 改選為 Screen / Detail · 第二件。</p></details>
+<details><summary>按 Cmd+D（Windows 是 Ctrl+D）沒有反應</summary><p>在 Item 保持選取的狀態下再按一次 Cmd+D（Windows 是 Ctrl+D），確認 Layers 的 Items 底下多出一個 Item 即可。</p></details>
+<details><summary>刪掉第二項後，選到的不是想要的那一項</summary><p>刪掉一項後，底下項目會往上遞補。每次選取都看一下 Layers 反白的是哪一個 Item 以及裡面的文字內容。</p></details>
+<details><summary>第一項換完字，刪除線不見了</summary><p>整段改字會清掉原本的刪除線，照第 7 步在 Type settings 的 Decoration 點 S 加回來即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>選卡片時，為什麼要按兩次 Shift+Return（Windows 是 Shift+Enter），按鈕只要一次？</li>
-<li>Back 和 Navigate to，在小視窗裡和畫布上各有什麼不一樣？</li>
-<li>播放直接從詳情開始，按返回為什麼沒反應？</li>
-<li>為什麼先接返回，再複製詳情？</li>
-<li>畫面清單補了一行，流程圖為什麼不用動？</li>
+<li>選任務卡時為什麼要按兩次 Shift+Return（Windows 是 Shift+Enter），選按鈕卻只要一次？</li>
+<li>Back 和 Navigate to 在 Interaction 小視窗裡和畫布上分別有什麼不同？</li>
+<li>如果播放時直接從詳情開始，按返回為什麼沒反應？</li>
+<li>為什麼要先接好返回，再複製詳情頁？</li>
+<li>畫面清單補了一行，流程圖為什麼不用跟著改？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>到了第 3 節，接出錯的路：登入填錯、新增任務沒填標題，還有沒有任務的時候。一顆按鈕只能去一個地方，情況不同的路，要分開接。</p>
+<p>到了第 3 節，我們要串接出錯時的流程：登入填錯、新增任務沒填標題，以及空清單的情境。因為一顆按鈕只能去一個地方，不同情況要分開串接。</p>
 </main>
-<nav class="nav" aria-label="上一節與下一節"><a href="CH10-1.html">← 上一節：接第一條連線，登入到待處理清單</a><a class="primary" href="CH10-3.html">下一節：接出錯的路 →</a></nav>
+<nav class="nav" aria-label="上一節與下一節"><a href="CH10-1.html">← 上一節：接第一條連線，登入到待處理清單</a><a class="primary" href="CH10-3.html">下一節：串接出錯時的流程 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch10/CH10-2.html","ch":10,"les":2,"steps":10,"chars":7737,"label":"第十章 第 2 節：清單接到詳情，再接返回"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch10/CH10-2.html","ch":10,"les":2,"steps":10,"chars":7605,"label":"第十章 第 2 節：清單接到詳情，再接返回"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

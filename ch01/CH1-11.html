@@ -66,7 +66,7 @@
   <li>在規則表最下面加一區「主色的四種用法」：一個小標題和四行說明。</li>
   <li>複製登入按鈕，貼到這一區，做成三個參考樣本，分別換上三個新顏色。</li>
 </ol>
-<p>為什麼要做這件事？因為按鈕被滑鼠移上去、被按下去的時候，如果顏色完全沒變，使用者會不確定「系統到底有沒有收到」。開場的主管說過，有的成員整天坐在電腦前用滑鼠，有的在客戶現場用手機按。滑鼠移上去時按鈕稍微變亮、按下去時變深，他們就知道「這裡可以按」「我按到了」。</p>
+<p>當滑鼠移到按鈕上或按下去時，如果顏色完全沒變，使用者會不確定「系統到底有沒有收到」。開場的主管說過，有的成員整天坐在電腦前用滑鼠，有的在客戶現場用手機按。滑鼠移上去時按鈕稍微變亮、按下去時變深，他們就知道「這裡可以按」「我按到了」。</p>
 <p>Primary 和這三個新顏色，都是主色的變化。Primary、Primary Hover、Primary Pressed 是按鈕的樣子，只用在最重要的那個動作上（第 9 節的規則）；Primary Soft 是淺底，下面會說。我們把三個新顏色做成參考樣本放在規則表裡，之後做原型時，就照著它們設定按鈕的樣子。</p>
 <div class="box">
 <p><b>做完這一節，你會有：</b>色卡九個顏色；規則表最下面多一區「主色的四種用法」，下面依序是一顆稍亮的綠按鈕、一顆深綠按鈕、一個淺綠提示區。手機上的登入畫面不變。</p>
@@ -88,7 +88,12 @@
 
 <div class="step">
 <h3><span class="num">1</span>新增 Primary Hover、Primary Pressed、Primary Soft</h3>
-<p>點最左邊那排圖示的 <b>Variables</b> 打開色卡。下表三個顏色，每一個都照下面的步驟建：點表格最下面的 <b>Create variable</b>，選單選 <b>Color</b>；新的一列名字是反白的，直接打名字，按 Enter；再點這一列 Value 欄的 FFFFFF，打色碼，按 Enter。</p>
+<p>點最左邊那排圖示的 <b>Variables</b> 打開色卡，依照下列步驟建立下表的三個顏色：</p>
+<ul>
+  <li>點表格最下面的 <b>Create variable</b>，選單選 <b>Color</b>。</li>
+  <li>新的一列名字是反白的，直接打名字，按 Enter。</li>
+  <li>點這一列 Value 欄的 FFFFFF，打色碼，按 Enter。</li>
+</ul>
 <table>
   <tr><th>名字</th><th>色碼</th></tr>
   <tr><td><span class="copy">Primary Hover</span></td><td><span class="sw" style="background:#2F6E55"></span>2F6E55</td></tr>
@@ -121,21 +126,31 @@
 </table>
 <img src="img/L11-1-429fbd63.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="往下移">
 <p class="see">做完會看到：色彩清單和「文字樣式」之間空出一行的距離，不再擠在一起；下面每一區都往下移了 24。</p>
-<p>為什麼要一段一段手動移？因為第 6 節看過，這些字的位置都是固定的，前面的東西變長，後面的不會自己讓開。第三章會學 Auto layout，排成一列的東西，前面變長，後面會自己讓開。規則表之後也不排成一列，加長的時候，還是這樣一段一段往下移。</p>
+<p>之所以要一段一段手動移動，是因為第 6 節看過，這些字的位置都是固定的，前面的內容變長時，後面的不會自動讓開。第三章會學 Auto layout，套用後前面變長、後面就會自動讓開；不過規則表之後不會套用 Auto layout，所以加長時還是這樣一段一段往下移。</p>
 </div>
 
 <h2 class="sub">第三段：寫「主色的四種用法」的說明</h2>
 
 <div class="step">
 <h3><span class="num">4</span>打小標題</h3>
-<p>點文字工具 <b>T</b>，在規則表最下面「主按鈕改 Muted…」那一行下方的空白處點一下，打下面的字，按 Esc。接著：點 Typography 的樣式名那一行（或標題列右邊的四點圖示），在清單點 <b>Section title</b>；點 Fill 右邊的四點圖示，選 <b>Text</b>；Position 填 <b>X 32、Y 740</b>。</p>
+<ul>
+  <li>點文字工具 <b>T</b>，在規則表最下面「主按鈕改 Muted…」那一行下方的空白處點一下，打下面的字，按 Esc。</li>
+  <li>點 Typography 的樣式名那一行（或標題列右邊的四點圖示），在清單點 <b>Section title</b>。</li>
+  <li>點 Fill 右邊的四點圖示，選 <b>Text</b>。</li>
+  <li>Position 填 <b>X 32、Y 740</b>。</li>
+</ul>
 <span class="copy">主色的四種用法</span>
 <p class="see">做完會看到：小標題和上面的「色彩角色」「檢查紀錄」一樣大、一樣粗，對齊左邊。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">5</span>打四行說明</h3>
-<p>一樣用文字工具，在小標題下方點一下，打下面四行，每行結尾按 Enter，四行都打完按 Esc。接著：點 Typography 的樣式名那一行，在清單點 <b>Body</b>；Fill 選 <b>Text</b>；Position 填 <b>X 32、Y 776</b>。</p>
+<ul>
+  <li>用文字工具在小標題下方點一下，打下面四行，每行結尾按 Enter，四行都打完按 Esc。</li>
+  <li>點 Typography 的樣式名那一行，在清單點 <b>Body</b>。</li>
+  <li>Fill 選 <b>Text</b>。</li>
+  <li>Position 填 <b>X 32、Y 776</b>。</li>
+</ul>
 <span class="copy">Primary　245B45　一般：可以按的主要按鈕
 Primary Hover　2F6E55　滑過：滑鼠停在按鈕上｜白字 6.03:1 通過
 Primary Pressed　1B4535　按下：手指或滑鼠按下去｜白字 10.77:1 通過
@@ -148,7 +163,7 @@ Primary Soft　E8F0EC　淺底：提示區的底色｜Text 12.61:1 通過</span>
 
 <div class="step">
 <h3><span class="num">6</span>複製登入按鈕</h3>
-<p>先在 Layers 展開 Screen / Login、Login / Card，點 <b>Button / Draft</b>。在畫布上的綠色按鈕上<b>按滑鼠右鍵</b>，跳出的選單點 <b>Copy</b>。</p>
+<p>先在 Layers 展開 Screen / Login → Login / Card，點 <b>Button / Draft</b>。在畫布上的綠色按鈕上<b>按滑鼠右鍵</b>，跳出的選單點 <b>Copy</b>。</p>
 <img src="img/L11-2-Copy-a9178fc6.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="右鍵 Copy">
 <p class="see">做完會看到：選單關掉，畫面沒有變化。不用擔心，按鈕已經複製起來了，下一步才貼上。</p>
 </div>
@@ -164,10 +179,10 @@ Primary Soft　E8F0EC　淺底：提示區的底色｜Text 12.61:1 通過</span>
 
 <div class="step">
 <h3><span class="num">8</span>做成「滑過」的樣本</h3>
-<p>這顆貼上的按鈕還選著，接著做三件事：</p>
+<p>保持這顆貼上的按鈕處於選取狀態，接著做三件事：</p>
 <ul>
   <li>Position 填 <b>X 32、Y 904</b>。</li>
-  <li>在 Layers 雙擊它的名字，改成 <b>Button / Hover</b>，按 Enter。</li>
+  <li>在 Layers 對它的名字點兩下，改成 <b>Button / Hover</b>，按 Enter。</li>
   <li>點 Fill 右邊的四點圖示，選 <b>Primary Hover</b>，點清單右上的 × 關掉。</li>
 </ul>
 <img src="img/L11-5-Primary-Hover-75223633.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="選 Primary Hover">
@@ -176,23 +191,33 @@ Primary Soft　E8F0EC　淺底：提示區的底色｜Text 12.61:1 通過</span>
 
 <div class="step">
 <h3><span class="num">9</span>再貼一顆，做成「按下」的樣本</h3>
-<p>用同樣的方法，在規則表空白處再按一次右鍵，點 <b>Paste here</b>。新貼上的按鈕：Position 填 <b>X 32、Y 968</b>；在 Layers 改名為 <b>Button / Pressed</b>；Fill 選 <b>Primary Pressed</b>。</p>
+<p>用同樣的方法，在規則表空白處再按一次右鍵，點 <b>Paste here</b>，再替新貼上的按鈕設定：</p>
+<ul>
+  <li>Position 填 <b>X 32、Y 968</b>。</li>
+  <li>在 Layers 對它的名字點兩下，改成 <b>Button / Pressed</b>，按 Enter。</li>
+  <li>點 Fill 右邊的四點圖示，選 <b>Primary Pressed</b>。</li>
+</ul>
 <p class="see">做完會看到：一顆比一般按鈕深的綠按鈕，排在滑過樣本的下面。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">10</span>再貼一個，做成「淺底提示」的樣本</h3>
-<p>在規則表空白處再按一次右鍵，點 <b>Paste here</b>。新貼上的這一個：Position 填 <b>X 32、Y 1032</b>；在 Layers 改名為 <b>Hint / Soft</b>；Fill 選 <b>Primary Soft</b>。</p>
+<p>在規則表空白處再按一次右鍵，點 <b>Paste here</b>，再替新貼上的這一個設定：</p>
+<ul>
+  <li>Position 填 <b>X 32、Y 1032</b>。</li>
+  <li>在 Layers 對它的名字點兩下，改成 <b>Hint / Soft</b>，按 Enter。</li>
+  <li>點 Fill 右邊的四點圖示，選 <b>Primary Soft</b>。</li>
+</ul>
 <p>接著改裡面的字：</p>
 <ul>
   <li>在 Layers 點 Hint / Soft 底下的 <b>Label</b>，Fill 選 <b>Text</b>。</li>
-  <li>在畫布上這段字上連點兩下，整段反白後打「可使用工作室帳號登入」，按 Esc。</li>
+  <li>在畫布上對這段字點兩下，整段反白後打「可使用工作室帳號登入」，按 Esc。</li>
   <li>在右邊 Position 上方的 Alignment，點第二個（水平置中），再點第五個（垂直置中）。</li>
 </ul>
 <span class="copy">可使用工作室帳號登入</span>
 <img src="img/L11-6-cafa5ac1.webp" width="1440" height="1042" loading="lazy" decoding="async" alt="四種用法完成">
 <p class="see">做完會看到：最下面是一個淺綠底、深色字的提示區，字在正中間。</p>
-<p>為什麼這裡的字要改成 Text？因為 On Primary 是「放在主色上的白字」，淺綠底上放白字，對比只有 1.15，幾乎看不見。淺底上要用深色字 Text。</p>
+<p>On Primary 是「放在主色上的白字」，如果放在淺綠底上，對比只有 1.15:1，幾乎看不見，所以淺底要改用深色字 Text。</p>
 </div>
 
 <div class="box">
@@ -232,7 +257,7 @@ Primary Soft　E8F0EC　淺底：提示區的底色｜Text 12.61:1 通過</span>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-10.html">← 上一節：按鈕上的字要有自己的顏色</a><a class="primary" href="CH1-12.html">下一節：狀態與邊框 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-11.html","ch":1,"les":11,"steps":10,"chars":3995,"label":"第一章 第 11 節：主色的四種用法"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-11.html","ch":1,"les":11,"steps":10,"chars":4026,"label":"第一章 第 11 節：主色的四種用法"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

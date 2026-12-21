@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第八章｜第 4 節：頁首和浮動按鈕｜UI/UX 設計師</title>
-<meta name="description" content="第 3 節換掉了待處理畫面最下面的白框。這一節換最上面那條寫著「問候」的白框，做成頁首：今天是哪一天、這是誰的清單。再在右下角放一顆浮動的「＋」，按下去就是新增任務。浮在畫面上的東西有兩件事要顧：位置要固定，也不能擋住內容。">
+<meta name="description" content="第 3 節換掉了待處理畫面底部的白框，這一節接著替換最上面寫著「問候」的白框，做成頁首（Header）交代今天日期與這是誰的清單，並在右下角放上一顆浮動的「＋」按鈕對應新增任務。浮在內容上的元件有兩件事要兼顧：位置固定不跑掉，也不能遮住清單最後一張卡片。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第八章｜第 4 節：頁首和浮動按鈕｜UI/UX 設計師">
-<meta property="og:description" content="第 3 節換掉了待處理畫面最下面的白框。這一節換最上面那條寫著「問候」的白框，做成頁首：今天是哪一天、這是誰的清單。再在右下角放一顆浮動的「＋」，按下去就是新增任務。浮在畫面上的東西有兩件事要顧：位置要固定，也不能擋住內容。">
+<meta property="og:description" content="第 3 節換掉了待處理畫面底部的白框，這一節接著替換最上面寫著「問候」的白框，做成頁首（Header）交代今天日期與這是誰的清單，並在右下角放上一顆浮動的「＋」按鈕對應新增任務。浮在內容上的元件有兩件事要兼顧：位置固定不跑掉，也不能遮住清單最後一張卡片。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-4.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第八章｜第 4 節：頁首和浮動按鈕｜UI/UX 設計師">
-<meta name="twitter:description" content="第 3 節換掉了待處理畫面最下面的白框。這一節換最上面那條寫著「問候」的白框，做成頁首：今天是哪一天、這是誰的清單。再在右下角放一顆浮動的「＋」，按下去就是新增任務。浮在畫面上的東西有兩件事要顧：位置要固定，也不能擋住內容。">
+<meta name="twitter:description" content="第 3 節換掉了待處理畫面底部的白框，這一節接著替換最上面寫著「問候」的白框，做成頁首（Header）交代今天日期與這是誰的清單，並在右下角放上一顆浮動的「＋」按鈕對應新增任務。浮在內容上的元件有兩件事要兼顧：位置固定不跑掉，也不能遮住清單最後一張卡片。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-4.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,299 +53,232 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第八章 · 第 4 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第八章｜第 4 節</p>
 <h1>第八章｜第 4 節：頁首和浮動按鈕</h1>
-<p data-kind="導言">第 3 節換掉了待處理畫面最下面的白框。這一節換最上面那條寫著「問候」的白框，做成頁首：今天是哪一天、這是誰的清單。再在右下角放一顆浮動的「＋」，按下去就是新增任務。浮在畫面上的東西有兩件事要顧：位置要固定，也不能擋住內容。</p>
-<p><strong>學完第 4 節，你會</strong>：說得出頁首讓人一打開就知道什麼；說得出浮動按鈕為什麼一個畫面只放一顆、放最主要的動作，哪些畫面不放；讓浮在上面的按鈕貼住右下角，畫面變大也不跑掉；算出清單最後要留多少空白，滑到最底，最後一張卡不被蓋住。</p>
+<p data-kind="導言">第 3 節換掉了待處理畫面底部的白框，這一節接著替換最上面寫著「問候」的白框，做成頁首（Header）交代今天日期與這是誰的清單，並在右下角放上一顆浮動的「＋」按鈕對應新增任務。浮在內容上的元件有兩件事要兼顧：位置固定不跑掉，也不能遮住清單最後一張卡片。</p>
+<p><strong>學完第 4 節，你會</strong>：說出頁首讓使用者一打開畫面就能掌握哪些資訊；判斷浮動按鈕為何每頁限放一顆、該放哪個主要動作及哪些畫面不適合放；用 Right 與 Bottom 約束讓按鈕緊貼右下角；精算清單底部內距以確保捲到底時最後一張卡不被遮擋。</p>
 
 <p data-kind="段">頁首：一打開就知道是哪一天、是誰的</p>
-<p>第七章第 3 節說過，問候那一塊先不動，等做頁首的時候再處理。現在就是這個時候。</p>
-<p>打開手機裡常用的 App。很多 App 最上面，左邊是今天的日期，或一句「早安」加上你的名字；右邊一個鈴鐺、一個頭像。</p>
-<p>鈴鐺是通知，有新消息會從這裡看到。頭像是你自己，點進去是你的帳號。</p>
-<p>這一條叫做頁首（Header）。它回答一打開就想知道的事：今天是哪一天，這是誰的清單。</p>
-<p>第二章說過，畫面最上面的標題，告訴人現在在哪一頁。首頁不用再寫一次：最下面導覽選中的「首頁」，已經回答了現在在哪一頁（第 3 節）。所以首頁的頁首，留給哪一天、誰的清單。</p>
-<p>你的頁首左邊兩行：上面是日期，下面是「早安，小晴」。這張畫面就是小晴打開 App 看到的樣子。</p>
-<p>日期用 11 月 25 日、星期三，和任務卡對得上：#A-102 的期限是週二，已經逾期 1 天，所以今天是星期三。設計稿裡先放一個固定的日期，真正的 App 會換成當天。</p>
-<p>規則表每一行最後的「回應」，都接回第一章開場或主管訪談裡說過的話。這些話沒有直接講到頁首，所以這一行的回應寫成設計判斷，標明是你自己判斷的：讓人一打開就知道是哪一天、是誰的清單。</p>
+<p>第七章第 3 節先保留了頂端的問候白框，這一節正式把它做成頁首（Header）。許多手機 App 首頁頂端左邊放今日日期與問候語，右邊放通知鈴鐺與個人頭像——第二章說過頂端標題通常用來說明目前頁面，但首頁的底部導覽已點亮「首頁」，所以頂端空間就能拿來回答「今天是哪一天」和「這是誰的清單」。</p>
+<p>我們在左邊放兩行：日期「11 月 25 日 · 星期三」和「早安，小晴」（選星期三是為了呼應 #A-102 期限週二、逾期 1 天的時間線，真實 App 會動態顯示當天）。因為訪談並未直接提及頁首樣式，規則表這一行的回應會標註為「設計判斷」，記錄你的思考脈絡。</p>
 
-<p data-kind="段">頁首的零件</p>
-<p>頁首的零件，大多是學過的東西拼起來。</p>
+<p data-kind="段">頁首的零件組成</p>
+<p>頁首大多由先前學過的零件拼成，寬度 354（402 扣除左右各 24），並做成主元件讓三張待處理畫面共用：</p>
 <p data-kind="範例">Header（由左往右，兩組推到兩邊）<br>　Greeting：日期在上、「早安，小晴」在下，間距 4<br>　Actions：鈴鐺按鈕、頭像，間距 12</p>
-<p>Greeting 是「問候」的意思。Actions 和第 2 節對話框裡那兩顆按鈕的名字一樣，放的都是能按的東西。</p>
-<p>日期用 Type/Supporting、灰色（Muted）。「早安，小晴」用 Type/Page title，是頁首裡最大的字。</p>
-<p>鈴鐺按鈕是新的元件，叫做 Icon button，意思是「只有圖示的按鈕」。</p>
-<p>它是白底、細灰框的圓形，48 × 48，中間一個圖示。它有換圖示屬性，第 5 節桌面的上方導覽也會用到它。</p>
-<p>頭像用第七章任務卡上的 Avatar。任務卡上的是 32；頁首的頭像代表你自己，放大到 48，和鈴鐺一樣大，並排的時候上下對齊。所以 Avatar 要多一個 48 的版本。</p>
-<p>兩組之間用 Auto（第 3 節導覽列用過）：Greeting 貼左邊，Actions 貼右邊。規則表把這種排法寫成 Space between。</p>
-<p>頁首寬 354：畫面左右各留 24，402 − 24 − 24 ＝ 354。它也做成元件，三張待處理畫面一起用，改一次，三張一起變。</p>
-<p>第七章檢查清單裡那一列標題，也叫做 Header。那一個在卡片裡；這一節的 Header 在畫面最上面，而且是元件。名字一樣，看它在 Layers 的哪一層就分得出來。</p>
+<p>Greeting 是「問候」的意思；Actions 則和第 2 節對話框裡包住兩顆按鈕的那個群組同名，都是用來收納可點擊動作的群組。左邊日期用 Type/Supporting（Muted），問候語用 Type/Page title；右邊的鈴鐺是新元件 <strong>Icon button</strong>（48 × 48 白底細灰框圓形，帶 Icon 切換屬性，第 5 節桌面上方導覽也會沿用），旁邊搭配從第七章 Avatar 擴充出來的 48 尺寸頭像，與鈴鐺等高對齊。兩組之間 Gap 選 Auto（規則表記為 Space between）往兩端推開。第七章檢查清單裡也有一個叫 Header 的標題列，不過那是卡片內的一般群組，本節的 Header 則是畫面頂端的主元件，在 Layers 裡看層級就能區分。</p>
 
-<p data-kind="段">浮動按鈕：一個畫面一顆，放最主要的動作</p>
-<p>第六章開場說過，第八章手機畫面會多一顆浮動的「＋」，按下去是新增任務，就是第六章做好的那張表單。</p>
-<p>很多 App 右下角都有一顆圓圓的按鈕：寫信、發文、新增一筆。它浮在內容上面，清單怎麼滑，它都待在原地。這叫做浮動按鈕，第四章講陰影的時候提過它是第二層。</p>
-<p>Figma 裡的元件會叫做 FAB，是 Floating action button 的縮寫，意思就是浮動按鈕。</p>
-<p>為什麼放新增任務？主管在第一章說過：「我每天早上把當天的工作貼在群組，大家往上滑找自己要做什麼。」以後不用貼群組了，要放進一件工作，就是按新增任務。工作要先放進 App，大家才找得到自己要做什麼；新增任務，就是取代貼群組的那一步。這是待處理畫面上最重要的動作。</p>
-<p>一個畫面只放一顆。放了兩顆，人就要先想「該按哪一顆」，浮動按鈕就不再是最重要的那一個。</p>
+<p data-kind="段">浮動按鈕：一頁限一顆，留給最重要的動作</p>
+<p>第六章開場預告過，手機待處理畫面右下角會多一顆浮動的「＋」按鈕（Figma 元件命名為 FAB，即 Floating action button），按下去就是新增任務，陰影套用第四章的層次 2，無論清單怎麼捲動它都留在原地。之所以選「新增任務」當主動作，是呼應主管「每天早上把工作貼在群組」的痛點——把任務放進 App 就是取代貼群組的關鍵第一步。一個畫面只能放一顆浮動按鈕，若放兩顆反而讓使用者猶豫該按哪一顆，失去強調重點的意義。</p>
 
 <section data-kind="重點">
-<p><strong>UX 常識：浮動按鈕放最重要的一個動作</strong></p>
-<p>第 3 節提過 Google 的設計規範 Material Design 3。它寫浮動按鈕的用法時說了幾件事。</p>
-<p>浮動按鈕用在畫面上最重要的動作，疊在所有內容的前面。</p>
-<p>一個畫面不要放好幾顆。</p>
-<p>它推的是像「建立」這類正面、重要的動作。</p>
-<p>手機上最好的位置，通常是右下角：手指好按，也比較不會蓋到重要的內容。</p>
-<p>畫面捲動時，它留在原位。</p>
-<p>畫面上別處已經有的動作，不要再放進浮動按鈕。</p>
-<p>Material Design 3 畫的浮動按鈕是圓角的方形；你的照成品展示做成圓形。</p>
+<p><strong>UX 常識：浮動按鈕留給畫面最重要的一個動作</strong></p>
+<p>Google 的 Material Design 3 規範對浮動按鈕（FAB）給出明確指引：它應疊在所有內容之上、每個畫面最多只放一顆，適合用來強調像「建立」這類正面且核心的操作；手機上通常擺在右下角（拇指好按、較不擋視線），且畫面捲動時保持固定。</p>
+<p>規範也提醒，如果畫面上其他位置已經有相同動作的按鈕，就不要再重複放一顆浮動按鈕。此外，Material Design 3 預設使用圓角方形，本課程則依成品展示採用圓形設計。</p>
 <p>出處：Google，Material Design 3，〈Floating action button：Guidelines〉。</p>
 </section>
 
-<p>三張待處理畫面，只有原本那一張放。</p>
-<p>沒有任務那一張不放，是因為框裡的這一條：畫面上別處已經有的動作，不要再放進浮動按鈕。那一張中間已經有一顆「新增任務」按鈕。再放浮動按鈕，就是同一個動作出現兩次；而且它剛好蓋到那顆按鈕的右端：</p>
+<p>照這個原則，三張待處理畫面中只有原本那一張放浮動按鈕：「沒有任務」那張中央已經有「＋ 新增任務」按鈕，再放會重複動作而且還會擋住按鈕右端（如下圖）；「完成後」那張下方有 Toast 提示，第 1 節也說明過為了避免兩者貼在一起打架而不放。</p>
 <figure><img src="img/L4-21-FAB-dae6d849.webp" width="1440" height="1080" decoding="async" alt="沒有任務的畫面放了浮動按鈕的樣子：右下角的「＋」，標 ①；中間「新增任務」按鈕的右端被它蓋住，標 ②"></figure>
-<p>完成後那一張也不放，第 1 節說過了。那一張下方有「已標記為完成」的提示，浮動按鈕放上去，會緊貼在提示旁邊。</p>
 
-<p data-kind="段">浮在上面，位置要固定</p>
-<p>浮動按鈕和第 1 節的提示、第 3 節的導覽列一樣，不跟著畫面裡的東西排隊。清單裡的東西會一張接一張排、跟著清單走；浮動按鈕要放在畫面這一層，再開 Ignore auto layout，才不會被排進清單。</p>
-<p>從 Assets 拖到畫面裡放開，它會被排進放開位置的那個框。拖到右下角，那裡是任務清單，它就掉進清單，夾在兩張卡片中間。所以拖進來之後，一定要在 Layers 把它拖到 Tab bar 下面。</p>
-<p>第 3 節說過，在排隊的畫面裡，Layers 排在越下面，就疊在越前面。排在 Tab bar 下面，浮動按鈕就疊在卡片和導覽列的前面。</p>
-<p>位置照成品展示：離右邊 24，離底部導覽 24。</p>
+<p data-kind="段">浮在最上層，且位置固定不跑掉</p>
+<p>和 Toast、Tab bar 一樣，浮動按鈕不該排進任務清單。從 Assets 拖到右下角時它會先掉進清單卡片中間，因此要在 Layers 把它移到 Tab bar 下方並開 Ignore auto layout（在設了 Auto layout 的畫面裡，Layers 越下面視覺越在前面，排在 Tab bar 下面才會浮在卡片與導覽之上）。位置設為距離右側與底部導覽各 24：</p>
 <p data-kind="範例">浮動按鈕 X：402 − 24 − 56 ＝ 322<br>浮動按鈕 Y：874 − 100 − 24 − 56 ＝ 694</p>
-<p>Y 從畫面的高開始減：先減底部導覽的 100，再空 24，再減按鈕自己的 56。</p>
-<p>Constraints 要改成水平 Right、垂直 Bottom。畫面變寬，它和右邊的距離不變；畫面變高，它和下緣的距離不變。這樣它一直貼在右下角。</p>
-<p>如果留著預設的 Left、Top，畫面一變大，它就不在右下角了：</p>
+<p>Constraints 要改成水平 Right、垂直 Bottom，畫面變大時它才會緊跟著右下角走；若留在預設的 Left、Top，畫面拉大後按鈕就會懸在半空中：</p>
 <figure><img src="img/L4-19-LeftTop-0befff0e.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Constraints 還是預設的 Left、Top 時，畫面拉成 602 × 1074：浮動按鈕停在第二張卡片旁邊，沒有貼著右邊，標 ①；底部導覽貼在最下面，和浮動按鈕中間空了一大段，標 ②"></figure>
-<p>底部導覽跟著下緣走了，浮動按鈕還停在原本的高度，也沒有貼著右邊。改成 Right、Bottom，它就跟著右下角走。</p>
 
-<p data-kind="段">不能擋住內容：清單最後要留多少</p>
-<p>浮動按鈕放好，會先蓋住第二張卡片右上角的編號。這沒關係：清單往上一滑，編號就露出來了。</p>
-<p>要顧的是滑到最底的時候。最後一張卡後面沒有東西了，被蓋住的地方，再怎麼滑都露不出來。</p>
-<p>第七章第 2 節留了下內距 140：底部導覽 100，再多 40，滑到最底，最後一張卡停在導覽上面。</p>
-<p>現在導覽上面多了一顆浮動按鈕，140 不夠了。滑到最底，最後一張卡的勾選框，剛好在浮動按鈕底下。</p>
-<p>下內距要讓最後一張卡停在浮動按鈕上面，也留 24：</p>
+<p data-kind="段">不擋內容：重新計算清單底部內距</p>
+<p>浮動按鈕剛放好時會先壓到第二張卡右上角的編號，這沒關係，往上滑就露出來了；真正要注意的是清單滑到最底的狀態，最後一張卡下方已經沒有東西可以再捲，如果被按鈕蓋住勾選框就永遠點不到。第七章第 2 節留的下內距 140 只夠避開底部導覽，現在多了高 56、離導覽 24 的浮動按鈕，若要在最後一張卡與浮動按鈕之間再留 24 空白，下內距需要調高為 204：</p>
 <p data-kind="範例">下內距：100 ＋ 24 ＋ 56 ＋ 24 ＝ 204</p>
-<p>下面是之後能滑的時候，滑到最底的樣子：</p>
 <figure data-kind="示意"><div style="display:flex;flex-wrap:wrap;gap:24px;max-width:560px;font-size:13px;color:#1E293B"><div style="flex:1;min-width:220px"><div style="margin-bottom:6px;color:#64748B">下內距 140</div><div style="position:relative;height:300px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#F1F5F9"><div style="position:absolute;left:14px;right:14px;bottom:87px"><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;height:60px;margin-bottom:12px"></div><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;padding:10px 12px;height:96px;box-sizing:border-box"><span style="background:#E8F0EC;color:#245B45;font-size:11px;padding:2px 8px;border-radius:999px">進行中</span><div style="font-weight:600;margin-top:8px">登入畫面對比檢查</div><div style="display:flex;align-items:center;margin-top:10px;color:#64748B;font-size:11px">週五 12:00<span style="flex:1"></span><span style="width:14px;height:14px;border:1.5px solid #76859A;border-radius:4px"></span></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#F8FAFC;border-top:1px solid #CBD5E1;display:flex;align-items:center;justify-content:center;color:#64748B">底部導覽 100</div><div style="position:absolute;right:15px;bottom:77px;width:35px;height:35px;border-radius:50%;background:#245B45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1">+</div></div></div><div style="flex:1;min-width:220px"><div style="margin-bottom:6px;color:#64748B">下內距 204</div><div style="position:relative;height:300px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#F1F5F9"><div style="position:absolute;left:14px;right:14px;bottom:126px"><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;height:60px;margin-bottom:12px"></div><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;padding:10px 12px;height:96px;box-sizing:border-box"><span style="background:#E8F0EC;color:#245B45;font-size:11px;padding:2px 8px;border-radius:999px">進行中</span><div style="font-weight:600;margin-top:8px">登入畫面對比檢查</div><div style="display:flex;align-items:center;margin-top:10px;color:#64748B;font-size:11px">週五 12:00<span style="flex:1"></span><span style="width:14px;height:14px;border:1.5px solid #76859A;border-radius:4px"></span></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#F8FAFC;border-top:1px solid #CBD5E1;display:flex;align-items:center;justify-content:center;color:#64748B">底部導覽 100</div><div style="position:absolute;right:15px;bottom:77px;width:35px;height:35px;border-radius:50%;background:#245B45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1">+</div></div></div></div><figcaption>畫面滑到最底的樣子。左：下內距 140，浮動按鈕蓋住最後一張卡的勾選框，點不到。右：下內距 204，最後一張卡停在浮動按鈕上面，勾選框露出來。</figcaption></figure>
-<p>開場說過，這一節會檢查這一點。這一節用算的、用圖檢查：下內距 204，滑到最底，最後一張卡的勾選框露得出來。</p>
-<p>沒有任務、完成後兩張沒放浮動按鈕，下內距維持 140。規則表「任務清單」那一行還寫著 140，第 7 節改舊行的時候一起改。</p>
+<p>另外兩張沒有浮動按鈕的待處理畫面則維持下內距 140；規則表「任務清單」那行留待第 7 節整理舊行時一併更新。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>浮動按鈕掉進清單，夾在卡片中間：不用退。在 Layers 把它拖到 Tab bar 下面，左邊和 Tab bar 切齊再放開。</p>
-<p>畫面變大，浮動按鈕沒有貼在右下角：Constraints 還是 Left、Top。選起浮動按鈕，水平改 Right、垂直改 Bottom。</p>
-<p>頁首掉進白框裡：按 Cmd+Z（Windows 是 Ctrl+Z）退回去。再拖一次，放在白框上面那一段空白，不要放在白框上。</p>
-<p>鈴鐺按鈕加了外框，變成 50 × 50：外框的 1 被算進框的大小，左右、上下各多 1。W、H 直接打 48 就好。</p>
+<p>浮動按鈕掉進清單卡片之間不用退回，直接在 Layers 拖到 Tab bar 下方並對齊同一層縮排即可。拉大畫面時按鈕若沒跟著右下角，選取它將 Constraints 改成 Right、Bottom。頁首如果不小心掉進問候白框裡，按 Cmd+Z（Windows 是 Ctrl+Z）退回，重拖到白框上方空白處放開；鈴鐺按鈕加完外框若變成 50 × 50（因外框 1px 被算入寬高），直接把 W、H 改回 48 即可。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
 <h3>從圖示元件檔複製 bell</h3>
 <ul>
-<li>照第 3 節第 1 步，打開<a href="https://www.figma.com/design/OjmVEpi94dzMzyZhyOGZQg/">圖示元件檔</a>。在畫布上點 bell 的圖示，複製。</li>
-<li>回到你的檔案，在 Layers 點 <strong>Components</strong>，貼上。</li>
-<li>點 bell，X 改成 <strong>440</strong>、Y 改成 <strong>152</strong>。</li>
-<li>如果線條不是 Text，照第五章第 4 節第 2 步，在 Selection colors 換成 <strong>Text</strong>。</li>
+<li>照第 3 節第 1 步打開<a href="https://www.figma.com/design/OjmVEpi94dzMzyZhyOGZQg/">圖示元件檔</a>，複製 bell 圖示。</li>
+<li>回到你的檔案，在 Layers 點 <strong>Components</strong> 貼上，設 X <strong>440</strong>、Y <strong>152</strong>；線條若不是 Text，在 Selection colors 換成 <strong>Text</strong>。</li>
 </ul>
 <figure><img src="img/L4-01-bellX440Y152-8c1c40c9.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Components 底下的 Icon / bell，標 ①；右側 X 440、Y 152，標 ②；畫布上 bell 排在 home、calendar 那一欄，calendar 下面，標 ③"></figure>
-<p data-kind="看到">做完會看到：Components 底下多了 Icon / bell，排在 calendar 下面。</p>
+<p data-kind="看到">做完會看到：Components 底下多了 Icon / bell，排在 calendar 下方。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>元件區和主線拉高</h3>
-<p>頁首元件會放在 Tab bar 下面。元件區要先拉高，才放得下。</p>
+<h3>拉高元件區和主線</h3>
+<p>頁首元件會放在 Tab bar 下方，先幫元件區增加高度。</p>
 <ul>
 <li>在 Layers 點 <strong>Components</strong>，H 改成 <strong>2720</strong>。</li>
-<li>點 <strong>主線</strong>，H 改成 <strong>3700</strong>。如果你的主線原本就比 3700 高，不用改。</li>
+<li>點 <strong>主線</strong>，H 改成 <strong>3700</strong>（原本就高於 3700 就不用改）。</li>
 </ul>
 <p data-kind="範例">主線 H：Components 從 960 開始，960 ＋ 2720 ＝ 3680，再留 20 ＝ 3700</p>
-<p data-kind="看到">做完會看到：Tab bar 下面多出一塊空白，主線的框也往下長，把它包住。</p>
+<p data-kind="看到">做完會看到：Tab bar 下方多出一塊空白，主線同步向下包住它。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>鈴鐺包成一個框</h3>
+<h3>把鈴鐺包成外框</h3>
 <ul>
-<li>點左邊的 Assets，搜尋 bell。把下面寫著你自己檔案名稱的那一個，拖到 Tab item 右邊的空白處放開。</li>
-<li>在畫布上點一下這個圖示，按 Shift+A。</li>
-<li>Padding 兩格都接 <strong>Space/12</strong>：滑鼠停在格子上，點右邊出現的小圖示，在清單的 Space 底下點 12。</li>
+<li>點左邊的 Assets 搜尋 bell，把寫著你自己檔案名稱的那一個拖到 Tab item 右邊空白處放開。</li>
+<li>在畫布上點一下圖示按 Shift+A，Padding 兩格都套用 <strong>Space/12</strong>。</li>
 </ul>
 <figure><img src="img/L4-02-Assetsbell-753ca567.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 bell，第一個寫著工作室任務清單的那一個，標 ①；畫布上 Tab item 右邊的空白處，拖到這裡放開，標 ②"></figure>
 <figure><img src="img/L4-03-ShiftA44-181bf79c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="按 Shift+A 之後，bell 被包進一個框 Frame 1，標 ①；右側 W 44、H 44，標 ②；Padding 兩格都是 10，標 ③"></figure>
-<figure><img src="img/L4-04-Space1248-5948c8b2.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Padding 兩格都接上 12，標 ①；右側 W 48、H 48，標 ②；畫布上框變成 48 × 48，標 ③"></figure>
-<p data-kind="看到">做完會看到：bell 包在一個 48 × 48 的框裡，四邊各留 12。</p>
+<figure><img src="img/L4-04-Space1248-5948c8b2.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Padding 兩格都套用 12，標 ①；右側 W 48、H 48，標 ②；畫布上框變成 48 × 48，標 ③"></figure>
+<p data-kind="看到">做完會看到：bell 包在一個 48 × 48 的外框裡，四邊各留白 12。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>變成白底、灰框的圓形</h3>
+<h3>設成白底、灰框的圓形</h3>
 <ul>
-<li>滑鼠停在 Corner radius 的格子上，點右邊的小圖示，搜尋 Full，點 Radius 底下的 <strong>Full</strong>。</li>
-<li>點 Fill 右邊的 +，點 Libraries，選 <strong>Card</strong>。</li>
-<li>照第五章第 2 節第 4 步，Stroke 按 +，換成 <strong>Control Border</strong>。</li>
-<li>看 W、H：如果變成 50，W 改成 <strong>48</strong>、H 改成 <strong>48</strong>。</li>
-<li>在 Alignment 九宮格點正中間那一格。</li>
+<li>Corner radius 套用 Radius 底下的 <strong>Full</strong>，Fill 按 + 選 Libraries 裡的 <strong>Card</strong>。</li>
+<li>照第五章第 2 節第 4 步，Stroke 按 + 換成 <strong>Control Border</strong>。</li>
+<li>確認 W、H（若因外框變成 50，直接改回 <strong>48</strong>、<strong>48</strong>），在 Alignment 九宮格點正中間。</li>
 </ul>
 <figure><img src="img/L4-05-e2467ce1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 Corner radius 999，就是 Full，標 ①；Fill 是 Card，標 ②；Stroke 換成 Control Border（名字被提示蓋住一半，下面 Selection colors 也多了 Control Border），標 ③；畫布上變成白底、細灰框的圓形，標 ④"></figure>
 <figure><img src="img/L4-06-W48H48-cec43cd9.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 W 48、H 48，標 ①；Alignment 九宮格點了正中間，標 ②；畫布上圓形是 48 × 48，鈴鐺在正中間，標 ③"></figure>
-<p data-kind="看到">做完會看到：一個白底、細灰框的圓，48 × 48，鈴鐺在正中間。</p>
+<p data-kind="看到">做完會看到：一個 48 × 48 白底細灰框圓形，鈴鐺位於正中央。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
 <h3>做成元件 Icon button</h3>
 <ul>
-<li>點左邊最上面的 File 圖示，回到 Layers。雙擊這個框的名字（Frame 加一個數字），改成 Icon button，按 Enter。</li>
-<li>看 Layers：名字是 Icon button，只有它是選起的。</li>
-<li>按 ⌥⌘K（Windows 是 Ctrl+Alt+K）。</li>
-<li>X 改成 <strong>241</strong>、Y 改成 <strong>2311</strong>。</li>
+<li>點左邊最上面的 File 圖示回到 Layers，點兩下外框名稱（Frame 1 這類預設編號），改成 Icon button 並按 Enter。</li>
+<li>確認 Layers 只選取 Icon button，按 ⌥⌘K（Windows 是 Ctrl+Alt+K），將 X 改成 <strong>241</strong>、Y 改成 <strong>2311</strong>。</li>
 </ul>
 <p><code data-kind="複製">Icon button</code></p>
-<p data-kind="看到">做完會看到：Layers 裡 Icon button 前面是元件的圖示，右側 X 241、Y 2311。</p>
+<p data-kind="看到">做完會看到：Layers 裡 Icon button 前出現主元件圖示，座標 X 241、Y 2311。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>圖示建成屬性 Icon</h3>
+<h3>把圖示建成屬性 Icon</h3>
 <ul>
-<li>在 Layers 展開 Icon button，點 Icon / bell。點右側最上面、三個點（⋯）左邊的菱形圖示（第五章第 4 節第 6 步）。Name 填 Icon，Value 維持 bell，點 <strong>Create property</strong>。</li>
+<li>在 Layers 展開 Icon button，點選 Icon / bell，點右側最上方三個點（⋯）左邊的菱形圖示（第五章第 4 節第 6 步）；Name 填 Icon、Value 維持 bell，點 <strong>Create property</strong>。</li>
 </ul>
 <p><code data-kind="複製">Icon</code></p>
-<figure><img src="img/L4-07-IconButtonIcon-b2ccb0ef.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Icon button 前面是元件的圖示，底下的 Icon / bell 被選起，標 ①；右側最上面的菱形圖示，標 ②；跳出的 Create property 視窗，Name 填 Icon、Value 是 bell，標 ③；Create property 按鈕，標 ④"></figure>
-<p data-kind="看到">做完會看到：選起 Icon button，Properties 有一行 Icon。Icon 建的時候已經接在圖示上，沒有驚嘆號。</p>
+<figure><img src="img/L4-07-IconButtonIcon-b2ccb0ef.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Icon button 前面是元件的圖示，底下的 Icon / bell 被選取，標 ①；右側最上面的菱形圖示，標 ②；跳出的 Create property 視窗，Name 填 Icon、Value 是 bell，標 ③；Create property 按鈕，標 ④"></figure>
+<p data-kind="看到">做完會看到：選取 Icon button，Properties 出現一行 Icon 且無驚嘆號（建立時已直接綁定）。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>頭像加一個 48 的版本</h3>
-<p>Avatar 多一個版本，元件組會往下長，壓到下面的 Toast。這一步最後把它搬到 Icon button 右邊。</p>
+<h3>替頭像新增 48 尺寸版本</h3>
+<p>Avatar 新增版本後元件組會向下長大並壓到下方的 Toast，這步最後會把它移到 Icon button 右側。</p>
 <ul>
-<li>在 Layers 展開 Components，點 <strong>Avatar</strong>。點右側最上面、元件名稱右邊的菱形 Add variant（第六章第 1 節）。值的格子已經選起來，打 48，按 Enter，再按 Esc。</li>
-<li>點元件組 Avatar，在 Properties 把屬性名 Property 1 改成 Size。</li>
-<li>點原本那個版本：Layers 裡寫著 Default 的那一行，畫布上排在上面那一顆。在 Current variant 把值改成 <strong>32</strong>。</li>
-<li>點新的那個版本：Layers 裡寫著 48 的那一行，畫布上排在下面那一顆。W 改成 <strong>48</strong>、H 改成 <strong>48</strong>。</li>
-<li>在 Layers 展開 48 那一行，點裡面的「晴」。Typography 換成 <strong>Type/Section title</strong>。</li>
-<li>點元件組 Avatar，X 改成 <strong>320</strong>、Y 改成 <strong>2311</strong>。</li>
+<li>在 Layers 展開 Components，點選 <strong>Avatar</strong>，按右側的菱形 Add variant（第六章第 1 節），直接打 48 按 Enter 再按 Esc。</li>
+<li>點元件組 Avatar，在 Properties 把 Property 1 改名為 Size。</li>
+<li>點原本版本（Layers 寫 Default、畫布上方那顆），在 Current variant 把值改成 <strong>32</strong>。</li>
+<li>點新版本（Layers 寫 48、畫布下方那顆），把 W、H 都改成 <strong>48</strong>，再展開它點裡面的「晴」，將 Typography 換成 <strong>Type/Section title</strong>。</li>
+<li>點元件組 Avatar，將 X 改成 <strong>320</strong>、Y 改成 <strong>2311</strong>。</li>
 </ul>
 <p><code data-kind="複製">Size</code></p>
 <figure><img src="img/L4-08-AvatarAddvariantTo-1927ddbc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="按 Add variant 之後：Avatar 多了一顆，兩顆用紫色虛線框在一起，往下長、壓到下面的 Toast，標 ①；右側 Property 1 的值已經選起來，就在這裡打 48，標 ②；Layers 裡兩個版本寫著 Variant2、Default，打了 48 之後，Variant2 會變成 48，標 ③"></figure>
-<figure><img src="img/L4-09-AvatarSize3248-6c1ee299.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選起元件組 Avatar：右側 Properties 是 Size 32、48，標 ①；X 320、Y 2311，標 ②；畫布上元件組搬到 Icon button 右邊，上面一顆小的、下面一顆大的，標 ③；Layers 裡兩個版本叫 48、32，標 ④"></figure>
-<p data-kind="看到">做完會看到：Avatar 在 Icon button 右邊，上面一顆 32、下面一顆 48。任務卡上的頭像都還是 32，沒有變。</p>
+<figure><img src="img/L4-09-AvatarSize3248-6c1ee299.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選取元件組 Avatar：右側 Properties 是 Size 32、48，標 ①；X 320、Y 2311，標 ②；畫布上元件組搬到 Icon button 右邊，上面一顆小的、下面一顆大的，標 ③；Layers 裡兩個版本叫 48、32，標 ④"></figure>
+<p data-kind="看到">做完會看到：Avatar 移到 Icon button 右側，上 32 下 48；既有任務卡上的頭像仍維持 32 不變。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
 <h3>日期和問候包成 Greeting</h3>
-<p>新打的字會沿用上一次用的樣式，所以每一段都要自己選一次。</p>
+<p>新打的字會沿用上一段文字樣式，記得每段各自設定 Typography 與 Fill。</p>
 <ul>
-<li>按 T，在 Tab bar 下面的空白處點一下，打「11 月 25 日 · 星期三」，按 Esc。</li>
-<li>Typography 選 <strong>Type/Supporting</strong>。點 Fill 的色塊，點 Libraries，選 <strong>Muted</strong>。</li>
-<li>按 T，在日期下面點一下，打「早安，小晴」，按 Esc。</li>
-<li>Typography 選 <strong>Type/Page title</strong>。點 Fill 的色塊，點 Libraries，選 <strong>Text</strong>。</li>
-<li>在 Layers 點日期，按住 Shift 點「早安，小晴」，按 Shift+A。如果 Flow 不是<strong>由上往下</strong>，點由上往下。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>4</strong>。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Greeting，按 Enter。</li>
+<li>按 T，在 Tab bar 下方空白處點一下，打「11 月 25 日 · 星期三」後按 Esc；Typography 選 <strong>Type/Supporting</strong>，Fill 選 Libraries 裡的 <strong>Muted</strong>。</li>
+<li>按 T，在日期下方點一下，打「早安，小晴」後按 Esc；Typography 選 <strong>Type/Page title</strong>，Fill 選 Libraries 裡的 <strong>Text</strong>。</li>
+<li>在 Layers 點日期，按住 Shift 點「早安，小晴」，按 Shift+A（確保 Flow 為<strong>由上往下</strong>），Gap 套用 <strong>Space/4</strong>。</li>
+<li>在 Layers 點兩下外框名稱，改成 Greeting 並按 Enter。</li>
 </ul>
 <p><code data-kind="複製">11 月 25 日 · 星期三</code></p>
 <p><code data-kind="複製">早安，小晴</code></p>
 <p><code data-kind="複製">Greeting</code></p>
 <figure><img src="img/L4-10-Greeting-887653f2.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上「11 月 25 日 · 星期三」在上、「早安，小晴」在下，包在一個框裡，131 × 58，標 ①；右側 Flow 由上往下，標 ②；Gap 4，標 ③"></figure>
-<p data-kind="看到">做完會看到：灰色的日期在上，大字「早安，小晴」在下，中間隔 4。</p>
+<p data-kind="看到">做完會看到：灰色日期在上、大字「早安，小晴」在下，間距為 4。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
 <h3>鈴鐺和頭像包成 Actions</h3>
 <ul>
-<li>點左邊的 Assets，搜尋 Icon button。把寫著你自己檔案名稱的那一個，拖到 Greeting 右邊放開。</li>
-<li>搜尋 Avatar，把寫著你自己檔案名稱的那一個，拖到 Icon button 右邊放開。</li>
-<li>在右側 Properties 的 Size 下拉，把這顆頭像從 32 改成 <strong>48</strong>。</li>
-<li>按住 Shift，在畫布上點 Icon button，按 Shift+A。如果 Flow 不是<strong>由左往右</strong>，點由左往右。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>12</strong>。</li>
-<li>點左邊最上面的 File 圖示，回到 Layers。雙擊這個框的名字，改成 Actions，按 Enter。</li>
+<li>點左邊的 Assets 搜尋 Icon button，把寫著你自己檔案名稱的那一個拖到 Greeting 右側放開。</li>
+<li>搜尋 Avatar，把自己檔案的那一個拖到 Icon button 右側放開，並在右側 Properties 把 Size 從 32 切成 <strong>48</strong>。</li>
+<li>按住 Shift 在畫布上點 Icon button，按 Shift+A（確保 Flow 為<strong>由左往右</strong>），Gap 套用 <strong>Space/12</strong>。</li>
+<li>回到 Layers，點兩下外框名稱改成 Actions 並按 Enter。</li>
 </ul>
 <p><code data-kind="複製">Actions</code></p>
 <figure><img src="img/L4-11-Actions12-04f571fb.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上鈴鐺和頭像包在一個框裡，108 × 48，標 ①；Layers 裡這個框叫 Actions，標 ②；右側 Flow 由左往右，標 ③；Gap 12，標 ④"></figure>
-<p data-kind="看到">做完會看到：鈴鐺在左、頭像在右，一樣大，中間隔 12。整組 108 × 48。</p>
+<p data-kind="看到">做完會看到：鈴鐺與 48 尺寸頭像等大並排、間距 12，整組 108 × 48。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>兩組包成 Header，做成元件</h3>
-<p>改名和做成元件分兩次做：先看 Layers 裡名字改好了、只選著這一個，再按快捷鍵。</p>
+<h3>兩組包成 Header 並做成元件</h3>
+<p>同樣先確認改名完畢且只選取單一外框，再按快捷鍵建立元件。</p>
 <ul>
-<li>在 Layers 點 Greeting，按住 Shift 點 Actions，按 Shift+A。如果 Flow 不是<strong>由左往右</strong>，點由左往右。</li>
-<li>如果兩組沒有上下置中，在 Alignment 九宮格點正中間那一格。</li>
-<li>點 Gap 右邊的小箭頭，選 <strong>Auto</strong>。</li>
-<li>W 改成 <strong>354</strong>。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Header，按 Enter。</li>
-<li>看 Layers：名字是 Header，只有它是選起的。按 ⌥⌘K（Windows 是 Ctrl+Alt+K）。</li>
-<li>X 改成 <strong>20</strong>、Y 改成 <strong>2631</strong>。</li>
+<li>在 Layers 點 Greeting，按住 Shift 點 Actions，按 Shift+A（確保 Flow 為<strong>由左往右</strong>、Alignment 九宮格正中間上下置中）。</li>
+<li>Gap 選 <strong>Auto</strong>，W 改成 <strong>354</strong>。</li>
+<li>在 Layers 點兩下外框名稱改成 Header 並按 Enter；確認只選取 Header 後按 ⌥⌘K（Windows 是 Ctrl+Alt+K），設 X <strong>20</strong>、Y <strong>2631</strong>。</li>
 </ul>
 <p><code data-kind="複製">Header</code></p>
 <figure><img src="img/L4-12-Header-a34c0fb5.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上日期和問候在左、鈴鐺和頭像推到最右邊，354 × 58，標 ①；Layers 裡 Header 前面是元件的圖示，標 ②；右側 X 20、Y 2631，標 ③；Gap Auto，標 ④"></figure>
-<p data-kind="看到">做完會看到：一條 354 × 58 的頁首，日期和問候貼左邊，鈴鐺和頭像貼右邊。Layers 裡 Header 前面是元件的圖示。</p>
+<p data-kind="看到">做完會看到：一條 354 × 58 的頁首主元件，問候貼左、鈴鐺與頭像貼右。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
-<h3>頁首換掉三張畫面的白框</h3>
-<p>頁首要放進畫面最上面。拖的時候放在白框上面那一段空白，不要放在白框上：放在白框上，它會掉進白框裡。</p>
-<p>從 Assets 拖進來的寬是固定的 354。改成 Fill，畫面變寬時，頁首才會跟著變寬。</p>
+<h3>用頁首換掉三張畫面的白框</h3>
+<p>拖放時請放在「問候」白框上方的空白區（直接放到白框上會掉進白框裡）。此外，從 Assets 拖出的寬度預設固定為 354，改成 Fill 之後頁首才會跟著畫面縮放。</p>
 <ul>
-<li>點左邊的 Assets，搜尋 Header。把寫著你自己檔案名稱的那一個，拖到 Screen / Tasks 最上面、「問候」白框上面那一段空白放開。</li>
-<li>點左邊最上面的 File 圖示，回到 Layers。看 Screen / Tasks 底下：Header 排在第一個。如果不是，按 Cmd+Z（Windows 是 Ctrl+Z）退回去，再拖一次。</li>
-<li>滑鼠停在 W 的格子上，點右邊出現的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>在 Layers 點 <strong>Tasks / Greeting</strong>（寫著「問候」的白框），按 <strong>Delete</strong>（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
-<li>照上面四項，換掉 <strong>Screen / Tasks · 沒有任務</strong> 和 <strong>Screen / Tasks · 完成後</strong> 的白框。</li>
+<li>點左邊的 Assets 搜尋 Header，把寫著你自己檔案名稱的那一個拖到 Screen / Tasks 最頂端、「問候」白框上方的空白處放開。</li>
+<li>回到 Layers 確認 Header 排在 Screen / Tasks 底下第一行（若不在就按 Cmd+Z（Windows 是 Ctrl+Z）重拖），將 W 改成 <strong>Fill container</strong>。</li>
+<li>點選 <strong>Tasks / Greeting</strong>（問候白框），按 <strong>Delete</strong>（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
+<li>用相同步驟換掉 <strong>Screen / Tasks · 沒有任務</strong> 和 <strong>Screen / Tasks · 完成後</strong> 的問候白框。</li>
 </ul>
 <figure><img src="img/L4-13-HeaderWFill-0a768105.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 Header，第一個寫著工作室任務清單的那一個，標 ①；畫布上畫面最上面、白框上方那一段，頁首放開後落在這裡，標 ②；右側 W 354、Fill，標 ③；頁首下面還是寫著「問候」的白框，被往下推，標 ④"></figure>
-<p data-kind="看到">做完會看到：三張待處理畫面最上面，左邊是日期和「早安，小晴」，右邊是鈴鐺和頭像。「問候」白框不見了，下面的本週進度回到原本的位置。</p>
+<p data-kind="看到">做完會看到：三張待處理畫面頂端皆換成日期、「早安，小晴」、鈴鐺與頭像，問候白框消失，本週進度回到原位。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>做浮動按鈕元件 FAB</h3>
-<p>做法和鈴鐺按鈕差不多。不同的是：不加外框，底色用 Primary，W、H 直接打 56；「＋」換成白色，再加上第二層的陰影。</p>
+<h3>製作浮動按鈕元件 FAB</h3>
+<p>做法與鈴鐺按鈕相近，差別在於不加外框、尺寸設 56 × 56、主色底配白色「＋」，並套用層次 2 陰影。</p>
 <ul>
-<li>點左邊的 Assets，搜尋 plus。把寫著你自己檔案名稱的那一個，拖到 Tab item 和 Icon button 中間的空白處放開。</li>
-<li>在畫布上點一下這個圖示，按 Shift+A。</li>
-<li>W 改成 <strong>56</strong>、H 改成 <strong>56</strong>。在 Alignment 九宮格點正中間那一格。</li>
-<li>滑鼠停在 Corner radius 的格子上，點右邊的小圖示，搜尋 Full，點 Radius 底下的 <strong>Full</strong>。</li>
-<li>點 Fill 右邊的 +，點 Libraries，選 <strong>Primary</strong>。</li>
-<li>在 Selection colors 點 Text 那一格的色塊，點 Libraries，選 <strong>On Primary</strong>。</li>
-<li>滑鼠停在 Effects 那一行，點右邊的四點圖示，在清單點 Elevation 底下的 <strong>2 浮動</strong>。</li>
-<li>點左邊最上面的 File 圖示，回到 Layers。雙擊這個框的名字，改成 FAB，按 Enter。</li>
-<li>看 Layers：名字是 FAB，只有它是選起的。按 ⌥⌘K（Windows 是 Ctrl+Alt+K）。</li>
-<li>X 改成 <strong>166</strong>、Y 改成 <strong>2310</strong>。</li>
+<li>點左邊的 Assets 搜尋 plus，把寫著你自己檔案名稱的那一個拖到 Tab item 與 Icon button 中間的空白處放開。</li>
+<li>在畫布上點一下圖示按 Shift+A，設 W <strong>56</strong>、H <strong>56</strong>，Alignment 九宮格點正中間。</li>
+<li>Corner radius 套用 Radius 底下的 <strong>Full</strong>，Fill 按 + 選 <strong>Primary</strong>，在 Selection colors 把 Text 換成 <strong>On Primary</strong>。</li>
+<li>Effects 點四點圖示選 Elevation 底下的 <strong>2 浮動</strong>。</li>
+<li>回到 Layers，點兩下外框改名為 FAB 並按 Enter；確認只選取 FAB 後按 ⌥⌘K（Windows 是 Ctrl+Alt+K），設 X <strong>166</strong>、Y <strong>2310</strong>。</li>
 </ul>
 <p><code data-kind="複製">FAB</code></p>
-<figure><img src="img/L4-14-FAB-b62c252a.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 plus，第一個寫著工作室任務清單的那一個，標 ①；畫布上 Tab item 和 Icon button 中間，一顆深色圓形的「＋」，有淡淡的影子，標 ②"></figure>
+<figure><img src="img/L4-14-FAB-b62c252a.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 plus，第一個寫著工作室任務清單的那一個，標 ①；畫布上 Tab item 和 Icon button 中間，一顆深色圓形的「＋」，有淡淡的陰影，標 ②"></figure>
 <figure><img src="img/L4-15-FAB-c1d9c465.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 FAB 前面是元件的圖示，底下是 Icon / plus，標 ①；右側 Corner radius 999，標 ②；Fill 是 Primary，標 ③；Effects 是 Elevation/2 浮動，標 ④；Selection colors 是 Primary 和 On Primary，標 ⑤；畫布上的 FAB 是 56 × 56，標 ⑥"></figure>
-<p data-kind="看到">做完會看到：Layers 裡 FAB 前面是元件的圖示。畫布上一顆 56 × 56 的主色圓形，中間白色的「＋」，下面有淡淡的影子。截圖是綠色，你的是自己的品牌色。</p>
+<p data-kind="看到">做完會看到：Layers 裡 FAB 前出現主元件圖示，畫布上是一顆 56 × 56、帶淡陰影的主色圓形「＋」按鈕（截圖為工作室綠，你的是自己的品牌色）。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>浮動按鈕放進待處理畫面</h3>
-<p>拖進畫面，它一定會先掉進清單。這是正常的，接著在 Layers 把它搬出來。</p>
+<h3>把浮動按鈕放進待處理畫面</h3>
+<p>拖進畫面右下角時它會先掉進清單裡，這是正常現象，接著在 Layers 移出來即可。</p>
 <ul>
-<li>點左邊的 Assets，搜尋 FAB。把寫著你自己檔案名稱的那一個，拖到 <strong>Screen / Tasks</strong> 的右下角放開。</li>
-<li>點左邊最上面的 File 圖示，回到 Layers。FAB 在 Tasks / Task list 裡面，夾在卡片中間。</li>
-<li>按住 FAB，拖到 Screen / Tasks 底下 <strong>Tab bar</strong> 那一行的下緣，左邊和 Tab bar 切齊再放開。</li>
-<li>點右側 Position 這一區右上角的 <strong>Ignore auto layout</strong>。</li>
-<li>X 改成 <strong>322</strong>、Y 改成 <strong>694</strong>。</li>
-<li>Constraints 水平的下拉選 <strong>Right</strong>，垂直的下拉選 <strong>Bottom</strong>。</li>
+<li>點左邊的 Assets 搜尋 FAB，把寫著你自己檔案名稱的那一個拖到 <strong>Screen / Tasks</strong> 右下角放開。</li>
+<li>回到 Layers，按住掉進清單裡的 FAB，拖到 Screen / Tasks 底下 <strong>Tab bar</strong> 的下緣，確認與 Tab bar 維持同一層縮排再放開。</li>
+<li>點右側 Position 區塊右上角的 <strong>Ignore auto layout</strong>，設 X <strong>322</strong>、Y <strong>694</strong>。</li>
+<li>Constraints 水平方向的下拉選單選 <strong>Right</strong>，垂直方向的下拉選單選 <strong>Bottom</strong>。</li>
 </ul>
 <figure><img src="img/L4-16-FAB-be09c00d.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 FAB，第一個寫著工作室任務清單的那一個，標 ①；畫布上浮動按鈕放開後掉進清單，夾在第一張和第二張卡片中間，標 ②"></figure>
-<figure><img src="img/L4-17-FABIgnoreRightBott-3472923f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 FAB 排在 Tab bar 下面，和 Tab bar 切齊，標 ①；右側 Position 右上角的 Ignore auto layout 亮著，標 ②；X 322、Y 694，標 ③；Constraints 水平 Right、垂直 Bottom，標 ④；畫布上浮動按鈕在右下角、導覽列上面，標 ⑤"></figure>
-<p data-kind="看到">做完會看到：浮動按鈕在右下角，底部導覽上面，蓋住第二張卡片右上角的編號。清單回到三張卡片。</p>
+<figure><img src="img/L4-17-FABIgnoreRightBott-3472923f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 FAB 排在 Tab bar 下面，和 Tab bar 同一層縮排，標 ①；右側 Position 右上角的 Ignore auto layout 亮著，標 ②；X 322、Y 694，標 ③；Constraints 水平 Right、垂直 Bottom，標 ④；畫布上浮動按鈕在右下角、導覽列上面，標 ⑤"></figure>
+<p data-kind="看到">做完會看到：浮動按鈕固定在右下角、導覽列上方（略微蓋住第二張卡右上角編號），清單恢復為三張卡片。</p>
 </section>
 
 <section data-kind="步驟" data-label="14">
-<h3>拉大畫面，看浮動按鈕跟著右下角</h3>
+<h3>測試拉大畫面，確認按鈕緊貼右下角</h3>
 <ul>
-<li>點畫布上 Screen / Tasks 的框名，選起整張畫面。</li>
-<li>W 改成 <strong>602</strong>、H 改成 <strong>1074</strong>。</li>
-<li>看畫布：浮動按鈕還貼在右下角，離右邊、離底部導覽一樣是 24。畫面變大時會蓋到右邊那張畫面，退回去就好。</li>
-<li>按兩次 Cmd+Z（Windows 是 Ctrl+Z），看 W、H 回到 <strong>402</strong>、<strong>874</strong>。</li>
+<li>點畫布上 Screen / Tasks 的框名選取整張畫面，將 W 改成 <strong>602</strong>、H 改成 <strong>1074</strong>。</li>
+<li>觀察浮動按鈕是否依然緊貼右下角、與右緣及導覽列各保持 24（拉大時暫時蓋到隔壁畫面沒關係）。</li>
+<li>按兩次 Cmd+Z（Windows 是 Ctrl+Z），確認 W、H 回到 <strong>402</strong>、<strong>874</strong>。</li>
 </ul>
 <figure><img src="img/L4-18-RightBottom-e05d85df.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫面拉成 602 × 1074：浮動按鈕還貼在右下角，標 ①；底部導覽也跟著貼在最下面，標 ②"></figure>
-<p data-kind="看到">做完會看到：畫面回到 402 × 874，浮動按鈕還在 X 322、Y 694。</p>
+<p data-kind="看到">做完會看到：畫面恢復 402 × 874，浮動按鈕回到 X 322、Y 694。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
-<h3>下內距改成 204</h3>
+<h3>把下內距調高為 204</h3>
 <ul>
-<li>點畫布上 Screen / Tasks 的框名，選起整張畫面。</li>
-<li>Padding 右下那一格（下面），140 改成 <strong>204</strong>。</li>
+<li>點畫布上 Screen / Tasks 的框名選取整張畫面。</li>
+<li>把 Padding 右下角那一格（下內距）從 140 改成 <strong>204</strong>。</li>
 </ul>
 <figure><img src="img/L4-20-204-74a5d3bc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Screen / Tasks 底下，FAB 排在 Tab bar 下面，標 ①；右側 Padding 下面那一格 204，標 ②；畫布上浮動按鈕蓋住第二張卡片右上角的編號，標 ③"></figure>
-<p data-kind="看到">做完會看到：畫布上看起來沒有變化。Padding 四格是 24、68、24、204。畫面不能滑，留白要等之後滑到最底才看得到。</p>
+<p data-kind="看到">做完會看到：Padding 四格變成 24、68、24、204；畫布外觀當下無變化，要等日後捲動到底才看得到緩衝留白。</p>
 </section>
 
 <section data-kind="步驟" data-label="16">
@@ -353,63 +286,59 @@
 <ul>
 <li>複製下面「頁首」開頭那一行。</li>
 <li>在 Layers 收起其他畫面，展開 Rules，點「元件　主元件放在……」那一段字。</li>
-<li>按 Enter，再按 →，游標跳到最後面（「導覽選中」那一行的最後）。</li>
-<li>按 Enter 換行，貼上。</li>
-<li>複製下面「浮動按鈕」開頭那一行。按 Enter 換行，貼上，按 Esc。</li>
-<li>在 Layers 點 <strong>Rules</strong>，H 改成 <strong>3768</strong>。你的字數不一樣時，改到最後一行下面留一點空白為止。</li>
-<li>點 <strong>主線</strong>，看 H：規則表的 H 加 20 比 3700 大，就改成那個數字；比 3700 小，維持 3700。</li>
+<li>按 Enter，再按 → 移到最尾端（「導覽選中」那行後面），按 Enter 換行貼上。</li>
+<li>複製下面「浮動按鈕」開頭那一行，按 Enter 換行貼上後按 Esc。</li>
+<li>點 <strong>Rules</strong>，H 改成 <strong>3768</strong>（字數不同時調到最後一行下方留有一點空白為止）；再點 <strong>主線</strong>，若規則表 H ＋ 20 大於 3700 就改成該數，否則維持 3700。</li>
 </ul>
 <p><code data-kind="複製">頁首　左邊日期在上（Type/Supporting、Muted）、問候「早安，小晴」在下（Type/Page title），間距 4｜右邊鈴鐺 Icon button 和頭像 48，間距 12｜左右兩組 Space between，寬 Fill｜Header 是元件，三張待處理畫面一起用，放在畫面最上面｜回應（設計判斷）：讓人一打開就知道是哪一天、是誰的清單</code></p>
 <p><code data-kind="複製">浮動按鈕　一個畫面一顆，放最主要的動作：新增任務｜56 圓、Primary 底、On Primary 的＋、層次 2｜FAB 是元件，放在畫面這一層（排在 Tab bar 後面）：Ignore auto layout，Right、Bottom，離右邊、離底部導覽各 24｜畫面下內距 204，滑到最底，最後一張卡不被蓋住｜只放待處理：沒有任務中間已經有「新增任務」、完成後有 Toast，都不放｜回應：「我每天早上把當天的工作貼在群組」</code></p>
 <p data-kind="範例">主線 H：規則表的 H 3768 ＋ 20 ＝ 3788，比 3700 大，改成 3788</p>
 <figure><img src="img/L4-22-42bac667.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上規則表「元件、圓角與陰影」最後多了兩行：「頁首　左邊日期在上……」和「浮動按鈕　一個畫面一顆……」，在導覽選中下面，標 ①；Layers 裡 Rules 底下「元件　主元件放在……」那一段字，標 ②"></figure>
-<p data-kind="看到">做完會看到：「元件、圓角與陰影」最後兩行是頁首和浮動按鈕，在導覽選中下面。整張規則表都在主線裡。</p>
+<p data-kind="看到">做完會看到：「元件、圓角與陰影」最後兩行是「頁首」與「浮動按鈕」，整張規則表都收在主線內。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Icon / bell 在 Components 裡，X 440、Y 152。</li>
-<li>Components H 2720；主線 H 3788 以上。</li>
-<li>Icon button 是元件，在 Components X 241、Y 2311，48 × 48：Fill Card，Stroke Control Border，Radius/Full，鈴鐺在正中間。有一個 Icon 屬性。</li>
-<li>Avatar 是元件組，在 X 320、Y 2311，屬性 Size 有 32、48 兩個版本。48 那一顆的字是 Type/Section title。任務卡上的頭像都還是 32。</li>
-<li>Header 是元件，在 Components X 20、Y 2631，354 × 58：由左往右、Gap Auto。左邊 Greeting（日期 Type/Supporting、Muted；「早安，小晴」Type/Page title；間距 Space/4），右邊 Actions（Icon button、Avatar 48；間距 Space/12）。</li>
-<li>三張待處理畫面都沒有 Tasks / Greeting 了。Header 是畫面的第一個，W Fill。</li>
-<li>FAB 是元件，在 Components X 166、Y 2310，56 × 56：Fill Primary，Radius/Full，Elevation/2 浮動，「＋」是 On Primary。</li>
-<li>只有 Screen / Tasks 有 FAB：排在 Tab bar 下面，Ignore auto layout，X 322、Y 694，Constraints Right、Bottom。沒有任務、完成後兩張沒有 FAB。</li>
-<li>Screen / Tasks 的下內距 204；沒有任務、完成後兩張維持 140。</li>
-<li>規則表最後兩行是頁首、浮動按鈕，Rules H 3768。</li>
+<li>Icon / bell 在 Components 裡，座標 X 440、Y 152；Components H 為 2720，主線 H 為 3788 以上。</li>
+<li>Icon button 為元件（X 241、Y 2311，48 × 48）：Fill Card、Stroke Control Border、Radius/Full、鈴鐺置中，具 Icon 屬性。</li>
+<li>Avatar 為元件組（X 320、Y 2311），屬性 Size 有 32、48 兩版本（48 字型為 Type/Section title）；任務卡頭像仍為 32。</li>
+<li>Header 為元件（X 20、Y 2631，354 × 58）：橫排、Gap Auto；左邊 Greeting（日期 Type/Supporting Muted、「早安，小晴」Type/Page title、間距 Space/4）。</li>
+<li>Header 右邊 Actions 含 Icon button 與 Avatar 48（間距 Space/12）；三張待處理畫面已移除 Tasks / Greeting，頂端皆放 Header（W Fill）。</li>
+<li>FAB 為元件（X 166、Y 2310，56 × 56）：Fill Primary、Radius/Full、Elevation/2 浮動、「＋」為 On Primary。</li>
+<li>僅 Screen / Tasks 放 FAB（排在 Tab bar 下方、Ignore auto layout、X 322、Y 694、Constraints Right 與 Bottom）；「沒有任務」與「完成後」皆不放。</li>
+<li>Screen / Tasks 下內距為 204，另外兩張待處理畫面維持 140。</li>
+<li>規則表最後兩行是「頁首」與「浮動按鈕」，Rules H 為 3768。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>Icon button 加了外框，W、H 變成 50</summary><p>外框的 1 被算進框的大小，左右、上下各多 1。W、H 直接改成 48，再在 Alignment 九宮格點正中間那一格。</p></details>
-<details><summary>按 Add variant 之後，Avatar 壓到下面的 Toast</summary><p>元件組多了一個版本，會往下長。照第 7 步最後一項，點元件組 Avatar，X 改成 320、Y 改成 2311，搬到 Icon button 右邊。</p></details>
-<details><summary>在畫布上雙擊框的名字，沒有進到改名</summary><p>畫布上雙擊會進到框裡面。改名一律在 Layers 雙擊。</p></details>
-<details><summary>按 ⌥⌘K（Windows 是 Ctrl+Alt+K）跳出 Could not create component</summary><p>選起的不只一樣東西。先按 Cmd+Z（Windows 是 Ctrl+Z）退回去，看 Layers：Components 底下的元件，前面還是元件的圖示。再在 Layers 只點要做成元件的那一行，按一次 ⌥⌘K（Windows 是 Ctrl+Alt+K）。</p></details>
-<details><summary>頁首拖進畫面，掉進「問候」白框裡</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z）退回去。再拖一次，放在白框上面那一段空白。</p></details>
-<details><summary>頁首放進畫面後，W 還是 354、沒有 Fill</summary><p>從 Assets 拖進來的寬是固定的。選起畫面裡的 Header，滑鼠停在 W 的格子上，點右邊的小箭頭，選 Fill container。</p></details>
-<details><summary>浮動按鈕拖到 Tab bar 下面之後，畫面上看不到它</summary><p>它排到了畫面最下面，被切掉了。開 Ignore auto layout，X 改成 322、Y 改成 694，就會出現。</p></details>
-<details><summary>拉大畫面後，浮動按鈕沒有貼在右下角</summary><p>Constraints 還是 Left、Top。先按兩次 Cmd+Z（Windows 是 Ctrl+Z），讓畫面回到 402 × 874。選起 FAB，水平改 Right、垂直改 Bottom，再拉大一次看看。</p></details>
+<details><summary>Icon button 加了外框後 W、H 變成 50</summary><p>外框寬度 1px 被計入尺寸、四周各多 1。直接把 W、H 改回 48，並在 Alignment 九宮格點正中間即可。</p></details>
+<details><summary>按 Add variant 後 Avatar 壓到下面的 Toast</summary><p>新增版本會讓元件組向下拉長。照第 7 步把元件組 Avatar 移到 X 320、Y 2311（Icon button 右側）。</p></details>
+<details><summary>在畫布上點兩下框名卻進不去改名</summary><p>在畫布上點兩下會進入外框內部；改名請一律在 Layers 點兩下名稱。</p></details>
+<details><summary>按 ⌥⌘K（Windows 是 Ctrl+Alt+K）跳出 Could not create component</summary><p>選到了多個物件。先按 Cmd+Z（Windows 是 Ctrl+Z）退回，再到 Layers 只選目標那一行重按 ⌥⌘K（Windows 是 Ctrl+Alt+K）。</p></details>
+<details><summary>頁首拖進畫面時掉進「問候」白框裡</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z）退回，重拖到白框上方的空白區放開。</p></details>
+<details><summary>頁首放進畫面後 W 仍是 354、沒有 Fill</summary><p>從 Assets 拖出的寬度是固定的。選取畫面裡的 Header，把 W 改成 Fill container。</p></details>
+<details><summary>浮動按鈕拖到 Tab bar 下方後看不到它</summary><p>它暫時排到畫面下方被裁切了。開啟 Ignore auto layout 並把 X 設 322、Y 設 694 就會出現。</p></details>
+<details><summary>拉大畫面後，浮動按鈕沒有緊貼右下角</summary><p>Constraints 還停在 Left、Top。先按兩次 Cmd+Z（Windows 是 Ctrl+Z）恢復 402 × 874，把 FAB 的 Constraints 改成 Right、Bottom 後再測試。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>頁首讓人一打開就知道哪兩件事？規則表這一行的回應，為什麼寫成設計判斷？</li>
-<li>浮動按鈕為什麼一個畫面只放一顆？你的放了什麼動作？</li>
-<li>沒有任務、完成後兩張畫面，為什麼不放浮動按鈕？</li>
-<li>浮動按鈕為什麼要放在畫面這一層，不放在清單裡？Constraints 為什麼選 Right、Bottom？</li>
-<li>下內距為什麼從 140 改成 204？204 是怎麼算出來的？</li>
+<li>頁首讓使用者一打開畫面就能掌握哪兩件事？為什麼規則表這一行要標註為「設計判斷」？</li>
+<li>為什麼浮動按鈕一個畫面只能放一顆？我們放的是什麼動作？</li>
+<li>「沒有任務」和「完成後」兩張畫面為什麼都不放浮動按鈕？</li>
+<li>為什麼要把浮動按鈕放在畫面頂層而非清單裡？Constraints 為什麼選 Right、Bottom？</li>
+<li>下內距為什麼要從 140 調高到 204？204 是怎麼算出來的？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>手機的待處理畫面，上有頁首、下有導覽，右下角有浮動按鈕。到了第 5 節，回到桌面畫面，做最上面的導覽列：Logo、四個導覽項、搜尋框、鈴鐺和頭像。導覽項的選中，用第 3 節的同一套規則；鈴鐺用這一節的 Icon button。</p>
-</main>
+<p>手機待處理畫面已經完整了（上有頁首、下有導覽、右下有浮動按鈕）。第 5 節回到桌面畫面，製作包含 Logo、四個導覽項、搜尋框、鈴鐺與頭像的上方導覽列，並填好四張統計卡。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH8-3.html">← 上一節：導覽的選中規則</a><a class="primary" href="CH8-5.html">下一節：桌面上方導覽和統計 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-4.html","ch":8,"les":4,"steps":16,"chars":10019,"label":"第八章 第 4 節：頁首和浮動按鈕"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-4.html","ch":8,"les":4,"steps":16,"chars":8383,"label":"第八章 第 4 節：頁首和浮動按鈕"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

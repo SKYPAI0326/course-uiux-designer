@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十五章｜第 2 節：做一個便條元件，在畫面旁邊寫標註｜UI/UX 設計師</title>
-<meta name="description" content="第 1 節的規格表，寫的是元件長什麼樣子。點了會去哪、完成一件之後清單怎麼變、畫面變寬時卡片怎麼辦，這些只有播放原型時才看得到；用鍵盤操作時先停在哪一顆，連播放都看不到。這一節先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條，把這些規則寫成字。">
+<meta name="description" content="第 1 節的規格表寫的是元件外觀；但點了去哪、完成一件後清單怎麼變、畫面變寬時卡片怎麼辦，只有播放原型時才看得到，而鍵盤操作時焦點先停在哪一顆，更是連播放都看不到。這一節會先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條寫出這些規則。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十五章｜第 2 節：做一個便條元件，在畫面旁邊寫標註｜UI/UX 設計師">
-<meta property="og:description" content="第 1 節的規格表，寫的是元件長什麼樣子。點了會去哪、完成一件之後清單怎麼變、畫面變寬時卡片怎麼辦，這些只有播放原型時才看得到；用鍵盤操作時先停在哪一顆，連播放都看不到。這一節先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條，把這些規則寫成字。">
+<meta property="og:description" content="第 1 節的規格表寫的是元件外觀；但點了去哪、完成一件後清單怎麼變、畫面變寬時卡片怎麼辦，只有播放原型時才看得到，而鍵盤操作時焦點先停在哪一顆，更是連播放都看不到。這一節會先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條寫出這些規則。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch15/CH15-2.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十五章｜第 2 節：做一個便條元件，在畫面旁邊寫標註｜UI/UX 設計師">
-<meta name="twitter:description" content="第 1 節的規格表，寫的是元件長什麼樣子。點了會去哪、完成一件之後清單怎麼變、畫面變寬時卡片怎麼辦，這些只有播放原型時才看得到；用鍵盤操作時先停在哪一顆，連播放都看不到。這一節先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條，把這些規則寫成字。">
+<meta name="twitter:description" content="第 1 節的規格表寫的是元件外觀；但點了去哪、完成一件後清單怎麼變、畫面變寬時卡片怎麼辦，只有播放原型時才看得到，而鍵盤操作時焦點先停在哪一顆，更是連播放都看不到。這一節會先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條寫出這些規則。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch15/CH15-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,100 +53,85 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十五章 · 第 2 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十五章｜第 2 節</p>
 <h1>第十五章｜第 2 節：做一個便條元件，在畫面旁邊寫標註</h1>
-<p data-kind="導言">第 1 節的規格表，寫的是元件長什麼樣子。點了會去哪、完成一件之後清單怎麼變、畫面變寬時卡片怎麼辦，這些只有播放原型時才看得到；用鍵盤操作時先停在哪一顆，連播放都看不到。這一節先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條，把這些規則寫成字。</p>
-<p><strong>學完第 2 節，你會</strong>：把一條標註照「哪個物件、現在的規則、變化時怎麼做」的順序寫出來；從自己的原型讀出點了去哪、用什麼轉場，寫成工程師看得懂的字；替只有圖示的按鈕寫替代文字、排出焦點順序、標出可點的範圍；做一個有兩個文字屬性的便條元件，拉出使用處來填字；用 L 畫一條線，指到便條說的東西。</p>
+<p data-kind="導言">第 1 節的規格表寫的是元件外觀；但點了去哪、完成一件後清單怎麼變、畫面變寬時卡片怎麼辦，只有播放原型時才看得到，而鍵盤操作時焦點先停在哪一顆，更是連播放都看不到。這一節會先做一個便條元件，再把清單和詳情複製到 Handoff / 交付，在旁邊貼上便條寫出這些規則。</p>
+<p><strong>學完第 2 節，你會</strong>：照「哪個物件、現在的規則、變化時怎麼做」的順序寫標註；從原型讀出互動與轉場並寫給工程師；替圖示按鈕補上替代文字、焦點順序與可點範圍；做出帶兩個文字屬性的便條元件並複製出使用處填字；用 L 畫線指到對應位置。</p>
 
 <p data-kind="段">畫面圖只畫得出一個瞬間</p>
-<p>買過要自己組的書架或電風扇，說明書上的圖旁邊，常常有一個圓圈編號和一行字，例如「② 先鎖左邊兩顆螺絲，再鎖右邊」。圖讓你知道是哪一塊，字讓你知道怎麼做、先後順序是什麼。只有圖的話，你只能猜。</p>
-<p>交給工程師的畫面也一樣。待處理清單上有三張任務卡片，畫面圖看不到點了卡片會滑到詳情、滑的時候用多久；看不到完成一件之後，那張卡片怎麼離開；也看不到任務名稱太長的時候，卡片會變高還是把字切掉。這些你在第十～十三章都做好了，只是藏在連線和播放裡。</p>
-<p>標註就是貼在畫面旁邊的便條。每一張有一個編號，寫一件事，再用一條細線指到它說的那個東西。</p>
+<p>組裝書架或電風扇時，說明書的圖旁邊常有圓圈編號和一行字，例如「② 先鎖左邊兩顆螺絲，再鎖右邊」——圖讓你知道是哪一塊，字讓你知道怎麼做、先後順序是什麼。只有圖的話，你只能猜。</p>
+<p>交給工程師的畫面也一樣。待處理清單上有三張任務卡片，但單看畫面圖看不到點了卡片會滑進詳情、動畫跑多久，看不到完成一件後卡片怎麼離開，也看不到任務名稱太長時卡片會變高還是截斷文字。這些規則你在第十～十三章都做好了，只是藏在連線與播放裡。標註就是貼在畫面旁邊的便條：每一張有編號、寫一件事，再用細線指到對應的物件。</p>
 
-<p data-kind="段">一條標註，照三段寫</p>
-<p>一張便條寫的順序是固定的。先寫哪個物件，再寫它現在的規則，最後寫變化時怎麼做。</p>
-<p>先寫物件，是因為看的人要先找到東西。便條旁邊雖然有線，畫面一縮小，線就指得不太準；開頭寫「任務卡片」，看的人就不會對錯。</p>
-<p>再寫現在的規則，就是點了去哪、用什麼轉場、尺寸多少。這些答案都在你的檔案裡，下一段會講去哪裡讀。</p>
-<p>最後寫變化時怎麼做，這一段最常被漏掉。畫面圖只畫了一種情況：名稱剛好一行、清單有三件、畫面寬 402。名稱變長、清單長到超出畫面要往下捲、清單做完、畫面變寬的時候怎麼辦，圖上沒有，工程師只能猜，或回頭問你。</p>
-<p>這幾種都是碰到邊界的時候。每一次照常會發生的變化，例如完成一件的時候卡片怎麼離開，算在現在的規則裡。</p>
-<p>拿三張便條來看，每一張都照這個順序。</p>
+<p data-kind="段">一條標註分三段寫</p>
+<p>每張便條的寫作順序都是固定的：先寫「哪個物件」，再寫「現在的規則」，最後寫「變化時怎麼做」。先寫物件是因為畫面縮小時細線容易指偏，開頭明寫「任務卡片」就不會對錯；接著寫現在的規則，也就是點了去哪、用什麼轉場、尺寸多少，這些都能直接從檔案裡讀出來。</p>
+<p>最後一段「變化時怎麼做」最常被漏掉。畫面圖只呈現了一種狀態——名稱剛好一行、清單有三件、畫面寬 402；當名稱變長、清單長到超出畫面要往下捲、清單全做完或畫面變寬時該怎麼辦，圖上都沒有，沒寫下來工程師只能猜或回頭問。這幾種屬於碰到邊界的情況；至於每次操作照常會發生的變化（例如完成一件時卡片怎麼離開），則算在現在的規則裡。</p>
+<p>下面拿三張便條對照這個三段順序：</p>
 <table>
 <tr><th>便條</th><th>哪個物件</th><th>現在的規則</th><th>變化時怎麼做</th></tr>
 <tr><td>清單 2</td><td>任務卡片</td><td>點了進任務詳情，轉場 Move in ←，Ease out 300ms</td><td>寬跟著畫面，名稱太長就換行，卡片跟著變高</td></tr>
 <tr><td>清單 3</td><td>＋（新增任務）</td><td>點了開新增任務，轉場 Move in ←，Ease out 300ms</td><td>清單往下捲時，它固定在右下角</td></tr>
 <tr><td>詳情 1</td><td>返回</td><td>圖示 24 × 24，可點的範圍做到 44 × 44，只有圖示沒有字，替代文字寫「返回」</td><td>沒有，就不寫</td></tr>
 </table>
-<p>返回那一張沒有「變化時」，因為它不管什麼情況都長一樣。沒有的就不寫，和第 1 節規格表沒有外框就不寫一樣。</p>
+<p>返回那一張沒有「變化時」，因為它在任何情況下都一樣。沒有的規則就不寫，和第 1 節規格表沒有外框就不寫一樣。</p>
 <figure><img src="img/L2-10-734e1eb2.webp" width="760" height="376" decoding="async" alt="Handoff / Tasks 的中段，右邊三張黃色便條，各用一條黑色細線指到畫面上的東西：1 指到「已完成 5」篩選、2 指到第一張任務卡片、3 指到右下的 ＋。每張便條左邊是粗體編號，右邊是兩到三行說明"></figure>
 <p data-kind="圖說">清單標註的前三張，由上往下編號，各寫一件事。第 4 張在第 12 步由你寫完。</p>
 
-<p data-kind="段">規則從哪裡讀出來</p>
-<p>點了去哪、用什麼轉場，第十章起都接在連線上。在畫布上雙擊一張卡片，選到 Card / Task（點一下選到的是整個清單），切到右側 Prototype 分頁，Interactions 那一列就寫著 On click、Navigate to Screen / Detail、Move in。</p>
-<p>轉場的名字，照規則表「原型」區寫的分法。三種都是 Ease out、300ms，差在畫面怎麼變。</p>
+<p data-kind="段">互動規則從哪裡讀出來</p>
+<p>點了去哪、用什麼轉場，第十章起都已經接在連線上。在畫布上點兩下一張卡片選到 Card / Task（點一下只會選到整個清單），切到右側 Prototype 分頁，Interactions 那一列就寫著 On click、Navigate to Screen / Detail、Move in。</p>
+<p>轉場名稱照規則表「原型」區的分法，三種都是 Ease out、300ms，差別在畫面怎麼切換：</p>
 <table>
 <tr><th>畫面怎麼變</th><th>轉場</th></tr>
 <tr><td>往裡走，例如清單到詳情</td><td>Move in ←</td></tr>
 <tr><td>換一個地方，例如換到已完成的清單</td><td>Dissolve</td></tr>
 <tr><td>原地變了，例如完成一件，卡片原地離開</td><td>Smart animate</td></tr>
 </table>
-<p>完成一件之後跳出來的提示，4 秒後自己收起，這也要寫進便條。</p>
-<p>寫成便條的時候，用字把連線說出來就好。工程師讀到「點了進任務詳情，轉場 Move in ←，Ease out 300ms」，就知道要做什麼，不用打開 Figma 播一次。</p>
+<p>完成一件之後跳出的提示，4 秒後會自動收起，這也要寫進便條。寫的時候把連線翻譯成白話就好——工程師讀到「點了進任務詳情，轉場 Move in ←，Ease out 300ms」，不必打開 Figma 播放就知道怎麼實作。</p>
 
-<p data-kind="段">詳情要寫的，是播放也看不到的三件事</p>
-<p>清單的標註多半在寫連線。詳情這一張，除了「標記為完成」點了會跳出確認，還有三件事原型裡沒有。開場提過的焦點順序和替代文字，加上可點的範圍。</p>
-<p>焦點順序，開場說過，是用鍵盤或讀螢幕的軟體操作時，一樣一樣往下移的順序。兩種停的地方不一樣。用鍵盤按 Tab 往下跳，只會停在能按的東西上，詳情是返回、檢查清單四項、標記為完成。讀螢幕的軟體會一樣一樣念，任務名稱、說明、期限這些不能按的字也會念到。</p>
-<p>往下走的方向是一樣的，都照畫面由上往下。所以看的人、用鍵盤的人、聽的人走的路一樣，寫成一張便條就好。</p>
-<p>替代文字，是給看不到圖的人聽的那段字。返回只有一個箭頭圖示，沒有字，讀螢幕的軟體不知道要念什麼，所以要寫「返回」。負責人那一列反過來，兩個圓圈頭像旁邊已經寫了「小晴、小安」，頭像再念一次名字，聽的人會聽到兩遍。這門課的寫法是讓讀螢幕時跳過頭像，便條上寫清楚，工程師就不會自己猜。</p>
-<p>可點的範圍，是手指點下去算數的那一塊。返回的箭頭只有 24 × 24，比手指頭還小。便條寫「可點的範圍做到 44 × 44，圖示置中」，箭頭看起來一樣大，點起來比較容易中。標記為完成本來就是一整條 354 × 48，寫出來讓工程師照做就好。</p>
+<p data-kind="段">詳情要補寫播放也看不到的三件事</p>
+<p>清單的標註多半在寫連線，但詳情畫面除了「標記為完成」點了會跳出確認外，還有三件原型裡沒有呈現的規則：焦點順序、替代文字與可點範圍。</p>
+<p>「焦點順序」是鍵盤或讀螢幕的軟體（螢幕閱讀器）依序往下移動的順序，兩者停的位置略有不同：用鍵盤按 Tab 只會停在能按的項目（返回、檢查清單四項、標記為完成）；螢幕閱讀器則會逐一念出畫面內容，連任務名稱、說明、期限這些不能按的文字也會念到。不過兩者的走向都由畫面由上往下，所以寫成一張便條即可。</p>
+<p>「替代文字」是給看不見圖的人聽的說明。返回按鈕只有箭頭圖示、沒有字，螢幕閱讀器不知道該念什麼，因此替代文字寫「返回」。負責人那一列則相反：兩個圓圈頭像旁已經寫了「小晴、小安」，頭像如果再念一次名字會重複兩遍，這門課的做法是在便條裡註明「讀螢幕時跳過頭像」，免得工程師自己猜。</p>
+<p>「可點的範圍」是手指點下去算數的觸控區。返回箭頭只有 24 × 24，比指尖小得多；便條寫「可點的範圍做到 44 × 44，圖示置中」，箭頭視覺大小不變，但手指好點得多。至於標記為完成本來就是一整條 354 × 48，如實寫出來即可。</p>
 <figure><img src="img/L2-11-3e42e943.webp" width="760" height="940" loading="lazy" decoding="async" alt="Handoff / Detail，右邊四張黃色便條：1 從上方指到左上角的返回箭頭；2 指到負責人那一列的兩個圓圈頭像，線從「小晴、小安」下方經過；3 指到檢查清單的第一項，寫整張詳情的焦點順序；4 指到最下面的「標記為完成」"></figure>
-<p data-kind="圖說">做完的詳情標註。3 寫的是整張畫面的焦點順序。第一站的返回已經有便條 1，所以 3 的線指到焦點接著停的檢查清單。</p>
+<p data-kind="圖說">做完的詳情標註。3 寫的是整張畫面的焦點順序；第一站的返回已經有便條 1，所以 3 的線指到焦點接著停的檢查清單。</p>
 
 <section data-kind="重點">
-<p><strong>UX 常識：可點的範圍，Apple 建議預設 44 × 44</strong></p>
-<p>開場那篇 Nielsen Norman Group 的文章提過，焦點順序、替代文字這類無障礙的需求，要在設計檔裡明確標出來。可點的範圍要做多大，可以看 Apple 寫給 App 設計者的規範 Human Interface Guidelines。</p>
-<p>它在無障礙那一頁說，控制項太小，很多人很難點中。iPhone 和 iPad 的控制項預設是 44 × 44 pt，最小 28 × 28 pt。pt 是 Apple 的尺寸單位，你的畫面寬 402，用的就是這個單位。</p>
-<p>這個數字是做的時候的規範，規範本身沒有談怎麼標註。這一節拿它當依據，所以返回的便條寫 44 × 44。</p>
+<p><strong>UX 常識：可點範圍，Apple 建議預設 44 × 44</strong></p>
+<p>開場提過的 Nielsen Norman Group 文章建議把焦點順序、替代文字這類無障礙需求標在設計檔裡；至於可點範圍該做多大，可以參考 Apple 寫給 App 設計者的 Human Interface Guidelines。</p>
+<p>指南的無障礙章節指出，控制項太小會讓許多使用者難以點準，因此 iPhone 和 iPad 的控制項預設建議為 44 × 44 pt，最小為 28 × 28 pt（pt 是 Apple 的尺寸單位，你的畫面寬 402 用的就是它）。這份指南談的是實作尺寸而非標註方式，這一節以它為依據，替返回按鈕寫上 44 × 44。</p>
 <p>出處：Apple，〈Accessibility〉，Human Interface Guidelines，developer.apple.com。</p>
 </section>
 
 <p data-kind="段">畫面用複本，主線改了就重新複製</p>
-<p>便條和線，不貼在主線的畫面旁邊。主線是原型，播放從那裡開始，連線也都接在那裡。交付用的畫面另外複製一份，放進 Handoff / 交付，只給人看。複本會帶著原本的連線，但不是播放的起點，不會影響播放。</p>
-<p>主線的畫面之後改了，例如多了一個欄位、換了位置，複本不會跟著變。交出去之前，把第 2、3 步複製進來的那兩張刪掉，照第 2、3 步重新複製，放回同樣的 X、Y。複製好之後，看一次每條線的終點和便條的字，主線改到的地方，便條也要跟著改。</p>
-<p>重新複製的那一份，會疊在線的上面，把線伸進畫面的那一段蓋住。在 Layers 對它按右鍵，選 Send to back（快捷鍵 [，Windows 也是 [），它就排到最下面，線又露出來。</p>
+<p>便條和指向線不要直接貼在主線畫面旁邊，因為主線負責原型播放和連線。我們把交付用的畫面另外複製一份放進 Handoff / 交付，專門給人閱讀；複本雖然帶著連線，但不是播放起點，不會干擾原型播放。</p>
+<p>不過主線之後若改了版面（例如增減欄位或調整位置），複本不會自動同步。交出去之前，記得把第 2、3 步複製進來的兩張刪掉，重新複製並放回原本的 X、Y，再逐一檢查每條線的終點與便條內容是否要跟著更新。重新複製進來的畫面會疊在線上方，把線伸進畫面的那一段蓋住，只要在 Layers 對它按右鍵選 Send to back（快捷鍵 [，Windows 也是 [），它就會退到最底層，線就會重新露出來。</p>
 
 <p data-kind="段">便條為什麼自己做，又為什麼做成元件</p>
-<p>Figma 有內建的標註工具，但它的說明文件寫明，要 Professional 以上的付費方案才能用。免費的方案，就自己做一張便條。</p>
-<p>便條要貼八張，樣子都一樣，所以做成元件。第四章說過，元件改一次，所有使用處跟著變；哪天想把底色換掉，改主元件就好。</p>
-<p>編號和說明，做成兩個文字屬性，做法和第五章第 3 節按鈕的 Label 一樣。這樣每一張使用處，在右側兩格填字就好，不用雙擊進去改字。</p>
-<p>主元件放在 Handoff / 交付 裡、規格表的下面，和便條放在一起。打開這個 Section 的人，看得到便條是從哪裡來的。</p>
+<p>Figma 雖然內建標註工具，但官方文件註明必須是 Professional 以上的付費方案才能使用；免費方案就自己做一張便條。因為一共要貼八張、外觀都相同，做成元件以後若想換底色，只要改主元件，所有使用處就會同步更新。</p>
+<p>我們也會把編號和說明做成兩個文字屬性（做法和第五章第 3 節按鈕的 Label 相同），這樣每張便條的使用處都能直接在右側兩格填字，不必點兩下鑽進圖層裡改字。主元件就放在 Handoff / 交付 裡、規格表的正下方，讓打開這個 Section 的人一眼看懂便條的來源。</p>
 
 <p data-kind="段">這次 Shift+A 包出來的樣子</p>
-<p>第三章第 5 節，把四張統計卡選起來按 Shift+A（Windows 也是 Shift+A），包出來是由左往右的一列，間距 24。這次一樣是選兩樣東西包起來，差在兩段字中間隔了一段距離。</p>
-<p>兩樣東西中間有空隙的時候，Shift+A 包出來的框，Gap 會是 Auto，W 也是固定的數字。Auto 的意思是把兩段字推到框的兩端。這樣說明變長的時候，框不會跟著變寬，字會跑到框外。所以包好之後，Gap 改成 Space/8，W 改成 Hug。</p>
+<p>第三章第 5 節把四張統計卡選起來按 Shift+A（Windows 也是 Shift+A）時，包出來是由左往右的一列、間距 24。這次一樣包兩樣東西，但兩段字中間隔了較大的距離，Figma 會把包出來的框設成 Gap 為 Auto、W 為固定數字。Auto 會把兩段字推向左右兩端，導致說明變長時框不會跟著撐開、文字會跑出框外。所以包好之後，要手動把 Gap 改成 Space/8、W 改成 Hug。</p>
 <figure><img src="img/L2-01-ShiftA-afa000a6.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="兩段字按 Shift+A 之後。Layers 多一列 Frame 18，標 ①；右側 W 是 111，後面沒有 Hug，標 ②；Gap 寫 Auto，標 ③；畫布上「1」在左、「標註說明」在右，中間空一大段，標 ④"></figure>
 <p data-kind="圖說">Shift+A 之後：W 是固定的 111，Gap 是 Auto。</p>
 
-<p data-kind="段">說明字給一個固定的寬</p>
-<p>便條的說明常常有兩三行。第一章第 6 節比過，Auto height 像固定寬度的筆記本，寫到邊就換下一行。說明字也這樣設：W 填 240，字超過 240 就換行，H 跟著變高。</p>
-<p>W 填數字之後，Figma 會自己把 Resizing 換成 Auto height。便條外面的框是 Hug，說明變三行，便條就跟著變高。</p>
-<p>說明變成三行的時候，編號要留在第一行的旁邊，不要跑到中間。所以第 5 步 Alignment 點左上那一格，讓兩段字都靠上排。</p>
+<p data-kind="段">說明文字設成固定寬度</p>
+<p>便條說明常有兩三行，照第一章第 6 節說過的 Auto height 觀念（像固定寬度的筆記本，寫到邊就換行），把說明文字的 W 填成 240，字超過 240 就會換行、高度自動增加。填完 W 後，Figma 會自動把 Resizing 切成 Auto height；外框是 Hug，便條也會跟著變高。為了讓編號在說明變三行時依然留在第一行旁邊、不要跑到中間，第 5 步會在 Alignment 點左上那一格，讓兩段字靠上對齊。</p>
 
-<p data-kind="段">Cmd+D（Windows 是 Ctrl+D）按在主元件上</p>
-<p>第 1 節第 2 步，選起需求摘要按 Cmd+D（Windows 是 Ctrl+D），得到的是一模一樣的一份。第四章說過，在使用處上按 Cmd+D（Windows 是 Ctrl+D），複製出來的也是使用處。</p>
-<p>這次是在主元件上按。Cmd+D（Windows 是 Ctrl+D）按在主元件上，得到的不是第二個主元件，是一個使用處，疊在主元件的同一個位置。Layers 裡多一列 Note，圖示是一個空心的菱形；主元件那一列是四個小菱形。</p>
-<p>拉出使用處之後，先把 X、Y 改掉，把它從主元件上面移開，再拉下一張。不然下一次按 Cmd+D（Windows 是 Ctrl+D），可能按在使用處上，也可能按在主元件上，兩樣疊在一起，不容易看出選到哪一個。</p>
+<p data-kind="段">在主元件上按 Cmd+D（Windows 是 Ctrl+D）</p>
+<p>第 1 節第 2 步在需求摘要上按 Cmd+D（Windows 是 Ctrl+D）會得到一模一樣的複本；第四章也提過，在使用處上按 Cmd+D（Windows 是 Ctrl+D）會複製出另一個使用處。而這一次按在主元件上，得到的不是第二個主元件，而是一個疊在原位的使用處——在 Layers 裡會多出一列圖示為空心菱形的 Note（主元件則是四個小菱形）。</p>
+<p>從主元件複製出便條的使用處之後，記得先改 X、Y 把它移開，再複製下一張，才不會兩張疊在一起、分不清選到的是主元件還是使用處。</p>
 
-<p data-kind="段">畫線：L</p>
-<p>線是新的工具。按 L（Windows 也是 L），從便條的左邊，拖到要指的東西的邊上放開，就是一條線。線會放在 Handoff / 交付 裡，和便條同一層。</p>
-<p>拖的時候從便條拉向畫面，放開的地方就是線的終點。終點要落在你要指的東西上，看的人才找得到。</p>
+<p data-kind="段">用 L 畫一條指向線</p>
+<p>線條工具的快捷鍵是 L（Windows 也是 L）。按下後從便條左邊拖到要指的物件邊緣放開，就會畫出一條線，放在 Handoff / 交付 底下與便條同一層。拖曳的方向是從便條拉向畫面，放開處就是線的終點，務必落在你要指的物件上，看的人才對得準。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>複本落在主線裡，或主線被撐寬了：在 Layers 把複本拖到 Handoff / 交付 那一列上放開，再選起主線，把 W 改回 7480。</p>
-<p>Shift+A 包到別的東西，或只包到一段字：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 重新選好兩段字再包。</p>
-<p>屬性接錯了，編號的位置跑出「標註說明」：點 Content 那一格紫色的標籤，清單會再打開，點對的那一個屬性，字就回來了。</p>
-<figure><img src="img/L2-06-dba00fa4.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="編號那段字接到 Text 屬性：畫布上便條左邊和右邊都是「標註說明」，標 ①；右側 Content 那一格是紫色的 Text 標籤，標 ②"></figure>
-<p data-kind="圖說">接錯了，編號也變成「標註說明」。點 ② 的紫色標籤，重選 Number。</p>
-<p>改字改到主元件，所有便條一起變了：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，改在使用處右側那兩格。</p>
-<p>線畫歪了，或終點沒落在要指的東西上：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，再畫一次。</p>
-<p>便條或線落在 Handoff / 交付 外面：在 Layers 把它拖到 Handoff / 交付 那一列上放開。</p>
+<p>複本留在主線裡，或主線被撐寬了：在 Layers 把複本拖到 Handoff / 交付 那一列上放開，再選取主線，把 W 改回 7480。</p>
+<p>Shift+A 包到別的圖層，或只包到一段字：按 Cmd+Z（Windows 是 Ctrl+Z）退回，在 Layers 重新選好兩段字再包。</p>
+<p>屬性綁定錯了，編號的位置跑出「標註說明」：點 Content 那一格紫色的標籤重新打開清單，改選正確的屬性，字就會回來。</p>
+<figure><img src="img/L2-06-dba00fa4.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="編號那段字綁定到 Text 屬性：畫布上便條左邊和右邊都是「標註說明」，標 ①；右側 Content 那一格是紫色的 Text 標籤，標 ②"></figure>
+<p data-kind="圖說">綁定錯了，編號也變成「標註說明」。點 ② 的紫色標籤，重選 Number。</p>
+<p>誤改到主元件的字，讓所有便條一起變了：按 Cmd+Z（Windows 是 Ctrl+Z）退回，改在便條使用處右側的那兩格填字。</p>
+<p>線畫歪了，或終點沒落在要指的物件上：按 Cmd+Z（Windows 是 Ctrl+Z）退回重畫。</p>
+<p>便條或線落在 Handoff / 交付 外面：在 Layers 把它拖回 Handoff / 交付 那一列上放開。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
@@ -162,64 +147,64 @@
 <h3>把待處理清單複製一份，搬進 Handoff / 交付</h3>
 <ul>
 <li>在 Layers 展開主線，點 Screen / Tasks，按 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>在 Layers 把選起的那一份，拖到 Handoff / 交付 那一列上放開。</li>
+<li>在 Layers 把選取中的那一份拖到 Handoff / 交付 那一列上放開。</li>
 <li>X 改成 <strong>760</strong>、Y 改成 <strong>80</strong>。</li>
-<li>在 Layers 雙擊它的名字，改成 Handoff / Tasks。</li>
-<li>在 Layers 點主線，看右側 W。如果不是 7480，改回 <strong>7480</strong>。</li>
+<li>在 Layers 點兩下它的名字，改成 Handoff / Tasks。</li>
+<li>在 Layers 點主線，檢查右側 W；如果不是 7480，改回 <strong>7480</strong>。</li>
 </ul>
 <p><code data-kind="複製">Handoff / Tasks</code></p>
-<p data-kind="看到">做完會看到：Layers 裡 Handoff / 交付 底下有 Handoff / Tasks，在 Spec 右邊。主線底下還是原本的 Screen / Tasks，主線的 W 是 7480。</p>
+<p data-kind="看到">做完會看到：Layers 裡 Handoff / 交付 底下有 Handoff / Tasks，位在 Spec 右邊；主線底下仍是原本的 Screen / Tasks，主線的 W 是 7480。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>把任務詳情也複製一份</h3>
 <ul>
 <li>在 Layers 點主線底下的 Screen / Detail，按 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>照第 2 步，把它拖到 Handoff / 交付 那一列上放開。</li>
+<li>照第 2 步把它拖到 Handoff / 交付 那一列上放開。</li>
 <li>X 改成 <strong>1560</strong>、Y 改成 <strong>80</strong>。</li>
 <li>名字改成 Handoff / Detail。</li>
 <li>點主線，如果 W 不是 7480，改回 <strong>7480</strong>。</li>
 </ul>
 <p><code data-kind="複製">Handoff / Detail</code></p>
-<p data-kind="看到">做完會看到：Handoff / 交付 裡由左到右是 Spec、Handoff / Tasks、Handoff / Detail。主線的 W 是 7480。</p>
+<p data-kind="看到">做完會看到：Handoff / 交付 裡由左到右依序是 Spec、Handoff / Tasks、Handoff / Detail；主線的 W 是 7480。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>打兩段字，包成一個框</h3>
 <ul>
-<li>畫布移到 Spec 下面的空白處。</li>
+<li>把畫布移到 Spec 下面的空白處。</li>
 <li>按 T（Windows 也是 T），在空白處點一下，打 <strong>1</strong>，按 Esc。</li>
-<li>再按 T，在「1」的右邊點一下，打 <strong>標註說明</strong>，按 Esc。</li>
-<li>在 Layers 點「1」，按住 Shift 再點「標註說明」，兩段一起選起來。</li>
+<li>再按 T（Windows 也是 T），在「1」的右邊點一下，打 <strong>標註說明</strong>，按 Esc。</li>
+<li>在 Layers 點「1」，按住 Shift 再點「標註說明」，一起選取兩段字。</li>
 <li>按 Shift+A（Windows 也是 Shift+A）。</li>
 </ul>
 <p><code data-kind="複製">標註說明</code></p>
-<p data-kind="看到">做完會看到：Layers 多一列 Frame，底下是「1」和「標註說明」。右側 W 是一個數字，後面沒有 Hug；Gap 寫 Auto。</p>
+<p data-kind="看到">做完會看到：Layers 多了一列 Frame，底下是「1」和「標註說明」；右側 W 是一個固定數字（後面沒有 Hug），Gap 寫 Auto。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
 <h3>改成便條的樣子</h3>
 <ul>
-<li>在 Layers 雙擊 Frame 的名字，改成 Note。</li>
-<li>Gap 接 Space/8，Padding 兩格都接 Space/8。</li>
+<li>在 Layers 點兩下 Frame 的名字，改成 Note。</li>
+<li>Gap 套用 Space/8，Padding 兩格都套用 Space/8。</li>
 <li>Alignment 點左上那一格。</li>
 <li>W 改成 Hug。</li>
-<li>Corner radius 接 Radius/8，Fill 換成 Warning Soft。</li>
-<li>在 Layers 點「1」，改名成 Number，文字樣式 Type/Caption bold，顏色換成 Text。</li>
-<li>在 Layers 點「標註說明」，改名成 Text，文字樣式 Type/Caption，顏色換成 Text。</li>
+<li>Corner radius 套用 Radius/8，Fill 換成 Warning Soft。</li>
+<li>在 Layers 點「1」，改名成 Number，文字樣式選 Type/Caption bold，顏色換成 Text。</li>
+<li>在 Layers 點「標註說明」，改名成 Text，文字樣式選 Type/Caption，顏色換成 Text。</li>
 </ul>
 <p><code data-kind="複製">Note</code></p>
-<p data-kind="看到">做完會看到：一張淡黃色的小便條，左邊是粗體的 1，右邊是「標註說明」，中間隔 8。點 Note，右側 W、H 後面都寫 Hug；Layers 裡 Note 底下是 Number 和 Text。</p>
+<p data-kind="看到">做完會看到：一張淡黃色小便條，左邊是粗體的 1，右邊是「標註說明」，中間隔 8。點 Note 時右側 W、H 後面都寫 Hug，Layers 裡 Note 底下是 Number 和 Text。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>說明字給固定寬 240</h3>
+<h3>說明字設成固定寬 240</h3>
 <ul>
 <li>在 Layers 點 Note 底下的 Text。</li>
 <li>右側 W 改成 <strong>240</strong>。</li>
 </ul>
 <figure><img src="img/L2-02-e9c3d02c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 點 Note 底下的 Text，標 ①；右側 W 是 240，標 ②；畫布上說明字的框變長，下方小字 240 × 16 Hug，標 ③"></figure>
-<p data-kind="看到">做完會看到：畫布上說明字的框變成 240 寬，下面小字寫 240 × 16 Hug。點 Note，右側是 272 × 32。</p>
+<p data-kind="看到">做完會看到：畫布上說明字的框變成寬 240，下面小字寫 240 × 16 Hug；點 Note，右側是 272 × 32。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
@@ -229,15 +214,15 @@
 <li>按 Cmd+Option+K（Windows 是 Ctrl+Alt+K）。</li>
 <li>X 改成 <strong>40</strong>、Y 改成 <strong>800</strong>。</li>
 </ul>
-<p data-kind="看到">做完會看到：Layers 裡 Note 的圖示變成紫色的四個小菱形。便條在 Spec 的正下方。</p>
+<p data-kind="看到">做完會看到：Layers 裡 Note 的圖示變成紫色的四個小菱形，便條位在 Spec 的正下方。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
 <h3>建 Number 和 Text 兩個屬性</h3>
 <ul>
-<li>Note 選著，點右側 Properties 右邊的 <strong>+</strong>，選 <strong>Text</strong>。</li>
+<li>保持選取 Note，點右側 Properties 旁的 <strong>+</strong>，選 <strong>Text</strong>。</li>
 <li>Name 填 <strong>Number</strong>，Value 填 <strong>1</strong>，點 <strong>Create property</strong>。</li>
-<li>再點一次 <strong>+</strong>，選 <strong>Text</strong>。Name 填 <strong>Text</strong>，Value 填 <strong>標註說明</strong>，點 <strong>Create property</strong>。</li>
+<li>再點一次 <strong>+</strong>，選 <strong>Text</strong>；Name 填 <strong>Text</strong>，Value 填 <strong>標註說明</strong>，點 <strong>Create property</strong>。</li>
 </ul>
 <p>第一個屬性：</p>
 <p><code data-kind="複製">Number</code></p>
@@ -245,49 +230,50 @@
 <p><code data-kind="複製">Text</code></p>
 <figure><img src="img/L2-03-Number-d8521722.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Properties 右邊的 +，標 ①；Create property 小視窗，Name 填 Number、Value 填 1，標 ②；Create property 按鈕，標 ③"></figure>
 <figure><img src="img/L2-04-b602e312.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Properties 底下兩行：Number · 1、Text · 標註說明，兩行右邊都有圓圈裡的驚嘆號，標 ①"></figure>
-<p data-kind="看到">做完會看到：Properties 底下兩行，Number · 1 和 Text · 標註說明，右邊都有圓圈裡的驚嘆號。畫布上的便條沒有變。</p>
+<p data-kind="看到">做完會看到：Properties 底下出現 Number · 1 和 Text · 標註說明兩行，右邊各有圓圈裡的驚嘆號；畫布上的便條沒有變化。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>把兩段字接上屬性</h3>
+<h3>把兩段字綁定到屬性</h3>
 <ul>
 <li>在 Layers 點 Note 底下的 Number。</li>
 <li>滑鼠移到右側 Content 那一格，點右邊的小圖示。</li>
-<li>在打開的清單，Properties in Note 底下點 <strong>Number</strong>。下面的 Space 是間距的變數，不要點。</li>
-<li>在 Layers 點 Note 底下的 Text，照同樣的做法，點 <strong>Text</strong>。</li>
-<li>在 Layers 點 Note，看 Properties。</li>
+<li>在打開的清單裡，於 Properties in Note 底下點 <strong>Number</strong>（下面的 Space 是間距變數，不要點）。</li>
+<li>在 Layers 點 Note 底下的 Text，照同樣做法點 <strong>Text</strong>。</li>
+<li>在 Layers 點 Note，檢查 Properties。</li>
 </ul>
 <figure><img src="img/L2-05-Number-9ebe45dc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 點 Note 底下的 Number，標 ①；右側 Content 右邊的小圖示，標 ②；打開的清單，Properties in Note 底下的 Number，標 ③；下面的 Space 是間距的變數，不要點"></figure>
-<figure><img src="img/L2-07-4c2ee25c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選起 Note，Properties 兩行 Number · 1、Text · 標註說明，右邊都沒有驚嘆號，標 ①"></figure>
-<p data-kind="看到">做完會看到：點 Number 或 Text，Content 那一格是紫色的屬性名字。點 Note，Properties 兩行的驚嘆號都不見了。便條上還是「1」和「標註說明」。</p>
+<figure><img src="img/L2-07-4c2ee25c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選取 Note，Properties 兩行 Number · 1、Text · 標註說明，右邊都沒有驚嘆號，標 ①"></figure>
+<p data-kind="看到">做完會看到：點 Number 或 Text 時，Content 那一格顯示紫色的屬性名字；點 Note 時，Properties 兩行的驚嘆號都消失了，便條上依然顯示「1」和「標註說明」。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>拉出第一張便條，寫「已完成」</h3>
+<h3>複製出第一張便條，寫「已完成」</h3>
 <ul>
-<li>Note 選著，按 Cmd+D（Windows 是 Ctrl+D）。</li>
+<li>保持選取 Note，按 Cmd+D（Windows 是 Ctrl+D）。</li>
 <li>右側 Number 填 <strong>1</strong>，Text 填下面這句。</li>
 <li>X 改成 <strong>1202</strong>、Y 改成 <strong>522</strong>。</li>
 </ul>
 <pre data-kind="複製">「已完成」篩選：點了換到已完成的清單，轉場 Dissolve，Ease out 300ms。</pre>
 <figure><img src="img/L2-08-c6f85fa0.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Handoff / 交付 底下多一列 Note，圖示是空心的菱形，標 ①；下面那一列是主元件 Note，圖示是四個小菱形，標 ②；右側 Number 填 1、Text 填「已完成」篩選那句，標 ③"></figure>
-<p data-kind="看到">做完會看到：便條在 Handoff / Tasks 右邊，對著「已完成」那一顆。說明換成兩行，便條變高。主元件還在 Spec 下面，字沒有變。</p>
+<p data-kind="看到">做完會看到：這張便條的使用處出現在 Handoff / Tasks 右邊、對著「已完成」標籤，說明換成兩行且便條跟著變高；主元件仍留在 Spec 下方，文字沒變。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
 <h3>畫一條線，指到「已完成」</h3>
 <ul>
-<li>按 Esc 離開右側那一格，再按 L（Windows 也是 L）。</li>
-<li>從便條的左邊，往左拖到「已完成」那一顆的右邊，放開。</li>
-<li>在 Layers 看新的那一列 Line 1，在 Handoff / 交付 底下。</li>
+<li>按 Esc 離開右側輸入格，再按 L（Windows 也是 L）。</li>
+<li>從便條左邊往左拖到「已完成」標籤的右邊放開。</li>
+<li>在 Layers 確認新出現的 Line 1 位在 Handoff / 交付 底下。</li>
 </ul>
-<figure><img src="img/L2-09-L-e86e9914.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上，便條左邊到「已完成 5」右邊多一條黑色細線，選起時兩端有小方塊，標 ①；Layers 裡 Handoff / 交付 底下多一列 Line 1，標 ②"></figure>
-<p data-kind="看到">做完會看到：一條黑色細線，一頭在便條，一頭在「已完成」。Layers 裡 Line 1 在 Handoff / 交付 底下，沒有跑進 Handoff / Tasks 裡。</p>
+<figure><img src="img/L2-09-L-e86e9914.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上，便條左邊到「已完成 5」右邊多一條黑色細線，選取時兩端有小方塊，標 ①；Layers 裡 Handoff / 交付 底下多一列 Line 1，標 ②"></figure>
+<p data-kind="看到">做完會看到：一條黑色細線從便條連到「已完成」，Layers 裡的 Line 1 位在 Handoff / 交付 底下，沒有跑進 Handoff / Tasks 裡面。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
 <h3>清單再貼三張便條</h3>
-<p>每一張都照第 10、11 步：選起主元件 Note 按 Cmd+D（Windows 是 Ctrl+D），填 Number 和 Text，改 X、Y，按 Esc，再用 L 畫線。X 都是 1202。寫之前，選起要寫的東西看一下 Prototype 分頁，卡片要雙擊，選到 Card / Task；如果你的連線和下面寫的不一樣，照你的改。第 4 張的 Smart animate 不在清單上，接在主線的 Screen / Tasks · 完成前：在 Layers 點這張畫面再看。</p>
+<p>照第 10、11 步重複三次：選取主元件 Note 按 Cmd+D（Windows 是 Ctrl+D），填 Number 和 Text，把 X 改為 1202、Y 照下表填，按 Esc 後用 L（Windows 也是 L）畫線。</p>
+<p>填寫前先在 Prototype 分頁核對你的實際連線（卡片需點兩下才選得到 Card / Task；如果你的連線設定不同，就照自己的改）。第 4 張的 Smart animate 不在待處理清單本身，而是設在主線的 Screen / Tasks · 完成前，可以在 Layers 點該張畫面確認。</p>
 <table>
 <tr><th>Number</th><th>Y</th><th>線指到</th></tr>
 <tr><td>2</td><td>645</td><td>第一張任務卡片的右邊</td></tr>
@@ -300,13 +286,13 @@
 <pre data-kind="複製">＋（新增任務）：點了開新增任務，轉場 Move in ←，Ease out 300ms。清單往下捲時，它固定在右下角。</pre>
 <p>Number 4 的 Text，先貼上這一句：</p>
 <pre data-kind="複製">待處理清單：完成一件，那張卡片原地離開（Smart animate，Ease out 300ms），再跳出提示，4 秒後自己收起。</pre>
-<p>最後一句自己寫，接在後面：三件都做完的時候，清單變成什麼樣子。畫面圖畫的是還有三件的時候，這一句就是「變化時怎麼做」。不確定的話，點畫布的空白處，在右側 Flows 找到「沒有任務」那一列，點最右邊的播放鈕看一下，那是第十章第 3 節加的起點。</p>
-<p data-kind="看到">做完會看到：Handoff / Tasks 右邊由上往下四張便條，編號 1～4，每一張有一條線指到畫面上。便條沒有互相疊住。第 4 張的最後一句是你寫的；這門課寫的是「全部做完，換成『沒有任務』」，意思對得上就好。</p>
+<p>最後一句由你補在後面：三件都做完時，清單會變成什麼樣子（畫面圖只畫了還有三件的時候，這句就是「變化時怎麼做」）。不確定的話，點畫布空白處，在右側 Flows 找到第十章第 3 節加的「沒有任務」起點，點最右邊播放鈕看一下。</p>
+<p data-kind="看到">做完會看到：Handoff / Tasks 右邊由上往下排了四張便條（編號 1～4），每張都有線指到畫面且互不重疊。第 4 張最後一句由你自己寫，講義寫的是「全部做完，換成『沒有任務』」，意思一致即可。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
 <h3>詳情貼四張便條</h3>
-<p>做法和第 12 步一樣，X 都是 2002，貼在 Handoff / Detail 的右邊。Number 從 1 重新編。看「標記為完成」的連線時要雙擊，選到 Button（點一下選到的是底下整條 Action bar）。</p>
+<p>做法和第 12 步相同，X 統一改為 2002，貼在 Handoff / Detail 右邊，Number 從 1 重新編號。核對「標記為完成」的連線時要點兩下選到 Button（點一下只會選到底下的整條 Action bar）。</p>
 <table>
 <tr><th>Number</th><th>Y</th><th>線指到</th></tr>
 <tr><td>1</td><td>44</td><td>左上角返回箭頭的上面</td></tr>
@@ -322,7 +308,7 @@
 <pre data-kind="複製">整張詳情：焦點順序是返回 → 檢查清單四項 → 標記為完成，用鍵盤時只停在這些能按的。讀螢幕的軟體照畫面由上往下念，不能按的字也會念到。</pre>
 <p>Number 4 的 Text：</p>
 <pre data-kind="複製">標記為完成：點了先跳出確認完成，轉場 Dissolve，Ease out 300ms。可點的範圍是整條 354 × 48。</pre>
-<p data-kind="看到">做完會看到：Handoff / Detail 右邊四張便條，編號 1～4。返回那條線從上面斜斜指到箭頭，頭像那條線沒有壓住名字。</p>
+<p data-kind="看到">做完會看到：Handoff / Detail 右邊有四張便條（編號 1～4）；返回那條線從上方斜指向箭頭，頭像那條線沒有壓住名字。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
@@ -330,40 +316,39 @@
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Handoff / 交付 是 2400 × 1000，裡面由左到右是 Spec、Handoff / Tasks、Handoff / Detail。</li>
-<li>主線的 W 是 7480，底下的 Screen / Tasks、Screen / Detail 還在原位。</li>
-<li>Spec 下面是主元件 Note，Properties 有 Number、Text 兩行，沒有驚嘆號。</li>
-<li>八張便條都是使用處，Layers 圖示是空心的菱形，每一張都有一條線。</li>
-<li>每張便條先寫物件，再寫規則；會變的，有寫變化時怎麼做。</li>
-<li>八張便條和八條線都在 Handoff / 交付 底下，沒有跑進畫面裡。</li>
+<li>Handoff / 交付 是 2400 × 1000，由左到右為 Spec、Handoff / Tasks、Handoff / Detail。</li>
+<li>主線的 W 是 7480，底下的 Screen / Tasks 與 Screen / Detail 都在原位。</li>
+<li>Spec 下方是主元件 Note，Properties 有 Number 與 Text 兩行且沒有驚嘆號。</li>
+<li>八張便條都是使用處（Layers 圖示為空心菱形），各自連了一條指向線。</li>
+<li>每張便條都照「物件 → 規則 → 變化時怎麼做」撰寫。</li>
+<li>八張便條和八條線都在 Handoff / 交付 底下，沒有跑進畫面框裡。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>第 5 步 W 改不成 Hug，後面一直是數字</summary><p>選起 Note，滑鼠移到 W 那一格，點右邊的小箭頭，選 Hug contents。W 後面出現 Hug，便條就會跟著字變寬。</p></details>
-<details><summary>Content 右邊的清單裡，沒有 Number 和 Text</summary><p>第 8 步的屬性沒有建在 Note 上。在 Layers 點 Note，看 Properties 有沒有兩行；沒有的話，照第 8 步再建。</p></details>
-<details><summary>按 Cmd+D（Windows 是 Ctrl+D），新的那一列圖示不是空心的菱形</summary><p>Note 還不是元件，複製出來的只是一般的框。按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 點 Note，看圖示是不是四個小菱形；不是的話，照第 7 步做成元件，再按一次。</p></details>
-<details><summary>使用處右側沒有 Number、Text 兩格</summary><p>第 9 步還沒接上。回到主元件，看 Properties 兩行還有沒有驚嘆號；有的話，照第 9 步再接。</p></details>
-<details><summary>按了 L，沒有畫出線，便條的說明變成一個 l</summary><p>按 L 的時候，還在右側 Text 那一格裡，l 被打進字裡了。按 Esc 離開那一格，再按 Cmd+Z（Windows 是 Ctrl+Z），說明就退回來。接著按 L（Windows 也是 L）畫線。</p></details>
+<details><summary>第 5 步 W 改不成 Hug，後面一直是數字</summary><p>選取 Note，把滑鼠移到 W 那一格，點右邊的小箭頭選 Hug contents。W 後面出現 Hug，便條就會跟著文字變寬。</p></details>
+<details><summary>Content 右邊的清單裡沒有 Number 和 Text</summary><p>第 8 步的屬性還沒建在 Note 上。請在 Layers 點 Note，檢查 Properties 有沒有那兩行；沒有的話照第 8 步補建。</p></details>
+<details><summary>按 Cmd+D（Windows 是 Ctrl+D）後，新那一列的圖示不是空心菱形</summary><p>表示 Note 還沒做成元件，複製出來的只是一般的框。按 Cmd+Z（Windows 是 Ctrl+Z）退回，到 Layers 確認 Note 的圖示是不是四個小菱形；不是的話照第 7 步先做成元件再複製。</p></details>
+<details><summary>便條使用處的右側沒有 Number、Text 兩格</summary><p>第 9 步還沒綁定屬性。回到主元件檢查 Properties 兩行是否仍有驚嘆號；有的話照第 9 步重新綁定。</p></details>
+<details><summary>按了 L 沒有畫出線，便條說明反而變成一個 l</summary><p>按 L 時游標還在右側 Text 輸入格裡，把 l 打進文字了。按 Esc 離開輸入格，按 Cmd+Z（Windows 是 Ctrl+Z）還原說明文字，接著再按 L（Windows 也是 L）畫線。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>一張便條為什麼先寫物件，再寫規則，最後寫變化時怎麼做？</li>
+<li>一張便條為什麼要照「物件 → 規則 → 變化時怎麼做」的順序寫？</li>
 <li>畫面圖已經畫了任務卡片，為什麼還要寫「名稱太長就換行，卡片跟著變高」？</li>
-<li>返回的箭頭只有 24 × 24，便條為什麼寫 44 × 44？</li>
+<li>返回箭頭只有 24 × 24，便條為什麼寫 44 × 44？</li>
 <li>頭像為什麼要寫「讀螢幕時跳過」？</li>
-<li>在詳情用鍵盤按 Tab 往下跳，和用讀螢幕的軟體，停的地方差在哪？</li>
+<li>在詳情畫面用鍵盤按 Tab 往下跳，和用螢幕閱讀器操作，停的位置差在哪裡？</li>
 <li>在主元件上按 Cmd+D（Windows 是 Ctrl+D），得到的是什麼？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>規格表和標註寫好了，工程師還需要圖檔：畫面要給人看的 PNG、圖示要用的 SVG。第 3 節照用途選格式和倍率，把它們匯出來，放進交付的資料夾。</p>
-</main>
+<p>規格表和標註都寫好了，工程師還需要圖檔：給人參考的畫面 PNG，以及直接放進 App 的圖示 SVG。第 3 節會依用途選格式和倍率，把它們匯出放進交付資料夾。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH15-1.html">← 上一節：從 Design 分頁量出數字，寫成規格表</a><a class="primary" href="CH15-3.html">下一節：照用途匯出畫面和圖示 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-2.html","ch":15,"les":2,"steps":13,"chars":8601,"label":"第十五章 第 2 節：做一個便條元件，在畫面旁邊寫標註"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-2.html","ch":15,"les":2,"steps":13,"chars":8424,"label":"第十五章 第 2 節：做一個便條元件，在畫面旁邊寫標註"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

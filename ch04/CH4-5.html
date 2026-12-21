@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第四章｜第 5 節：加上陰影｜UI/UX 設計師</title>
-<meta name="description" content="任務卡和按鈕都有了主元件，可是畫面上的卡片都是平的，白卡片放在淺色的畫面上，邊緣不太清楚。這一節把開場說的三層陰影存成樣式：任務卡和統計卡套第一層，手機最下面的底部導覽套第二層，第三層先建好，留給之後的對話框。">
+<meta name="description" content="任務卡和按鈕都有了主元件，但畫面上的卡片現在全是平的，白卡片擺在淺色畫面上，邊緣不太清楚。這一節把三層陰影存成效果樣式：任務卡和統計卡套用第一層，手機最下方的底部導覽套用第二層，第三層先建起來，留給之後的對話框使用。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第四章｜第 5 節：加上陰影｜UI/UX 設計師">
-<meta property="og:description" content="任務卡和按鈕都有了主元件，可是畫面上的卡片都是平的，白卡片放在淺色的畫面上，邊緣不太清楚。這一節把開場說的三層陰影存成樣式：任務卡和統計卡套第一層，手機最下面的底部導覽套第二層，第三層先建好，留給之後的對話框。">
+<meta property="og:description" content="任務卡和按鈕都有了主元件，但畫面上的卡片現在全是平的，白卡片擺在淺色畫面上，邊緣不太清楚。這一節把三層陰影存成效果樣式：任務卡和統計卡套用第一層，手機最下方的底部導覽套用第二層，第三層先建起來，留給之後的對話框使用。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch04/CH4-5.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第四章｜第 5 節：加上陰影｜UI/UX 設計師">
-<meta name="twitter:description" content="任務卡和按鈕都有了主元件，可是畫面上的卡片都是平的，白卡片放在淺色的畫面上，邊緣不太清楚。這一節把開場說的三層陰影存成樣式：任務卡和統計卡套第一層，手機最下面的底部導覽套第二層，第三層先建好，留給之後的對話框。">
+<meta name="twitter:description" content="任務卡和按鈕都有了主元件，但畫面上的卡片現在全是平的，白卡片擺在淺色畫面上，邊緣不太清楚。這一節把三層陰影存成效果樣式：任務卡和統計卡套用第一層，手機最下方的底部導覽套用第二層，第三層先建起來，留給之後的對話框使用。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch04/CH4-5.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,65 +53,56 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第四章 · 第 5 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第四章｜第 5 節</p>
 <h1>第四章｜第 5 節：加上陰影</h1>
-<p data-kind="導言">任務卡和按鈕都有了主元件，可是畫面上的卡片都是平的，白卡片放在淺色的畫面上，邊緣不太清楚。這一節把開場說的三層陰影存成樣式：任務卡和統計卡套第一層，手機最下面的底部導覽套第二層，第三層先建好，留給之後的對話框。</p>
+<p data-kind="導言">任務卡和按鈕都有了主元件，但畫面上的卡片現在全是平的，白卡片擺在淺色畫面上，邊緣不太清楚。這一節把三層陰影存成效果樣式：任務卡和統計卡套用第一層，手機最下方的底部導覽套用第二層，第三層先建起來，留給之後的對話框使用。</p>
 <p><strong>學完第 5 節，你會</strong>：</p>
 <ul>
-<li>把一種陰影存成效果樣式，套到東西上。</li>
-<li>說得出三層陰影各用在哪裡，為什麼卡片的最淡。</li>
-<li>陰影加錯地方時，知道怎麼拿掉。</li>
+<li>把陰影設定存成效果樣式，並套用到不同元素上。</li>
+<li>說得出三層陰影各自的用途，以及為什麼卡片陰影要最淡。</li>
+<li>陰影套錯位置時，知道怎麼移除。</li>
 </ul>
 
 <p data-kind="段">陰影：讓卡片從背景浮起來</p>
-<p>任務卡是白底，放在淺色的畫面上，只靠一點點底色差分出邊。</p>
-<p>加一層很淡的陰影，卡片的邊就清楚了，看起來像一張放在桌上的卡片，不用再畫一條框線。</p>
-<p>開場說過，陰影分三層：把紙拿起來，離桌面越遠，影子越大、越模糊。</p>
+<p>白底的任務卡擺在淺色背景上，只靠些微色差很難看出邊界；加上一層淡淡的陰影，卡片的輪廓立刻清晰，就像一張放在桌上的紙卡，不需要額外畫框線。就像開場比喻的，把紙拿起來離桌面越遠，影子就越大、越模糊，畫面層次也同樣分為三層：</p>
 <figure><img src="img/L5-1s-65568590.webp" width="760" height="354" decoding="async" alt="四張白卡並排：沒有陰影；第一層：卡片（淡影子）；第二層：浮在畫面上（較大的影子）；第三層：對話框（最大最柔的影子）"></figure>
 <ul>
-<li>第一層：卡片。在最下面，影子最淡。</li>
-<li>第二層：浮在畫面上的東西。例如手機最下面那一排底部導覽，捲動清單時它一直浮在內容上面；還有浮動按鈕，就是成品展示手機畫面右下角那顆圓形的「＋」。</li>
+<li>第一層：卡片，位在最底層，影子最淡。</li>
+<li>第二層：浮在畫面上方的元素，例如捲動清單時固定浮在內容上的底部導覽，以及成品展示手機畫面右下角那顆圓形「＋」浮動按鈕。</li>
 <li>第三層：蓋住整個畫面的對話框，影子最大。</li>
 </ul>
-<p>卡片的影子最淡，是因為卡片最多。清單裡十張卡片如果都帶著大影子，畫面會很亂，也分不出誰在上面。卡片淡、底部導覽深一點、對話框最深，看的人才分得出誰在最上面、該先看誰。</p>
+<p>卡片陰影之所以最淡，是因為畫面上卡片數量最多。如果清單裡十張卡片全都帶著大陰影，畫面會顯得非常雜亂，也分不出層級高低；卡片淡、底部導覽深一點、對話框最深，使用者才一眼分得出誰在最上層、應該先看哪裡。</p>
 
 <p data-kind="段">成品展示裡的三層</p>
-<p>成品展示的手機畫面，三層陰影都用上了：</p>
+<p>成品展示的手機畫面已經把這三層陰影全用上了：</p>
 <figure><img src="img/L5-0d-1f2e4cb1.webp" width="1440" height="1576" loading="lazy" decoding="async" alt="成品展示：左邊待處理畫面，① 任務卡是最淡的層次 1；② 右下角圓形的＋浮動按鈕、③ 最下面的底部導覽是層次 2。右邊確認視窗：④ 對話框是層次 3，後面整個畫面變暗"></figure>
 <ul>
-<li>任務卡一張一張排在畫面上，影子很淡，只看得出邊。</li>
-<li>右下角圓形的「＋」和最下面的底部導覽，捲動清單時不會跟著跑，浮在任務卡上面，影子深一點。</li>
-<li>按「標記完成」之後跳出的確認視窗，蓋在整個畫面最上面，影子最大，後面的畫面還變暗，讓人只看這個視窗。</li>
+<li>任務卡依序排在畫面上，影子很淡，剛好襯出邊界。</li>
+<li>右下角圓形「＋」與最下方的底部導覽不隨清單捲動、持續浮在任務卡上方，影子明顯深一點。</li>
+<li>按「標記完成」跳出的確認視窗蓋在整個畫面最上層，影子最大且背後畫面變暗，讓使用者專心看這個視窗。</li>
 </ul>
 
-<p data-kind="段">你在網頁上一定看過</p>
-<p>網頁上點開一個下拉選單，選單會蓋在網頁內容上，帶著明顯的影子，看起來浮在最上面。</p>
-<p>很多網站在你要刪除東西、或還沒登入就按購買的時候，會跳出一個小視窗，後面整頁變暗。這個小視窗的影子，通常是整頁最大的。</p>
+<p data-kind="段">網頁上常見的陰影層次</p>
+<p>在網頁上點開下拉選單時，選單會覆蓋在網頁內容上並帶著明顯陰影，呈現浮在最上方的視覺感；許多網站在刪除資料或未登入就點購買時，也會跳出一個背後整頁變暗的確認視窗，它的陰影通常是全頁最大的。</p>
 <figure><img src="img/L5-2s-e3233f77.webp" width="658" height="258" loading="lazy" decoding="async" alt="左：打開的下拉選單，「我的網站」頁面右上角按「帳號」，下面浮出個人資料、設定、登出的選單，帶中等影子。右：跳出的確認視窗「確定要刪除嗎？刪除後就找不回來了。」有取消和刪除兩顆按鈕，後面畫面變暗，視窗影子最大"></figure>
-<p>它們的共同點是：越想讓人先看、越是蓋在別的東西上面，影子就越大。</p>
-<p>這門課一直在用的 Figma 也是這樣。打開樣式清單或右鍵選單的時候，它們浮在畫布上，四周有一圈影子：</p>
+<p>這些介面的共通原則很一致：越想讓使用者優先注意、越是覆蓋在其他內容上方的元素，陰影就越大。這門課一直在用的 Figma 也不例外——打開樣式清單或右鍵選單時，它們浮在畫布上方，四周帶著一圈柔和陰影：</p>
 <figure><img src="img/L5-0f-Figma-d3563ec1.webp" width="640" height="700" loading="lazy" decoding="async" alt="Figma 的 Effect styles 清單浮在畫布上，白色清單四周有一圈柔和的影子，後面是講師工作檔的手機畫面"></figure>
 
 <p data-kind="段">真實的設計規範也這樣分</p>
-<p>做 Jira、Trello 這些工作管理網站的 Atlassian 公司，公開了自己的設計規範。它把畫面分成幾層：</p>
+<p>開發 Jira、Trello 等工作管理平台的 Atlassian 公司公開了自己的設計規範，將畫面高度清楚分層：</p>
 <ul>
-<li>可以拖動的卡片，例如 Jira 和 Trello 的卡片，用「稍微浮起」的一層，配上陰影。這就是這一章的任務卡。</li>
-<li>對話框、下拉選單、浮動的按鈕和工具列，用最上面「疊在畫面上」的一層，陰影更明顯。</li>
+<li>可以拖動的卡片（例如 Jira 和 Trello 的任務卡片）使用「微微浮起」的層級並搭配淡陰影，對應這一章的任務卡。</li>
+<li>對話框、下拉選單、浮動按鈕與工具列，則使用最上方「疊在畫面上」的層級，搭配更明顯的陰影。</li>
 </ul>
-<p>它也提醒：浮起的層用多了，畫面會變得很吵；只是想把東西分成一組，用框線或留白就好，不要每一塊都加陰影。這也是為什麼這一章只替任務卡和統計卡加，不是每個框都加。</p>
-<p>這類看板網站裡，卡片平常排在欄裡，影子很淡；拖著它移動的時候，卡片會浮起來，影子變大。Google 為 Android 和自家產品訂的設計規範 Material Design 也寫，被拖動、或滑鼠停在上面的東西，會暫時升到更高的一層：</p>
+<p>Atlassian 在規範中也特別提醒：浮起層級用太多會讓畫面顯得雜亂，若只是要把元素分組，用框線或留白即可，不需要每個區塊都加陰影。這也是為什麼這一章只替任務卡和統計卡加上陰影，而不替每個外框都加。</p>
+<p>在看板網站上，卡片平時排在欄位裡影子很淡，但拖曳移動時卡片會浮起、陰影變大。Google 為 Android 與自家產品制定的設計規範 Material Design 也有類似原則：被拖曳或滑鼠懸停的元素會暫時升到更高的層級：</p>
 <figure><img src="img/L5-3s-de935815.webp" width="490" height="210" loading="lazy" decoding="async" alt="看板上的卡片：放著時影子淡；拖起來時影子變大，看起來被拿起來了。待處理欄有整理交付包、確認首頁格線；進行中欄有登入畫面對比檢查，旁邊一張斜著的「拖動中的卡片」帶大影子"></figure>
-<p>Material Design 對陰影的說法也一樣：影子小、邊緣清楚，表示離後面很近；影子大、邊緣柔，表示離得遠。它也說，陰影越少越好，層數越少，越能把注意力帶到該看的地方。</p>
-<p>這一章的陰影樣式取名 Elevation，就是「高度」的意思，兩套規範都用這個詞。</p>
+<p>Material Design 對陰影的視覺定義同樣清楚：影子小、邊緣銳利代表離底層很近；影子大、邊緣柔和代表浮得更高。Material Design 也強調陰影越精簡越好，層次越少，越能把使用者注意力帶到該看的地方。這一章把陰影樣式命名為 Elevation（高度），正是兩套設計規範共通的術語。</p>
 
-<p data-kind="段">這一章哪些東西套陰影</p>
-<p>任務卡、4 張統計卡套第一層，底部導覽套第二層。成品展示裡，這幾樣也是這樣套的。</p>
-<p>登入卡片和桌面的詳情卡，這一章先不套。成品展示的登入畫面沒有卡片，第六章會把登入畫面換成新的樣子，換好之後就沒有這張卡片了；詳情之後也會做成一整張畫面，到時候畫面裡的卡片，再照同一條規則套第一層。</p>
-<p>按鈕也不套。按鈕貼在卡片或畫面上，不是浮起來的東西。</p>
+<p data-kind="段">這一章哪些元素套用陰影</p>
+<p>任務卡與 4 張統計卡套用第一層，底部導覽套用第二層，與成品展示完全一致。登入卡片和桌面詳情卡這一章先不套用：成品展示的登入畫面沒有卡片，第六章會把登入畫面改成新樣貌，屆時就不再有這張卡片；詳情頁之後也會做成獨立畫面，等畫面裡的卡片完成後再照同一條規則套用第一層。按鈕同樣不加陰影，因為它平貼在卡片或畫面上，不是浮起的容器。</p>
 
-<p data-kind="段">陰影為什麼存成樣式，不是變數</p>
-<p>第 2 節的圓角存成變數，因為圓角只是一個數字。</p>
-<p>陰影不是一個數字：一個陰影要同時設好往下多少、模糊多少、顏色和透明度。變數一次只存一個值；樣式可以把這幾個設定包成一組，取一個名字。第一章的文字樣式也是這樣，把字型、大小、行高包在一起。</p>
-<p>存成樣式之後，和變數一樣：之後想把卡片的影子調淡一點，只改這個樣式，套了它的東西一起變。</p>
-<p>三個樣式的數字如下：</p>
+<p data-kind="段">陰影為什麼存成樣式，而不是變數</p>
+<p>第 2 節把圓角存成變數，是因為圓角只有單一數值；陰影卻需要同時設定往下偏移量、模糊範圍、顏色與透明度。變數一次只能存一個值，而<strong>效果樣式</strong>能把這整組設定打包並命名（如同第一章把字型、字級與行高打包成文字樣式）。存成效果樣式後同樣能統一連動：之後想把卡片陰影調淡，只要改這個樣式，所有套用的卡片就會同步更新。</p>
+<p>三層效果樣式的數值如下：</p>
 <table>
 <thead><tr><th>樣式名稱</th><th>用在</th><th>Y</th><th>Blur</th><th>顏色</th><th>透明度</th></tr></thead>
 <tbody>
@@ -120,167 +111,161 @@
 <tr><td>Elevation/3 對話框</td><td>對話框（之後用）</td><td>24</td><td>48</td><td>1E293B</td><td>20%</td></tr>
 </tbody>
 </table>
-<p>Y 是影子往下移多少，Blur 是影子邊緣模糊的範圍。另外兩個設定 X 和 Spread 都是 0，所以影子主要往下落。</p>
-<p>顏色 1E293B 是第一章的 Text 色，內文的深藍灰。影子用它，不用純黑，和畫面上其他深色是同一個色調。</p>
+<p>Y 代表影子往下移多少，Blur 代表邊緣模糊的範圍，其餘兩項 X 與 Spread 皆為 0，所以影子主要往正下方落。顏色 1E293B 是第一章的內文深藍灰（Text），拿它而非純黑來做陰影，色調會和畫面上的其他深色更協調。</p>
 
 <p data-kind="段">陰影要加在主元件上</p>
-<p>任務卡的陰影，加在 Components 裡的主元件上，桌面和手機的使用處就一起有了。這就是第 4 節說的「改一次，所有任務卡一起變」。</p>
-<p>如果不小心加在某一張使用處上，就只有那一張有影子。下面第 1 步會先故意做錯一次。</p>
+<p>任務卡的陰影要加在 Components 裡的主元件上，桌面與手機上的三張使用處就會同步出現陰影，印證第 4 節說的「改一次，所有任務卡一起變」。如果不小心加在單一張使用處上，就只會有那一張長出影子；下面的第 1 步會先故意加錯一次。</p>
 
 <p data-kind="段">做錯了怎麼辦</p>
 <table>
 <thead><tr><th>你遇到</th><th>怎麼做</th></tr></thead>
 <tbody>
-<tr><td>陰影加到使用處上，只有那一張有影子</td><td>選那一張，在右側 Effects 那一列右邊按 −，影子拿掉，改過的字不會動。再到 Components 點主元件加</td></tr>
-<tr><td>樣式清單裡有一大串 M3 開頭的樣式</td><td>那是免費帳號內建的 Material 3 Design Kit，不是你的。不要點，用自己建的 Elevation</td></tr>
-<tr><td>套錯了層次（例如底部導覽套成 1）</td><td>在 Effects 那一列右邊按 −，把樣式拿掉，再照第 5 步套對的那一層</td></tr>
+<tr><td>陰影加到使用處上，只有那一張有影子</td><td>選取那一張，點右側 Effects 列右方的 − 移除陰影（不會影響覆寫過的文字），再到 Components 點主元件加上</td></tr>
+<tr><td>樣式清單裡有一大串 M3 開頭的樣式</td><td>那是免費帳號內建的 Material 3 Design Kit，不要選取，請選自己建的 Elevation</td></tr>
+<tr><td>套錯陰影層次（例如底部導覽套成 1）</td><td>在 Effects 列右方按 − 移除樣式，再照第 5 步重套正確層次</td></tr>
 </tbody>
 </table>
-<p>使用處上不要用 Reset instance 拿掉影子：第 3 節說過，它會把這一張所有改過的地方都還原，手機第 2 張的字也會變回「整理交付包」。</p>
+<p>注意不要用 Reset instance 來移除使用處上的陰影，因為 Reset 會一併還原這張卡片所有覆寫過的項目，手機第 2 張的文字也會被洗回「整理交付包」。</p>
 
 <p data-kind="段">動手</p>
 
 <section data-kind="步驟" data-label="1">
-<h3>先故意加錯一次，再拿掉</h3>
+<h3>先故意加錯一次，再移除</h3>
 <ul>
-<li>在 Layers 展開 Screen / Tasks、Tasks / Task list，點第二張 <strong>Card / Task</strong>（使用處，空心菱形）。</li>
-<li>在右側往下捲到 Effects（在 Fill、Stroke 下面），點 Effects 右邊的 <strong>+</strong>。</li>
-<li>在選單點 <strong>Drop shadow</strong>（投影）。設定會自己跳出來，先不用改，按右上的 × 關掉。</li>
-<li>看手機清單的兩張卡片。</li>
-<li>在 Effects 那一列 Drop shadow 右邊按 <strong>−</strong>。</li>
+<li>在 Layers 展開 Screen / Tasks → Tasks / Task list，點選第二張 <strong>Card / Task</strong>（空心菱形的使用處）。</li>
+<li>在右側往下捲動到 Effects（位在 Fill、Stroke 下方），點 Effects 右側的 <strong>+</strong>。</li>
+<li>在選單點選 <strong>Drop shadow</strong>（投影）。設定視窗會自動彈出，先不用改，點右上角 × 關閉。</li>
+<li>觀察手機清單的兩張卡片。</li>
+<li>在 Effects 那一列 Drop shadow 右側按 <strong>−</strong> 移除。</li>
 </ul>
 <figure><img src="img/L5-1t-Drop-shadow-f5b2b986.webp" width="1200" height="840" loading="lazy" decoding="async" alt="① Effects 右邊的 +；② 選了 Drop shadow 之後自己跳出來的設定：X 0、Y 4、Blur 4、Spread 0、000000 25%"></figure>
 <figure><img src="img/L5-1u-841672f4.webp" width="1440" height="710" loading="lazy" decoding="async" alt="① Layers 裡選著第二張 Card / Task；② Effects 那一列 Drop shadow 右邊的 −"></figure>
-<p data-kind="看到">做完會看到：加上之後，只有第 2 張有影子，第 1 張沒有。按 − 之後，影子拿掉，第 2 張還是「確認首頁格線與跨欄」。</p>
+<p data-kind="看到">做完會看到：加上後只有第 2 張有陰影、第 1 張沒有；按 − 移除後陰影消失，第 2 張仍維持「確認首頁格線與跨欄」。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>在任務卡的主元件加上陰影</h3>
+<h3>在任務卡主元件加上陰影</h3>
 <ul>
-<li>在 Layers 展開 Components，點 <strong>Card / Task</strong>（紫色四個菱形）。</li>
-<li>照第 1 步，點 Effects 右邊的 +，選 <strong>Drop shadow</strong>。</li>
-<li>在自己跳出來的設定填 Y <strong>2</strong>、Blur <strong>8</strong>、顏色 <strong>1E293B</strong>、透明度 <strong>6</strong>%，其他不改。</li>
-<li>點設定右上的 × 關掉。</li>
+<li>在 Layers 展開 Components，點選 <strong>Card / Task</strong>（紫色四個菱形）。</li>
+<li>照第 1 步點 Effects 右側的 +，選 <strong>Drop shadow</strong>。</li>
+<li>在自動彈出的設定視窗填入 Y <strong>2</strong>、Blur <strong>8</strong>、顏色 <strong>1E293B</strong>、透明度 <strong>6</strong>%，其餘不改。</li>
+<li>點設定視窗右上角的 × 關閉。</li>
 </ul>
 <figure><img src="img/L4-6-5db6bf78.webp" width="1040" height="500" loading="lazy" decoding="async" alt="Drop shadow 的設定：Y 2、Blur 8、顏色 1E293B、6%"></figure>
-<p data-kind="看到">做完會看到：Effects 底下多了一行 Drop shadow。主元件四周多了一圈很淡的影子。桌面主區那張、手機清單那兩張任務卡，也一起有了影子。</p>
+<p data-kind="看到">做完會看到：Effects 底下多出一行 Drop shadow，主元件四周出現淡淡的陰影，同時桌面主區那張與手機清單那兩張任務卡也一起帶上了陰影。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>把陰影存成效果樣式</h3>
 <ul>
-<li>主元件還選著，點 Effects 右邊、+ 左邊的四點圖示。</li>
-<li>在跳出的 Effect styles 清單，點右上的 <strong>+</strong>。</li>
-<li>Name 打 <strong>Elevation/1 卡片</strong>，點 <strong>Create style</strong>。</li>
+<li>保持選取主元件，點 Effects 右側、+ 左邊的四點圖示。</li>
+<li>在跳出的 Effect styles 清單點右上角 <strong>+</strong>。</li>
+<li>Name 輸入 <strong>Elevation/1 卡片</strong>，點 <strong>Create style</strong>。</li>
 </ul>
 <p><code data-kind="複製">Elevation/1 卡片</code></p>
 <figure><img src="img/L5-2t-2f84606b.webp" width="590" height="520" loading="lazy" decoding="async" alt="Effects 那一列，+ 左邊的四點圖示"></figure>
 <figure><img src="img/L4-7-Effect-styles-55a0f6c1.webp" width="600" height="520" loading="lazy" decoding="async" alt="Effect styles 清單右上的 +"></figure>
 <figure><img src="img/L4-8-02b71956.webp" width="400" height="410" loading="lazy" decoding="async" alt="Create new effect style 視窗：Name 打 Elevation/1 卡片，按 Create style"></figure>
-<p data-kind="看到">做完會看到：Effects 底下不再寫 Drop shadow，而是 Elevation/1 卡片。</p>
+<p data-kind="看到">做完會看到：Effects 底下不再顯示 Drop shadow，而是顯示 Elevation/1 卡片。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>建第二、三層樣式</h3>
-<p>這兩層這一節先不套在卡片上，所以要在什麼都不選的時候，從右側的 Styles 建。</p>
+<h3>建立第二、三層樣式</h3>
+<p>這兩層這一節不直接套在卡片上，因此要在畫布上什麼都沒選取的狀態下，從右側的 Styles 新增。</p>
 <ul>
-<li>點畫布的空白處，什麼都不選。右側最上面出現 Page 和 Styles。</li>
-<li>點 Styles 右邊的 <strong>+</strong>，選 <strong>Effect</strong>。</li>
-<li>在跳出的視窗，點 Properties 底下 Drop shadow 前面的小方塊圖示，打開設定。</li>
-<li>填第二層的數字：Y 8、Blur 24、1E293B、12%，點設定右上的 ×。</li>
-<li>Name 打 <strong>Elevation/2 浮動</strong>，點 Create style。</li>
-<li>照同樣的做法，填第三層的數字（Y 24、Blur 48、1E293B、20%），Name 打 <strong>Elevation/3 對話框</strong>。</li>
+<li>點一下畫布空白處取消所有選取，右側最上方會顯示 Page 和 Styles。</li>
+<li>點 Styles 右側的 <strong>+</strong>，選 <strong>Effect</strong>。</li>
+<li>在彈出的視窗中，點 Properties 底下 Drop shadow 前面的小方塊圖示打開設定。</li>
+<li>填入第二層數值：Y 8、Blur 24、1E293B、12%，點設定視窗右上角的 ×。</li>
+<li>Name 輸入 <strong>Elevation/2 浮動</strong>，點 Create style。</li>
+<li>照同樣步驟填入第三層數值（Y 24、Blur 48、1E293B、20%），Name 輸入 <strong>Elevation/3 對話框</strong>。</li>
 </ul>
 <p><code data-kind="複製">Elevation/2 浮動</code></p>
 <p><code data-kind="複製">Elevation/3 對話框</code></p>
 <figure><img src="img/L4-11-StylesEffect-d1f7888b.webp" width="480" height="540" loading="lazy" decoding="async" alt="什麼都不選時，右側 Styles 右邊的 +，選單裡的 Effect"></figure>
 <figure><img src="img/L4-12-2-d1a76aa3.webp" width="720" height="740" loading="lazy" decoding="async" alt="建立樣式的視窗：Properties 底下 Drop shadow 那一列，前面的小方塊圖示打開設定；第二層的數字 Y 8、Blur 24、1E293B、12%"></figure>
 <figure><img src="img/L4-13-52255041.webp" width="480" height="560" loading="lazy" decoding="async" alt="右側 Effect styles 的 Elevation 一組：1 卡片、2 浮動、3 對話框"></figure>
-<p data-kind="看到">做完會看到：右側 Effect styles 底下的 Elevation 一組，打開是 1 卡片、2 浮動、3 對話框。畫面上沒有改變。</p>
+<p data-kind="看到">做完會看到：右側 Effect styles 底下的 Elevation 群組展開後包含 1 卡片、2 浮動、3 對話框，畫布外觀維持不變。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>底部導覽套第二層</h3>
+<h3>底部導覽套用第二層</h3>
 <ul>
-<li>在 Layers 展開 Screen / Tasks，點 <strong>Tasks / Bottom nav</strong>。</li>
-<li>滑鼠停在右側 Effects 那一列，點右邊出現的四點圖示。Effects 還是空的時候，四點圖示要滑鼠停上去才會出現。</li>
-<li>在 Effect styles 清單，Elevation 底下點 <strong>2 浮動</strong>。</li>
+<li>在 Layers 展開 Screen / Tasks，點選 <strong>Tasks / Bottom nav</strong>。</li>
+<li>把滑鼠停在右側 Effects 那一列，點右側浮現的四點圖示（Effects 還是空的時候，四點圖示要滑鼠移上去才會顯示）。</li>
+<li>在 Effect styles 清單中，點選 Elevation 底下的 <strong>2 浮動</strong>。</li>
 </ul>
 <figure><img src="img/L5-6v-Effects-b055dd2c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="① Layers 裡選著 Tasks / Bottom nav；② 滑鼠停在 Effects 那一列時，右邊出現的四點圖示"></figure>
 <figure><img src="img/L5-7v-Elevation2-4b1d4ff1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Effect styles 清單：① 最上面是自己建的 Elevation；② 點 2 浮動；③ 下面 Material 3 Design Kit 的是內建的，不要點"></figure>
-<p data-kind="看到">做完會看到：Effects 那一列寫著 Elevation/2 浮動，底部導覽多了比較明顯的影子。</p>
+<p data-kind="看到">做完會看到：Effects 那一列顯示 Elevation/2 浮動，底部導覽浮現較明顯的陰影。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>4 張統計卡套第一層</h3>
+<h3>4 張統計卡套用第一層</h3>
 <ul>
-<li>在 Layers 展開 Screen / Desktop、Desktop / Body、Desktop / Stats，點 <strong>Stat / 1</strong>，按住 Shift 點 <strong>Stat / 4</strong>。</li>
-<li>照第 5 步，從 Effects 的四點圖示選 Elevation 底下的 <strong>1 卡片</strong>。</li>
+<li>在 Layers 依序展開 Screen / Desktop → Desktop / Body → Desktop / Stats，點選 <strong>Stat / 1</strong>，按住 Shift 點選 <strong>Stat / 4</strong>。</li>
+<li>照第 5 步從 Effects 的四點圖示選取 Elevation 底下的 <strong>1 卡片</strong>。</li>
 </ul>
 <figure><img src="img/L5-5w-1-5800a49a.webp" width="1440" height="981" loading="lazy" decoding="async" alt="① Layers 裡選著 Stat / 1～4；② 右側 Effects 寫著 Elevation/1 卡片"></figure>
 <figure><img src="img/L5-4v-fa4c4832.webp" width="644" height="288" loading="lazy" decoding="async" alt="做完的樣子：主元件、桌面那張、手機清單兩張任務卡都有很淡的影子；4 張統計卡也是；底部導覽的影子比較明顯"></figure>
-<p data-kind="看到">做完會看到：4 張統計卡都有很淡的影子，和任務卡一樣。成品展示的統計卡，也是圓角 16 加第一層陰影。</p>
+<p data-kind="看到">做完會看到：4 張統計卡都加上了和任務卡一樣淡的陰影；成品展示裡的統計卡也正是圓角 16 配上第一層陰影。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
 <h3>寫第 4 行：陰影</h3>
 <ul>
 <li>複製下面這一行。</li>
-<li>在 Layers 展開 Rules，點「元件　主元件放在……」那一行，按 Shift+2。</li>
-<li>在畫布上雙擊這段字，在第 3 行最後的「instance」後面點一下，按 Enter，貼上，按 Esc。</li>
+<li>在 Layers 展開 Rules，點選「元件　主元件放在……」那一行，按 Shift+2。</li>
+<li>在畫布上對這段文字點兩下，在第 3 行結尾的「instance」後面點一下，按 Enter 換行後貼上，再按 Esc。</li>
 </ul>
 <p><code data-kind="複製">陰影　層次 1 卡片、統計卡｜層次 2 浮動按鈕、底部導覽｜層次 3 對話框</code></p>
 <figure><img src="img/L5-8w-4-c4d23226.webp" width="572" height="470" loading="lazy" decoding="async" alt="規則表「元件、圓角與陰影」下面多了第 4 行：陰影"></figure>
-<p data-kind="看到">做完會看到：「元件、圓角與陰影」下面有四行：元件、圓角、覆寫、陰影。</p>
+<p data-kind="看到">做完會看到：「元件、圓角與陰影」下方共有四行：元件、圓角、覆寫、陰影。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Components 底下的 Card / Task，Effects 是 Elevation/1 卡片；桌面和手機的三張任務卡都有影子，手機第 2 張還是「確認首頁格線與跨欄」。</li>
-<li>Stat / 1～4 的 Effects 是 Elevation/1 卡片；Tasks / Bottom nav 是 Elevation/2 浮動。</li>
-<li>右側 Effect styles 有 Elevation 1、2、3。</li>
-<li>規則表「元件、圓角與陰影」有四行。</li>
+<li>Components 底下的 Card / Task 的 Effects 為 Elevation/1 卡片；桌面與手機三張任務卡皆有陰影，且手機第 2 張維持「確認首頁格線與跨欄」。</li>
+<li>Stat / 1～4 的 Effects 為 Elevation/1 卡片；Tasks / Bottom nav 為 Elevation/2 浮動。</li>
+<li>右側 Effect styles 包含 Elevation 1、2、3。</li>
+<li>規則表「元件、圓角與陰影」共有四行。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>看不到陰影</summary><p>第一層本來就很淡。先確認 Effects 有 Elevation/1 卡片，再把畫面放大一點，看卡片的下緣。</p></details>
-<details><summary>手機第 2 張沒有影子</summary><p>第 1 步的 Drop shadow 可能還在它身上，或按 − 的時候選到別張。點第 2 張，看 Effects：有 Drop shadow 就按 −。</p></details>
-<details><summary>右側沒有 Styles，找不到 +</summary><p>還有東西被選著。按 Esc，或點畫布的空白處，右側最上面出現 Page 和 Styles 就對了。</p></details>
+<details><summary>畫布上看不到陰影</summary><p>第一層陰影本來就很淡。先確認 Effects 確實套用了 Elevation/1 卡片，再把畫面稍微放大觀察卡片下緣。</p></details>
+<details><summary>手機第 2 張任務卡沒有陰影</summary><p>第 1 步加的 Drop shadow 可能還殘留在它身上，或按 − 時點到別張了。點選第 2 張檢查 Effects，若看到單獨的 Drop shadow 就按 − 移除。</p></details>
+<details><summary>右側沒有 Styles，找不到 +</summary><p>畫布上還有元素處於選取狀態。按 Esc 或點一下畫布空白處，直到右側最上方顯示 Page 和 Styles 即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>圓角存成變數，陰影為什麼存成樣式？</li>
-<li>為什麼卡片用最淡的一層，底部導覽用第二層？</li>
-<li>陰影為什麼加在主元件上，不加在使用處？</li>
+<li>圓角存成變數，陰影為什麼卻存成效果樣式？</li>
+<li>為什麼卡片使用最淡的第一層，底部導覽使用第二層？</li>
+<li>陰影為什麼要加在主元件上，而不加在使用處？</li>
 </ol>
 </section>
 
 <h2>第四章完成</h2>
-<p>開場的時候有兩個問題：複製出來的按鈕各自一份，改了一顆其他的不知道；卡片的圓角沒有規則，各填各的。</p>
-<p>現在按鈕和任務卡都有了主元件，改一次，所有使用處一起變。</p>
-<p>看 Layers 的圖示和右側最上面，你分得出主元件、使用處和一般的框。只有本來就不一樣的地方在使用處改。圓角存成變數、陰影存成樣式，都有了規則。做錯了，也知道怎麼退回去。</p>
-<p>你的檔案裡現在有：</p>
+<p>開場時檔案裡有兩個問題：複製出來的按鈕各自獨立，改了一顆其他按鈕沒反應；卡片圓角沒有規則，各自隨手填數字。現在按鈕和任務卡都有了主元件，改一次所有使用處就能同步更新；你也能透過 Layers 圖示與右側最上方分辨主元件、使用處和一般外框，只在使用處覆寫本來就不同的屬性，並替圓角建好變數、替陰影建好效果樣式，做錯了也知道如何復原。</p>
+<p>你的檔案裡現在包含這些成果：</p>
 <ul>
-<li>Components 區，兩個主元件 Button / Primary 和 Card / Task。</li>
-<li>按鈕的兩個使用處：登入卡片的按鈕、桌面上方的「新增任務」。</li>
+<li>Components 區，以及兩個主元件 Button / Primary 和 Card / Task。</li>
+<li>按鈕的兩個使用處：登入卡片按鈕、桌面問候列的「新增任務」按鈕。</li>
 <li>任務卡的三個使用處：桌面一張、手機清單兩張。</li>
-<li>變數 Layout 裡的 Radius/4、8、16、Full，接在按鈕和卡片上。</li>
-<li>效果樣式 Elevation/1 卡片、2 浮動、3 對話框，任務卡、統計卡、底部導覽都套上了。</li>
-<li>規則表最下面的「元件、圓角與陰影」，四行。</li>
+<li>Layout 變數集合裡的 Radius/4、8、16、Full，已套用在按鈕和卡片上。</li>
+<li>效果樣式 Elevation/1 卡片、2 浮動、3 對話框，已套用到任務卡、統計卡與底部導覽。</li>
+<li>規則表最下方的「元件、圓角與陰影」四行規則。</li>
 </ul>
-<p>這些都是成品展示裡會留下來的樣子：畫面上的按鈕和卡片，都從元件區來。</p>
-<p>第一個階段「畫面基礎」到這裡完成：每樣東西長什麼樣、放在哪裡、內容變了怎麼排、改一次怎麼全部跟著變，你都會了。</p>
-<p>想對照的話，打開開場看過的第四章範例，你的檔案應該和它一樣。</p>
+<p>這些元件與規則都會一路沿用到成品展示。到這裡，第一個階段「畫面基礎」全部完成——每樣元素長什麼樣、擺在哪裡、內容變動怎麼自動排、改一次怎麼同步更新，你都已經掌握了。如果想對照成果，可以打開開場看過的第四章範例。</p>
 <p><a data-kind="按鈕" href="https://www.figma.com/design/IlY0cHdv1QGcxWbJqMJR5K/">打開第四章範例對照</a></p>
-<p>現在的按鈕只有一種樣子。可是規則表裡那幾顆滑過、按下的按鈕，還有之後要做的白底加外框的按鈕（例如對話框裡的「取消」），都是同一顆按鈕的不同樣子。到了下一章，把它們收進同一個主元件，在使用處用選的切換。</p>
+<p>目前按鈕只有一種外觀，但規則表裡還有滑過、按下的狀態，之後也會需要白底加外框的按鈕（例如對話框裡的「取消」），它們本質上都是同一顆按鈕的不同狀態與樣式。下一章我們會把它們全部收進同一個主元件裡，在使用處直接用下拉選單切換。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH4-4.html">← 上一節：清單卡變成元件，排出手機清單</a><span class="nav-right"><a href="index.html">回到第四章目錄</a><a class="primary" href="../ch05/index.html">下一章：第五章｜把主次按鈕與狀態做成可選的元件 →</a></span></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch04/CH4-5.html","ch":4,"les":5,"steps":7,"chars":4793,"label":"第四章 第 5 節：加上陰影"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch04/CH4-5.html","ch":4,"les":5,"steps":7,"chars":4975,"label":"第四章 第 5 節：加上陰影"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

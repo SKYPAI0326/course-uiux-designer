@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第八章｜第 7 節：畫面變寬變窄｜UI/UX 設計師</title>
-<meta name="description" content="第 6 節把桌面填完了：上方導覽、統計卡、任務表格和今日提醒。到現在為止，每張畫面都只畫一種寬度：桌面 1440，手機 402。可是真正打開 App 的螢幕，不會剛好都是這兩種寬。">
+<meta name="description" content="第 6 節填完了整個桌面畫面，不過到目前為止，每張畫面都只畫了一種預設寬度（桌面 1440、手機 402），真實使用者的螢幕卻有寬有窄。作為第八章最後一節，我們會把桌面拉寬、拉窄，決定多餘寬度該分給誰以及最小／最大寬度限制，再把手機三張主畫面縮窄驗證，最後整理並更新規則表裡所有過時的舊行。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第八章｜第 7 節：畫面變寬變窄｜UI/UX 設計師">
-<meta property="og:description" content="第 6 節把桌面填完了：上方導覽、統計卡、任務表格和今日提醒。到現在為止，每張畫面都只畫一種寬度：桌面 1440，手機 402。可是真正打開 App 的螢幕，不會剛好都是這兩種寬。">
+<meta property="og:description" content="第 6 節填完了整個桌面畫面，不過到目前為止，每張畫面都只畫了一種預設寬度（桌面 1440、手機 402），真實使用者的螢幕卻有寬有窄。作為第八章最後一節，我們會把桌面拉寬、拉窄，決定多餘寬度該分給誰以及最小／最大寬度限制，再把手機三張主畫面縮窄驗證，最後整理並更新規則表裡所有過時的舊行。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-7.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第八章｜第 7 節：畫面變寬變窄｜UI/UX 設計師">
-<meta name="twitter:description" content="第 6 節把桌面填完了：上方導覽、統計卡、任務表格和今日提醒。到現在為止，每張畫面都只畫一種寬度：桌面 1440，手機 402。可是真正打開 App 的螢幕，不會剛好都是這兩種寬。">
+<meta name="twitter:description" content="第 6 節填完了整個桌面畫面，不過到目前為止，每張畫面都只畫了一種預設寬度（桌面 1440、手機 402），真實使用者的螢幕卻有寬有窄。作為第八章最後一節，我們會把桌面拉寬、拉窄，決定多餘寬度該分給誰以及最小／最大寬度限制，再把手機三張主畫面縮窄驗證，最後整理並更新規則表裡所有過時的舊行。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-7.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,223 +53,164 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第八章 · 第 7 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第八章｜第 7 節</p>
 <h1>第八章｜第 7 節：畫面變寬變窄</h1>
-<p data-kind="導言">第 6 節把桌面填完了：上方導覽、統計卡、任務表格和今日提醒。到現在為止，每張畫面都只畫一種寬度：桌面 1440，手機 402。可是真正打開 App 的螢幕，不會剛好都是這兩種寬。</p>
-<p>這是第八章的最後一節。先把桌面拉寬、拉窄，決定多出來的寬度給誰、每一塊最窄和最寬到哪裡；再把手機的三張主畫面縮窄，看還排不排得下。最後把規則表裡和這一章有關的舊行改掉。</p>
-<p><strong>學完第 7 節，你會</strong>：決定畫面變寬時，多出來的寬度交給哪一塊；用 Min width、Max width 替一塊訂出最窄和最寬；知道寬度寫死的東西，換了畫面寬度會出什麼問題。</p>
+<p data-kind="導言">第 6 節填完了整個桌面畫面，不過到目前為止，每張畫面都只畫了一種預設寬度（桌面 1440、手機 402），真實使用者的螢幕卻有寬有窄。作為第八章最後一節，我們會把桌面拉寬、拉窄，決定多餘寬度該分給誰以及最小／最大寬度限制，再把手機三張主畫面縮窄驗證，最後整理並更新規則表裡所有過時的舊行。</p>
+<p><strong>學完第 7 節，你會</strong>：規劃畫面變寬時多餘寬度的分配策略；使用 Min width 與 Max width 設定區塊的寬度上下限；辨識固定寬度元件在螢幕縮放時會造成哪些排版問題。</p>
 
-<p data-kind="段">同一個畫面，不只一種寬</p>
-<p>同一個網頁，在筆電上打開，可能是 1280 或 1440 寬。開會的時候接上外接的大螢幕，可能變成 1920 寬。網頁沒有換一張，只是螢幕變寬了。</p>
-<p>手機也一樣。402 是一支常見手機的寬；比較窄的手機，畫面寬常常只有 360。</p>
-<p>第二章第 8 節處理過一次這件事：手機畫面從 402 拉到 440，用 Constraints 決定每樣東西跟著變寬、待在原處，還是待在中間。當時只處理了手機。桌面一直只有 1440 一種寬。</p>
-<p>現在把桌面拉到 1920 看看：</p>
-<figure><img src="img/L7-01a-1920-43374b75.webp" width="1440" height="720" decoding="async" alt="桌面畫面 1920 寬：上方導覽、統計卡、表格和提醒都停在原本的位置，右邊空出一大塊，標 ①"></figure>
-<p>上方導覽和下面的內容，都停在原本的位置，寬度也沒變。右邊多出來的 480，全是空的。</p>
-<p>拉窄到 1280，情況反過來：內容比畫面寬，右邊被切掉。</p>
-<figure><img src="img/L7-02-1280-92179b86.webp" width="1280" height="960" loading="lazy" decoding="async" alt="桌面畫面 1280 寬：右上的「新增任務」按鈕只露出一半，最右邊的統計卡「進行中」和今日提醒被畫面右邊切掉"></figure>
-<p>原因在兩個地方。</p>
-<p>第一，上方導覽和 Desktop / Body 的寬度是固定的（1440、1200），Constraints 是 Left：畫面怎麼變，它們都貼著左邊、寬度不動。</p>
-<p>第二，Desktop / Body 裡的主區和側區也是固定寬，792 和 384。</p>
+<p data-kind="段">同一個畫面，不只一種寬度</p>
+<p>同一個網頁在筆電上可能是寬 1280 或 1440，接上外接大螢幕則變成寬 1920；手機也一樣，常見的寬 402 之外，較窄的機型往往只有寬 360。第二章第 8 節曾經把手機從 402 拉到 440，用 Constraints 決定各區塊要跟著變寬、留在原處還是維持置中，但桌面端一直還停留在單一的 1440。</p>
+<p>現在把桌面拉寬到 1920 或拉窄到 1280 看看：</p>
+<figure><img src="img/L7-01a-1920-43374b75.webp" width="1440" height="720" decoding="async" alt="桌面畫面寬 1920：上方導覽、統計卡、表格和提醒都停在原本的位置，右邊空出一大塊，標 ①"></figure>
+<figure><img src="img/L7-02-1280-92179b86.webp" width="1280" height="960" loading="lazy" decoding="async" alt="桌面畫面寬 1280：右上的「新增任務」按鈕只露出一半，最右邊的統計卡「進行中」和今日提醒被畫面右邊切掉"></figure>
+<p>拉寬時右側空出整片 480、拉窄時右側按鈕與提醒被裁切，原因出在兩層結構都寫死了固定寬度：外層的上方導覽（1440）與 Desktop / Body（1200）Constraints 還停在 Left，內層的主區（792）與側區（384）也是固定寬。</p>
 
 <p data-kind="段">多出來的寬度，交給誰</p>
-<p>畫面變寬了，多出來的寬度要有地方去。先決定外面，再決定裡面。</p>
-<p>外面是上方導覽和 Desktop / Body。第二章第 8 節說過：格線會跟著畫面變，東西不會。桌面格線一樣是 Stretch，意思是欄會撐滿畫面：畫面變寬的時候，兩邊的邊界一直是 120，多出來的寬度由十二欄平分。</p>
-<p>所以讓上方導覽和 Desktop / Body 也跟著畫面變寬。兩個留 120 的方式不一樣：上方導覽和畫面一樣寬，裡面左右各有 120 的內距；Desktop / Body 是外面兩邊各留 120。畫面變寬的時候，這兩個 120 都不變，中間跟著變寬。</p>
-<p>這兩個直接放在 Screen / Desktop 底下。Screen / Desktop 不是排成隊伍的框，所以它們沒有 Fill 可選，要靠 Constraints。做法和第二章第 8 節一樣，選 Left + Right。</p>
-<p>Desktop / Body 裡面，有三列已經會自己跟著變寬：問候列兩邊推開，四張統計卡是 Fill，兩區那一列也是 Fill。只剩主區和側區還是固定寬。</p>
-<p>主區和側區在兩區那一列裡，這一列是排成隊伍的框（Auto layout）。排成隊伍的框裡，寬度用 Fill、Hug、固定寬決定，不用 Constraints。這是第三章第 5 節排統計卡時用過的做法。</p>
-<p>多出來的寬度，給主區。主區放的是任務表格，任務的標題和說明有長有短，畫面寬一點，長的標題就不用折行。側區放的提醒只有一句，變寬只會多出空白。</p>
-<p>這是設計判斷：看每一塊放什麼內容，決定誰需要更多寬度。和第二章「看內容決定跨幾欄」是同一個想法。</p>
-<p>你用過的網站也這樣分。在電腦上用 Google 地圖搜尋一間店，左邊會列出搜尋結果。把瀏覽器視窗拉寬，左邊的清單寬度不變，多出來的寬度全給了地圖。用這一節的想法來看：清單裡每間店只有名字、評分、地址、營業時間幾行字，變寬只會多出空白；地圖越寬，一次看得到的範圍越大。</p>
+<p>分配寬度要先處理外層、再處理內層。外層是上方導覽和 Desktop / Body：對照第二章的桌面 Stretch 格線（兩側固定留 120 邊界，中間十二欄隨螢幕撐開），我們希望上方導覽（左右內距各 120）與 Desktop / Body（外部兩側各留 120）都能隨畫面伸縮，維持兩側 120 不變、中間跟著變寬。</p>
+<p>上方導覽和 Desktop / Body 都直接放在 Screen / Desktop 底下；因為 Screen / Desktop 不是設了 Auto layout 的框、沒有 Fill 可選，所以比照第二章第 8 節，把這兩個外層的水平 Constraints 設成 Left + Right。</p>
+<p>接著看內層：Desktop / Body 裡的問候列、統計卡列和兩區列都已經會自動跟著變寬，只剩兩區列裡的主區和側區還是固定寬。因為兩區列是設了 Auto layout 的框，裡面改用 Fill／Hug／固定寬控制而非 Constraints。我們決定把多出來的寬度優先給主區——主區放的是文字長短不一的任務表格，越寬越不易折行；側區提醒只有短短一句，拉太寬只是多出空白。這和電腦版 Google 地圖把視窗拉寬時「左側清單固定、多出空間全給地圖」是同樣的設計判斷：依照內容特性分配空間。</p>
 
-<p data-kind="段">Min 和 Max：最窄到哪、最寬到哪</p>
-<p>主區和側區都改成 Fill，兩塊會平分這一列。</p>
-<p>拉到 1920，各拿 828。側區變得很寬，三則提醒右邊空一大段。</p>
-<p>拉到 1280，各拿 508。主區比原本窄了快 300，表格擠不下。</p>
-<p>所以要替它們加上限制：</p>
+<p data-kind="段">Min 和 Max：設定最小與最大寬度</p>
+<p>不過如果只把主區和側區單純都改成 Fill，兩塊就會平分寬度——拉到 1920 時側區暴增到 828 空蕩蕩，縮到 1280 時主區又被擠成 508 塞不下表格。因此必須加上寬度上下限：</p>
 <p data-kind="範例">Min width（最小寬度）：寬度可以變，但不會比這個數字窄<br>Max width（最大寬度）：寬度可以變，但不會比這個數字寬</p>
-<p>主區 Fill，加 Min width 792：畫面再窄，主區也守在 792，表格放得下。</p>
-<p>側區 Fill，加 Max width 384：畫面再寬，側區也停在 384，多出來的都給主區。</p>
-<p>維基百科的電腦版也替內容訂了最寬。把視窗從 1280 拉到 1920，正文和兩旁的欄（左邊的目次、右邊的外觀設定）都跟著變寬一些，到一個寬度就停住。螢幕再寬，多出來的留在左右兩邊，空著。維基百科的團隊說明過原因：一行字太長，比較難讀，也比較難記住。</p>
-<p>側區停在 384 也是同一種做法：寬度可以跟著畫面變，但到了某個寬度，再寬就沒有用了。</p>
-<p>以後遇到「可以跟著變寬，但不能太窄或太寬」的東西，例如輸入框，也是用 Fill 加 Min、Max。</p>
-<p>兩個加起來，三種寬度會變成這樣：</p>
+<p>我們替主區設 Fill 搭配 <strong>Min width 792</strong>（再窄也守住表格基本寬度），替側區設 Fill 搭配 <strong>Max width 384</strong>（再寬也停在 384，把其餘空間讓給主區）。就像維基百科電腦版替正文設定最大寬度、避免單行文字過長難以閱讀一樣，未來遇到「能縮放但不能太窄或太寬」的元件（如輸入框），都是用 Fill 搭配 Min／Max 處理。</p>
+<p>加上這兩道限制後，三種螢幕寬度的分配如下（下圖為整節完成後的等比例縮放對照）：</p>
 <table>
 <tr><th>畫面寬</th><th>Desktop / Body</th><th>主區</th><th>側區</th></tr>
 <tr><td>1440</td><td>1200</td><td>792</td><td>384</td></tr>
 <tr><td>1920</td><td>1680</td><td>1272</td><td>384</td></tr>
 <tr><td>1280</td><td>1040</td><td>792</td><td>224</td></tr>
 </table>
-<p>用同樣的縮小比例並排，三種寬度長這樣：</p>
 <figure><img src="img/L7-00a-ee112681.webp" width="1002" height="1662" loading="lazy" decoding="async" alt="同樣縮小比例的三張桌面畫面，由上往下是 1440、1920、1280。三張的上方導覽都撐滿畫面，內容離畫面左右兩邊一樣遠；1920 那張的主區表格最寬，側區今日提醒和 1440 一樣寬；1280 那張的主區和 1440 一樣寬，側區變窄，三則提醒還是一行"></figure>
-<p>圖是這一節全部做完的樣子，所以 1920 那張的表格也跟著變寬了。表格怎麼改，下面會講。</p>
-<p>1440 和現在一模一樣。設定是為了別的寬度加的，原本的畫面不會被改壞。</p>
-<p>1280 時，主區守在 792，側區被擠成 224。三則提醒的字很短，224 還放得下一行。</p>
-<p>再窄下去，側區就太窄了。所以這個桌面畫面最窄只做到 1280。比 1280 更窄的螢幕，這門課不做。</p>
+<p>1440 與原本完全一致，1280 時主區守在 792、側區縮為 224 仍容得下單行提醒；再窄下去側區就太擠，所以桌面版最窄支援到 1280（更窄的斷點本課程不處理）。</p>
 
 <p data-kind="段">表格也要跟著變寬</p>
-<p>主區變寬到 1272，表格卻還是四欄固定寬，加起來 792。表格擠在左邊，右邊空了將近 500。</p>
-<p>多出來的寬度，給任務那一欄。任務的標題和說明有長有短；負責人只放兩個頭像，期限只有幾個字，狀態只有一顆標籤，寬度不用變。所以任務欄改成 Fill，另外三欄維持固定寬。</p>
-<p>第 6 節說過：表頭和每一列的同一欄要上下對齊，靠的是每一欄寬度固定。只把任務欄改成 Fill，三列就錯開了：</p>
+<p>主區撐寬到 1272 後，四欄寫死固定寬（總和 792）的表格會擠在左側、右邊空出近 500。同樣的邏輯，多出來的寬度該給「任務」那一欄（改 Fill），負責人、期限、狀態三欄維持固定寬。但只把任務欄改 Fill 後，三列卻出現錯位：</p>
 <figure><img src="img/L7-07-Fill-c8d95703.webp" width="1440" height="613" loading="lazy" decoding="async" alt="主區表格：表頭的負責人、期限、狀態在一個位置，標 ①；下面三列的頭像、期限、標籤都比表頭往右偏，而且三列偏的距離都不一樣，第三列偏最多，標 ②"></figure>
-<p>Fill 拿到的寬度，是這一列扣掉其他格和間距之後剩下的。表頭和每一列一樣寬，其他三格也要一樣寬，剩下的才會一樣多。</p>
-<p>問題出在狀態那一格。表頭的「狀態」是 112，列裡的標籤卻跟著字的長短（Hug），三列都不一樣寬：</p>
-<p data-kind="範例">「逾期 1 天」75<br>「今天到期」74<br>「進行中」62</p>
-<p>每一列剩下的不一樣，任務欄就各自不一樣寬，後面三欄全部錯開。</p>
-<p>第 6 節說列裡的標籤不用固定寬，是因為那時前三格都固定，標籤從同一個位置開始，寬度不影響前面。現在任務欄跟著剩下的寬走，標籤的寬度就會影響前面了。</p>
-<p>解法是把每一列的標籤，包進一個 112 寬的格子，取名 Status（狀態）。標籤自己還是跟著字，外面的格子固定 112，和表頭的「狀態」一樣寬。</p>
+<p>原因出在狀態欄：任務欄改 Fill 後會吃掉「整列扣除其他三格後的剩餘寬度」，表頭的「狀態」寬 112，三列裡的 Badge 卻各自隨字數變化（「逾期 1 天」75、「今天到期」74、「進行中」62），導致每列剩餘寬度不同，任務欄寬度跟著錯開。解法很單純——把每列的標籤各自包進一個寬 112 的外框 <strong>Status</strong>，標籤本身維持 Hug，外框則和表頭一樣寬 112，四欄立刻重新對齊。</p>
 
-<p data-kind="段">手機縮到 360</p>
-<p>手機這邊，第二章第 8 節試過把畫面拉寬到 440，沒有試過變窄。後面測試原型的時候，也會用 360 寬的畫面。</p>
-<p>這一節把登入、待處理、詳情三張主畫面縮到 360，看三件事：有沒有東西超出畫面、字有沒有擠到多折一行、排法有沒有亂掉。</p>
-<p>三張都排得下，沒有東西超出去。待處理畫面上，四顆篩選標籤一排放不下，自己換到第二行：這是第七章第 3 節開了 Wrap 的作用。</p>
-<p>有一個地方不對：進度條。</p>
-<p>縮到 360 之後，兩條進度條亮起來的那一段，都比實際完成的多：</p>
-<p data-kind="範例">本週進度 5 / 8：應該亮 62%。長條從 306 變成 264，亮的那一段還是 191，看起來是 72%<br>詳情的檢查清單 2 / 4：應該亮一半，看起來是 57%</p>
-<p>原因是第七章做進度條的時候，亮起來的那一段是算好的固定寬：</p>
-<p data-kind="範例">306 × 5 ÷ 8 ≈ 191</p>
-<p>長條變短了，亮的那一段沒有跟著變。桌面拉到 1920 的時候，統計卡裡的進度條也一樣，看起來不到一半。</p>
-<p>設計檔每張畫面只畫一種寬，所以進度條先不改，改回 402 就對了。要記下來的是規則：進度條的長度等於完成的比例，換寬度就要重算。這一句寫進規則表。</p>
+<p data-kind="段">手機縮到寬 360 檢查</p>
+<p>接著把登入、待處理、詳情三張手機主畫面縮到寬 360（日後原型測試也會用到），檢查有沒有元件超出邊界、文字異常折行或排版錯亂。三張都能完整容納，待處理畫面的篩選列也會靠第七章開啟的 Wrap 自動換成兩行——但檢查會抓出一個細節異常：兩條進度條的白色亮段都顯得比實際比例長（本週進度 5 / 8 看起來像 72%，檢查清單 2 / 4 看起來像 57%），桌面拉到 1920 時統計卡進度條也會有相反問題。</p>
+<p>原因是進度條內層寬度是當初照預設寬度算出的固定值（如 306 × 5 ÷ 8 ≈ 191），外層縮放時內層不會自動等比變動。因為靜態設計檔每張畫面只畫一種預設寬度，這裡改回 402 就恢復正確，同時我們會在規則表記下原則：「進度條長度等於完成比例，換寬度就要重算」。</p>
 
-<p data-kind="段">章末：改掉規則表的舊行</p>
-<p>第七章第 6 節做過：每一章最後，把規則表裡和這一章有關、已經過時的行改掉。第八章有七處，再加一處第五章留下的，一共八處，全部用第五章第 6 節的 Find and replace 換字：</p>
+<p data-kind="段">章末整理：更新規則表的八處舊字</p>
+<p>第八章收尾要一併更新規則表裡七處與本章相關的舊敘述，加上第五章按鈕屬性漏補的一處，共八處全部用 Find and replace 取代：</p>
 <table>
-<tr><th>在哪</th><th>原本寫</th><th>為什麼要改</th></tr>
+<tr><th>位置</th><th>原本寫</th><th>為什麼要改</th></tr>
 <tr><td>格線與版面：跨欄決策</td><td>待處理清單要放標題、說明和期限</td><td>第 6 節換成四欄的表格了</td></tr>
 <tr><td>格線與版面：手機閱讀順序</td><td>問候、本週進度……底部導覽</td><td>第 4 節加了頁首和浮動按鈕</td></tr>
-<tr><td>格線與版面：拉寬檢查</td><td>Screen / Tasks 的區塊用 Left + Right</td><td>第三章起，這四塊排成隊伍，用的是 Fill</td></tr>
-<tr><td>格線與版面：拉寬檢查</td><td>402 → 440 → 402 檢查過</td><td>這一節加了縮窄和桌面</td></tr>
-<tr><td>間距與排列：寬度</td><td>Desktop / Body 固定 1200……主區 792、側區 384 固定</td><td>這一節改成跟著畫面變</td></tr>
+<tr><td>格線與版面：拉寬檢查</td><td>Screen / Tasks 的區塊用 Left + Right</td><td>第三章起，這四塊改用 Auto layout 的 Fill</td></tr>
+<tr><td>格線與版面：拉寬檢查</td><td>402 → 440 → 402 檢查過</td><td>這一節補上了縮窄和桌面縮放</td></tr>
+<tr><td>間距與排列：寬度</td><td>Desktop / Body 固定 1200……主區 792、側區 384 固定</td><td>這一節改成隨畫面縮放</td></tr>
 <tr><td>元件：任務清單</td><td>下內距 140，比底部導覽 100 多 40</td><td>第 4 節加了浮動按鈕，改成 204</td></tr>
 <tr><td>元件：桌面</td><td>任務 360……每欄寬度固定</td><td>這一節任務欄改成 Fill</td></tr>
 <tr><td>元件：按鈕</td><td>Type……停用的字 5.17:1 通過</td><td>第五章第 3、4 節加了 Label、Show icon、Icon，這一行一直沒補上</td></tr>
 </table>
-<p>規則表裡「陰影」那一行，第四章第 5 節寫的時候就已經有「層次 3 對話框」；底部導覽也沒有寫白框的舊行。這兩處不用再改。</p>
-<p>換完字，有兩段會變長，多出一兩行。規則表不是排成隊伍的框，下面的段落不會自己往下讓：要自己往下移，和第七章第 6 節刪掉一行後往上移是同一件事，方向相反。</p>
-<p>規則表每一段的排法是：標題下面 36 開始放內容，內容下面空 32 再放下一個標題。照這個算，就知道下面那一段要移到哪。</p>
+<p>陰影行在第四章就已寫好「層次 3 對話框」，底部導覽也沒留下白框舊字，這兩處不用改。取代完後有兩段會多出一兩行；因為規則表不是設了 Auto layout 的框，下方段落不會自動往下讓，所以要照「標題下 36 放內容、內容下空 32 放下一個標題」的間距規則手動往下移。</p>
 
 <p data-kind="段">和成品展示的規則表對照</p>
-<p>第八章做完，你的規則表就是成品展示「做完第八章」的樣子。下面這些，成品展示的規則表和你的一樣：</p>
+<p>做完第八章，你的設計系統規模已與成品展示完全一致（含本章新增的 Type/Caption bold 與 Type/Label small bold 兩種粗體導覽樣式）：</p>
 <p data-kind="範例">顏色 20 個<br>文字樣式 10 種<br>間距 7 個<br>圓角 4 種<br>陰影 3 層</p>
-<p>成品展示的規則表長這樣，最上面一排就是顏色、文字樣式、間距、陰影的數目：</p>
 <figure><img src="img/L7-21-5f7a7e78.webp" width="728" height="1740" loading="lazy" decoding="async" alt="成品展示的規則表整張：最上面標題 Rules｜視覺規則，右上四格數字 20 色彩角色、10 文字樣式、7 間距、3 陰影層次；下面由上到下是 01 色彩角色（一格一格的色塊和色碼）、02 文字樣式（每種樣式一行範例字）、03～05 間距、圓角、陰影、06 元件與狀態（按鈕、輸入框、勾選這些零件）、07 格線與版面"></figure>
-<p>文字樣式這一章多了兩種：第 3 節的 Type/Caption bold 和第 5 節的 Type/Label small bold，選中的導覽項目用粗字。</p>
-<p>成品展示的規則表只把顏色、字、間距這些排出來給人看，沒有寫畫面變寬變窄的規則。你的規則表多寫了這些：寬度怎麼分、最窄到哪、進度條怎麼算。</p>
+<p>成品展示的規則表主要展示視覺規格，而你的規則表更進一步記錄了畫面變寬變窄的分配策略、最小寬度與進度條重算原則。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>拉寬或拉窄之後破版：按 Cmd+Z（Windows 是 Ctrl+Z）退回原本的寬度，再看是哪一塊的 Constraints、Fill、Min 或 Max 沒設好。</p>
-<p>Min width 或 Max width 加錯了：選起那一塊，點 W 右邊的小箭頭，選 Remove min 或 Remove max。</p>
-<p>標籤包錯框：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，再照第 6 步一列一列包。</p>
-<p>手機縮完忘了改回 402，或桌面拉完忘了改回 1440：在 Layers 點那張畫面，W 改回 402 或 1440。</p>
-<p>Find and replace 換錯字：按 Cmd+Z（Windows 是 Ctrl+Z）退回去。</p>
+<p>縮放測試破版、標籤包錯框或 Find and replace 替換錯字時，按 Cmd+Z（Windows 是 Ctrl+Z）退回檢查即可。Min width 或 Max width 設錯時，選取該區塊點 W 右邊小箭頭選 Remove min 或 Remove max 移除。測試完忘了還原畫面寬度時，在 Layers 點選該畫面將 W 改回 402（手機）或 1440（桌面）。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
-<h3>把桌面拉到 1920 和 1280 看看</h3>
+<h3>先測試把桌面拉到 1920 與 1280</h3>
 <ul>
-<li>在 Layers 點 <strong>Screen / Desktop</strong>，W 改成 <strong>1920</strong>，按 Enter。</li>
-<li>看右邊空出來的那一塊。</li>
-<li>W 改成 <strong>1280</strong>，看右邊被切掉的地方。</li>
-<li>W 改回 <strong>1440</strong>。</li>
+<li>在 Layers 點 <strong>Screen / Desktop</strong>，把 W 改成 <strong>1920</strong> 按 Enter，觀察右側留白。</li>
+<li>再改成 <strong>1280</strong> 觀察右側被裁切的範圍，最後改回 <strong>1440</strong>。</li>
 </ul>
-<figure><img src="img/L7-01-1920-dbdb2f4c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Screen / Desktop 被選起，標 ①；右側 W 1920，標 ②；畫布上桌面畫面右邊空出一大塊，標 ③"></figure>
-<p>這張圖是在一份複製出來的桌面上拍的，所以 Layers 裡有兩個 Screen / Desktop。你的檔案只有一個。</p>
-<p data-kind="看到">做完會看到：Screen / Desktop 回到 1440 × 960，和開始時一樣。</p>
+<figure><img src="img/L7-01-1920-dbdb2f4c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Screen / Desktop 被選取，標 ①；右側 W 1920，標 ②；畫布上桌面畫面右邊空出一大塊，標 ③"></figure>
+<p>截圖是在複製出的測試桌面上拍的，所以 Layers 出現兩個 Screen / Desktop；你的檔案只有一個。</p>
+<p data-kind="看到">做完會看到：Screen / Desktop 恢復為 1440 × 960。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>上方導覽和 Desktop / Body 改成 Left + Right</h3>
+<h3>上方導覽和 Desktop / Body 設為 Left + Right</h3>
 <ul>
-<li>在 Layers 展開 Screen / Desktop，點 <strong>Desktop / Body</strong>，按住 Cmd（Windows 是 Ctrl）點 <strong>Desktop / Top nav</strong>，兩個一起選起。</li>
-<li>在右側 Constraints 點水平的下拉（顯示 Left 的那一個），選 <strong>Left + Right</strong>。</li>
+<li>在 Layers 展開 Screen / Desktop，點 <strong>Desktop / Body</strong>，按住 Cmd（Windows 是 Ctrl）加選 <strong>Desktop / Top nav</strong>。</li>
+<li>在右側 Constraints 點水平方向的下拉選單（原本顯示 Left），選 <strong>Left + Right</strong>。</li>
 </ul>
-<figure><img src="img/L7-03-ConstraintsLeftRig-b64501d0.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Body 和 Desktop / Top nav 兩行反白，標 ①；右側 Constraints 水平的下拉打開，選項 Left、Right、Left + Right、Center、Scale，標 ② 的是 Left + Right"></figure>
-<p data-kind="看到">做完會看到：選著這兩個時，Constraints 水平顯示 L + R，右邊小圖左右兩條線亮起來。</p>
+<figure><img src="img/L7-03-ConstraintsLeftRig-b64501d0.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Body 和 Desktop / Top nav 兩行反白，標 ①；右側 Constraints 水平方向的下拉選單打開，選項 Left、Right、Left + Right、Center、Scale，標 ② 的是 Left + Right"></figure>
+<p data-kind="看到">做完會看到：同時選取兩者時，Constraints 水平顯示 L + R，右側示意圖左右兩條線亮起。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>主區改成 Fill，最窄 792</h3>
+<h3>主區改 Fill，設定 Min width 792</h3>
 <ul>
-<li>在 Layers 展開 Desktop / Body、Desktop / Columns，點 <strong>Desktop / Main</strong>。</li>
-<li>滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>再點一次 W 右邊的小箭頭，選 <strong>Add min width…</strong>。</li>
-<li>在下面出現的 Min width 格子填 <strong>792</strong>，按 Enter。</li>
+<li>在 Layers 展開 Desktop / Body → Desktop / Columns，點選 <strong>Desktop / Main</strong>。</li>
+<li>滑鼠停在 W 欄位上點右邊小箭頭選 <strong>Fill container</strong>；再點一次小箭頭選 <strong>Add min width…</strong>，在出現的 Min width 欄位輸入 <strong>792</strong> 並按 Enter。</li>
 </ul>
-<figure><img src="img/L7-04-WAddMinWidth-4ea03f3f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選起，標 ①；W 的選單打開，Fill container 打勾，標 ②；下面一段是 Add min width… 和 Add max width…，標 ③ 的是 Add min width…"></figure>
+<figure><img src="img/L7-04-WAddMinWidth-4ea03f3f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選取，標 ①；W 的選單打開，Fill container 打勾，標 ②；下面一段是 Add min width… 和 Add max width…，標 ③ 的是 Add min width…"></figure>
 <figure><img src="img/L7-05-MinWidth792-58df81ab.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 W 792 Fill，左邊多了一個小圖示，標 ①；下面多了一行 Min width 792，標 ②；畫布上主區下面寫著 Min W 792，標 ③"></figure>
-<p data-kind="看到">做完會看到：W 顯示 792 Fill，下面多一行 Min width 792。畫布上主區沒有變，還是 792。之後再選起主區，Min width 那一行會收起來，只在 W 的數字左邊留一個 |W| 小圖示；點 W 右邊的小箭頭，選單裡會寫 Min width: 792。</p>
+<p data-kind="看到">做完會看到：W 顯示 792 Fill，下方出現 Min width 792（畫布外觀不變）。之後重新選取時這行會收合，只在 W 左側留一個 |W| 圖示，點開小箭頭就能看到 Min width: 792。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>側區改成 Fill，最寬 384</h3>
+<h3>側區改 Fill，設定 Max width 384</h3>
 <ul>
-<li>在 Layers 點 <strong>Desktop / Aside</strong>（在 Desktop / Main 下面）。</li>
-<li>滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>再點一次 W 右邊的小箭頭，選 <strong>Add max width…</strong>。在 Max width 格子填 <strong>384</strong>，按 Enter。</li>
+<li>在 Layers 點選 <strong>Desktop / Aside</strong>（Desktop / Main 下方）。</li>
+<li>點 W 右邊小箭頭選 <strong>Fill container</strong>；再點一次小箭頭選 <strong>Add max width…</strong>，輸入 <strong>384</strong> 並按 Enter。</li>
 </ul>
-<figure><img src="img/L7-06-MaxWidth384-50b9e378.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Aside 被選起，標 ①；右側 W 384 Fill，標 ②；下面一行 Max width 384，標 ③；畫布上側區下面寫著 Max W 384，標 ④"></figure>
-<p data-kind="看到">做完會看到：W 顯示 384 Fill，下面一行 Max width 384。主區、側區還是 792 和 384，畫面和原本一樣。之後再選起側區，選單裡會寫 Max width: 384。</p>
+<figure><img src="img/L7-06-MaxWidth384-50b9e378.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Aside 被選取，標 ①；右側 W 384 Fill，標 ②；下面一行 Max width 384，標 ③；畫布上側區下面寫著 Max W 384，標 ④"></figure>
+<p data-kind="看到">做完會看到：W 顯示 384 Fill 與 Max width 384，1440 下畫面與原本完全一致。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>任務欄改成 Fill</h3>
+<h3>把任務欄改成 Fill</h3>
 <ul>
-<li>在 Layers 展開 Desktop / Main（它在第 3 步展開的 Desktop / Columns 底下），再展開 Table head，點<strong>「任務」</strong>。</li>
-<li>展開三個 Row，按住 Cmd（Windows 是 Ctrl）一個一個點三個 <strong>Task</strong>。四個一起選起。</li>
-<li>滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
+<li>在 Layers 展開 Desktop / Main → Table head，點選<strong>「任務」</strong>。</li>
+<li>展開三個 Row，按住 Cmd（Windows 是 Ctrl）逐一加選三個 <strong>Task</strong>，四個一起選取後把 W 改成 <strong>Fill container</strong>。</li>
 </ul>
-<figure><img src="img/L7-08-Fill-beeb9801.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Row 底下的 Task 反白，標 ①；右側 W 顯示 Mixed Fill，標 ②；畫布上表頭的「任務」和三列的任務格被選起，後面的頭像、期限、標籤往右偏，三列偏得不一樣，標 ③"></figure>
-<p data-kind="看到">做完會看到：表頭的「任務」還是 360；三列的 Task 變寬了，但寬度不一樣，後面三欄和表頭對不齊。這是正常的，下一步處理。</p>
+<figure><img src="img/L7-08-Fill-beeb9801.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Row 底下的 Task 反白，標 ①；右側 W 顯示 Mixed Fill，標 ②；畫布上表頭的「任務」和三列的任務格被選取，後面的頭像、期限、標籤往右偏，三列偏得不一樣，標 ③"></figure>
+<p data-kind="看到">做完會看到：表頭「任務」維持 360，三列 Task 變寬但寬度不一、後三欄暫時錯位；這是正常的，下一步就對齊。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>每一列的標籤，包進 112 的 Status</h3>
-<p>這一步一列一列做。三個標籤一起選起按 Shift+A，會被搬進同一個框。</p>
+<h3>把每列的標籤包進寬 112 的 Status</h3>
+<p>這一步必須一列一列做——如果三個標籤一起按 Shift+A，Figma 會把它們全搬進同一個框。</p>
 <ul>
-<li>在 Layers 展開第一個 Row，點 <strong>Badge</strong>，按 Shift+A。如果沒反應，點右側 Layout 標題右邊的圖示。</li>
-<li>Badge 外面多了一個框，寬度和標籤一樣。W 改成 <strong>112</strong>。標籤會被拉得跟框一樣寬，這是正常的。</li>
-<li>在 Layers 點框裡面的 <strong>Badge</strong>。滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Hug contents</strong>。標籤變回原本的大小。</li>
-<li>在 Layers 雙擊外面那個框的名字，改成 Status，按 Enter。</li>
-<li>第二個、第三個 Row 照做一樣的事。</li>
+<li>在 Layers 展開第一個 Row，點選 <strong>Badge</strong> 按 Shift+A（或點右側 Layout 標題旁圖示）。</li>
+<li>把新外框的 W 改成 <strong>112</strong>（標籤會暫時被拉寬），再點裡面的 <strong>Badge</strong> 把 W 改回 <strong>Hug contents</strong>。</li>
+<li>在 Layers 點兩下外框名稱，改成 Status 並按 Enter；第二、三個 Row 重複相同步驟。</li>
 </ul>
 <p><code data-kind="複製">Status</code></p>
 <figure><img src="img/L7-09-W112-977e6396.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Frame 1 底下是 Badge，標 ①；右側 W 112，標 ②；畫布上第一列的「逾期 1 天」標籤被拉得很長，比下面兩列的標籤寬，標 ③"></figure>
-<figure><img src="img/L7-10-BadgeWHugContents-4f21810f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡框裡面的 Badge 被選起，標 ①；W 的選單打開，Hug contents 那一項，標 ②；畫布上第一列的標籤，標 ③"></figure>
+<figure><img src="img/L7-10-BadgeWHugContents-4f21810f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡框裡面的 Badge 被選取，標 ①；W 的選單打開，Hug contents 那一項，標 ②；畫布上第一列的標籤，標 ③"></figure>
 <figure><img src="img/L7-11-Status112-2c02b16a.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Row 底下的 Status，裡面是 Badge，標 ①；右側 W 112，標 ②；畫布上三列的標籤都在表頭「狀態」正下方，左邊切齊，頭像和期限也在各自的表頭下面，標 ③"></figure>
-<p data-kind="看到">做完會看到：三列的標籤左邊切齊，在「狀態」正下方。負責人、期限也回到表頭下面。三列的 Task 都是 360，和表頭的「任務」一樣。</p>
+<p data-kind="看到">做完會看到：三列標籤左緣對齊於「狀態」正下方，負責人、期限重新對齊，三列 Task 寬度全回到 360。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>再拉到 1920 和 1280 看看</h3>
+<h3>重新測試 1920 與 1280 寬度</h3>
 <ul>
-<li>在 Layers 點 <strong>Screen / Desktop</strong>，W 改成 <strong>1920</strong>。</li>
-<li>W 改成 <strong>1280</strong>。</li>
-<li>W 改回 <strong>1440</strong>。</li>
+<li>在 Layers 點 <strong>Screen / Desktop</strong>，依序把 W 改成 <strong>1920</strong>、<strong>1280</strong> 觀察變化，最後改回 <strong>1440</strong>。</li>
 </ul>
-<figure><img src="img/L7-12-1920-7b4dba4b.webp" width="1440" height="720" loading="lazy" decoding="async" alt="桌面畫面 1920 寬：上方導覽撐滿，右邊的搜尋框、鈴鐺、頭像貼到右邊；統計卡四張一起變寬；主區表格變寬，任務欄很寬，負責人、期限、狀態往右移；側區今日提醒還是原本的寬，貼在右邊"></figure>
-<figure><img src="img/L7-13-1280-da28ee27.webp" width="1280" height="960" loading="lazy" decoding="async" alt="桌面畫面 1280 寬：內容都在畫面裡；主區表格和 1440 時一樣寬，側區今日提醒變窄，三則提醒還是一行"></figure>
-<p data-kind="看到">做完會看到：1920 時，左右都留 120，主區變寬，側區還是 384。1280 時，主區 792，側區縮成 224，提醒還是一行，右邊沒有被切掉。改回 1440 後，和第 1 步開始時一樣。</p>
+<figure><img src="img/L7-12-1920-7b4dba4b.webp" width="1440" height="720" loading="lazy" decoding="async" alt="桌面畫面寬 1920：上方導覽撐滿，右邊的搜尋框、鈴鐺、頭像貼到右邊；統計卡四張一起變寬；主區表格變寬，任務欄很寬，負責人、期限、狀態往右移；側區今日提醒還是原本的寬，貼在右邊"></figure>
+<figure><img src="img/L7-13-1280-da28ee27.webp" width="1280" height="960" loading="lazy" decoding="async" alt="桌面畫面寬 1280：內容都在畫面裡；主區表格和 1440 時一樣寬，側區今日提醒變窄，三則提醒還是一行"></figure>
+<p data-kind="看到">做完會看到：1920 時左右仍留 120、主區加寬而側區停在 384；1280 時主區守住 792、側區縮為 224 且無裁切；改回 1440 後恢復原樣。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>手機三張縮到 360，再改回 402</h3>
+<h3>手機三張主畫面縮到 360 檢查</h3>
 <ul>
-<li>在 Layers 點 <strong>Screen / Login</strong>，W 改成 <strong>360</strong>。看有沒有東西超出畫面、字有沒有多折一行。</li>
-<li>W 改回 <strong>402</strong>。</li>
-<li><strong>Screen / Tasks</strong>、<strong>Screen / Detail</strong> 照做一樣的事。</li>
+<li>在 Layers 點 <strong>Screen / Login</strong>，把 W 改成 <strong>360</strong>，檢查是否有物件超出或異常換行，確認後改回 <strong>402</strong>。</li>
+<li>對 <strong>Screen / Tasks</strong> 和 <strong>Screen / Detail</strong> 重複相同檢查並改回 <strong>402</strong>。</li>
 </ul>
-<figure><img src="img/L7-14-360-9824de2e.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Screen / Login 被選起，標 ①；右側 W 360，標 ②；畫布上登入畫面變窄，品牌區、兩格輸入框、登入按鈕都跟著變窄，沒有東西超出去，標 ③"></figure>
-<figure><img src="img/L7-15-360-386c136e.webp" width="720" height="1748" loading="lazy" decoding="async" alt="待處理畫面 360 寬：四顆篩選標籤排成兩行，「已完成 5」換到第二行，標 ①；本週進度的進度條亮起來的那一段，看起來超過七成，標 ②"></figure>
-<figure><img src="img/L7-16-360-12af989d.webp" width="720" height="1748" loading="lazy" decoding="async" alt="詳情畫面 360 寬：資訊卡、檢查清單、標記為完成按鈕都跟著變窄；檢查清單 2 / 4 完成，進度條亮起來的那一段超過一半，標 ①"></figure>
-<p data-kind="看到">做完會看到：三張都沒有東西超出畫面。待處理的篩選換成兩行；兩條進度條看起來比實際完成的多。三張都改回 402。</p>
+<figure><img src="img/L7-14-360-9824de2e.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Screen / Login 被選取，標 ①；右側 W 360，標 ②；畫布上登入畫面變窄，品牌區、兩格輸入框、登入按鈕都跟著變窄，沒有東西超出去，標 ③"></figure>
+<figure><img src="img/L7-15-360-386c136e.webp" width="720" height="1748" loading="lazy" decoding="async" alt="待處理畫面寬 360：四顆篩選標籤排成兩行，「已完成 5」換到第二行，標 ①；本週進度的進度條亮起來的那一段，看起來超過七成，標 ②"></figure>
+<figure><img src="img/L7-16-360-12af989d.webp" width="720" height="1748" loading="lazy" decoding="async" alt="詳情畫面寬 360：資訊卡、檢查清單、標記為完成按鈕都跟著變窄；檢查清單 2 / 4 完成，進度條亮起來的那一段超過一半，標 ①"></figure>
+<p data-kind="看到">做完會看到：三張畫面在 360 下都沒有溢出，待處理篩選自動換成兩行，兩條進度條的亮段因固定寬看起來偏長；確認後三張皆已改回 402。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>規則表換掉八處舊字</h3>
+<h3>用 Find and replace 更新規則表八處舊字</h3>
 <ul>
-<li>在畫布空白處點一下，按 Cmd+F（Windows 是 Ctrl+F）。</li>
-<li>在搜尋格打下表第 1 行「找」的字，按 Enter。點搜尋格右邊的設定圖示，選 Replace。面板和第五章第 6 節換色碼時一樣。</li>
-<li>在 Replace with 打第 1 行「換成」的字，點 Replace all。</li>
-<li>第 2～8 行照做。做完點搜尋格右邊的 ×。</li>
+<li>在畫布空白處點一下，按 Cmd+F（Windows 是 Ctrl+F），在搜尋格輸入下表第 1 列「找」的內容按 Enter。</li>
+<li>點搜尋格右邊設定圖示選 Replace，在 Replace with 輸入對應「換成」內容並點 Replace all（面板同第五章第 6 節）。</li>
+<li>第 2～8 列依序執行，完成後點搜尋格右邊 × 關閉。</li>
 </ul>
 <table>
 <tr><th></th><th>找</th><th>換成</th></tr>
@@ -282,74 +223,69 @@
 <tr><td>7</td><td><code data-kind="複製">任務 360、負責人 104、期限 120、狀態 112，每欄寬度固定</code></td><td><code data-kind="複製">任務欄 Fill，負責人 104、期限 120、狀態 112 固定，狀態標籤包在 112 的格子裡</code></td></tr>
 <tr><td>8</td><td><code data-kind="複製">停用的字 5.17:1 通過</code></td><td><code data-kind="複製">停用的字 5.17:1 通過｜字用 Label 填，Show icon 開關圖示，Icon 換圖示</code></td></tr>
 </table>
-<p data-kind="看到">做完會看到：每一行換完，下面都跳出 Replaced 1 result。如果跳出 0 result，是那一行的字和你的規則表不一樣，在規則表上找到那一句，雙擊進去直接改。</p>
+<p data-kind="看到">做完會看到：每一列取代後下方皆顯示 Replaced 1 result；若跳出 0 result 代表你規則表那句字面略異，直接點兩下該段文字手動對照修改即可。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>下面兩段往下移，拉高規則表和主線</h3>
+<h3>下移後兩段並拉高規則表與主線</h3>
 <ul>
-<li>在 Layers 的 Rules 底下，點「手機格線　4 欄……」那一段，記下 Y 和 H。</li>
-<li>點「間距與排列」那一行標題，Y 改成「手機格線」那段的 Y ＋ H ＋ 32。</li>
-<li>點「間距　只用 Space……」那一段，Y 改成標題的 Y ＋ 36。記下它的 H。</li>
-<li>點「元件、圓角與陰影」那一行標題，Y 改成「間距」那段的 Y ＋ H ＋ 32。</li>
-<li>點「元件　主元件放在……」那一段，Y 改成標題的 Y ＋ 36。</li>
-<li>點 <strong>Rules</strong>，H 改成最後一段的 Y ＋ H ＋ 16。</li>
-<li>點 <strong>主線</strong>，H 改成 Rules 的 H ＋ 20。</li>
+<li>在 Layers 展開 Rules，點「手機格線　4 欄……」記下它的 Y 與 H。</li>
+<li>把「間距與排列」標題的 Y 設為前段 Y ＋ H ＋ 32；下方「間距　只用 Space……」那段的 Y 設為標題 Y ＋ 36，並記下它的 H。</li>
+<li>把「元件、圓角與陰影」標題的 Y 設為「間距」段 Y ＋ H ＋ 32；下方「元件　主元件放在……」那段的 Y 設為標題 Y ＋ 36。</li>
+<li>點 <strong>Rules</strong> 把 H 設為最後一段 Y ＋ H ＋ 16；再點 <strong>主線</strong> 把 H 設為 Rules 的 H ＋ 20。</li>
 </ul>
 <p data-kind="範例">間距與排列：1480 ＋ 264 ＋ 32 ＝ 1776<br>間距那一段：1776 ＋ 36 ＝ 1812（H 192）<br>元件、圓角與陰影：1812 ＋ 192 ＋ 32 ＝ 2036<br>元件那一段：2036 ＋ 36 ＝ 2072（H 2088）<br>Rules H：2072 ＋ 2088 ＋ 16 ＝ 4176<br>主線 H：4176 ＋ 20 ＝ 4196</p>
-<p>範例是照講義的字算的。你的字數不一樣，H 也會不一樣，照你自己的數字算。</p>
-<figure><img src="img/L7-17-c588f24f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Rules 底下「間距與排列」被選起，上面是「間距　只用 Space」，下面是「手機格線」，標 ①；右側 Y 1776，標 ②；畫布上規則表「格線與版面」那一段下面，接著「間距與排列」標題，標 ③"></figure>
+<p>以上數值以講義預設文字為例；如果你的字數不同，套用你自己測得的 H 計算即可。</p>
+<figure><img src="img/L7-17-c588f24f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Rules 底下「間距與排列」被選取，上面是「間距　只用 Space」，下面是「手機格線」，標 ①；右側 Y 1776，標 ②；畫布上規則表「格線與版面」那一段下面，接著「間距與排列」標題，標 ③"></figure>
 <figure><img src="img/L7-18-726062fa.webp" width="1440" height="695" loading="lazy" decoding="async" alt="規則表「格線與版面」那一段：跨欄決策寫待處理任務是四欄的表格；手機閱讀順序從頁首開始，底部導覽和浮動按鈕固定在畫面上；拉寬檢查寫 Screen / Tasks 四塊用 Fill，後面接著縮窄和桌面兩段"></figure>
 <figure><img src="img/L7-19-ebe77d1d.webp" width="1440" height="501" loading="lazy" decoding="async" alt="規則表「間距與排列」那一段，寬度那一行：Top nav、Desktop / Body 都用 Left + Right，桌面最窄 1280；主區 Fill、最窄 792，側區 Fill、最寬 384；進度條長度＝完成比例，換寬度要重算"></figure>
-<p data-kind="看到">做完會看到：每一段標題和上一段之間的空白都一樣，沒有字疊在一起。整張規則表都在主線裡。</p>
+<p data-kind="看到">做完會看到：各段標題與上段間距一致、無任何文字重疊，整張規則表完整包在主線框裡。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Desktop / Top nav、Desktop / Body：Constraints 水平是 L + R。</li>
-<li>Desktop / Main：W Fill，點 W 右邊的小箭頭，選單裡寫 Min width: 792；Desktop / Aside：W Fill，選單裡寫 Max width: 384。1440 時兩塊是 792、384。</li>
-<li>表頭的「任務」和三個 Task：W Fill，1440 時都是 360。</li>
-<li>三個 Row 的最後一格是 Status：W 112 固定，裡面的 Badge 是 Hug。</li>
-<li>Screen / Desktop 拉到 1920 時，主區 1272、側區 384；拉到 1280 時，主區 792、側區 224。最後改回 1440。</li>
-<li>Screen / Login、Screen / Tasks、Screen / Detail 都是 402。</li>
-<li>規則表：跨欄決策寫「待處理任務是四欄的表格」；手機閱讀順序從頁首開始；拉寬檢查寫「Screen / Tasks 四塊用 Fill」，後面接縮窄和桌面；寬度那一行寫主區最窄 792、側區最寬 384、進度條要重算；任務清單寫下內距 204；桌面寫任務欄 Fill。</li>
-<li>規則表每一段之間沒有字疊在一起；主線包住整張規則表。</li>
+<li>Desktop / Top nav 與 Desktop / Body 的水平 Constraints 皆為 L + R。</li>
+<li>Desktop / Main 為 W Fill、Min width: 792；Desktop / Aside 為 W Fill、Max width: 384（1440 下分別為 792 與 384）。</li>
+<li>表頭「任務」與三個 Task 皆為 W Fill（1440 下均為 360）；三個 Row 末格皆為 Status（固定 W 112，內層 Badge 為 Hug）。</li>
+<li>Screen / Desktop 拉至 1920 時主區 1272、側區 384；拉至 1280 時主區 792、側區 224，確認後已改回 1440。</li>
+<li>Screen / Login、Screen / Tasks、Screen / Detail 皆已恢復為寬 402。</li>
+<li>規則表已更新八處舊字（含四欄表格、頁首與浮動按鈕順序、Fill 與縮窄／桌面測試、主側區 Min/Max 與進度條原則、下內距 204、任務欄 Fill、按鈕屬性）。</li>
+<li>規則表各段落間距整齊無重疊，主線完整包住整張規則表。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>右側找不到 Constraints</summary><p>選到的是排成隊伍的框裡面的東西，例如 Desktop / Main。排成隊伍的框裡，用的是 W 的 Fill 和 Min、Max，不用 Constraints。在 Layers 確認選起的是 Desktop / Top nav 和 Desktop / Body，它們直接放在 Screen / Desktop 底下。</p></details>
-<details><summary>選 Desktop / Body，W 的選單裡沒有 Fill container</summary><p>Screen / Desktop 不是排成隊伍的框，所以它直接的子層沒有 Fill。Desktop / Body 的寬度靠 Constraints 的 Left + Right 跟著畫面變。</p></details>
-<details><summary>點了 W 的數字，跑出打字的游標</summary><p>點到的是數字，不是小箭頭。按 Esc，滑鼠停在 W 的格子上，等右邊出現小箭頭再點。</p></details>
-<details><summary>三個標籤一起按 Shift+A，全部疊到第三列</summary><p>選了不同列的東西一起按 Shift+A，Figma 會把它們搬進同一個框。按 Cmd+Z（Windows 是 Ctrl+Z）退回去，一列一列包。</p></details>
+<details><summary>右側面板找不到 Constraints</summary><p>選到的是設了 Auto layout 的框裡面的元素（如 Desktop / Main），那裡面要改用 W 的 Fill 與 Min／Max；請在 Layers 確認選取的是直接放在 Screen / Desktop 底下的 Desktop / Top nav 與 Desktop / Body。</p></details>
+<details><summary>選取 Desktop / Body 時，W 選單裡沒有 Fill container</summary><p>Screen / Desktop 不是設了 Auto layout 的框，所以它直接包在裡面的元素沒有 Fill 選項，寬度要靠 Constraints 的 Left + Right 隨畫面伸縮。</p></details>
+<details><summary>點了 W 的數字卻跳出打字游標</summary><p>點到數值本身而非小箭頭了。按 Esc，滑鼠移到 W 欄位上等右側浮出小箭頭再點。</p></details>
+<details><summary>三個標籤一起按 Shift+A，全部疊進了第三列</summary><p>跨列多選按 Shift+A 會把它們合進同一個外框。按 Cmd+Z（Windows 是 Ctrl+Z）退回，分開一列一列包。</p></details>
 <figure><img src="img/L7-20-18834ae3.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="錯誤示範：第一、二列的標籤不見了，第三列多了一個高高的框，裡面由上往下疊著逾期 1 天、今天到期、進行中三個標籤，寫著 75 × 166 Hug，標 ①；Layers 裡第三個 Row 底下多了 Frame 1，標 ②"></figure>
-<details><summary>W 改成 112 之後，標籤被拉得很長</summary><p>按 Shift+A 的時候，Figma 把標籤的 W 改成了 Fill，所以跟著外面的框變寬。在 Layers 點框裡面的 Badge，W 改回 Hug contents。</p></details>
-<details><summary>標籤包好了，三列還是對不齊</summary><p>一格一格點，看 W。三個 Status 都要是 112，表頭的「狀態」也是 112；表頭的「任務」和三個 Task 都要是 Fill。看到 Hug 或其他數字的，照第 5、6 步改。</p></details>
-<details><summary>拉到 1920，主區沒有變寬，右邊還是空的</summary><p>看 Desktop / Body 的 Constraints 是不是 L + R，Desktop / Main 的 W 是不是 Fill。其中一個沒改，主區就不會跟著變。</p></details>
-<details><summary>拉到 1280，側區還是 384，主區被擠窄</summary><p>側區的 W 還是固定 384，或主區沒有 Min width。分別選起主區和側區，點 W 右邊的小箭頭：選單裡要有 Fill container 打勾，主區寫 Min width: 792，側區寫 Max width: 384。少了的，照第 3、4 步補上。</p></details>
-<details><summary>Find and replace 跳出 0 result</summary><p>規則表裡那一句的字和表上的不一樣，可能是之前貼的時候少了或多了字。在規則表上找到那一句，雙擊進去，照「換成」那一欄直接改。</p></details>
-<details><summary>移完之後，兩段字疊在一起</summary><p>Y 算錯了。點下面那一段的標題，重新用上面那段的 Y ＋ H ＋ 32 算一次。</p></details>
+<details><summary>把外框 W 改成 112 後，標籤被拉得好長</summary><p>按 Shift+A 時 Figma 自動把內層標籤設成了 Fill；在 Layers 點選裡面的 Badge 把 W 改回 Hug contents 即可。</p></details>
+<details><summary>標籤包好之後，三列還是對不齊</summary><p>逐格檢查 W：三個 Status 和表頭「狀態」都應是 112，表頭「任務」和三個 Task 都應是 Fill，照第 5、6 步補齊。</p></details>
+<details><summary>拉到 1920 時主區沒變寬、右邊還是空的</summary><p>檢查 Desktop / Body 的 Constraints 是否為 L + R，以及 Desktop / Main 的 W 是否為 Fill。</p></details>
+<details><summary>拉到 1280 時側區停在 384、主區被擠窄</summary><p>檢查側區是否已改 Fill 且設 Max width: 384，以及主區是否已設 Min width: 792，照第 3、4 步補上。</p></details>
+<details><summary>Find and replace 跳出 0 result</summary><p>你的規則表字面與表上略有差異。直接找到該句點兩下進入編輯，對照「換成」欄位手動修改即可。</p></details>
+<details><summary>移動完後兩段字疊在一起</summary><p>Y 座標算錯了。點下方標題，重新以上段 Y ＋ H ＋ 32 計算並填入。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>桌面變寬時，多出來的寬度為什麼給主區，不給側區？</li>
-<li>Desktop / Body 用 Constraints，主區和側區用 Fill，為什麼不一樣？</li>
-<li>主區的 Min width 792、側區的 Max width 384，各自在防什麼？</li>
-<li>任務欄改成 Fill 之後，為什麼標籤要包進 112 的格子才對得齊？</li>
-<li>縮到 360 時，進度條哪裡不對？為什麼？</li>
+<li>桌面變寬時，為什麼把多出來的寬度分給主區，而不是分給側區？</li>
+<li>Desktop / Body 用 Constraints 控制伸縮，主區和側區卻用 Fill，兩者差別在哪裡？</li>
+<li>主區的 Min width 792 與側區的 Max width 384 各自在防止什麼問題？</li>
+<li>任務欄改成 Fill 後，為什麼要把每列標籤再包進一個寬 112 的 Status 格子？</li>
+<li>手機縮到 360 時，進度條出現了什麼問題？原因為何？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>第八章做完了：做完一件事有提示，回不去的事先問一句；底部導覽和上方導覽用同一套選中規則；頁首和浮動按鈕放好；桌面填完，畫面變寬變窄都排得好。規則表也改到和畫面一致。</p>
-<p>到這裡，一張一張的畫面和零件都齊了。接下來課程進入第一章說的「串成原型」：把畫面串起來能點，在程式寫出來之前，主管和成員就能實際點點看。</p>
-</main>
+<p>第八章全部完成了：操作前後有提示與確認對話框，手機與桌面共用一致的導覽選中規則，頁首、浮動按鈕與完整桌面畫面都已到位，也驗證過各種寬度不破版並同步好整張規則表。</p>
+<p>到這裡，所有靜態畫面與元件零件都已齊全；接下來課程將進入第一章提到的「串成原型」，把畫面串接成真正能點擊互動的流程，在寫程式前就能讓主管與成員實際體驗。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH8-6.html">← 上一節：桌面表格和提醒</a><span class="nav-right"><a href="index.html">回到第八章目錄</a><a class="primary" href="../ch09/index.html">下一章：第九章｜把需求變成流程與線框 →</a></span></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-7.html","ch":8,"les":7,"steps":10,"chars":9000,"label":"第八章 第 7 節：畫面變寬變窄"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-7.html","ch":8,"les":7,"steps":10,"chars":7411,"label":"第八章 第 7 節：畫面變寬變窄"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

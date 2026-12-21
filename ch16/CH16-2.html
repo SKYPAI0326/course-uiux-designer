@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十六章｜第 2 節：存第一筆版本紀錄，留下網站原本的樣子｜UI/UX 設計師</title>
-<meta name="description" content="第 1 節找到了要改的地方，但還沒動任何一個字。第 3 節開始改之前，這一節先用 Git 替整個資料夾存第一筆版本紀錄，記下網站下載下來原封不動的樣子。這一筆就是開場說的基準。這一節的指令都打在 VS Code 的終端機裡。">
+<meta name="description" content="第 1 節找到了要改的位置，但還沒動任何一個字。第 3 節開始修改前，這一節先在 VS Code 的終端機裡用 Git 替整個資料夾存下第一筆版本紀錄——也就是開場說的「基準」，留住網站下載下來原封不動的樣子。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十六章｜第 2 節：存第一筆版本紀錄，留下網站原本的樣子｜UI/UX 設計師">
-<meta property="og:description" content="第 1 節找到了要改的地方，但還沒動任何一個字。第 3 節開始改之前，這一節先用 Git 替整個資料夾存第一筆版本紀錄，記下網站下載下來原封不動的樣子。這一筆就是開場說的基準。這一節的指令都打在 VS Code 的終端機裡。">
+<meta property="og:description" content="第 1 節找到了要改的位置，但還沒動任何一個字。第 3 節開始修改前，這一節先在 VS Code 的終端機裡用 Git 替整個資料夾存下第一筆版本紀錄——也就是開場說的「基準」，留住網站下載下來原封不動的樣子。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-2.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十六章｜第 2 節：存第一筆版本紀錄，留下網站原本的樣子｜UI/UX 設計師">
-<meta name="twitter:description" content="第 1 節找到了要改的地方，但還沒動任何一個字。第 3 節開始改之前，這一節先用 Git 替整個資料夾存第一筆版本紀錄，記下網站下載下來原封不動的樣子。這一筆就是開場說的基準。這一節的指令都打在 VS Code 的終端機裡。">
+<meta name="twitter:description" content="第 1 節找到了要改的位置，但還沒動任何一個字。第 3 節開始修改前，這一節先在 VS Code 的終端機裡用 Git 替整個資料夾存下第一筆版本紀錄——也就是開場說的「基準」，留住網站下載下來原封不動的樣子。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch16/CH16-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,62 +53,43 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十六章 · 第 2 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十六章｜第 2 節</p>
 <h1>第十六章｜第 2 節：存第一筆版本紀錄，留下網站原本的樣子</h1>
-<p data-kind="導言">第 1 節找到了要改的地方，但還沒動任何一個字。第 3 節開始改之前，這一節先用 Git 替整個資料夾存第一筆版本紀錄，記下網站下載下來原封不動的樣子。這一筆就是開場說的基準。這一節的指令都打在 VS Code 的終端機裡。</p>
-<p><strong>學完第 2 節，你會</strong>：確認自己的電腦有 Git、有 GitHub 帳號；在 VS Code 打開終端機，打指令、看懂回來的字；把網站資料夾交給 Git 管，用 noreply 信箱設定這個資料夾的身分；看出哪些檔還沒存、這一筆會存進哪些檔；存下第一筆基準，確認它記下的名字、信箱和說明；設錯身分、畫面停住時，知道怎麼退回來。</p>
+<p data-kind="導言">第 1 節找到了要改的位置，但還沒動任何一個字。第 3 節開始修改前，這一節先在 VS Code 的終端機裡用 Git 替整個資料夾存下第一筆版本紀錄——也就是開場說的「基準」，留住網站下載下來原封不動的樣子。</p>
+<p><strong>學完第 2 節，你會</strong>：確認電腦裝好 Git 並備妥 GitHub 帳號；在 VS Code 打開終端機執行指令；把資料夾交給 Git 管理並設定 noreply 信箱；看懂檔案狀態與暫存區記號；存下第一筆基準並檢視紀錄，以及在設錯身分或畫面卡住時退回。</p>
 
-<p data-kind="段">先存一筆，之後才分得出改了什麼</p>
-<p>開場用搬進租屋處先拍照比喻基準。拍照要在搬東西進去之前拍，基準也要在改任何東西之前存。</p>
-<p>第 3 節會改三個地方：styles.css 的 4 行、app.js 的設定區、assets 裡的徽章。每改一樣，就拿現在的檔和上一筆比，Git 會列出差在哪幾行。有了基準，第一次比的時候，看到的就只有你改的那幾行。</p>
-<p>改壞了也有地方退。第 1 節說過，那時候改亂了只能整個資料夾丟掉重新解壓。存好基準之後，可以只把改壞的那個檔退回這一筆的樣子，第 3 節會用到。</p>
+<p data-kind="段">先存基準，之後才分得出改了什麼</p>
+<p>開場用搬進租屋處先拍空房照比喻基準——基準一定要在動手修改之前存。第 3 節改品牌色、設定區與徽章時，每改一樣都能跟上一筆比對，只列出你剛改的那幾行；而且存好基準後，就算改壞了也不必像第 1 節那樣把整個資料夾移到垃圾桶重新解壓縮，可以只把改壞的那一個檔退回基準的樣子。</p>
 
-<p data-kind="段">終端機：打一行字，按 Enter，看回來的字</p>
-<p>Git 沒有按鈕可以按，要在終端機打指令。第 1 節介紹過，終端機是 VS Code 下方一個用打字下指令的視窗。</p>
-<p>打開終端機，最後一行會有一段提示字，它的結尾是你打開的資料夾名稱，再接一個符號。看到 studio-tasks-web，就表示接下來打的指令，都對這個資料夾做。</p>
+<p data-kind="段">終端機怎麼用：輸入指令、按 Enter、看回應</p>
+<p>Git 沒有圖形按鈕，要在 VS Code 下方的終端機打指令操作。打開終端機後，最後一行會有一段結尾是你目前資料夾名稱的提示字——看到 <code>studio-tasks-web</code>，就表示接下來的指令都會作用在這個資料夾上：</p>
 <p data-kind="範例">Mac 的提示字像這樣：名字@電腦名稱 studio-tasks-web %<br>Windows 的提示字像這樣：PS C:\Users\名字\Downloads\studio-tasks-web&gt;</p>
-<p>在提示字後面打一行指令，按 Enter，終端機就照著做，做完把結果印在下面，再出現一行新的提示字。有些指令做完什麼字都不印，直接出現新的提示字，這也代表做好了。</p>
-<p>指令的字要一個不差，大小寫、空格、引號都算。講義的指令放在框裡，按框右邊的按鈕複製，到終端機按 Cmd+V（Windows 是 Ctrl+V）貼上，再按 Enter。</p>
+<p>在提示字後面輸入指令按 Enter，終端機就會執行並印出結果，跑完再出現新一行提示字（有些指令完成時不會印任何字，直接跳出新提示字也代表成功）。指令的大小寫、空格和引號都必須一字不差，建議直接按講義複製框右側按鈕複製，再到終端機按 Cmd+V（Windows 是 Ctrl+V）貼上執行。</p>
 
-<p data-kind="段">先確認有 Git、有 GitHub 帳號</p>
-<p>Git 是開場介紹過的版本紀錄工具。在終端機打 <code>git --version</code>，印出 git version 和一串版本號，就是裝好了。</p>
-<p>Mac 沒有裝的，在終端機打 <code>xcode-select --install</code>，照跳出來的視窗安裝。這是 Apple 提供的開發工具，裡面就有 Git。</p>
-<p>Windows 沒有裝的，到 Git 的官方網站下載 Git for Windows 的安裝檔，執行它，每一頁都用預設的選項，按 Next 到裝好。</p>
+<p data-kind="段">先確認有 Git 和 GitHub 帳號</p>
+<p>在終端機打 <code>git --version</code>，若印出 <code>git version</code> 加版本號就代表已安裝。若還沒安裝：Mac 在終端機執行 <code>xcode-select --install</code>，照跳出的視窗安裝 Apple 開發工具（內含 Git）；Windows 到官網下載 Git for Windows，一路保持預設按 Next 裝完。安裝完畢後要<strong>關閉並重開 VS Code</strong>，再重開終端機測一次 <code>git --version</code>——因為終端機只在剛打開時偵測電腦裡有哪些工具，在安裝前打開的終端機看不到新裝好的 Git。</p>
 <p><a data-kind="按鈕" href="https://git-scm.com/install/windows">打開 Git for Windows 下載頁</a></p>
-<p>裝好之後，關掉 VS Code 再打開，重新打開終端機，再打一次 <code>git --version</code>。終端機是打開的那一刻去找電腦裡有哪些工具，裝之前打開的終端機找不到新裝的 Git。</p>
-<p>GitHub 是第 5 節放網站的地方，這一節先用它的一個信箱。還沒有帳號的，到 GitHub 的註冊頁，照畫面填好，註冊的時候要收信驗證信箱。也可以直接用 Google 帳號註冊。</p>
+<p>另外第 5 節會用到 GitHub，這一節則會先用到它提供的專用信箱。還沒註冊的人可由下方按鈕註冊（須收信驗證，也可用 Google 帳號註冊）：</p>
 <p><a data-kind="按鈕" href="https://github.com/signup">打開 GitHub 註冊頁</a></p>
 
-<p data-kind="段">每一筆都記著是誰存的：用 noreply 信箱</p>
-<p>Git 每存一筆，都會記下存的人叫什麼名字、信箱是什麼。這兩樣要先設好，Git 才知道要寫誰。</p>
-<p>第 5 節把網站放上 GitHub 的時候，版本紀錄會跟著公開，每一筆的名字和信箱，任何人都看得到。用平常的信箱，等於把它貼在網路上，信箱就要換一個。</p>
-<p>GitHub 替每個帳號準備了一個專門用在這裡的信箱，叫做 noreply 信箱。它的樣子是一串數字、一個加號、你的帳號名稱，最後接 @users.noreply.github.com。</p>
-<p>寄到 noreply 信箱的信沒有人收，公開了也沒關係。GitHub 也是看這個信箱，把每一筆紀錄對到你的帳號。</p>
-<p>noreply 信箱在 GitHub 的 Settings 裡，左邊的 Emails 頁面。找到「Keep my email addresses private」那一段，裡面粗體的那一串就是。那一段右邊有一個開關，不用動它。</p>
-<p>名字可以用你的 GitHub 帳號名稱，一樣會跟著公開。設名字和信箱的指令，這一章只對這個資料夾設，電腦裡其他用到 Git 的地方都不會被改到。</p>
+<p data-kind="段">用 noreply 信箱設定作者身分</p>
+<p>Git 每存一筆版本紀錄都會附上作者名字與信箱，但第 5 節推上 GitHub 後所有紀錄都會公開，任何人都看得到。如果填自己平常的信箱，等於把它公開貼在網路上，所以這裡要在 Git 裡改設另一個專用信箱。</p>
+<p>GitHub 替每個帳號都準備了「noreply 信箱」，格式是一串數字加 <code>+</code> 號、你的帳號名稱，再接 <code>@users.noreply.github.com</code>。寄到那裡的信沒人收、公開也安全，GitHub 也能藉此把每筆紀錄對應到你的帳號。你可以在 GitHub 的 Settings → Emails 裡找到「Keep my email addresses private」，裡面粗體那串就是（右邊開關不用動）。名字直接填你的 GitHub 帳號即可；這一章的設定指令只作用在這個資料夾，不會改動電腦裡其他 Git 專案。</p>
 
-<p data-kind="段">交給 Git 管：先放進清單，再存</p>
-<p>資料夾要先交給 Git 管，Git 才會開始替它記版本。指令是 <code>git init -b main</code>。</p>
-<p>做完之後，資料夾裡會多一個叫做 .git 的資料夾，所有的版本紀錄都存在裡面。它是隱藏的，在 Finder 和 VS Code 的 Explorer 裡平常看不到。</p>
-<p>不要刪掉 .git 資料夾，刪了紀錄就全部不見了。</p>
-<p>指令最後的 -b main，是替這個資料夾的版本紀錄取名字叫做 main。第 5 節放上 GitHub 的時候，會選這個名字。</p>
-<p>存一筆分兩步。第一步用 <code>git add</code> 把要存的檔放進一張清單，第二步用 <code>git commit</code> 把清單裡的檔存成一筆。commit 是 Git 對「存一筆」的叫法。</p>
-<p>分兩步，存之前就能先看清單。第 3 節每改一樣，都要先看清單裡是不是只有想改的那個檔，再存。</p>
-<p>要看清單用 <code>git status --short</code>。每個檔前面有兩格記號，這一節會看到兩種：</p>
+<p data-kind="段">交給 Git 管理：先看檔案狀態、放進暫存區再存</p>
+<p>首先要執行 <code>git init -b main</code> 把資料夾交給 Git 管理。執行後資料夾內會多出一個隱藏的 <code>.git</code> 資料夾（平常在 Finder 和 VS Code Explorer 看不到），用來保存所有版本紀錄，千萬不要刪除；結尾的 <code>-b main</code> 則是把版本線命名為 main，第 5 節放上 GitHub 時會選這個名字。</p>
+<p>在 Git 裡存一筆版本紀錄分兩步：先用 <code>git add</code> 把要存的檔案放進<strong>暫存區</strong>，再用 <code>git commit</code> 把暫存區裡的檔案存成一筆版本紀錄（commit 就是 Git 對「存一筆」的稱呼）。拆成兩步的好處，是存之前可以先核對暫存區裡是不是只有你想改的檔案。</p>
+<p>要檢查目前的<strong>檔案狀態</strong>（變更狀態），指令是 <code>git status --short</code>。每個檔名前方有兩格狀態記號，這一節會遇到兩種：</p>
 <table>
 <tr><th>記號</th><th>意思</th></tr>
-<tr><td>??</td><td>Git 還沒管這個檔，還沒放進清單</td></tr>
-<tr><td>A</td><td>新的檔，已經放進清單，下一筆會存進去</td></tr>
+<tr><td>??</td><td>Git 還沒追蹤這個檔，還沒放進暫存區</td></tr>
+<tr><td>A</td><td>新檔案，已經放進暫存區，下一筆會存進去</td></tr>
 </table>
-<p>第 3 節改了檔，還會看到第三種記號 M，意思是這個檔改過了。</p>
+<p>第 3 節開始改檔時，還會看到第三種記號 <code>M</code>，代表這個檔案有修改。</p>
 
-<p data-kind="段">存之前先看會存進什麼</p>
-<p>每一筆存之前，先看這一筆和上一筆差在哪裡。指令是 <code>git diff --cached</code>，它會列出清單裡每一行加了什麼、拿掉什麼。</p>
-<p>基準這一筆沒有上一筆可以比，六個檔的每一行都是新加的，加起來兩千多行。</p>
-<p>結果這麼長，終端機會停在一頁一頁看的畫面，最下面一行只有一個冒號，打不了新的指令。這時候按 q，就會回到提示字。</p>
-<p>基準要看的是存進了哪些檔。在後面加上 --stat，每個檔只印一行：檔名和加了幾行。第 3 節換品牌色那一筆，完整的差異就只有那 4 行，那時候再看每一行。</p>
+<p data-kind="段">存之前先檢查這次會存進什麼</p>
+<p>每次存檔前，可以用 <code>git diff --cached</code> 查看暫存區裡與上一筆相比增加了哪些行、刪了哪些行。因為基準是第一筆、沒有上一筆可比，六個檔案加起來共有兩千多行，輸出過長時終端機會停在分頁閱讀模式（最底行只剩一個冒號 <code>:</code> 且不能輸入指令），這時按 <code>q</code> 就能回到提示字。檢查基準時，在指令後加 <code>--stat</code> 就能只印出每個檔名與新增行數的精簡摘要；等第 3 節換品牌色時差異只有 4 行，再看完整內容。</p>
 
-<p data-kind="段">存好之後，看這一筆記了什麼</p>
-<p>存的指令是 <code>git commit -m</code>，後面接一句放在引號裡的說明，寫這一筆做了什麼。基準這一筆的說明是「基準：原封不動的下載版」。</p>
-<p>存好之後用 <code>git log</code> 看版本紀錄。每一筆會印出四樣東西。</p>
+<p data-kind="段">存完後用 git log 檢查紀錄</p>
+<p>存檔指令是 <code>git commit -m</code> 加上引號內的說明文字，基準這筆就寫「基準：原封不動的下載版」。存完打 <code>git log</code> 會看到四項資訊：</p>
 <table>
 <tr><th>印出來的</th><th>是什麼</th></tr>
 <tr><td>commit 後面一長串英文和數字</td><td>這一筆的代號，每一筆、每個人的都不一樣</td></tr>
@@ -116,196 +97,192 @@
 <tr><td>Date</td><td>存的時間</td></tr>
 <tr><td>最下面空一行的那句</td><td>你寫的說明</td></tr>
 </table>
-<p>只想看有哪幾筆，用 <code>git log --oneline</code>，一筆一行，前面是代號的前 7 個字，後面是說明。第 3 節每存一筆就多一行，到第 6 節，這幾行就是你改過什麼的完整紀錄。</p>
-<p>設錯身分、畫面停住、忘了寫說明這幾種情況，怎麼退回來，寫在最後的常見問題。</p>
+<p>如果只想精簡查看每一筆，打 <code>git log --oneline</code> 就會一筆一行（前 7 碼代號加說明）。第 3 節起每改一樣多一行，到第 6 節就能清楚看出所有變更歷程。若遇到設錯身分、畫面停住或忘記寫說明，頁尾的常見問題都有對應的退回步驟。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
 <h3>用 VS Code 打開網站資料夾</h3>
 <ul>
 <li>打開 VS Code。</li>
-<li>如果左邊的 Explorer 不是 studio-tasks-web，照第 1 節第 10 步打開 studio-tasks-web 資料夾。</li>
+<li>如果左側 Explorer 還沒顯示 studio-tasks-web，照第 1 節第 10 步重新打開資料夾。</li>
 </ul>
-<p data-kind="看到">做完會看到：左邊的 Explorer 列出 assets、app.js、index.html、my-screen.html、README.md、styles.css。</p>
+<p data-kind="看到">做完會看到：左側 Explorer 列出 assets、app.js、index.html、my-screen.html、README.md、styles.css。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
 <h3>打開終端機</h3>
 <ul>
-<li>點最上面選單的 View，選 Terminal。</li>
-<li>如果提示字裡沒有 studio-tasks-web，回到第 1 步打開 studio-tasks-web 資料夾，再打開一次終端機。</li>
+<li>點頂端選單的 <strong>View</strong> → <strong>Terminal</strong>。</li>
+<li>如果提示字裡沒出現 studio-tasks-web，請先回第 1 步開對資料夾再重開終端機。</li>
 </ul>
 <figure><img src="img/L2-02-06baeb11.webp" width="1400" height="555" decoding="async" alt="VS Code 下方打開的面板，上面一排分頁 Problems、Output、Debug Console、Terminal、Ports，Terminal 標 ①。面板裡是終端機，最下面一行提示字結尾是 studio-tasks-web %，後面一個方形游標，標 ②；提示字前面的名字已經遮掉。上面幾行是前面打過的指令留下的字"></figure>
-<p data-kind="看到">做完會看到：VS Code 下方打開一塊終端機，最後一行的提示字裡有 studio-tasks-web，Mac 接在 % 前面，Windows 接在 &gt; 前面。</p>
+<p data-kind="看到">做完會看到：VS Code 下方出現終端機，最後一行提示字結尾帶有 studio-tasks-web（Mac 接在 % 前，Windows 接在 &gt; 前）。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>確認有 Git</h3>
+<h3>確認已安裝 Git</h3>
 <ul>
-<li>在終端機打下面這行，按 Enter。</li>
-<li>如果印出來的不是 git version，照上面「先確認有 Git、有 GitHub 帳號」那一段裝好 Git，再做一次這一步。</li>
+<li>在終端機輸入下面指令並按 Enter。</li>
+<li>如果沒印出 <code>git version</code>，請照上方「先確認有 Git 和 GitHub 帳號」安裝好後重做此步。</li>
 </ul>
 <pre data-kind="複製">git --version</pre>
-<p data-kind="看到">做完會看到：一行 git version，後面接著版本號，例如 <code>git version 2.54.0</code>。</p>
+<p data-kind="看到">做完會看到：印出一行 <code>git version</code> 加版本號，例如 <code>git version 2.54.0</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>在 GitHub 找到 noreply 信箱，複製起來</h3>
+<h3>在 GitHub 找到並複製 noreply 信箱</h3>
 <ul>
-<li>用 Chrome 打開 github.com，登入你的帳號。</li>
-<li>如果還沒有帳號，照上面「先確認有 Git、有 GitHub 帳號」那一段註冊好，再登入。</li>
-<li>點右上角的頭像，選 Settings。</li>
-<li>點左邊的 Emails。</li>
-<li>往下找到「Keep my email addresses private」，把裡面粗體、結尾是 @users.noreply.github.com 的那一串選起來，複製。</li>
+<li>用 Chrome 打開 github.com 登入（尚未註冊者照上方說明先註冊）。</li>
+<li>點右上角頭像 → <strong>Settings</strong> → 左欄 <strong>Emails</strong>。</li>
+<li>往下找到「Keep my email addresses private」，選取並複製裡面粗體、以 <code>@users.noreply.github.com</code> 結尾的那串信箱。</li>
 </ul>
 <figure><img src="img/L2-01-noreply-39b1fd82.webp" width="1400" height="666" loading="lazy" decoding="async" alt="GitHub Settings 的 Emails 頁面。左邊選單的 Emails 標 ①；右邊最下面一塊「Keep my email addresses private」，裡面粗體的一串信箱，結尾是 @users.noreply.github.com，標 ②，前面的數字和帳號已經遮掉；右上角的開關是 Off"></figure>
-<p data-kind="看到">做完會看到：複製的是一串數字、一個加號、你的帳號名稱，再接 @users.noreply.github.com。</p>
+<p data-kind="看到">做完會看到：複製到的是一串數字、加號、你的帳號名稱，結尾為 <code>@users.noreply.github.com</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>把資料夾交給 Git 管</h3>
+<h3>把資料夾交給 Git 管理</h3>
 <ul>
-<li>回到 VS Code，在終端機打下面這行，按 Enter。</li>
+<li>回 VS Code 終端機，輸入下面這行按 Enter。</li>
 </ul>
 <pre data-kind="複製">git init -b main</pre>
-<p data-kind="看到">做完會看到：一行 <code>Initialized empty Git repository in</code>，後面是你電腦裡 studio-tasks-web 的位置，最後是 /.git/。</p>
+<p data-kind="看到">做完會看到：印出 <code>Initialized empty Git repository in</code> 接你電腦裡 studio-tasks-web 的路徑，結尾是 <code>/.git/</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
 <h3>設定名字</h3>
 <ul>
-<li>打 <code>git config user.name "</code>，接著打你的 GitHub 帳號名稱，再打一個 <code>"</code>，按 Enter。</li>
+<li>輸入 <code>git config user.name "</code>，接著打你的 GitHub 帳號名稱，補上結尾的 <code>"</code> 後按 Enter。</li>
 </ul>
 <p data-kind="範例">例如帳號名稱是 xiaoqing，打的就是：<br>git config user.name "xiaoqing"</p>
-<p data-kind="看到">做完會看到：什麼字都沒印，直接出現新的一行提示字。</p>
+<p data-kind="看到">做完會看到：沒有印出文字，直接出現新一行提示字。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>設定信箱，用 noreply</h3>
+<h3>設定 noreply 信箱</h3>
 <ul>
-<li>打 <code>git config user.email "</code>，貼上第 4 步複製的 noreply 信箱，再打一個 <code>"</code>，按 Enter。</li>
+<li>輸入 <code>git config user.email "</code>，貼上第 4 步複製的 noreply 信箱，補上結尾的 <code>"</code> 後按 Enter。</li>
 </ul>
 <p data-kind="範例">例如 noreply 信箱是 12345678+xiaoqing@users.noreply.github.com，打的就是：<br>git config user.email "12345678+xiaoqing@users.noreply.github.com"</p>
-<p data-kind="看到">做完會看到：什麼字都沒印，直接出現新的一行提示字。</p>
+<p data-kind="看到">做完會看到：沒有印出文字，直接出現新一行提示字。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>確認設好的信箱</h3>
+<h3>確認設定好的信箱</h3>
 <ul>
-<li>打 <code>git config user.email</code>，後面什麼都不接，按 Enter。</li>
-<li>如果印出來的不是 noreply 信箱，回到第 7 步重新設一次。</li>
+<li>輸入 <code>git config user.email</code>（後面不接其他字），按 Enter。</li>
+<li>如果印出的不是 noreply 信箱，回第 7 步重設。</li>
 </ul>
 <pre data-kind="複製">git config user.email</pre>
-<p data-kind="看到">做完會看到：印出你的 noreply 信箱，結尾是 @users.noreply.github.com。</p>
+<p data-kind="看到">做完會看到：印出結尾為 <code>@users.noreply.github.com</code> 的 noreply 信箱。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>看還沒存的檔</h3>
+<h3>查看目前的檔案狀態</h3>
 <ul>
-<li>打 <code>git status --short</code>，按 Enter。</li>
+<li>輸入 <code>git status --short</code>，按 Enter。</li>
 </ul>
 <pre data-kind="複製">git status --short</pre>
-<p data-kind="看到">做完會看到：六行，每一行前面是 ??，後面是 README.md、app.js、assets/、index.html、my-screen.html、styles.css。</p>
+<p data-kind="看到">做完會看到：六行都以 <code>??</code> 開頭，後面依序是 README.md、app.js、assets/、index.html、my-screen.html、styles.css。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>把所有檔放進清單</h3>
+<h3>把所有檔案放進暫存區</h3>
 <ul>
-<li>打 <code>git add .</code>，按 Enter。add 和點之間有一個空格，點代表整個資料夾。</li>
-<li>再打一次 <code>git status --short</code>，按 Enter。</li>
+<li>輸入 <code>git add .</code> 按 Enter（<code>add</code> 與 <code>.</code> 中間有一個空格，<code>.</code> 代表整個資料夾）。</li>
+<li>再輸入一次 <code>git status --short</code> 按 Enter。</li>
 </ul>
 <pre data-kind="複製">git add .</pre>
-<p data-kind="看到">做完會看到：git add . 什麼字都沒印。再看一次清單，六行前面都變成 A，assets/ 那一行變成 assets/status-badge.png。</p>
+<p data-kind="看到">做完會看到：<code>git add .</code> 不會印出文字；再看檔案狀態時，六行開頭全變成 <code>A</code>，且 <code>assets/</code> 展開成 <code>assets/status-badge.png</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
-<h3>看完整的差異，再按 q 離開</h3>
+<h3>看一次完整差異，再按 q 離開</h3>
 <ul>
-<li>打 <code>git diff --cached</code>，按 Enter。</li>
-<li>看到最下面一行只有一個冒號，按 q。</li>
+<li>輸入 <code>git diff --cached</code>，按 Enter。</li>
+<li>看到最底行只剩一個冒號 <code>:</code> 時，按 <code>q</code> 離開。</li>
 </ul>
 <pre data-kind="複製">git diff --cached</pre>
-<p data-kind="看到">做完會看到：終端機先印滿一整頁，開頭是 diff --git a/README.md b/README.md，下面大多數的行前面是 +，最下面一行是冒號。按了 q，回到提示字，剛剛看到的那幾行會留在提示字上面，不用管它。</p>
+<p data-kind="看到">做完會看到：終端機先印滿一整頁，開頭為 <code>diff --git a/README.md b/README.md</code>，多數行開頭帶 <code>+</code>，最底行是冒號；按 <code>q</code> 後回到提示字（剛剛印出的幾行會留在上方，不必理會）。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>只看會存進哪些檔</h3>
+<h3>改看檔案摘要</h3>
 <ul>
-<li>打 <code>git diff --cached --stat</code>，按 Enter。</li>
+<li>輸入 <code>git diff --cached --stat</code>，按 Enter。</li>
 </ul>
 <pre data-kind="複製">git diff --cached --stat</pre>
-<p data-kind="看到">做完會看到：七行。前六行是六個檔，各寫著加了幾行，例如 app.js 是 817；status-badge.png 是圖，寫的是 Bin 和檔案大小。最後一行是 <code>6 files changed, 2003 insertions(+)</code>。</p>
+<p data-kind="看到">做完會看到：共七行——前六行是六個檔案與各自新增行數（例如 app.js 為 817，圖片 status-badge.png 則標示 <code>Bin</code> 與檔案大小），最後一行顯示 <code>6 files changed, 2003 insertions(+)</code>。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>存第一筆：基準</h3>
+<h3>存第一筆版本紀錄：基準</h3>
 <ul>
-<li>說明寫「基準：原封不動的下載版」。打下面這行，按 Enter。</li>
+<li>說明寫「基準：原封不動的下載版」，輸入下面指令按 Enter。</li>
 </ul>
 <pre data-kind="複製">git commit -m "基準：原封不動的下載版"</pre>
-<p data-kind="看到">做完會看到：第一行是 [main (root-commit)，接著一串代號和「基準：原封不動的下載版」，root-commit 的意思是這是第一筆。第二行是 6 files changed, 2003 insertions(+)。下面六行 create mode，各接一個檔名，表示這個檔是新存進來的。</p>
+<p data-kind="看到">做完會看到：第一行顯示 <code>[main (root-commit)</code> 加代號與說明（<code>root-commit</code> 代表這是第一筆），第二行顯示 <code>6 files changed, 2003 insertions(+)</code>，底下六行 <code>create mode</code> 各接一個檔名，代表六個檔案都新存進來了。</p>
 </section>
 
 <section data-kind="步驟" data-label="14">
-<h3>確認這一筆記的是 noreply 信箱</h3>
+<h3>確認作者用的是 noreply 信箱</h3>
 <ul>
-<li>打 <code>git log</code>，按 Enter。</li>
-<li>如果 Author 後面的信箱不是 noreply，照常見問題「存完才發現名字或信箱設錯了」改。</li>
+<li>輸入 <code>git log</code>，按 Enter。</li>
+<li>若 Author 後面的信箱不是 noreply，請照常見問題「存完才發現名字或信箱設錯了」修正。</li>
 </ul>
 <pre data-kind="複製">git log</pre>
-<p data-kind="看到">做完會看到：一筆紀錄。Author 後面是你的名字，角括號裡是 noreply 信箱；最下面一行是「基準：原封不動的下載版」。</p>
+<p data-kind="看到">做完會看到：一筆紀錄，Author 後面是你的名字與角括號裡的 noreply 信箱，最下方寫著「基準：原封不動的下載版」。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
-<h3>看一筆一行的版本紀錄</h3>
+<h3>看精簡版紀錄並確認檔案狀態</h3>
 <ul>
-<li>打 <code>git log --oneline</code>，按 Enter。</li>
-<li>再打一次 <code>git status --short</code>，按 Enter。</li>
+<li>輸入 <code>git log --oneline</code>，按 Enter。</li>
+<li>再輸入一次 <code>git status --short</code>，按 Enter。</li>
 </ul>
 <pre data-kind="複製">git log --oneline</pre>
-<p data-kind="看到">做完會看到：一行，前面是 7 個字的代號，接著 (HEAD -&gt; main)，最後是「基準：原封不動的下載版」。(HEAD -&gt; main) 表示這是 main 最新的一筆，不用管它。再看清單，什麼字都沒印：所有的檔都存好了，沒有還沒存的。</p>
+<p data-kind="看到">做完會看到：一行紀錄，開頭是 7 碼代號、<code>(HEAD -&gt; main)</code>（表示目前最新一筆）與「基準：原封不動的下載版」；接著檢查檔案狀態時什麼字都沒印，表示所有檔案都已存好，沒有未存變更。</p>
 </section>
 
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>打 <code>git --version</code>，印得出 git version。</li>
-<li><code>git log</code> 只有一筆，Author 的信箱結尾是 @users.noreply.github.com。</li>
-<li>這一筆的說明是「基準：原封不動的下載版」。</li>
-<li><code>git status --short</code> 什麼字都沒印。</li>
-<li>說得出 ?? 和 A 這兩種記號的意思。</li>
+<li>執行 <code>git --version</code> 能印出版本號。</li>
+<li><code>git log</code> 只有一筆，Author 信箱結尾為 <code>@users.noreply.github.com</code>。</li>
+<li>該筆說明為「基準：原封不動的下載版」。</li>
+<li><code>git status --short</code> 沒有印出任何文字。</li>
+<li>說得出 <code>??</code> 和 <code>A</code> 兩種狀態記號的意思。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>View 選單裡找不到 Terminal</summary><p>也可以用快捷鍵打開終端機：按住 Control 再按 `（Windows 是 Ctrl+`）。` 在鍵盤左上角，數字 1 的左邊。</p></details>
-<details><summary>打了指令，出現 command not found 或「無法辨識」</summary><p>終端機找不到這個指令。先檢查字有沒有打錯。是 git 找不到，就是 Git 還沒裝好，照「先確認有 Git、有 GitHub 帳號」那一段裝，裝好關掉 VS Code 再打開。</p></details>
-<details><summary>打了指令，出現 fatal: not a git repository</summary><p>這個資料夾還沒交給 Git 管，或終端機不在 studio-tasks-web 裡。先看最後一行提示字裡有沒有 studio-tasks-web。</p><p>有的話，回到第 5 步打 git init -b main。沒有的話，照第 1 步用 VS Code 打開 studio-tasks-web，再重新打開終端機。</p></details>
-<details><summary>按了 Enter，提示字變成 dquote&gt; 或 &gt;&gt;，什麼都沒發生</summary><p>引號只打了一個，終端機在等另一個。Mac 會顯示 dquote&gt;，Windows 會顯示 &gt;&gt;。</p><p>按 Control+C（Windows 是 Ctrl+C）取消這一行，回到提示字，重新打一次，記得前後各一個引號。</p></details>
-<details><summary>畫面停住，最下面只有一個冒號，或寫著 (END)</summary><p>這是一頁一頁看的畫面，結果太長時會停在這裡，打不了新的指令。按 q，就會回到提示字。</p></details>
-<details><summary>打了 git commit，整個終端機變成編輯畫面，左邊一排 ~</summary><p>git commit 後面忘了加 -m 和說明，Git 打開編輯畫面，要你在這裡寫說明。不用在裡面寫，照下面的順序離開。</p><p data-kind="範例">按 Esc<br>打 :q!<br>按 Enter</p><p>Git 會印出 Aborting commit due to empty commit message.，意思是沒有說明、這次不存。再照第 13 步，用有 -m 的指令重新存一次。</p></details>
-<details><summary>存完才發現名字或信箱設錯了</summary><p>先照第 6 步或第 7 步，把名字或信箱重新設成對的，再打下面這行，按 Enter。它會把最後一筆的名字和信箱，換成剛改好的身分，說明不變。</p><pre data-kind="複製">git commit --amend --reset-author --no-edit</pre><p>做完再打 git log，Author 後面就是新的名字和信箱。</p><p>這個做法只在第 5 節放上 GitHub 之前用。放上去之後，紀錄已經公開，就不要再改了。</p></details>
-<details><summary>git commit 之後出現 Please tell me who you are</summary><p>名字或信箱還沒設，這一筆沒有存。照第 6、7 步設好名字和 noreply 信箱，再做一次第 13 步。</p><p>畫面上建議的是加 --global 的指令，會改到整台電腦的設定，這一章照第 6、7 步就好。</p></details>
-<details><summary>git status --short 多了一行 .DS_Store</summary><p>.DS_Store 是 Mac 的 Finder 自己產生的隱藏檔，記的是資料夾要用什麼方式顯示，和網站無關。它跟著存進去不會影響網站，照常往下做。</p><p>這時候看到的行數和檔案數會多一個：第 9、10 步是七行，第 12 步是八行，第 13 步是七行 create mode；第 12、13 步是 7 files changed。.DS_Store 和圖一樣只寫大小，所以還是 2003 insertions(+)。</p></details>
-<details><summary>Windows：git add . 之後出現一串 LF will be replaced by CRLF</summary><p>這是 Windows 的 Git 提醒你，檔案的換行方式會換成 Windows 習慣的寫法。它是提醒，不是錯誤，檔案已經放進清單了，照常往下做。</p></details>
+<details><summary>View 選單裡找不到 Terminal</summary><p>可用快捷鍵打開終端機：按住 Control 再按 <code>`</code>（Windows 是 Ctrl+<code>`</code>）；<code>`</code> 位在鍵盤左上角數字 1 的左邊。</p></details>
+<details><summary>輸入指令後出現 command not found 或「無法辨識」</summary><p>代表終端機找不到該指令，先檢查有無拼錯字。如果是 <code>git</code> 指令找不到，表示 Git 還沒裝好，請照「先確認有 Git 和 GitHub 帳號」安裝，裝好後關閉並重開 VS Code。</p></details>
+<details><summary>出現 fatal: not a git repository</summary><p>表示這個資料夾還沒交給 Git 管理，或終端機不在 studio-tasks-web 裡。先檢查提示字裡有無 <code>studio-tasks-web</code>：有的話回第 5 步執行 <code>git init -b main</code>；沒有的話照第 1 步用 VS Code 重新打開 studio-tasks-web 再開終端機。</p></details>
+<details><summary>按了 Enter 後提示字變成 dquote&gt; 或 &gt;&gt;，沒往下跑</summary><p>引號少打了一邊，終端機正在等補齊結尾引號（Mac 顯示 <code>dquote&gt;</code>，Windows 顯示 <code>&gt;&gt;</code>）。按 Control+C（Windows 是 Ctrl+C）取消這一行回到提示字，重新輸入並確認前後都有引號。</p></details>
+<details><summary>畫面停住，最底行只有一個冒號或 (END)</summary><p>輸出過長進入了分頁檢視模式，無法打新指令；按 <code>q</code> 就能回到提示字。</p></details>
+<details><summary>打了 git commit 後終端機變成編輯畫面，左側一整排 ~</summary><p>這是因為 <code>git commit</code> 後忘了加 <code>-m</code> 和說明，Git 打開了內建文字編輯器。不必在裡面打字，依序按下以下按鍵離開：</p><p data-kind="範例">按 Esc<br>打 :q!<br>按 Enter</p><p>終端機會印出 <code>Aborting commit due to empty commit message.</code>（因無說明而取消本次存檔），接著照第 13 步用帶 <code>-m</code> 的完整指令重存即可。</p></details>
+<details><summary>存完才發現名字或信箱設錯了</summary><p>先回第 6 或第 7 步重設正確的名字或信箱，再執行下面這行把最後一筆的作者換成剛改好的身分（說明不變）：</p><pre data-kind="複製">git commit --amend --reset-author --no-edit</pre><p>跑完再打 <code>git log</code> 確認 Author 已更新。注意這個做法只限第 5 節推上 GitHub 之前使用，一旦公開就別再回頭修改舊紀錄。</p></details>
+<details><summary>git commit 出現 Please tell me who you are</summary><p>名字或信箱還沒設定，該筆尚未存入。請照第 6、7 步設好身分再重跑第 13 步（畫面提示裡帶 <code>--global</code> 的指令會改動整台電腦設定，這一章照第 6、7 步設在本資料夾即可）。</p></details>
+<details><summary>git status --short 多了一行 .DS_Store</summary><p><code>.DS_Store</code> 是 Mac Finder 自動產生的隱藏檔，只記錄資料夾顯示方式，存進去不會影響網站，照常往下做即可。此時看到的行數與檔案數會多 1：第 9、10 步為七行，第 12 步為八行，第 13 步為七行 <code>create mode</code>，且第 12、13 步顯示 <code>7 files changed</code>（因它和圖片一樣只記檔案大小，新增行數仍是 <code>2003 insertions(+)</code>）。</p></details>
+<details><summary>Windows：git add . 後出現 LF will be replaced by CRLF</summary><p>這是 Windows 版 Git 提醒換行格式會自動轉成 Windows 慣用寫法，屬於正常提醒而非錯誤，檔案已順利放進暫存區，照常往下做即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>為什麼第一筆要在改任何東西之前存？如果改完品牌色才存第一筆，之後會看不出什麼？</li>
-<li>git add 和 git commit 各做了什麼？為什麼要分兩步？</li>
-<li>為什麼信箱要用 noreply，不用自己平常的信箱？</li>
-<li>git status --short 印出 ?? 和 A，各是什麼意思？</li>
-<li>終端機停在一頁一頁看的畫面時，要按什麼回來？</li>
+<li>為什麼第一筆要在改動任何東西前先存？如果改完品牌色才存，之後會看不出什麼？</li>
+<li><code>git add</code> 和 <code>git commit</code> 各做了什麼？為什麼要拆成兩步？</li>
+<li>為什麼作者信箱要用 noreply，而不用自己平常的信箱？</li>
+<li><code>git status --short</code> 印出 <code>??</code> 和 <code>A</code> 分別代表什麼？</li>
+<li>終端機停在分頁檢視模式時要按什麼鍵回到提示字？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>第 3 節開始改網站：換品牌色、換 App 名和任務、換徽章。每改一樣，先看差異，確定只動到想動的地方，再存一筆。</p>
-</main>
+<p>第 3 節開始改網站：依序換成你的品牌色、App 名稱與任務、以及透明徽章；每換一樣都先看差異，確認只動到目標位置再存一筆版本紀錄。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-1.html">← 上一節：打開下載的網站，找到要改的地方</a><a class="primary" href="CH16-3.html">下一節：換成自己的品牌、任務和徽章，每換一樣存一筆 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-2.html","ch":16,"les":2,"steps":15,"chars":6952,"label":"第十六章 第 2 節：存第一筆版本紀錄，留下網站原本的樣子"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-2.html","ch":16,"les":2,"steps":15,"chars":6356,"label":"第十六章 第 2 節：存第一筆版本紀錄，留下網站原本的樣子"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

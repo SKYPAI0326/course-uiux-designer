@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第十一章｜第 1 節：替每一條連線選換法｜UI/UX 設計師</title>
-<meta name="description" content="開場在成品展示裡看了三種換法。這一節回到你自己的檔，替第十章接好的連線，一條一條選畫面怎麼換。先示範三條：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單。剩下的，請你看它是哪一種情況，自己選。">
+<title>第十一章｜第 1 節：替每一條連線選轉場方式｜UI/UX 設計師</title>
+<meta name="description" content="開場已在成品展示裡看過三種轉場方式。這一節回到你自己的檔案，替第十章接好的連線逐條設定畫面怎麼切換。我們先示範三條代表性的連線：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單；剩下的則請你依情境自己判斷並選擇。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="第十一章｜第 1 節：替每一條連線選換法｜UI/UX 設計師">
-<meta property="og:description" content="開場在成品展示裡看了三種換法。這一節回到你自己的檔，替第十章接好的連線，一條一條選畫面怎麼換。先示範三條：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單。剩下的，請你看它是哪一種情況，自己選。">
+<meta property="og:title" content="第十一章｜第 1 節：替每一條連線選轉場方式｜UI/UX 設計師">
+<meta property="og:description" content="開場已在成品展示裡看過三種轉場方式。這一節回到你自己的檔案，替第十章接好的連線逐條設定畫面怎麼切換。我們先示範三條代表性的連線：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單；剩下的則請你依情境自己判斷並選擇。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch11/CH11-1.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="第十一章｜第 1 節：替每一條連線選換法｜UI/UX 設計師">
-<meta name="twitter:description" content="開場在成品展示裡看了三種換法。這一節回到你自己的檔，替第十章接好的連線，一條一條選畫面怎麼換。先示範三條：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單。剩下的，請你看它是哪一種情況，自己選。">
+<meta name="twitter:title" content="第十一章｜第 1 節：替每一條連線選轉場方式｜UI/UX 設計師">
+<meta name="twitter:description" content="開場已在成品展示裡看過三種轉場方式。這一節回到你自己的檔案，替第十章接好的連線逐條設定畫面怎麼切換。我們先示範三條代表性的連線：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單；剩下的則請你依情境自己判斷並選擇。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch11/CH11-1.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -52,82 +52,70 @@
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十一章 · 第 1 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十一章｜第 1 節</p>
-<h1>第十一章｜第 1 節：替每一條連線選換法</h1>
-<p data-kind="導言">開場在成品展示裡看了三種換法。這一節回到你自己的檔，替第十章接好的連線，一條一條選畫面怎麼換。先示範三條：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單。剩下的，請你看它是哪一種情況，自己選。</p>
-<p><strong>學完第 1 節，你會</strong>：看出一條連線是往裡走、退回來，還是換到另一個地方，選出對應的換法；知道 Back 會自己反過來播，用 Navigate to 退回的要自己設方向；說得出為什麼整個檔都用同一組快慢。</p>
+<h1>第十一章｜第 1 節：替每一條連線選轉場方式</h1>
+<p data-kind="導言">開場已在成品展示裡看過三種轉場方式。這一節回到你自己的檔案，替第十章接好的連線逐條設定畫面怎麼切換。我們先示範三條代表性的連線：點卡片進詳情、按「登入」進清單、在填好的新增任務按「取消」回清單；剩下的則請你依情境自己判斷並選擇。</p>
+<p><strong>學完第 1 節，你會</strong>：判斷一條連線屬於往裡走、退回來，還是切換到另一個地方，並選出對應的轉場方式；了解 Back 會自動反向播放，而用 Navigate to 退回的連線需要手動指定方向；說得出為什麼整份檔案都維持同一組速度與緩動設定。</p>
 
 <p data-kind="段">第十章留下的那一格</p>
-<p>第十章第 1 節接第一條連線的時候，小視窗多了一行 Animation（動畫），寫著 Instant。那時說先不改，換畫面的動畫第十一章再教。這一節改的就是這一格。</p>
-<p>Animation 決定畫面怎麼換過去。Instant 是一下子換過去，沒有動畫。第十章接的每一條，現在都是 Instant。</p>
+<p>第十章第 1 節建立第一條連線時，設定小視窗裡有一欄 Animation（動畫），預設是 Instant。當時說先不更動、留到第十一章再學，這一節要調整的就是這一格。Animation 決定畫面切換的方式，Instant 代表立即切換、沒有動畫，第十章接好的每一條連線目前都是這個狀態。</p>
 
-<p data-kind="段">先看是哪一種情況，再選換法</p>
-<p>開場把畫面換過去分成四種情況。第四種「同一張畫面，只有一部分變了」留到第 2 節，這一節處理前三種。</p>
-<p>退回剛剛那一張，在你的檔裡有兩種接法：第十章第 2 節的 Back，和第 3 節指定回清單的 Navigate to。兩種要做的事不一樣，表上分成兩列。</p>
+<p data-kind="段">先看情況，再選轉場方式</p>
+<p>開場將畫面切換分成四種情況。第四種「同一張畫面，只有一部分變了」留到第 2 節處理，這一節先完成前三種。其中「退回剛剛那一張」在檔案裡有兩種接法：第十章第 2 節用的 Back，以及第 3 節直接指定回清單的 Navigate to，因為設定方式不同，下表分成兩列說明：</p>
 <table>
 <tr><th>情況</th><th>這一節示範的例子</th><th>Animation 選什麼</th></tr>
-<tr><td>往裡走一層</td><td>點第一張卡 → 詳情</td><td>Move in，方向 ←</td></tr>
+<tr><td>往裡走一層</td><td>點第一張卡片 → 詳情</td><td>Move in，方向 ←</td></tr>
 <tr><td>換到另一個地方</td><td>按「登入」→ 清單</td><td>Dissolve</td></tr>
 <tr><td>退回剛剛那一張（用 Back 接的）</td><td>詳情的返回</td><td>不用設</td></tr>
 <tr><td>退回剛剛那一張（用 Navigate to 接的）</td><td>填好的新增任務按「取消」</td><td>Move out，方向改成 →</td></tr>
 </table>
-<p>下面一種一種說為什麼。</p>
+<p>下面逐一說明為什麼這樣選擇。</p>
 
-<p data-kind="段">Animation 清單：看字點</p>
-<p>點 Animation 那一格，會打開一個清單，分成兩段。上面一段是 Instant、Dissolve、Smart animate，下面一段是有方向的 Move in、Move out、Push、Slide in、Slide out。</p>
+<p data-kind="段">Animation 清單：看清楚名稱再點</p>
+<p>點開 Animation 欄位會看到分成兩段的選項清單：上段是 Instant、Dissolve、Smart animate，下段則是有方向性的 Move in、Move out、Push、Slide in、Slide out。</p>
 <figure><img src="img/L1-02-Animation-7b0aa94c.webp" width="1440" height="1080" decoding="async" alt="Interaction 小視窗裡打開的 Animation 清單，標 ①：上面一段打勾的 Instant、Dissolve、Smart animate；下面一段 Move in、Move out、Push、Slide in、Slide out，其中 Move in 標 ②"></figure>
-<p>這一節用到 Instant、Dissolve、Move in、Move out 四個。Smart animate 就是開場說的 Smart Animate，第 2 節再用。Push、Slide in、Slide out 也是有方向的換法，這門課用不到。</p>
-<p>清單打開時，Figma 會把目前選的那一項放在滑鼠旁邊。目前的值不一樣，各項的位置也跟著不一樣。選的時候看字點，不要記位置。</p>
+<p>這一節會用到 Instant、Dissolve、Move in、Move out 四種。Smart animate 就是開場提過的 Smart Animate，第 2 節才會使用；至於 Push、Slide in、Slide out 雖然也有方向性，但這門課不會用到。</p>
+<p>清單展開時，Figma 會把目前選中的選項對齊在滑鼠旁邊。因為目前的值不同，各選項出現的相對位置也會跟著移動，所以選取時務必看清楚名稱再點，不要靠記位置來點。</p>
 
 <p data-kind="段">往裡走一層：Move in，從右邊推進來</p>
-<p>Move in 的意思是移進來：新的一張從旁邊移進來，蓋在原本那一張上面。選了它，小視窗下面多出 Direction（方向）四個箭頭。</p>
-<p>箭頭指的是新的那一張往哪邊移。← 是往左移，也就是從右邊推進來，和手機「設定」點進下一頁一樣。Figma 選 Move in 的時候，預設就是 ←，不用改。</p>
-<p>方向上面還有一格 Animate matching layers，這門課用不到，保持不勾。</p>
+<p>Move in 的意思是移進來：新畫面從側邊滑入，蓋在原本的畫面上。選了之後，小視窗下方會多出 Direction（方向）四個箭頭。箭頭代表新畫面移動的方向，← 表示往左移動，也就是從右邊推進來，和手機「設定」點進下一頁的感覺一致；Figma 選 Move in 時預設就是 ←，不需要修改。</p>
+<p>方向上方還有一格 Animate matching layers，這門課用不到，保持不勾選即可。</p>
 
 <p data-kind="段">換到另一個地方：Dissolve，淡入淡出</p>
-<p>登入完到清單，兩張是不同的地方，清單不在登入畫面的裡面。開場說過，這種時候用不分方向的淡入淡出，也就是 Dissolve。淡入淡出沒有方向，Dissolve 也就沒有 Direction 那一格。</p>
+<p>登入後進入待處理清單，兩張畫面屬於不同區域，清單並不在登入畫面「裡面」。開場說過，這類切換使用不分方向的淡入淡出，也就是 Dissolve。因為淡入淡出沒有方向，選了 Dissolve 後就不會出現 Direction 欄位。</p>
 
-<p data-kind="段">退回剛剛那一張：Back 自己會反過來</p>
-<p>第十章接的返回，有一部分用 Back。Back 的小視窗沒有 Animation 那一格，因為它會把進來時的換法反過來播。</p>
-<p>從清單用 Move in 從右邊推進詳情，按返回，詳情就往右退出去，露出清單。進來用 Dissolve，返回也是淡入淡出。Back 不用設，進來那一條設好，返回就跟著對了。</p>
-<p>反過來說，進來那一條如果還是 Instant，返回也會一閃就換。</p>
+<p data-kind="段">退回剛剛那一張：Back 會自動反向播放</p>
+<p>第十章設定的返回路線有一部分使用 Back。Back 的小視窗沒有 Animation 欄位，因為它會自動把進入時的轉場方式反方向播放一次。例如從清單用 Move in 從右邊推進詳情，按返回時詳情就會往右退出去、露出清單；如果進入時用的是 Dissolve，返回也會以淡入淡出切換。</p>
+<p>也就是說，用 Back 接的返回不用另外設定，只要進入那一條設對了，返回就會跟著對；反過來說，如果進入那一條仍是 Instant，返回也會是一閃就切換。</p>
 
-<p data-kind="段">退回剛剛那一張：Navigate to 要自己設成退出去</p>
-<p>第十章第 3 節，填好的那張新增任務，「取消」沒有用 Back。它用 Navigate to，直接指定回 Screen / Tasks。</p>
-<p>Navigate to 只照你選的換法，換到你指定的那一張，不會反過來播。如果選 Move in，清單會從右邊推進來，看起來像是又往裡走了一層。</p>
-<p>退回清單要選 Move out，意思是移出去。現在這一張往旁邊移走，露出下面要去的那一張。</p>
-<p>Move out 的方向，預設也是 ←。現在這一張會往左退出去，和 Back 退的方向相反，看起來不像退回來。</p>
-<p>選了 Move out，要把方向改成 →。改完，新增任務按「取消」，就和詳情按返回一樣，往右退出去，露出清單。</p>
+<p data-kind="段">退回剛剛那一張：Navigate to 要手動設成往右退出</p>
+<p>第十章第 3 節裡，填好內容的新增任務畫面中，「取消」鈕沒有使用 Back，而是用 Navigate to 直接指定回到 Screen / Tasks。由於 Navigate to 只會照你選的轉場方式切換到指定畫面、不會自動反向播放，如果選 Move in，清單就會從右邊推進來，看起來反而像又往裡走了一層。</p>
+<p>退回清單應該選 Move out（移出去），讓目前這張畫面往側邊移走、露出底下的目標畫面。不過 Move out 預設的方向也是 ←，會讓目前畫面往左退出，和 Back 退場的方向相反、看起來不像返回；因此選完 Move out 後，要把方向改成 →，這樣新增任務按「取消」時就會和詳情按返回一樣，往右退出去、露出清單。</p>
 
-<p data-kind="段">維持 Instant 的兩類</p>
-<p>出錯的那幾條維持 Instant：登入填錯 → 錯誤、新增任務沒填標題 → 錯誤，和錯誤那張點格子回來。這幾條也是同一張畫面變了一部分，多了或少了紅框和紅字，照說算第四種。可是錯誤要讓人立刻看到，不能慢慢變出來：畫面一換，紅字就在那裡，用的人馬上知道要改哪裡。</p>
-<p>第十章第 4 節設的滑過、按下也維持 Instant。它們的小視窗也有 Animation 那一格，不用改。手一碰，按鈕就要立刻變，回饋才跟得上手。</p>
+<p data-kind="段">維持 Instant 的兩類連線</p>
+<p>出錯相關的連線要維持 Instant：包括登入填錯 → 錯誤、新增任務沒填標題 → 錯誤，以及在錯誤畫面點輸入框切回正常畫面。這些雖然也屬於同一張畫面局部變化（多了或少了紅框與紅字），但錯誤提示必須讓使用者立刻看到，不能慢慢淡出來；畫面一換、紅字立刻出現，使用者馬上就能知道要修正哪一欄。</p>
+<p>第十章第 4 節設定的按鈕滑過（Hover）與按下（Press）也維持 Instant。雖然它們的小視窗裡同樣有 Animation 欄位，但不要修改，這樣手指或滑鼠一碰，按鈕就能立刻給出回饋。</p>
 
-<p data-kind="段">快慢：整個檔都用預設</p>
-<p>選了 Move in、Move out 或 Dissolve，下面還有兩格：Duration 和 Easing。</p>
-<p>Duration 是這一下要多久，預設 300ms，也就是 0.3 秒。</p>
-<p>Easing 是這一下怎麼變速，中文常叫做緩動。預設是 Ease out：一開始快，快到的時候慢下來，像把抽屜推回去，出手很快，關上前放慢。</p>
+<p data-kind="段">快慢與節奏：整個檔案都用預設值</p>
+<p>選擇 Move in、Move out 或 Dissolve 後，下方還會出現兩格：Duration（時間長度）和 Easing（緩動，控制動畫怎麼變速）。Duration 預設為 300ms（也就是 0.3 秒）；Easing 預設是 Ease out，意思是起頭快、快到達時放慢，就像把抽屜推回去時出手很快、關上前稍微減速。</p>
 <section data-kind="重點">
 <p><strong>UX 常識：轉場要多久、怎麼變速</strong></p>
-<p>開場提過的 Nielsen Norman Group，另有一篇文章專門談動畫要做多長、怎麼動。</p>
-<p>它建議多數介面動畫在 100 到 400 毫秒之間，像對話框移進畫面這種比較大的變化，大約 200 到 300 毫秒。太快看不清楚；太慢會像在等，用的人會覺得被拖住。拿不準時，選不會讓人覺得突兀的最短時間。</p>
-<p>變速最常用的是 ease-out，特別是東西進到畫面裡的時候。一開始就動，讓人覺得反應很快；最後放慢，眼睛跟得到它停在哪裡。</p>
-<p>離開畫面的東西，文章說也可以用一開始慢的 ease-in。不過開頭太慢，會讓人覺得按了沒反應。</p>
+<p>開場提過的使用者體驗研究機構 Nielsen Norman Group，曾針對動畫時間與變速方式給出實務建議：多數介面動畫適合落在 100 到 400 毫秒之間，像對話框或整頁移進畫面這種幅度較大的變化，大約 200 到 300 毫秒最合適。太快會看不清楚變化，太慢則像被迫等待、讓人覺得卡頓；拿捏不定時，建議選不會讓人感到突兀的最短時間。</p>
+<p>變速方式最常用的是 ease-out，尤其適合元素進入畫面時：一開始就迅速移動，會讓人覺得系統反應靈敏，尾段放慢則方便眼睛追蹤它最後停在哪裡。至於離開畫面的元素，雖然也可以用起頭慢的 ease-in，但開頭過慢容易讓使用者誤以為剛才沒按到。</p>
 <p>出處：Page Laubheimer，〈Executing UX Animations: Duration and Motion Characteristics〉，Nielsen Norman Group，2020，nngroup.com。</p>
 </section>
-<p>Figma 的預設 300ms、Ease out，在這個範圍裡。這門課每一條都用預設，不去改它。退回用的 Move out 也一樣用 Ease out，進來、退回同一個節奏。</p>
-<p>Figma 每次選新的換法，都會帶出這一組預設，不會沿用你上一條改過的值。只要不動它，整個檔的快慢就一致。看的人每換一次畫面，節奏都一樣，不會有哪一下特別慢、讓人以為卡住了。</p>
+<p>Figma 預設的 300ms 與 Ease out 正好落在這個合理範圍內，因此這門課所有轉場都維持預設值不去改動，退回用的 Move out 也一樣用 Ease out，讓進入與退回保持一致的節奏。而且 Figma 每次選新的轉場方式都會帶入這組預設值、不會沿用上一條改過的數值，只要不手動調整，整個檔案的切換節奏就會自然一致，不會突然有哪一次特別慢而讓人以為當機。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p><strong>換法選錯了</strong>：選起那個按鈕或卡片，點 Interactions 底下那一列，在 Animation 重選。方向選錯，點對的那個箭頭。</p>
-<p><strong>改了好幾下，想退回去</strong>：按 Cmd+Z（Windows 是 Ctrl+Z），一下退一步。例如把 Instant 改成 Move out、再點 →，按一下，方向回到 ←；再按一下，回到 Instant。退的時候，選取也會跳回上一個選的圖層，小視窗跟著顯示那一條。看清楚是哪一條，退到對的那一步就停。</p>
-<p><strong>Duration 或 Easing 改到了</strong>：Easing 那一格選回 Ease out，Duration 那一格打 300，按 Return（Windows 是 Enter）。</p>
+<p><strong>轉場方式選錯了</strong>：選取那個按鈕或卡片，點 Interactions 底下那一列，在 Animation 重新選擇；如果方向錯了，改點正確的箭頭即可。</p>
+<p><strong>改了好幾步想退回去</strong>：按 Cmd+Z（Windows 是 Ctrl+Z），每按一下退一步。例如把 Instant 改成 Move out 再點 →，按一下方向會回到 ←，再按一下會回到 Instant。復原時選取對象也會跳回上一個圖層，小視窗會跟著顯示那一條連線，看清楚確認退到對的那一步就停。</p>
+<p><strong>不小心改到 Duration 或 Easing</strong>：把 Easing 選回 Ease out，Duration 改回 300，再按 Return（Windows 是 Enter）。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
-<h3>選起第一張卡，打開它的連線</h3>
+<h3>選取第一張卡片，打開它的連線</h3>
 <ul>
 <li>在畫布上找到 Screen / Tasks。</li>
-<li>照第十章第 2 節的選法，選起第一張卡。看 Layers，選起的要是 Card / Task，在 Tasks / Task list 底下的第一個。</li>
+<li>照第十章第 2 節的方式選取第一張卡片。檢查 Layers，選取的要是 Tasks / Task list 底下的第一個 Card / Task。</li>
 <li>右側切到 Prototype 分頁，點 Interactions 底下那一列 Click → Screen / …。</li>
 </ul>
 <figure><img src="img/L1-01-0da28d2c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左側 Layers 裡選起的 Card / Task，在 Tasks / Task list 底下的第一個，標 ①；右側 Prototype 分頁 Interactions 底下那一列 Click → Screen / …，標 ②。畫布上第一張卡被選起，右邊拉出一條藍線"></figure>
@@ -137,9 +125,9 @@
 <section data-kind="步驟" data-label="2">
 <h3>Animation 選 Move in</h3>
 <ul>
-<li>點 Animation 右邊的 Instant，打開清單。</li>
-<li>在清單下面那一段，看字點 Move in。</li>
-<li>Direction、Easing、Duration 不用改，Animate matching layers 保持不勾。</li>
+<li>點 Animation 右邊的 Instant 打開清單。</li>
+<li>在清單下方那一段，看清楚名稱再點 Move in。</li>
+<li>Direction、Easing、Duration 都不用改，Animate matching layers 保持不勾選。</li>
 <li>點小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <figure><img src="img/L1-03-MoveIn-5c865aeb.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選了 Move in 之後的 Interaction 小視窗：Animation 是 Move in，標 ①；下面多出沒勾的 Animate matching layers；Direction 四個箭頭，反白的 ←，標 ②；Easing 是 Ease out、Duration 是 300ms，標 ③"></figure>
@@ -149,144 +137,143 @@
 <section data-kind="步驟" data-label="3">
 <h3>播放：點卡片進去，再返回</h3>
 <ul>
-<li>點畫布的空白處，什麼都不選，按 Shift+Space（Windows 也是 Shift+Space）。</li>
-<li>點「登入」，到待處理清單。</li>
-<li>點第一張卡，看詳情怎麼出現。</li>
-<li>點畫面裡「任務詳情」左邊的〈，看詳情怎麼離開。</li>
-<li>看完，點小視窗右上角的 ✕ 關掉。</li>
+<li>點畫布的空白處取消選取，按 Shift+Space（Windows 也是 Shift+Space）。</li>
+<li>點「登入」進到待處理清單。</li>
+<li>點第一張卡片，觀察詳情怎麼出現。</li>
+<li>點畫面裡「任務詳情」左邊的〈，觀察詳情怎麼離開。</li>
+<li>看完後，點小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <figure><img src="img/R0-1-c65b2684.webp" width="1440" height="1057" loading="lazy" decoding="async" alt="開場那張圖：成品展示的原型，三張換到一半的手機畫面並排。① 登入 → 待處理：兩張疊在一起，一張淡出、一張淡入。② 點卡片 → 詳情：詳情從右邊推進來蓋在清單上，紅色箭頭指向左。③ 按〈 返回：詳情往右退出去，露出下面的清單，紅色箭頭指向右"></figure>
-<p data-kind="圖說">這是開場那張成品展示的圖。你現在的檔，點卡片和按〈會和 ②、③ 一樣；按「登入」還沒設，所以還是一閃就換。</p>
-<p data-kind="看到">做完會看到：點卡片，詳情從右邊推進來；按〈，詳情往右退出去，露出清單。返回你沒有設，它照進來的路反過來播。每一下只有 0.3 秒，看不清楚就多點幾次。</p>
+<p data-kind="圖說">這是開場那張成品展示的圖。你的檔案現在點卡片和按〈會和 ②、③ 一樣；按「登入」還沒設定，所以仍是一閃就切換。</p>
+<p data-kind="看到">做完會看到：點卡片時詳情從右邊推進來；按〈時詳情往右退出去、露出清單。返回並沒有另外設定，會自動照進來的路線反方向播放。每次切換只有 0.3 秒，沒看清楚就多點幾次。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>「登入」選 Dissolve</h3>
 <ul>
-<li>在畫布上找到 Screen / Login，名字後面沒有「·」的那一張。</li>
-<li>照第十章第 1 節的選法，選起「登入」按鈕。看 Layers，選起的要是 Button / 登入，在 Screen / Login、Sheet、Form、Actions 底下。</li>
+<li>在畫布上找到 Screen / Login（名字後面沒有「·」的那一張）。</li>
+<li>照第十章第 1 節的方式選取「登入」按鈕。檢查 Layers，選取的要是 Screen / Login → Sheet → Form → Actions 底下的 Button / 登入。</li>
 <li>Interactions 底下有好幾列，點最上面那一列 Click → Screen / T…。</li>
 <li>Animation 選 Dissolve。</li>
 <li>點小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <figure><img src="img/L1-04-Dissolve-aafc889f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左側 Layers 裡選起的 Button / 登入，在 Screen / Login、Sheet、Form、Actions 底下，標 ①；右側 Interactions 底下最上面那一列 Click → Screen / T…，標 ②；它下面 Variant interactions 的 Press 和 Hover 兩列，標 ③；Interaction 小視窗 Animation 是 Dissolve，標 ④，下面只有 Easing 和 Duration，沒有 Direction"></figure>
-<p data-kind="圖說">③ 是第十章第 4 節設的按下和滑過，不要點。</p>
-<p data-kind="看到">做完會看到：Animation 是 Dissolve，下面沒有 Direction，只有 Easing 是 Ease out、Duration 是 300ms。</p>
+<p data-kind="圖說">③ 是第十章第 4 節設定的按下和滑過互動，不要點。</p>
+<p data-kind="看到">做完會看到：Animation 是 Dissolve，底下沒有 Direction，只有 Easing 是 Ease out、Duration 是 300ms。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
 <h3>填好的新增任務：「取消」選 Move out</h3>
 <ul>
-<li>在畫布上找到 Screen / New Task，名字後面沒有「·」的那一張。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點「取消」，點在字旁邊的空白處。看 Layers，選起的要是 Button / 取消。</li>
+<li>在畫布上找到 Screen / New Task（名字後面沒有「·」的那一張）。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點「取消」按鈕文字旁的空白處。檢查 Layers，選取的要是 Button / 取消。</li>
 <li>點 Interactions 底下最上面那一列 Click → Screen / T…。</li>
 <li>Animation 選 Move out。</li>
 </ul>
 <figure><img src="img/L1-05-MoveOut-013a1a8f.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左側 Layers 裡選起的 Button / 取消，標 ①；Interaction 小視窗 Destination 是 Screen / Tasks，Animation 是 Move out，標 ②；Direction 四個箭頭裡反白的是 ←，標 ③"></figure>
-<p data-kind="看到">做完會看到：Animation 是 Move out，Direction 的 ← 反白。這是預設，下一步要改。</p>
+<p data-kind="看到">做完會看到：Animation 是 Move out，Direction 的 ← 反白。這是預設方向，下一步會修改。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
 <h3>方向改成 →</h3>
 <ul>
-<li>在 Direction 點 →。</li>
+<li>在 Direction 點選 →。</li>
 <li>點小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <figure><img src="img/L1-06-7a9d03d3.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="同一個小視窗，Direction 四個箭頭裡反白的改成 →，標 ①；Easing 還是 Ease out，Duration 還是 300ms"></figure>
-<p data-kind="看到">做完會看到：Direction 的 → 反白，Easing 和 Duration 沒變。</p>
+<p data-kind="看到">做完會看到：Direction 的 → 反白，Easing 和 Duration 沒有變。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
 <h3>剩下的連線，自己判斷</h3>
-<p>下面是第十章接的、還沒有換法的連線。每一條先想：它是往裡走、退回來，還是換到另一個地方？再照前面那張表選。</p>
+<p>下表是第十章接好、還沒設定轉場方式的連線。每一條都先想一想它屬於往裡走、退回來，還是切換到另一個地方，再照前面的對照表選擇：</p>
 <table>
-<tr><th>在哪一張</th><th>選起什麼（Layers 裡的名字）</th><th>去哪一張</th></tr>
-<tr><td>Screen / Tasks</td><td>第二張卡：第二個 Card / Task，在 Tasks / Task list 底下</td><td>Screen / Detail · 第二件</td></tr>
-<tr><td>Screen / Tasks</td><td>＋：FAB，在 Screen / Tasks 底下</td><td>Screen / New Task · 空白</td></tr>
-<tr><td>Screen / Tasks</td><td>「已完成」標籤：Chip，在 Tasks / Pending、Filter chips 底下</td><td>Screen / Tasks · 已完成</td></tr>
-<tr><td>Screen / Tasks · 已完成</td><td>「待處理」標籤：Chip，在 Tasks / Pending、Filter chips 底下</td><td>Screen / Tasks</td></tr>
-<tr><td>Screen / Tasks · 已完成</td><td>＋：FAB，在 Screen / Tasks · 已完成 底下</td><td>Screen / New Task · 空白</td></tr>
-<tr><td>Screen / Tasks · 沒有任務</td><td>「新增任務」：Button，在 Tasks / Empty 底下</td><td>Screen / New Task · 空白</td></tr>
+<tr><th>在哪一張</th><th>要選取的物件（Layers 裡的名稱）</th><th>去哪一張</th></tr>
+<tr><td>Screen / Tasks</td><td>第二張卡片：Tasks / Task list 底下的第二個 Card / Task</td><td>Screen / Detail · 第二件</td></tr>
+<tr><td>Screen / Tasks</td><td>＋：Screen / Tasks 底下的 FAB</td><td>Screen / New Task · 空白</td></tr>
+<tr><td>Screen / Tasks</td><td>「已完成」標籤：Tasks / Pending → Filter chips 底下的 Chip</td><td>Screen / Tasks · 已完成</td></tr>
+<tr><td>Screen / Tasks · 已完成</td><td>「待處理」標籤：Tasks / Pending → Filter chips 底下的 Chip</td><td>Screen / Tasks</td></tr>
+<tr><td>Screen / Tasks · 已完成</td><td>＋：Screen / Tasks · 已完成 底下的 FAB</td><td>Screen / New Task · 空白</td></tr>
+<tr><td>Screen / Tasks · 沒有任務</td><td>「新增任務」：Tasks / Empty 底下的 Button</td><td>Screen / New Task · 空白</td></tr>
 <tr><td>Screen / New Task</td><td>〈：Icon / back</td><td>Screen / Tasks</td></tr>
 <tr><td>Screen / New Task</td><td>「建立任務」：Button / 建立任務</td><td>Screen / Tasks</td></tr>
 <tr><td>Screen / New Task · 錯誤</td><td>〈：Icon / back</td><td>Screen / Tasks</td></tr>
 <tr><td>Screen / New Task · 錯誤</td><td>「取消」：Button / 取消</td><td>Screen / Tasks</td></tr>
 </table>
 <ul>
-<li>照表上的順序，選起第一列的圖層。選法和第十章接它時一樣；選不到，就在 Layers 展開那張畫面，照表上的名字點。</li>
+<li>照表格順序選取第一列的圖層。選法與第十章連線時相同；若在畫布上不好點，可以直接在 Layers 展開該畫面，照表格名稱點選。</li>
 <li>點 Interactions 底下 Click 開頭的那一列。</li>
-<li>Animation 選你判斷的換法。</li>
-<li>如果選了 Move in 或 Move out，照前面那張表，點對的方向箭頭。</li>
-<li>點 ✕ 關掉，換下一列。</li>
+<li>在 Animation 選出你判斷的轉場方式。</li>
+<li>如果選了 Move in 或 Move out，對照前面的表格點選正確的方向箭頭。</li>
+<li>點 ✕ 關掉，接著設定下一列。</li>
 </ul>
-<p>出錯那幾條、接 Back 的返回、滑過和按下，不用動。</p>
-<p data-kind="看到">做完會看到：表上每一條，Animation 都不是 Instant 了。</p>
+<p>出錯的那幾條、用 Back 接的返回，以及按鈕的滑過和按下，都保持原樣不用動。</p>
+<p data-kind="看到">做完會看到：表上每一條連線的 Animation 都已經不是 Instant。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>播放：「取消」和返回，比一比</h3>
+<h3>播放：比較「取消」和返回的效果</h3>
 <ul>
-<li>點畫布的空白處，按 Shift+Space（Windows 也是 Shift+Space）。</li>
-<li>點「登入」，看清單怎麼出現。</li>
-<li>點第一張卡，再點畫面裡「任務詳情」左邊的〈，看詳情怎麼離開。</li>
-<li>點 ＋，點「建立任務」到錯誤那張，再點紅框的標題格，到填好的那張。</li>
-<li>點「取消」，看新增任務怎麼離開。</li>
-<li>看完，點小視窗右上角的 ✕ 關掉。</li>
+<li>點畫布空白處，按 Shift+Space（Windows 也是 Shift+Space）。</li>
+<li>點「登入」，觀察清單怎麼出現。</li>
+<li>點第一張卡片，再點「任務詳情」左邊的〈，觀察詳情怎麼離開。</li>
+<li>點 ＋，點「建立任務」進到錯誤畫面，再點紅框的標題欄切到填好的畫面。</li>
+<li>點「取消」，觀察新增任務畫面怎麼離開。</li>
+<li>看完後，點小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <figure><img src="img/L1-07-f6cb1d7a.webp" width="584" height="1128" loading="lazy" decoding="async" alt="換到一半的播放畫面：填好的新增任務按「取消」（Move out →），新增任務往右退出去，左邊露出待處理清單，紅色箭頭指向右"></figure>
-<p data-kind="看到">做完會看到：登入後，清單淡入。</p>
-<p data-kind="看到">詳情按〈，和新增任務按「取消」，都往右退出去，露出清單。一條是 Back，一條是 Navigate to，用的人看不出差別。</p>
-<p data-kind="看到">按「建立任務」到錯誤那張、點標題格回來，還是一下子就換。</p>
+<p data-kind="看到">做完會看到：登入後清單淡入；詳情按〈和新增任務按「取消」都會往右退出去、露出清單，雖然一條用 Back、一條用 Navigate to，但使用者看不出差別。</p>
+<p data-kind="看到">按「建立任務」跳到錯誤畫面、點標題欄切回時，依然維持立即切換。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>第 7 步表上的每一條，和第一張卡、「登入」、填好那張的「取消」，Animation 都不是 Instant。</li>
-<li>每一條 Move out，方向都是 →。</li>
-<li>每一條的 Easing 是 Ease out，Duration 是 300ms。</li>
-<li>出錯那幾條、按鈕的滑過和按下，Animation 還是 Instant。</li>
-<li>從登入播起：點卡片，詳情從右邊推進來；按〈，往右退出去。填好那張按「取消」，看起來和按 Back 一樣。</li>
+<li>第 7 步表上的每一條連線，以及第一張卡片、「登入」、填好那張畫面的「取消」，Animation 都已經不是 Instant。</li>
+<li>每一條 Move out 的方向都設為 →。</li>
+<li>每一條的 Easing 都是 Ease out，Duration 都是 300ms。</li>
+<li>出錯的那幾條連線、按鈕的滑過和按下，Animation 仍維持 Instant。</li>
+<li>從登入畫面開始播放：點卡片時詳情從右邊推進來、按〈往右退出去；填好的新增任務按「取消」看起來和按 Back 一樣。</li>
 </ol>
 </section>
 
 <details><summary>對照講義的判斷</summary>
-<p>下面是講義的判斷。你的選法不一樣也可以，只要說得出那一條是哪一種情況。用 Move out 的，方向一定要是 →。</p>
+<p>以下是講義的判斷方式。如果你的選法不同也沒關係，只要說得出那一條屬於哪一種情境即可；但凡是選用 Move out 的連線，方向一定要改成 →。</p>
 <table>
-<tr><th>連線</th><th>情況</th><th>換法</th></tr>
-<tr><td>第二張卡 → 第二件的詳情</td><td>往裡走一層，和第一張卡一樣</td><td>Move in ←</td></tr>
+<tr><th>連線</th><th>情況</th><th>轉場方式</th></tr>
+<tr><td>第二張卡片 → 第二件的詳情</td><td>往裡走一層，和第一張卡片一樣</td><td>Move in ←</td></tr>
 <tr><td>兩張清單上的 ＋、沒有任務的「新增任務」→ 新增任務</td><td>往裡走一層：表單是從清單打開的</td><td>Move in ←</td></tr>
-<tr><td>「已完成」標籤、「待處理」標籤</td><td>換到另一個地方：上面不動，下面整串換成另一串任務，前後兩串沒有關係。上面一樣的地方，淡入淡出時看起來不會動</td><td>Dissolve</td></tr>
+<tr><td>「已完成」標籤、「待處理」標籤</td><td>換到另一個地方：上方區域不動，下方整串換成另一批任務，前後兩串沒有層級關係。上方相同的部分在淡入淡出時看起來不會晃動</td><td>Dissolve</td></tr>
 <tr><td>填好那張的〈、錯誤那張的〈和「取消」→ 清單</td><td>退回剛剛那一張，用 Navigate to 接的，和示範的「取消」一樣</td><td>Move out →</td></tr>
-<tr><td>填好那張的「建立任務」→ 清單</td><td>送出之後表單關掉、回到清單，也是離開這個表單</td><td>Move out →</td></tr>
+<tr><td>填好那張的「建立任務」→ 清單</td><td>送出後表單關閉並回到清單，同樣屬於離開表單</td><td>Move out →</td></tr>
 </table>
 </details>
 
 <h3>常見問題</h3>
-<details><summary>按〈返回，還是一閃就換</summary><p>進來的那一條還是 Instant。Back 照進來的換法反過來播，進來沒設，返回也沒有。去設進來的那一條。</p></details>
-<details><summary>按「取消」，新增任務往左退出去</summary><p>Move out 的方向還是預設的 ←。選起那個按鈕，點 Interactions 底下那一列，在 Direction 點 →。</p></details>
-<details><summary>在 Animation 清單點下去，選到的不是想要的</summary><p>清單會把目前選的那一項放在滑鼠旁邊，目前的值不一樣，位置也跟著不一樣。再打開清單一次，看字點。</p></details>
-<details><summary>選起按鈕，Interactions 底下有好幾列</summary><p>Click 開頭的那一列，是你接的換畫面。Variant interactions 底下的 Press、Hover，是第十章第 4 節設的按下和滑過，不用動。</p></details>
-<details><summary>按 Cmd+Z（Windows 是 Ctrl+Z），退到別的地方去了</summary><p>一下只退一步，選取也會跳回上一個選的圖層。退過頭了，按 Cmd+Shift+Z（Windows 是 Ctrl+Shift+Z）再做回來。</p></details>
+<details><summary>按〈返回，還是一閃就換</summary><p>代表進入詳情的那一條連線仍是 Instant。Back 會照進來的轉場方式反向播放，進來沒設轉場，返回自然也沒有，回去設定進來那一條即可。</p></details>
+<details><summary>按「取消」，新增任務往左退出去</summary><p>Move out 的方向仍留在預設的 ←。點選那個按鈕，點 Interactions 底下那一列，把 Direction 改點 →。</p></details>
+<details><summary>在 Animation 清單點下去，選到的不是想要的</summary><p>清單會把目前選中的選項對齊滑鼠旁，所以各選項位置會隨目前的值移動。再打開清單一次，看清楚名稱再點。</p></details>
+<details><summary>點選按鈕時，Interactions 底下有好幾列</summary><p>Click 開頭的那一列才是你接的畫面切換。Variant interactions 底下的 Press 和 Hover 是第十章第 4 節設定的按下與滑過互動，不用動。</p></details>
+<details><summary>按 Cmd+Z（Windows 是 Ctrl+Z），退到別的地方去了</summary><p>每按一下只退一步，選取焦點也會跳回上一個操作的圖層。如果退過頭了，按 Cmd+Shift+Z（Windows 是 Ctrl+Shift+Z）重做即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>點卡片進詳情，和按「登入」進清單，選的換法為什麼不一樣？</li>
-<li>詳情的返回用 Back，為什麼不用設換法？</li>
-<li>填好的新增任務按「取消」，為什麼選 Move out，還要把方向改成 →？</li>
-<li>出錯那幾條、按鈕的滑過和按下，為什麼維持 Instant？</li>
-<li>為什麼每一條都用預設的 300ms、Ease out，不去改它？</li>
+<li>點卡片進詳情和按「登入」進清單，為什麼選用的轉場方式不同？</li>
+<li>詳情的返回用 Back，為什麼不用另外設定轉場方式？</li>
+<li>填好的新增任務按「取消」，為什麼要選 Move out，而且還要把方向改成 →？</li>
+<li>出錯的那幾條連線，以及按鈕的滑過和按下，為什麼要維持 Instant？</li>
+<li>為什麼每一條轉場都維持預設的 300ms、Ease out，不去個別調整？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>到了第 2 節，處理第四種情況：同一張畫面，只有一部分變了。用 Smart Animate 讓清單上的一張卡，原地從待處理變成已完成。</p>
+<p>第 2 節處理第四種情況：同一張畫面只有一部分變了。我們會用 Smart Animate 讓清單上的一張任務卡片，原地從待處理變成已完成。</p>
 </main>
-<nav class="nav" aria-label="上一節與下一節"><a href="CH11-0.html">← 上一節：畫面怎麼換，也在告訴人去了哪裡</a><a class="primary" href="CH11-2.html">下一節：讓那張卡原地變成已完成 →</a></nav>
+<nav class="nav" aria-label="上一節與下一節"><a href="CH11-0.html">← 上一節：畫面怎麼切換，也在告訴使用者自己到了哪裡</a><a class="primary" href="CH11-2.html">下一節：讓那張卡片原地變成已完成 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch11/CH11-1.html","ch":11,"les":1,"steps":8,"chars":6435,"label":"第十一章 第 1 節：替每一條連線選換法"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch11/CH11-1.html","ch":11,"les":1,"steps":8,"chars":6826,"label":"第十一章 第 1 節：替每一條連線選轉場方式"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

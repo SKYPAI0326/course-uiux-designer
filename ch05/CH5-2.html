@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第五章｜第 2 節：停用與次要按鈕：湊滿 8 種｜UI/UX 設計師</title>
-<meta name="description" content="第 1 節做好了主要按鈕的一般、滑過、按下。這一節先補停用，再做次要按鈕，湊滿開場說的 8 個版本。次要按鈕也會放上桌面，排在「新增任務」的左邊。最後把按鈕的規則寫進規則表。">
+<meta name="description" content="第 1 節已經做好主要按鈕的一般、滑過和按下三種狀態。這一節會先補上停用狀態，再完成次要按鈕的四種狀態，湊滿開場規劃的 8 個版本；接著把次要按鈕放到桌面上方「新增任務」的左邊，最後把按鈕規範補寫進規則表。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第五章｜第 2 節：停用與次要按鈕：湊滿 8 種｜UI/UX 設計師">
-<meta property="og:description" content="第 1 節做好了主要按鈕的一般、滑過、按下。這一節先補停用，再做次要按鈕，湊滿開場說的 8 個版本。次要按鈕也會放上桌面，排在「新增任務」的左邊。最後把按鈕的規則寫進規則表。">
+<meta property="og:description" content="第 1 節已經做好主要按鈕的一般、滑過和按下三種狀態。這一節會先補上停用狀態，再完成次要按鈕的四種狀態，湊滿開場規劃的 8 個版本；接著把次要按鈕放到桌面上方「新增任務」的左邊，最後把按鈕規範補寫進規則表。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch05/CH5-2.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第五章｜第 2 節：停用與次要按鈕：湊滿 8 種｜UI/UX 設計師">
-<meta name="twitter:description" content="第 1 節做好了主要按鈕的一般、滑過、按下。這一節先補停用，再做次要按鈕，湊滿開場說的 8 個版本。次要按鈕也會放上桌面，排在「新增任務」的左邊。最後把按鈕的規則寫進規則表。">
+<meta name="twitter:description" content="第 1 節已經做好主要按鈕的一般、滑過和按下三種狀態。這一節會先補上停用狀態，再完成次要按鈕的四種狀態，湊滿開場規劃的 8 個版本；接著把次要按鈕放到桌面上方「新增任務」的左邊，最後把按鈕規範補寫進規則表。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch05/CH5-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,14 +53,12 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第五章 · 第 2 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第五章｜第 2 節</p>
 <h1>第五章｜第 2 節：停用與次要按鈕：湊滿 8 種</h1>
-<p data-kind="導言">第 1 節做好了主要按鈕的一般、滑過、按下。這一節先補停用，再做次要按鈕，湊滿開場說的 8 個版本。次要按鈕也會放上桌面，排在「新增任務」的左邊。最後把按鈕的規則寫進規則表。</p>
-<p><strong>學完第 2 節，你會</strong>：判斷一個畫面裡，哪個動作用主要按鈕、哪個用次要；做出停用和次要按鈕，湊滿 8 個版本；用 Selection colors 一次換掉顏色；把兩顆按鈕包成一組。</p>
+<p data-kind="導言">第 1 節已經做好主要按鈕的一般、滑過和按下三種狀態。這一節會先補上停用狀態，再完成次要按鈕的四種狀態，湊滿開場規劃的 8 個版本；接著把次要按鈕放到桌面上方「新增任務」的左邊，最後把按鈕規範補寫進規則表。</p>
+<p><strong>學完第 2 節，你會</strong>：判斷畫面中哪個動作該用主要按鈕、哪個該用次要按鈕；做出停用和次要按鈕並湊滿 8 個版本；用 Selection colors 一次替換顏色；把兩顆按鈕包成一個群組。</p>
 
-<p data-kind="段">停用要有自己的兩個顏色</p>
-<p>開場說過，停用是「現在不能按」，例如資料還沒填完。它要一眼看起來就和可以按的不一樣，所以不能再用綠色。</p>
-<p>停用按鈕上的字，還是要讀得出來。成員要看得出：這裡有一顆按鈕，資料填完就能按。</p>
-<p>所以停用的字一樣照第一章第 7 節的門檻：在停用的底色上，對比要過 4.5:1。</p>
-<p>色卡裡還沒有這兩個顏色，這一節先建：</p>
+<p data-kind="段">停用狀態要有專用的兩個顏色</p>
+<p>開場提過，停用代表「現在還不能按」，例如資料還沒填完的時候。它需要一眼就和可點擊狀態區隔開來，因此不能繼續用綠色。不過停用按鈕上的文字還是要讀得出來，讓成員知道這裡有一顆按鈕、資料填完就能按，所以一樣要遵守第一章第 7 節的標準：停用文字與底色的對比度必須超過 4.5:1。</p>
+<p>色卡裡目前還沒有這兩個顏色，這一節先建立它們：</p>
 <table>
 <thead><tr><th>顏色</th><th>色碼</th><th>用在哪裡</th></tr></thead>
 <tbody>
@@ -70,11 +68,9 @@
 </table>
 
 <p data-kind="段">次要按鈕：白底、外框、綠字</p>
-<p>一個畫面常常不只一個動作。開場看過的確認視窗裡，「標記完成」是主要的動作，「取消」只是讓人離開。</p>
-<p>第一章第 9 節說過，Primary 只給畫面上最重要的那一個動作。其他的動作，就用次要按鈕。</p>
-<p>桌面上方也是這樣。成員打開這個畫面，最常做的是新增任務，所以「新增任務」是主要按鈕。匯出報表偶爾才用，就用次要按鈕。</p>
-<p>次要按鈕是白底、綠字，再加一圈外框。外框用第一章第 12 節的 Control Border，它是讓人看出「這可以按」的外框。</p>
-<p>次要按鈕的四種樣子，顏色照下表：</p>
+<p>一個畫面通常不只一個動作。在開場看過的確認視窗裡，「標記完成」是最主要的動作，「取消」只是讓使用者離開。第一章第 9 節約定過，Primary 只留給畫面上最重要的動作，其餘動作一律使用次要按鈕。</p>
+<p>桌面上方也是一樣的原則：成員打開待處理畫面時，最常操作的是新增任務，所以「新增任務」用主要按鈕；匯出報表只是偶爾使用，就配次要按鈕。次要按鈕採白底綠字並加上一圈外框，外框套用第一章第 12 節的 Control Border，讓使用者一眼看出這是一個可點擊的元素。</p>
+<p>次要按鈕的四種狀態配色如下表：</p>
 <table>
 <thead><tr><th>State</th><th>底色</th><th>外框</th><th>字</th></tr></thead>
 <tbody>
@@ -84,184 +80,168 @@
 <tr><td>Disabled（停用）</td><td>Disabled</td><td>沒有</td><td>Disabled Text</td></tr>
 </tbody>
 </table>
-<p>滑過的時候底色變淺綠，按下的時候連外框也變綠。停用和主要按鈕的停用長得一樣。</p>
-<p>綠字在白底和淺綠底上，對比都過 4.5:1。</p>
+<p>滑過時底色變為淺綠，按下時連外框也轉成綠色，停用狀態則與主要按鈕的停用外觀一致。綠字搭配白底與淺綠底的對比度都超過 4.5:1。</p>
 
-<p data-kind="段">換顏色，用 Selection colors</p>
-<p>用 + 加出來的版本是複製的，顏色和原本一樣，要換掉。第 1 節是在 Fill 換底色；可是字的顏色在按鈕裡面的那段字上，要另外選到字才能換。</p>
-<p>這一節改用右側下方的 Selection colors，意思是「選起來的東西用到的顏色」。它把這個版本用到的顏色，各列一格。</p>
-<p>點一格的色塊，會打開同一份色卡清單。選了新的顏色，用到舊顏色的地方就一起換掉。</p>
-<p>每換一次，格子的順序可能會變。所以要看格子上的名字，不要記位置。</p>
-<p>要小心的是「一起」。兩個地方用同一個顏色的時候，只會列成一格，換了兩個地方都會變。</p>
-<p>次要按鈕的按下，字和外框都是 Primary。所以做停用的時候，要先拿掉外框，再換字的顏色。</p>
-<p>Selection colors 不只用在按鈕。選起一整張卡片、一整個畫面，也能這樣一次換顏色。</p>
+<p data-kind="段">用 Selection colors 一次換色</p>
+<p>按 + 複製出來的新版本會沿用原本的顏色。第 1 節是直接在 Fill 換底色，但按鈕裡的文字顏色掛在文字圖層上，必須再點進去選到文字才能改。這一節改用右側面板下方的 Selection colors（所選範圍用到的顏色），它會把這個版本裡用到的所有顏色各列成一格。</p>
+<p>點選其中一格的色塊會開啟同樣的色卡清單，選好新顏色後，所有套用舊顏色的地方就會同步替換。要注意每換完一次，格子的排列順序可能會變動，所以請看格子上的名稱，不要死記位置。</p>
+<p>使用時也要留意「同步替換」的特性：當兩個部位共用同一個顏色時，Selection colors 只會合併列成一格，改掉之後兩處會一起變色。例如次要按鈕的按下狀態，文字和外框都是 Primary，因此製作停用狀態時，必須先移除外框，再去更換文字顏色。Selection colors 不只適用於按鈕，選取整張卡片或整個畫面時也能用來批次換色。</p>
 
-<p data-kind="段">+ 會複製哪一個</p>
-<p>選起整個元件組再按 +，新的版本是第一個版本（Primary、Default）的複本，排在最下面。</p>
-<p>如果選的是其中一個版本，滑鼠移到這顆按鈕上，它下面會出現紫色的 +。按下去，複製的就是這一個。</p>
-<p>次要按鈕就利用這一點：做好 Secondary、Default 之後，從它複製出另外三個，外框和顏色都會跟著過來。</p>
+<p data-kind="段">按 + 會複製哪一個版本</p>
+<p>選取整個元件組再按 + 時，新增的版本會是第一個版本（Primary、Default）的複本，並排在最下方。如果先選取其中單一版本，再把滑鼠移到畫布上這顆按鈕，下方同樣會出現紫色的 +，點下去就會直接複製目前選取的這個版本。</p>
+<p>製作次要按鈕時就能善用這個技巧：做好 Secondary、Default 之後，直接從它複製出其餘三個狀態，外框和配色都會一併帶過來。</p>
 <figure><img src="img/L2-6v-146501d9.webp" width="1136" height="700" decoding="async" alt="Layers 點 Secondary, Hover（標 ①）；滑鼠移到畫布上這顆按鈕（標 ②），它下面出現紫色的 +（標 ③）"></figure>
 
-<p data-kind="段">外框會把按鈕撐高</p>
-<p>加上外框之後，次要按鈕會從 48 變成 50 高。Figma 預設把畫在按鈕裡面的外框也算進排版，上下各佔 1。</p>
-<p>主要按鈕沒有外框，還是 48。兩種按鈕放在一起，高度就對不齊。</p>
-<p>解決的方法在 Auto layout 的進階設定。裡面的 Inside stroke，指的是畫在裡面的外框。</p>
-<p>把它改成 Excluded，意思是不算進排版。外框還在，只是不佔位置，按鈕回到 48。</p>
-<p>這一步在做 Secondary、Default 的時候就改。之後從它複製出來的三個，都會跟著。</p>
+<p data-kind="段">別讓外框把按鈕撐高</p>
+<p>加上外框後，次要按鈕的高度會從 48 變成 50，因為 Figma 預設會把內側外框算進排版尺寸，上下各多佔 1。主要按鈕沒有外框，高度維持 48，兩者並排時就會對不齊。</p>
+<p>解法藏在 Auto layout 的進階設定裡：將 Inside stroke（內側外框）改成 Excluded（不計入排版），外框依然看得到，只是不再佔用高度空間，按鈕就會回到 48。這項設定在做好 Secondary、Default 時就先改完，後面複製出來的三個版本就會自動繼承。</p>
 
 <p data-kind="段">放上桌面，和「新增任務」排在一起</p>
-<p>成品展示的桌面上方，「新增任務」左邊還有一顆次要按鈕：</p>
+<p>成品展示的桌面上方，「新增任務」左側還有一顆次要按鈕：</p>
 <figure><img src="img/L2-0d-DEMO-ce522f6f.webp" width="600" height="320" loading="lazy" decoding="async" alt="成品展示桌面上方：左邊白底外框的「匯出報表」標著次要，右邊綠色的「＋ 新增任務」標著主要"></figure>
-<p>這一顆就是「匯出報表」。這一節先把次要按鈕放進問候列，字先是「登入」，第 3 節再換成「匯出報表」。</p>
-<p>第四章第 2 節把問候列排成了兩端對齊：問候靠左，按鈕靠右。所以次要按鈕放進去之後，會排在中間，不會貼著「新增任務」。</p>
-<p>要讓兩顆貼在一起，就把它們選起來按 Shift+A，包成一組。這一組在問候列裡算一樣東西，會整組靠右。放進去就會排到中間，所以這一節放好就一起包。</p>
-<p>第四章第 2 節說過，Shift+A 會照現在的位置排。兩顆現在離得很遠，所以包好之後，Gap 會是 Auto，寬度也是固定的。</p>
-<p>要把 Gap 接上第三章的 Space/12，寬度改成 Hug，兩顆才會隔 12 排在一起。</p>
-<p>最後替這一組取名 Desktop / Actions，成品展示也叫它 Actions。</p>
+<p>這顆按鈕之後會顯示「匯出報表」。這一節先把它放進問候列，文字先暫時保留「登入」，第 3 節再改成「匯出報表」。</p>
+<p>第四章第 2 節將問候列設為兩端對齊（問候靠左、按鈕靠右），所以把次要按鈕放進去後，它會被推到正中間，而不會貼在「新增任務」旁邊。要讓兩顆按鈕靠在一起，需要把它們一起選取後按 Shift+A 包成一個群組，讓這組在問候列裡被視為單一項目並整組靠右。</p>
+<p>就像第四章第 2 節提過的，Shift+A 會依物件當下的位置建立排版；因為兩顆按鈕原本相距甚遠，剛包好時 Gap 會是 Auto、寬度也是固定值。把 Gap 套用第三章的 Space/12，寬度改為 Hug，兩顆按鈕就會以 12 的間距緊密排在一起。最後替這一組命名為 Desktop / Actions（與成品展示的 Actions 一致）。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>按 + 複製錯了版本，照第 1 節的做法刪掉：先按 Esc，在 Layers 點那一行，按 Delete。再選對的版本重按 +。</p>
-<p>顏色換錯了，在 Selection colors 點那一格，再換一次就好。</p>
-<p>外框還沒改 Excluded 就先複製了，複製出來的版本也會是 50 高。一個一個選起來，改成 Excluded。</p>
-<p>新的顏色在 Variables 裡排到了中間，按住那一行，拖到最下面。</p>
-<p>按鈕拖錯了地方，按 Cmd+Z（Windows 是 Ctrl+Z）退回去，再拖一次。</p>
-<p>包錯了框，馬上按 Cmd+Z（Windows 是 Ctrl+Z）。已經做了別的事，就照第三章第 5 節的做法：在那個框上按右鍵，選 Ungroup。</p>
+<p>如果不小心按 + 複製錯版本，照第 1 節的做法先按 Esc，再到 Layers 點選那一行按 Delete 刪除，重新選對版本再按 +。顏色換錯的話，在 Selection colors 點回那一格重選即可。如果忘記先把外框改成 Excluded 就已經複製，導致新版本高度也是 50，再逐一選取改為 Excluded 就好。</p>
+<p>要是新建的顏色在 Variables 裡跑到了中間，按住那一行拖回最下方即可。按鈕拖錯位置可以按 Cmd+Z（Windows 是 Ctrl+Z）復原再重拖；如果包錯外框，當下可以按 Cmd+Z（Windows 是 Ctrl+Z），若已經繼續做了別的步驟，就照第三章第 5 節的做法在該外框按右鍵選 Ungroup。</p>
 
 <p data-kind="段">動手</p>
-<p>動手前先知道兩件事。</p>
+<p>動手前先確認兩件事：</p>
 <ul>
-<li><strong>色卡清單別選錯</strong>：搜尋時，最上面是你自己的顏色。下面如果還有 Simple Design System、iOS and iPadOS 27 這類內建的顏色組，裡面也有同名的顏色，不要選。</li>
-<li><strong>關掉色卡清單</strong>：點清單右上的 ×。</li>
+<li><strong>色卡清單別選錯</strong>：搜尋顏色時，最上方是自己的變數；如果下方出現 Simple Design System、iOS and iPadOS 27 等內建顏色組，裡面也有同名項目，請不要選取。</li>
+<li><strong>關閉色卡清單</strong>：選完顏色後，點選清單右上角的 × 即可關閉。</li>
 </ul>
 
 <p data-kind="段">補上停用</p>
 <section data-kind="步驟" data-label="1">
-<h3>建兩個停用的顏色</h3>
+<h3>建立兩個停用顏色</h3>
 <ul>
-<li>點最左邊那一排的 <strong>Variables</strong>，在 Collections 點 <strong>Studio</strong>。</li>
-<li>照第一章第 3 節的做法，建兩個 Color 變數，名字和色碼照上面的表。</li>
-<li>打開第一章第 7 節的 <a href="https://webaim.org/resources/contrastchecker/">WebAIM 對比檢查器</a>，Foreground 填 526075，Background 填 E2E8F0。</li>
+<li>點選最左側工具列的 <strong>Variables</strong>，在 Collections 裡點選 <strong>Studio</strong>。</li>
+<li>照第一章第 3 節的做法建立兩個 Color 變數，名稱與色碼照上方表格填寫。</li>
+<li>打開第一章第 7 節用過的 <a href="https://webaim.org/resources/contrastchecker/">WebAIM 對比檢查器</a>，Foreground 填入 526075，Background 填入 E2E8F0。</li>
 </ul>
 <p><code data-kind="複製">Disabled</code></p>
 <p><code data-kind="複製">E2E8F0</code></p>
 <p><code data-kind="複製">Disabled Text</code></p>
 <p><code data-kind="複製">526075</code></p>
 <figure><img src="img/L2-1v-f41e92e0.webp" width="1440" height="1067" loading="lazy" decoding="async" alt="Variables 視窗，Studio 旁的數字是 16；最下面兩行 Disabled E2E8F0 和 Disabled Text 526075 被框起來，標著新的兩個顏色"></figure>
-<p data-kind="看到">做完會看到：Studio 最下面多了 Disabled 和 Disabled Text，Studio 旁邊的數字變成 16。檢查器顯示 5.17:1，通過。</p>
+<p data-kind="看到">做完會看到：Studio 最下方多了 Disabled 和 Disabled Text，Studio 旁的數量變成 16；對比檢查器顯示 5.17:1，通過標準。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>主要按鈕的停用</h3>
+<h3>做出主要按鈕的停用狀態</h3>
 <ul>
-<li>點最左邊那一排的 <strong>File</strong>，回到 Layers。</li>
-<li>在 Layers 點 Components 底下的 <strong>Button</strong>，點畫布上元件組下方的紫色 <strong>+</strong>。</li>
-<li>右側 State 那一格反白後，打 <strong>Disabled</strong>，按 Enter。</li>
-<li>往下捲到 Selection colors，點 Primary 那一格的色塊，搜尋 Disabled，點 <strong>Disabled</strong>，關掉清單。</li>
-<li>點 On Primary 那一格的色塊，搜尋 Disabled，點 <strong>Disabled Text</strong>，關掉清單。</li>
+<li>點選最左側的 <strong>File</strong> 回到 Layers。</li>
+<li>在 Layers 點選 Components 底下的 <strong>Button</strong>，再點畫布上元件組下方的紫色 <strong>+</strong>。</li>
+<li>右側面板的 State 欄位反白後，輸入 <strong>Disabled</strong> 並按 Enter。</li>
+<li>往下捲動到 Selection colors，點選 Primary 那一格的色塊，搜尋並選取 <strong>Disabled</strong>，關閉清單。</li>
+<li>接著點選 On Primary 那一格的色塊，搜尋並選取 <strong>Disabled Text</strong>，關閉清單。</li>
 </ul>
 <p><code data-kind="複製">Disabled</code></p>
-<figure><img src="img/L2-2v-Selection-colors-1cc49d0c.webp" width="1440" height="762" loading="lazy" decoding="async" alt="Layers 選著 Primary, Disabled；右側 Selection colors 的 Primary 色塊被框起來；打開的色卡清單搜尋 Disabled，最上面自己的 Disabled 被框起來，下面 Simple Design System 的顏色標著內建的不要選"></figure>
-<p data-kind="看到">做完會看到：第四顆按鈕變成淺灰底、深灰字。Layers 最上面一行是 Primary, Disabled。</p>
+<figure><img src="img/L2-2v-Selection-colors-1cc49d0c.webp" width="1440" height="762" loading="lazy" decoding="async" alt="Layers 選取 Primary, Disabled；右側 Selection colors 的 Primary 色塊被框起來；打開的色卡清單搜尋 Disabled，最上面自己的 Disabled 被框起來，下面 Simple Design System 的顏色標著內建的不要選"></figure>
+<p data-kind="看到">做完會看到：第四顆按鈕變成淺灰底配深灰字，Layers 最上方一行顯示 Primary, Disabled。</p>
 </section>
 
 <p data-kind="段">做次要按鈕</p>
 <section data-kind="步驟" data-label="3">
-<h3>次要按鈕的一般</h3>
-<p>提醒：Selection colors 每換一次，格子順序可能會變，看格子上的名字。</p>
+<h3>做出次要按鈕的一般狀態</h3>
+<p>提醒：Selection colors 每換一次顏色，格子順序就可能改變，操作時請看格子上的名稱。</p>
 <ul>
-<li>在 Layers 點 Components 底下的 <strong>Button</strong>，點元件組下方的紫色 <strong>+</strong>。新的版本又是 Primary、Default，右側會跳出衝突的提醒。</li>
-<li>這一次要改的是 Type：如果 State 那一格反白，先不要打字。直接點右側 Type 右邊的小箭頭，點 <strong>Add new...</strong>，打 <strong>Secondary</strong>，按 Enter。</li>
-<li>在 Selection colors，把 Primary 換成 <strong>Card</strong>。</li>
-<li>再把 On Primary 換成 <strong>Primary</strong>（清單最上面那一個）。</li>
+<li>在 Layers 點選 Components 底下的 <strong>Button</strong>，點一下元件組下方的紫色 <strong>+</strong>。新版本預設又是 Primary、Default，右側面板會跳出衝突提醒。</li>
+<li>這次要改的是 Type：即使 State 欄位呈現反白，先不要打字，直接點選右側面板 Type 旁的小箭頭，選取 <strong>Add new...</strong>，輸入 <strong>Secondary</strong> 後按 Enter。</li>
+<li>在 Selection colors 中，將 Primary 換成 <strong>Card</strong>。</li>
+<li>再將 On Primary 換成 <strong>Primary</strong>（選清單最上方自己的那一個）。</li>
 </ul>
 <p><code data-kind="複製">Secondary</code></p>
 <figure><img src="img/L2-3v-TypeSecondary-47150bf9.webp" width="1440" height="686" loading="lazy" decoding="async" alt="Layers 最上面是新的版本 Primary, Default；右側 Type 的小箭頭打開選單：Primary 和 Add new...，下面是衝突的提醒"></figure>
-<p data-kind="看到">做完會看到：衝突的提醒消失，第五顆按鈕變成白底綠字。Layers 最上面一行是 Secondary, Default。</p>
+<p data-kind="看到">做完會看到：衝突提醒消失，第五顆按鈕變成白底綠字，Layers 最上方一行顯示 Secondary, Default。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>加上外框</h3>
+<h3>替次要按鈕加上外框</h3>
 <ul>
-<li>在右側找到 Stroke，點 Stroke 右邊的 <strong>+</strong>。</li>
-<li>按鈕出現黑色外框，旁邊跳出調色盤，停在 Custom。點調色盤上方的 <strong>Libraries</strong>。</li>
-<li>搜尋 Control，點 <strong>Control Border</strong>，關掉清單。</li>
+<li>在右側面板找到 Stroke，點選 Stroke 旁的 <strong>+</strong>。</li>
+<li>按鈕會出現黑色外框並彈出調色盤（預設停在 Custom），點選調色盤上方的 <strong>Libraries</strong>。</li>
+<li>搜尋 Control，點選 <strong>Control Border</strong>，關閉清單。</li>
 </ul>
 <figure><img src="img/L2-4v-Control-Border-da72619c.webp" width="976" height="560" loading="lazy" decoding="async" alt="Stroke 右邊的 + 標 ①；按下去出現 000000 的黑色外框和調色盤，上方的 Libraries 分頁標 ②；搜尋 Control，最上面的 Control Border 標 ③"></figure>
-<p data-kind="看到">做完會看到：第五顆按鈕有一圈灰色外框。畫布上按鈕下面的尺寸變成 322 × 50 Hug。</p>
+<p data-kind="看到">做完會看到：第五顆按鈕多了一圈灰色外框，畫布上按鈕下方的尺寸變成 322 × 50 Hug。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>外框不算進排版</h3>
+<h3>設定外框不算進排版</h3>
 <ul>
-<li>按鈕還選著，在右側 Auto layout 區，點 Gap 右邊的設定圖示。</li>
-<li>在跳出的 Auto layout settings，Inside stroke 右邊點小箭頭，選 <strong>Excluded</strong>。</li>
-<li>點視窗右上的 ×。</li>
+<li>保持這顆按鈕的選取狀態，在右側面板的 Auto layout 區點選 Gap 旁的設定圖示。</li>
+<li>在跳出的 Auto layout settings 中，點選 Inside stroke 旁的小箭頭，選擇 <strong>Excluded</strong>。</li>
+<li>點選視窗右上角的 × 關閉設定。</li>
 </ul>
 <figure><img src="img/L2-5v-74b414d9.webp" width="976" height="720" loading="lazy" decoding="async" alt="Gap 右邊的設定圖示標 ①；Auto layout settings 裡 Inside stroke 的選單打開，Excluded 標 ②；畫布上按鈕的尺寸是 322 × 50 Hug，標著高 50"></figure>
-<p data-kind="看到">做完會看到：尺寸回到 322 × 48 Hug，灰色外框還在。</p>
+<p data-kind="看到">做完會看到：按鈕尺寸回到 322 × 48 Hug，灰色外框依然保留。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>次要按鈕的滑過</h3>
+<h3>做出次要按鈕的滑過狀態</h3>
 <ul>
-<li>在 Layers 點 <strong>Secondary, Default</strong>。</li>
-<li>滑鼠移到畫布上這顆按鈕，點它下面的紫色 <strong>+</strong>。</li>
-<li>右側 State 那一格反白後，打 <strong>Hover</strong>，按 Enter。</li>
-<li>在 Selection colors，把 Card 換成 <strong>Primary Soft</strong>。</li>
+<li>在 Layers 點選 <strong>Secondary, Default</strong>。</li>
+<li>把滑鼠移到畫布上這顆按鈕，點一下它下方的紫色 <strong>+</strong>。</li>
+<li>右側面板的 State 欄位反白後，輸入 <strong>Hover</strong> 並按 Enter。</li>
+<li>在 Selection colors 中，將 Card 換成 <strong>Primary Soft</strong>。</li>
 </ul>
 <p><code data-kind="複製">Hover</code></p>
-<figure><img src="img/L2-7v-f7751485.webp" width="1136" height="700" loading="lazy" decoding="async" alt="選著 Secondary, Default 按 + 之後，Layers 最上面多一行新的版本；畫布最下面多一顆有外框的白底按鈕，標著也有外框、高 48"></figure>
-<p data-kind="看到">做完會看到：新的按鈕也有灰色外框、高 48。State 改成 Hover 後，底色變成淺綠。</p>
+<figure><img src="img/L2-7v-f7751485.webp" width="1136" height="700" loading="lazy" decoding="async" alt="選取 Secondary, Default 按 + 之後，Layers 最上面多一行新的版本；畫布最下面多一顆有外框的白底按鈕，標著也有外框、高 48"></figure>
+<p data-kind="看到">做完會看到：新複製出來的按鈕同樣帶有灰色外框且高度為 48；把 State 改成 Hover 並換色後，底色變成淺綠。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>次要按鈕的按下</h3>
+<h3>做出次要按鈕的按下狀態</h3>
 <ul>
-<li>在 Layers 點 <strong>Secondary, Hover</strong>，滑鼠移到這顆按鈕，點它下面的紫色 <strong>+</strong>。</li>
-<li>State 那一格反白後，打 <strong>Pressed</strong>，按 Enter。</li>
-<li>在 Selection colors，把 Control Border 換成 <strong>Primary</strong>（清單最上面那一個）。</li>
+<li>在 Layers 點選 <strong>Secondary, Hover</strong>，滑鼠移到畫布上這顆按鈕，點一下它下方的紫色 <strong>+</strong>。</li>
+<li>State 欄位反白後，輸入 <strong>Pressed</strong> 並按 Enter。</li>
+<li>在 Selection colors 中，將 Control Border 換成 <strong>Primary</strong>（清單最上方自己的那一個）。</li>
 </ul>
 <p><code data-kind="複製">Pressed</code></p>
 <figure><img src="img/L2-8v-Primary-0a2327bc.webp" width="976" height="720" loading="lazy" decoding="async" alt="Selection colors 的 Control Border 被框起來；色卡清單搜尋 Primary，最上面自己的 Primary 被框起來；下面 iOS and iPadOS 27 的顏色標著內建的不要選"></figure>
-<p data-kind="看到">做完會看到：外框變成綠色。Selection colors 只剩 Primary 和 Primary Soft 兩格，因為字和外框都用 Primary，合成了一格。</p>
+<p data-kind="看到">做完會看到：外框變成綠色；Selection colors 只剩 Primary 和 Primary Soft 兩格，因為文字和外框都套用了 Primary，自動合併成同一格。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>次要按鈕的停用</h3>
+<h3>做出次要按鈕的停用狀態</h3>
 <ul>
-<li>在 Layers 點 <strong>Secondary, Pressed</strong>，滑鼠移到這顆按鈕，點它下面的紫色 <strong>+</strong>。</li>
-<li>State 那一格反白後，打 <strong>Disabled</strong>，按 Enter。</li>
-<li>在 Stroke 底下那一行，點最右邊的 <strong>−</strong>，拿掉外框。</li>
-<li>在 Selection colors，把 Primary 換成 <strong>Disabled Text</strong>，Primary Soft 換成 <strong>Disabled</strong>。</li>
+<li>在 Layers 點選 <strong>Secondary, Pressed</strong>，滑鼠移到畫布上這顆按鈕，點一下它下方的紫色 <strong>+</strong>。</li>
+<li>State 欄位反白後，輸入 <strong>Disabled</strong> 並按 Enter。</li>
+<li>在 Stroke 底下那一行點選最右邊的 <strong>−</strong>，移除外框。</li>
+<li>在 Selection colors 中，將 Primary 換成 <strong>Disabled Text</strong>，再將 Primary Soft 換成 <strong>Disabled</strong>。</li>
 </ul>
 <p><code data-kind="複製">Disabled</code></p>
 <figure><img src="img/L2-9v-5c33fcfe.webp" width="976" height="720" loading="lazy" decoding="async" alt="拿掉外框之後，Stroke 那一行只剩 +，標著外框拿掉了；Selection colors 剩 Primary 和 Primary Soft 兩格"></figure>
-<figure><img src="img/L2-10v-86642262.webp" width="1136" height="880" loading="lazy" decoding="async" alt="選起元件組，畫布上由上往下 8 顆按鈕：綠色三種、灰色停用、白底外框、兩顆淺綠、灰色停用，下面寫著 8 Variants；Layers 裡 Button 底下 8 行"></figure>
-<p data-kind="看到">做完會看到：最後一顆和主要按鈕的停用一樣，淺灰底、深灰字、沒有外框。在 Layers 點 Button，元件組下面寫著 8 Variants。</p>
+<figure><img src="img/L2-10v-86642262.webp" width="1136" height="880" loading="lazy" decoding="async" alt="選取元件組，畫布上由上往下 8 顆按鈕：綠色三種、灰色停用、白底外框、兩顆淺綠、灰色停用，下面寫著 8 Variants；Layers 裡 Button 底下 8 行"></figure>
+<p data-kind="看到">做完會看到：最後一顆按鈕和主要按鈕的停用外觀一致，為淺灰底、深灰字且沒有外框。在 Layers 點選 Button，元件組下方會顯示 8 Variants。</p>
 </section>
 
 <p data-kind="段">放上桌面</p>
 <section data-kind="步驟" data-label="9">
 <h3>把次要按鈕放進問候列</h3>
 <ul>
-<li>點最左邊那一排的 <strong>Assets</strong>，點 Created in this file。</li>
-<li>按住 <strong>Button</strong>，拖到桌面問候列「新增任務」的左邊放開（位置看下面第一張圖）。</li>
-<li>在右側 Type 右邊點小箭頭，選 <strong>Secondary</strong>。</li>
-<li>點最左邊那一排的 <strong>File</strong>，回到 Layers。</li>
+<li>點選最左側工具列的 <strong>Assets</strong>，點開 Created in this file。</li>
+<li>按住清單裡的 <strong>Button</strong>，拖曳到桌面問候列「新增任務」的左側空白處放開（放開位置參考下方的示範圖）。</li>
+<li>在右側面板的 Type 旁點一下小箭頭，選取 <strong>Secondary</strong>。</li>
+<li>點選最左側的 <strong>File</strong> 回到 Layers。</li>
 </ul>
 <figure><img src="img/L2-11a-c387b401.webp" width="600" height="300" loading="lazy" decoding="async" alt="桌面問候列右邊是「新增任務」；它左邊一塊空白被框起來，標著拖到這裡放開"></figure>
 <figure><img src="img/L2-11v-a0b2eefc.webp" width="1400" height="420" loading="lazy" decoding="async" alt="桌面問候列：左邊是問候，中間一顆白底外框的「登入」按鈕，標著放進來的次要按鈕排在中間；右邊是「新增任務」"></figure>
-<p data-kind="看到">做完會看到：一顆白底外框的「登入」按鈕，排在問候列的中間。下一步把它和「新增任務」排在一起。</p>
+<p data-kind="看到">做完會看到：一顆白底外框的「登入」按鈕出現在問候列正中間，下一步我們會把它和「新增任務」排在一起。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
-<h3>兩顆按鈕包成一組</h3>
+<h3>把兩顆按鈕包成一組</h3>
 <ul>
-<li>在 Layers 展開 Screen / Desktop、Desktop / Body、Desktop / Greeting。</li>
-<li>點底下第一個 Button，按住 Shift 點第二個 Button，再按 <strong>Shift+A</strong>。</li>
-<li>在右側 Gap 右邊點小箭頭，點 <strong>Apply variable...</strong>，選 Space 底下的 <strong>12</strong>。</li>
-<li>在 W 右邊點小箭頭，選 <strong>Hug contents</strong>。</li>
-<li>在 Layers 雙擊這個新的框（Frame 1），改名成 <strong>Desktop / Actions</strong>。</li>
+<li>在 Layers 依序展開 Screen / Desktop → Desktop / Body → Desktop / Greeting。</li>
+<li>點選底下第一個 Button，按住 Shift 點選第二個 Button，接著按 <strong>Shift+A</strong>。</li>
+<li>在右側面板的 Gap 旁點一下小箭頭，選取 <strong>Apply variable...</strong>，套用 Space 底下的 <strong>12</strong>。</li>
+<li>在 W 旁點一下小箭頭，選取 <strong>Hug contents</strong>。</li>
+<li>在 Layers 對這個新建的外框（Frame 1）點兩下，改名為 <strong>Desktop / Actions</strong>。</li>
 </ul>
 <p><code data-kind="複製">Desktop / Actions</code></p>
 <figure><img src="img/L2-12v-d72c9f4e.webp" width="1136" height="680" loading="lazy" decoding="async" alt="Layers 展開 Screen / Desktop、Desktop / Body、Desktop / Greeting，底下兩個 Button 都選起來，標著 Desktop / Greeting 底下的兩個 Button"></figure>
@@ -269,65 +249,65 @@
 <figure><img src="img/L2-14v-GapSpace12-0a1876e9.webp" width="480" height="560" loading="lazy" decoding="async" alt="變數清單 Space 底下 4、8、12、16、24、32、48，12 被框起來"></figure>
 <figure><img src="img/L2-15v-Actions-ea3ec9b3.webp" width="1440" height="686" loading="lazy" decoding="async" alt="Layers 裡新的框改名 Desktop / Actions；右側 W 430 Hug、Gap 12 被框起來"></figure>
 <figure><img src="img/L2-17v-12b5908f.webp" width="1400" height="420" loading="lazy" decoding="async" alt="桌面問候列：問候在左邊；右邊白底外框的「登入」和綠色的「新增任務」排在一起，標著兩顆排在一起，貼著右邊"></figure>
-<p data-kind="看到">做完會看到：兩顆按鈕排在一起，隔 12，貼著問候列的右邊。選起 Desktop / Actions，右側是 W 430 Hug、Gap 12。</p>
+<p data-kind="看到">做完會看到：兩顆按鈕以 12 的間距並排在一起，並貼齊問候列右側；選取 Desktop / Actions 時，右側面板顯示 W 430 Hug、Gap 12。</p>
 </section>
 
 <p data-kind="段">寫進規則表</p>
 <section data-kind="步驟" data-label="11">
-<h3>寫第 5 行：按鈕</h3>
-<p>做法和第四章第 5 節寫第 4 行一樣。多了一行，字會靠近規則表的下緣，所以最後把規則表加高。</p>
+<h3>寫入第 5 行：按鈕</h3>
+<p>做法和第四章第 5 節補寫第 4 行相同。多了一行後文字會貼近規則表下緣，所以最後一併把規則表拉高。</p>
 <ul>
-<li>複製下面這一行。</li>
-<li>在 Layers 展開 Rules，點「元件　主元件放在……」那一行，按 Shift+2。</li>
-<li>在畫布上雙擊這段字，在第 4 行最後的「對話框」後面點一下，按 Enter，貼上，按 Esc。</li>
-<li>在 Layers 點 <strong>Rules</strong>，把右側的 H 改成 <strong>2264</strong>。</li>
+<li>複製下方這一行文字。</li>
+<li>在 Layers 展開 Rules，點選「元件　主元件放在……」那一行，按 Shift+2 縮放至畫面中央。</li>
+<li>在畫布上對這段文字點兩下，在第 4 行末尾的「對話框」後面點一下，按 Enter 換行、貼上，再按 Esc 結束編輯。</li>
+<li>在 Layers 點選 <strong>Rules</strong>，將右側面板的 H 改成 <strong>2264</strong>。</li>
 </ul>
 <p><code data-kind="複製">按鈕　Type：Primary 畫面最重要的動作、Secondary 比較不重要的動作｜State：Default、Hover、Pressed、Disabled｜停用的字 5.17:1 通過</code></p>
-<figure><img src="img/L2-16v-a611e138.webp" width="976" height="360" loading="lazy" decoding="async" alt="元件、圓角與陰影下面五行，第 5 行是按鈕，折成兩行，標著第 5 行：按鈕；右側 Rules 的 H 是 2264"></figure>
-<p data-kind="看到">做完會看到：「元件、圓角與陰影」下面有五行，第 5 行是按鈕，折成兩行。選起 Rules，右側 H 是 2264。</p>
+<figure><img src="img/L2-16v-a611e138.webp" width="976" height="360" loading="lazy" decoding="async" alt="元件、圓角與陰影下面五行，第 5 行是按鈕，自動換成兩行，標著第 5 行：按鈕；右側 Rules 的 H 是 2264"></figure>
+<p data-kind="看到">做完會看到：「元件、圓角與陰影」下方共有五行，第 5 行是按鈕規則並自動換成兩行；選取 Rules 時右側 H 顯示 2264。</p>
 </section>
 
 <section data-kind="重點">
-<p><strong>UX 常識：還不能按，就先別讓人按</strong></p>
-<p>Nielsen Norman Group 整理的十大易用性原則裡，有一條叫「預防錯誤」：好的錯誤說明很重要，但更好的設計，是讓錯誤一開始就不會發生。</p>
-<p>停用按鈕就是這樣。資料還沒填完，按鈕先停用，成員就不會按了才看到錯誤；能按了，它再變回主色。</p>
+<p><strong>UX 常識：還不能按，就先別讓使用者按</strong></p>
+<p>Nielsen Norman Group 整理的十大易用性原則中，有一條叫「預防錯誤」：清楚的錯誤說明固然重要，但更好的設計，是讓錯誤一開始就沒有機會發生。</p>
+<p>停用按鈕正是這個原則的應用：當資料還沒填完時先把按鈕設為停用，成員就不會點下去才跳出錯誤；等所有條件都備齊了，按鈕再恢復為主色可點擊狀態。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Button 元件組下面寫著 8 Variants。Layers 裡 Primary 和 Secondary 各有 Default、Hover、Pressed、Disabled。</li>
-<li>8 個版本都是 322 × 48。次要按鈕前三個有外框。</li>
-<li>色卡 Studio 有 16 個顏色，最後兩個是 Disabled 和 Disabled Text。</li>
-<li>桌面問候列右邊，是 Desktop / Actions 這一組：白底的「登入」和綠色的「新增任務」，隔 12。</li>
-<li>規則表「元件、圓角與陰影」第 5 行是按鈕。</li>
+<li>Button 元件組下方顯示 8 Variants，Layers 裡 Primary 和 Secondary 各自擁有 Default、Hover、Pressed、Disabled 四種狀態。</li>
+<li>8 個版本尺寸皆為 322 × 48，其中次要按鈕的前三個狀態帶有外框。</li>
+<li>色卡 Studio 共有 16 個顏色，最後兩個為 Disabled 與 Disabled Text。</li>
+<li>桌面問候列右側是 Desktop / Actions 群組，裡面並排著白底的「登入」與綠色的「新增任務」，間距為 12。</li>
+<li>規則表「元件、圓角與陰影」第 5 行已補上按鈕規則。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>按 + 之後打字，State 那一格沒有變</summary><p>格子還沒反白，打的字沒有進去。在 Layers 點最上面那一行新的版本，右側 State 那一格會反白，再打一次。</p></details>
-<details><summary>第 3 步把 Secondary 打進了 State</summary><p>State 變成了 Secondary。點 State 那一格的字，改回 Default；再點 Type 右邊的小箭頭，照第 3 步加 Secondary。</p></details>
-<details><summary>找不到按鈕下面的紫色 +</summary><p>先在 Layers 點好那個版本，再把滑鼠移到畫布上這顆按鈕，+ 才會出現。</p></details>
-<details><summary>做停用時換了字的顏色，外框也跟著變了</summary><p>字和外框用同一個顏色，Selection colors 只列一格。停用不要外框，在 Stroke 底下那一行點最右邊的 − 拿掉就好。</p></details>
-<details><summary>包起來之後，兩顆按鈕還是分得很開</summary><p>Gap 還是 Auto，或寬度還是固定的。選起 Desktop / Actions，照第 10 步把 Gap 接上 12、W 改成 Hug contents。</p></details>
-<details><summary>色卡清單裡搜不到 Disabled</summary><p>第 1 步的兩個顏色可能建到別的集合。點 Variables，看 Disabled 和 Disabled Text 是不是在 Studio 底下。</p></details>
+<details><summary>按 + 之後打字，State 那一格沒有變化</summary><p>代表欄位還沒有處於反白狀態，輸入的文字沒有進到欄位裡。請在 Layers 點選最上方剛新增的那一行版本，確認右側 State 欄位反白後再重新輸入。</p></details>
+<details><summary>第 3 步不小心把 Secondary 打進 State 了</summary><p>這會讓 State 變成 Secondary。點一下 State 欄位的文字改回 Default，再點 Type 旁的小箭頭照第 3 步新增 Secondary 即可。</p></details>
+<details><summary>找不到按鈕下方的紫色 +</summary><p>必須先在 Layers 點選目標版本，再把滑鼠游標移到畫布上那顆按鈕的位置，下方的紫色 + 才會顯示。</p></details>
+<details><summary>製作停用時換了字色，外框也跟著變色了</summary><p>因為文字和外框共用同一個顏色，在 Selection colors 會合併成同一格。停用狀態不需要外框，直接在 Stroke 底下那一行點最右邊的 − 移除即可。</p></details>
+<details><summary>包成群組之後，兩顆按鈕還是隔得很開</summary><p>表示 Gap 還是 Auto，或寬度仍是固定值。選取 Desktop / Actions，照第 10 步把 Gap 套用 Space/12、W 改為 Hug contents。</p></details>
+<details><summary>色卡清單裡找不到 Disabled</summary><p>第 1 步建立的兩個顏色可能誤建到其他集合裡了。打開 Variables 確認 Disabled 和 Disabled Text 是否位於 Studio 底下。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>停用的按鈕不能按，為什麼字還要檢查對比？</li>
-<li>用 Selection colors 換顏色，和在 Fill 換有什麼不一樣？什麼時候要小心？</li>
-<li>次要按鈕放進問候列後，為什麼要和「新增任務」包成一組？</li>
+<li>停用的按鈕既然不能按，為什麼文字還是要檢查對比度？</li>
+<li>用 Selection colors 換色和在 Fill 換色有什麼差別？使用時什麼情況要特別注意？</li>
+<li>次要按鈕放進問候列之後，為什麼要和「新增任務」包成一個群組？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>8 個版本都做好了，次要按鈕也放上了桌面。可是它的字還是「登入」，寬度也和登入卡片一樣寬。到了第 3 節，把按鈕的字改成 Label 屬性：在右側的格子直接填「匯出報表」，寬度也跟著字走。</p>
+<p>8 個版本都完成了，次要按鈕也放上桌面，但它的文字依然是「登入」，寬度也和登入卡片一樣寬。第 3 節會把按鈕文字改成 Label 屬性，讓你在右側欄位直接輸入「匯出報表」，並讓寬度隨著文字自動調整。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH5-1.html">← 上一節：按鈕做成一組：一般、滑過、按下</a><a class="primary" href="CH5-3.html">下一節：按鈕的字改成 Label 屬性 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch05/CH5-2.html","ch":5,"les":2,"steps":11,"chars":5853,"label":"第五章 第 2 節：停用與次要按鈕：湊滿 8 種"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch05/CH5-2.html","ch":5,"les":2,"steps":11,"chars":6356,"label":"第五章 第 2 節：停用與次要按鈕：湊滿 8 種"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

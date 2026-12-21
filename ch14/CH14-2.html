@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十四章｜第 2 節：拿走查清單，一張畫面一張畫面看｜UI/UX 設計師</title>
-<meta name="description" content="第 1 節寫好了任務卡和測試計畫。照卡走之前，先做一件比較快的事：拿一張固定的清單，把原型從起點播放一次，每到一張畫面，就對著清單看，按鈕也按按看。對不上的地方，分兩行記下來，一行寫看到什麼，一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間，第 3 節再照卡走。">
+<meta name="description" content="第 1 節寫好了任務卡和測試計畫。在照任務卡測試之前，先做一件比較快的檢查：拿一張固定的清單，把原型從起點播放一次，每到一張畫面就對著清單檢查，能按的按鈕也按按看；對不上的地方分兩行記下來，一行寫看到什麼、一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間後，第 3 節再照著任務卡走一次。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十四章｜第 2 節：拿走查清單，一張畫面一張畫面看｜UI/UX 設計師">
-<meta property="og:description" content="第 1 節寫好了任務卡和測試計畫。照卡走之前，先做一件比較快的事：拿一張固定的清單，把原型從起點播放一次，每到一張畫面，就對著清單看，按鈕也按按看。對不上的地方，分兩行記下來，一行寫看到什麼，一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間，第 3 節再照卡走。">
+<meta property="og:description" content="第 1 節寫好了任務卡和測試計畫。在照任務卡測試之前，先做一件比較快的檢查：拿一張固定的清單，把原型從起點播放一次，每到一張畫面就對著清單檢查，能按的按鈕也按按看；對不上的地方分兩行記下來，一行寫看到什麼、一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間後，第 3 節再照著任務卡走一次。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch14/CH14-2.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十四章｜第 2 節：拿走查清單，一張畫面一張畫面看｜UI/UX 設計師">
-<meta name="twitter:description" content="第 1 節寫好了任務卡和測試計畫。照卡走之前，先做一件比較快的事：拿一張固定的清單，把原型從起點播放一次，每到一張畫面，就對著清單看，按鈕也按按看。對不上的地方，分兩行記下來，一行寫看到什麼，一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間，第 3 節再照卡走。">
+<meta name="twitter:description" content="第 1 節寫好了任務卡和測試計畫。在照任務卡測試之前，先做一件比較快的檢查：拿一張固定的清單，把原型從起點播放一次，每到一張畫面就對著清單檢查，能按的按鈕也按按看；對不上的地方分兩行記下來，一行寫看到什麼、一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間後，第 3 節再照著任務卡走一次。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch14/CH14-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,19 +53,17 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十四章 · 第 2 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十四章｜第 2 節</p>
 <h1>第十四章｜第 2 節：拿走查清單，一張畫面一張畫面看</h1>
-<p data-kind="導言">第 1 節寫好了任務卡和測試計畫。照卡走之前，先做一件比較快的事：拿一張固定的清單，把原型從起點播放一次，每到一張畫面，就對著清單看，按鈕也按按看。對不上的地方，分兩行記下來，一行寫看到什麼，一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間，第 3 節再照卡走。</p>
-<p><strong>學完第 2 節，你會</strong>：拿同一張清單看每一張畫面，不靠「感覺沒問題」；把一筆紀錄分成「看到」和「會怎樣」兩行寫；分得出哪些要記、哪些是原型本來就不做的、哪些先記下來第 4 節再判斷；說得出走查為什麼找不到全部，還要照任務卡測。</p>
+<p data-kind="導言">第 1 節寫好了任務卡和測試計畫。在照任務卡測試之前，先做一件比較快的檢查：拿一張固定的清單，把原型從起點播放一次，每到一張畫面就對著清單檢查，能按的按鈕也按按看；對不上的地方分兩行記下來，一行寫看到什麼、一行寫成員會怎樣。這叫走查。走查完先不改畫面，隔一段時間後，第 3 節再照著任務卡走一次。</p>
+<p><strong>學完第 2 節，你會</strong>：拿同一張清單檢查每一張畫面，不靠「感覺沒問題」；把一筆紀錄拆成「看到」和「會怎樣」兩行寫；分得出哪些要記、哪些是原型本來就不做的、哪些先記下來留待第 4 節判斷；說得出為什麼走查找不到全部問題，還是要照任務卡測試。</p>
 
 <p data-kind="段">帶著清單看，才不會只看自己記得的地方</p>
-<p>去看要租的房子，很多人會帶一張清單：採光、浴室有沒有窗、水壓夠不夠、插座在哪。每一間都對著同一張清單看。</p>
-<p>沒有清單的時候，眼睛會停在自己在意的地方。喜歡大窗戶的人，進門看到窗戶就覺得不錯，浴室看都沒看。有了清單，每一間都要問完同樣的問題，才不會漏掉。</p>
-<p>你的原型也一樣。播放自己畫的畫面時，手會照著記得的路點，眼睛跟著手走。走查清單讓你到了每一張畫面，都停下來問同樣的十一件事。</p>
+<p>去看租屋時，很多人會帶一張清單：採光、浴室有沒有窗、水壓夠不夠、插座在哪，每一間都照同一張清單看。如果沒有清單，眼睛很容易停在自己在意的地方——喜歡大窗戶的人進門看到窗戶就覺得不錯，浴室看都沒看；有了清單，每一間都得問完同樣的問題，才不容易漏掉。</p>
+<p>你的原型也一樣。播放自己畫的畫面時，手會照著記得的路點，眼睛跟著手走；走查清單能讓你到了每一張畫面，都停下來問同樣的十一件事。</p>
 
 <p data-kind="段">走查清單：前面學過的規則，整理成十一條</p>
-<p>這張清單沒有新東西。每一條都是前面某一章做畫面時的規則，括號裡寫的是在第幾章學過。</p>
-<p>例如第 10 條「可以取消、可以回上一頁」，第八章做確認對話框的時候放了「取消」，第十章串原型的時候接了返回。走查就是回頭看，每一張畫面是不是都做到了。</p>
+<p>這張清單沒有新東西，每一條都是前面某一章做畫面時學過的規則，括號裡標明了出自第幾章。例如第 10 條「可以取消、可以回上一頁」，第八章做確認對話框時放了「取消」，第十章串原型時接了返回；走查就是回頭確認，每一張畫面是不是都做到了。</p>
 <table>
-<tr><th>條</th><th>走查清單</th><th>對到十條原則的哪一條</th></tr>
+<tr><th>條</th><th>走查清單</th><th>對應到十條原則的哪一條</th></tr>
 <tr><td>1</td><td>看得出在哪一頁（第二、八章）</td><td>第 1 條</td></tr>
 <tr><td>2</td><td>按鈕上的字說得出按了會怎樣（第八章）</td><td>十條沒有</td></tr>
 <tr><td>3</td><td>一樣的東西長一樣（第四章）</td><td>第 4 條</td></tr>
@@ -78,15 +76,13 @@
 <tr><td>10</td><td>可以取消、可以回上一頁（第八、十章）</td><td>第 3 條</td></tr>
 <tr><td>11</td><td>內容比畫面長就能捲，最後一張不被蓋住（第十三章）</td><td>十條沒有</td></tr>
 </table>
-<p>最右邊一欄，對的是第四、五章看過的「十條介面設計原則」。下面的框寫了十條裡用到的那幾條叫什麼。</p>
-<p>第 2、4、11 條，在十條裡找不到直接對得上的。十條是大方向的原則，這三條是這門課在手機畫面上定的規則，比較細。對不上的就寫「十條沒有」，不用硬找一條配。</p>
+<p>最右邊一欄對應的是第四、五章看過的「十條介面設計原則」，下面的重點框列出了用到的那幾條名稱。第 2、4、11 條在十條裡找不到直接對應的，因為十條是大方向原則，這三條則是本課針對手機畫面訂的細部規則，對不上的直接寫「十條沒有」，不用硬配。</p>
 
 <section data-kind="重點">
 <p><strong>UX 常識：走查找得到沒做到的規則，取代不了讓人實際用</strong></p>
-<p>Nielsen Norman Group 有一篇文章，介紹怎麼做 heuristic evaluation，也就是這一章說的走查：拿一組原則，一條一條對著介面判斷，找出設計上的問題。</p>
-<p>文章也說，這種檢查取代不了使用者研究，兩種方法是互相補的：「heuristic evaluations cannot replace user research.」</p>
+<p>Nielsen Norman Group 有一篇文章介紹 heuristic evaluation，也就是這一章說的走查：拿一組原則逐條對照介面判斷，找出設計上的問題。但文章也強調，這種檢查取代不了使用者研究，兩種方法是互補的：「heuristic evaluations cannot replace user research.」</p>
 <p>出處：Kate Moran、Kelley Gordon，〈How to Conduct a Heuristic Evaluation〉，Nielsen Norman Group，2023，nngroup.com。</p>
-<p>走查最常用的原則，就是 Jakob Nielsen 在 1994 年整理的十條。Nielsen Norman Group 說，這十條從 1994 年到現在沒有改過。上面的表用到其中六條：</p>
+<p>走查最常用的原則，就是 Jakob Nielsen 在 1994 年整理的十條（Nielsen Norman Group 表示這十條至今沒有改過）。上面的表格用到其中六條：</p>
 <ul>
 <li>第 1 條：系統狀態要看得見（Visibility of System Status）</li>
 <li>第 3 條：使用者能控制、能退出（User Control and Freedom）</li>
@@ -99,76 +95,60 @@
 </section>
 
 <p data-kind="段">怎麼走：每到一張畫面，對清單，按按看</p>
-<p>走查在 402 × 874 的畫面上做，這一節不改畫面的大小。</p>
-<p>從 Flows 的起點播放，一個起點播完，再換下一個。每到一張新的畫面，先把十一條從頭對一次。</p>
-<p>有幾條，光看畫面看不出來，要按了才知道。第 7 條要按下去，看做完有沒有提示；第 10 條要按取消、按返回，看回不回得去。所以畫面上能按的，都按一次。</p>
+<p>走查在 402 × 874 的畫面上進行，這一節先不改畫面尺寸。從 Flows 的起點開始播放，一個起點播完再換下一個；每到一張新畫面，先把十一條從頭對一次。</p>
+<p>其中有幾條光看畫面看不出來，一定要按下去才知道——例如第 7 條要按了才知道做完有沒有提示，第 10 條要按取消、按返回才知道回不回得去。所以畫面上能按的按鈕都要按一次。</p>
 
 <p data-kind="段">示範：新增任務，按「建立任務」和按「取消」</p>
-<p>從「工作室任務 App」播放，登入以後到清單，按右下角的＋，進到新增任務。</p>
-<p>先按「建立任務」，畫面提醒要先填標題。點標題，標題就填好了，再按一次「建立任務」。</p>
-<p>畫面回到清單。清單和剛才一樣，上面還是 5 / 8 件已完成，待處理還是三件，等了幾秒，也沒有出現任何提示。</p>
-<p>再走一次同一條路，這次到了填好的那一張，按「取消」。回到的清單，和按「建立任務」那次一模一樣。</p>
+<p>從「工作室任務 App」播放，登入到清單後按右下角的＋，進入新增任務畫面。先按「建立任務」，畫面會提醒要先填標題；點標題填好後，再按一次「建立任務」，畫面回到清單，但上面還是 5 / 8 件已完成、待處理還是三件，等了幾秒也沒出現任何提示。</p>
+<p>再走一次同一條路，這次到了填好的畫面改按「取消」，結果回到的清單和剛才按「建立任務」一模一樣。</p>
 <figure><img src="img/L2-02-31b3a237.webp" width="1304" height="1218" decoding="async" alt="左邊是新增任務畫面，標題、說明都填好了，下方「取消」和「建立任務」兩顆按鈕各框起來；兩條紅色箭頭，一條標「按「建立任務」」，一條標「按「取消」」，都指到右邊同一張清單畫面，上面寫 5 / 8 件已完成、待處理 3"></figure>
-<p>對著清單看，第 7 條「做完有提示」對不上。新增任務做完了，畫面上什麼都沒說。按「建立任務」和按「取消」到的是同一張畫面，成員分不出自己剛才是加進去了，還是取消了。</p>
-<p>第八章第 1 節做提示的時候說過，之後新增完任務，也會用同一種提示，只是字不一樣。原型裡，新增任務這裡還沒有接上它。</p>
+<p>對著走查清單看，這就對不上第 7 條「做完有提示」：新增任務完成後畫面上什麼都沒說，按「建立任務」和按「取消」回到同一張畫面，成員分不出自己剛才是新增成功還是取消了。第八章第 1 節做提示時提過，之後新增完任務也會用同一種提示（只是換文字），但目前原型裡的新增任務還沒接上它。</p>
 
-<p data-kind="段">同一步裡，清單沒有多一筆，這個不記</p>
-<p>剛才按「建立任務」以後，待處理還是三件，新的那一件沒有出現。這一點不記。</p>
-<p>第十章第 3 節說過，原型只示範「建立完回到清單」，多一筆的樣子不另外做。清單多一筆，是 App 真的做出來時會有的事。在原型裡沒有，是你當時決定做到這裡就好。</p>
-<p>提示就不一樣。提示要畫在設計裡，畫面上沒有，交給工程師的設計裡也就沒有。</p>
-<p>要不要記一筆，看它對不對得上清單的某一條。按了有反應、只是少做了一部分的，像清單沒有多一筆，是原型本來就不做的，走查不記。</p>
-<p>按了完全沒有反應的按鈕不一樣。成員按了沒反應，可能以為壞了，可是清單上不一定找得到對得上的一條。這種先記一筆，小標寫「清單沒有」，要不要修，第 4 節再一起判斷。</p>
+<p data-kind="段">同一步裡，清單沒有多一筆，這個不用記</p>
+<p>剛才按完「建立任務」後，待處理還是三件、新任務沒有出現，這個不用記下來。第十章第 3 節說過，原型只示範「建立完回到清單」，不另外做清單多一筆的畫面——那是 App 真正開發出來才有的動態資料，原型裡沒有是當初刻意的取捨。但提示不一樣：提示屬於設計稿的一部分，畫面上沒畫，交給工程師的設計裡也就不會有。</p>
+<p>要不要記一筆，就看它能不能對應到清單的某一條：像「清單沒多一筆」這種按了有反應、只是原型本來就不做的部分，走查時不用記下來。但按了完全沒有反應的按鈕不一樣——成員按下去沒反應可能會以為壞了，清單上卻不一定找得到對應的條目；這類情況先記一筆、小標寫「清單沒有」，要不要修留待第 4 節一起判斷。</p>
 
 <p data-kind="段">一筆紀錄怎麼寫：「看到」和「會怎樣」分開</p>
-<p>回到看房子。看到浴室沒有窗，記下來的可以有兩種。一種是「浴室沒有對外窗」，誰去看都看得到。另一種是「可能會潮濕」，這是你猜的，住進去才知道對不對。</p>
-<p>點餐也一樣。菜單上沒寫哪道菜會辣，這是看到的；不吃辣的人點之前得先問店員，這是會怎樣。</p>
-<p>走查的紀錄也這樣分兩行。下面拿示範那一筆，一片一片組。</p>
-<p>先寫在哪裡、對到哪一條。剛才是在新增任務填好的那一張按的，畫面名字是 Screen / New Task，對到第 7 條。小標就寫「Screen / New Task｜第 7 條」。</p>
-<p>再寫「看到」。只寫畫面上發生的事：按了什麼、到了哪一張、有沒有出現東西。</p>
+<p>回到看房子的例子：看到浴室沒有窗，記法有兩種，一種是「浴室沒有對外窗」（誰去看都看得到的事實），另一種是「可能會潮濕」（你的推測，住進去才知道對不對）。點餐也一樣：菜單沒標哪道菜會辣是「看到的」，不吃辣的人得先問店員則是「會怎樣」。</p>
+<p>走查紀錄同樣分成這兩行，下面拿剛才的示範一步一步拼出來。先寫位置和對應條目——剛才是在新增任務填好的畫面按的，畫面名稱是 Screen / New Task，對應第 7 條，所以小標寫「Screen / New Task｜第 7 條」。接著寫「看到」，只寫畫面上實際發生的事（按了什麼、到了哪一張、有沒有出現東西）：</p>
 <p data-kind="範例">看到：按「建立任務」和按「取消」，都回到同一張清單，畫面一模一樣，沒有任何提示</p>
-<p>這一筆對不上第 7 條，原因是沒有提示。兩顆按鈕到同一張，是拿來說明「沒有提示」有多看不出來，不是另一個問題。</p>
-<p>寫完換個角度檢查：換一個人照著播放，也會看到一模一樣的事，才放在這一行。</p>
-<p>最後寫「會怎樣」。把看到的事，接到成員和他手上的任務。</p>
+<p>這一筆對不上第 7 條的原因是沒有提示，提到兩顆按鈕回到同一張，是為了具體說明「沒有提示」有多容易讓人看不出來，而不是另外一個問題。寫完可以換個角度檢查：如果換一個人照著播放，也會看到一模一樣的事，才適合放進這一行。</p>
+<p>最後寫「會怎樣」，把看到的事連回成員和他手上的任務：</p>
 <p data-kind="範例">會怎樣：成員不知道任務有沒有加進去，可能再加一次，或回群組問人</p>
-<p>主管說過，希望成員不用再回群組問。寫到「回群組問人」，就看得出這一筆為什麼要在意。</p>
+<p>主管說過希望成員不用再回群組問，寫到「回群組問人」，一眼就看得出為什麼這筆問題值得在意。</p>
 
-<p data-kind="段">常見的組錯：把判斷或修法寫進「看到」</p>
-<p>第一種組錯，是把修法寫進去，例如「看到：建立任務以後要加一個『已新增』的提示」。走查的時候，還不知道這一筆要不要修、先修哪一筆，第 4 節排過才知道。修法先不寫。</p>
-<p>第二種組錯，是把判斷寫進「看到」，例如「看到：新增任務很容易讓人搞混」。會不會搞混是你猜的，換一個人看，不一定這樣覺得。這句要拆開：搞混的原因，是兩顆按鈕到同一張、沒有提示，寫進「看到」；成員會怎麼做，寫進「會怎樣」。</p>
-<p>分開寫，第 3 節照卡走、第 5 節修完再走的時候，才能拿「看到」那一行，回頭對同一個地方還是不是這樣。</p>
+<p data-kind="段">常見的寫錯方式：把判斷或修法寫進「看到」</p>
+<p>第一種常見的寫錯方式，是把修法寫進「看到」，例如「看到：建立任務以後要加一個『已新增』的提示」。走查階段還不知道這筆要不要修、該排第幾修（第 4 節排過才知道），所以修法先不寫。</p>
+<p>第二種是把主觀判斷寫進「看到」，例如「看到：新增任務很容易讓人搞混」。會不會搞混是你的推論，換一個人看未必有同樣感覺。這句應該拆開：導致搞混的事實（兩顆按鈕回到同一張、沒有提示）寫進「看到」，成員可能會怎麼做則寫進「會怎樣」。分開寫，到了第 3 節照任務卡測試、第 5 節修完回歸時，才能拿「看到」那一行回頭核對同一個地方是不是還一樣。</p>
 
-<p data-kind="段">你的原型走到示範以外的，照記</p>
-<p>上面只示範一筆。你的原型做過自己的改動，可能有講義沒有的畫面、沒有的按鈕。走到哪裡對不上清單，照同樣的格式記一列，一個地方一列。</p>
-<p>記下來就好，先不改。修是第 5 節的事。</p>
+<p data-kind="段">你的原型走到示範以外的，也照樣記下來</p>
+<p>上面只示範了一筆。你的原型做過自己的修改，可能多了講義沒有的畫面或按鈕，走到哪裡對不上清單就照同樣格式記一列（一個地方一列）。記下來就好，先不改，修正留到第 5 節再做。</p>
 
-<p data-kind="段">走查找不到全部，所以還要照卡測</p>
-<p>清單能看的，是畫面有沒有做到這十一條。房子的清單上，水壓、採光都看得到，鄰居吵不吵，要住進去才知道。</p>
-<p>成員找不找得到路，也要真的拿著一件要做的事去走，才看得出來。走查的時候，你是一張畫面一張畫面看，眼前就是那張畫面。照卡走的時候，你只知道要做成什麼，得自己從起點找到那張畫面。第 3 節做的就是這件事。</p>
+<p data-kind="段">走查找不到全部，所以還要照任務卡測試</p>
+<p>走查清單看的是畫面有沒有做到這十一條——就像看房子時水壓、採光都能照清單檢查，但鄰居吵不吵得真的住進去才知道。成員找不找得到路，也得真的拿著一件要完成的事去走才測得出來：走查時你是一張畫面一張畫面看，眼前就是那張畫面；照著任務卡走時，你只知道要完成什麼目標，得自己從起點把路找出來，這就是第 3 節要做的事。</p>
 
 <p data-kind="段">走查完，先不改，隔一段時間</p>
-<p>走查完，先不要改畫面。現在改了，第 3 節測的就不是走查時那一份，也還不知道哪一筆最該先修，第 4 節排過才知道。</p>
-<p>也先不要馬上照卡走。你剛看完每一張畫面，哪一顆按鈕在哪裡還記得很清楚，照卡走的時候手會自己點到。至少隔一小時，最好隔天，中間去做別的事，記憶淡一點再開始第 3 節。</p>
+<p>走查完先不要改畫面——現在改了，第 3 節測的就不是走查時的版本，而且也還沒排過優先順序（第 4 節排過才知道哪筆最該先修）。同時也別馬上照任務卡測試：你剛看過每一張畫面，按鈕位置還記得很清楚，手會不自覺直接點到。至少隔一小時、最好隔天，中間去做點別的事，等記憶淡一點再開始第 3 節。</p>
 
 <p data-kind="段">放在哪裡：Test / 任務測試 裡的第三個框</p>
-<p>走查清單和紀錄，放在 Test / 任務測試 裡，Task Cards 的右邊，叫做 Walkthrough。Walkthrough 就是走查。</p>
-<p>做法和第 1 節做 Test Plan 差不多：從 Test Plan 複製一份，刪掉多的三列，再換字。留下的第一列放走查清單，走查時找到的，再一列一列加在下面。</p>
-<p>複製以後，Test / 任務測試 會自己變寬，這次不用改回。第 1 節要你把 IA / 工作室 改回原來的寬，是因為它變寬會蓋到右邊的 Test / 任務測試；Test / 任務測試 右邊沒有東西，變寬也不會蓋到別的。如果你在它右邊另外放了 Section，被蓋到了，就把那個 Section 往右移開。</p>
+<p>走查清單和紀錄放在 Test / 任務測試 裡、Task Cards 的右邊，叫做 Walkthrough（就是走查的意思）。做法和第 1 節做 Test Plan 差不多：從 Test Plan 複製一份、刪掉多餘的三列再換字，留下的第一列放走查清單，走查找到的問題再一列一列加在下面。</p>
+<p>複製後 Test / 任務測試 會自動變寬，這次不用改回來。第 1 節要把 IA / 工作室 改回原本寬度，是因為它變寬會蓋到右邊的 Test / 任務測試；但 Test / 任務測試 右邊沒有東西，變寬不會蓋到其他區塊。如果你自己在它右邊另外放了 Section 且被蓋到，再把那個 Section 往右移開就好。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>走查時順手改了畫面：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，把看到的那件事記進 Walkthrough。</p>
-<p>刪錯了列：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 重新選好再刪。</p>
-<p>多加了一列用不到：在 Layers 點那個 Row，按 Delete（Windows 是 Delete 或 Backspace）。</p>
+<p><strong>走查時順手改了畫面</strong>：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，把看到的事改記進 Walkthrough。</p>
+<p><strong>刪錯了列</strong>：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 重新選好再刪。</p>
+<p><strong>多加了一列用不到</strong>：在 Layers 點那個 Row，按 Delete（Windows 是 Delete 或 Backspace）。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
 <h3>把 Test Plan 複製一份，改名 Walkthrough</h3>
 <ul>
-<li>在 Layers 展開 Test / 任務測試，點 Test Plan，按 Cmd+D（Windows 是 Ctrl+D）。複本會放在 Task Cards 的右邊，是選起的。</li>
-<li>在 Layers 雙擊複本的名字，改成 Walkthrough，按 Return（Windows 是 Enter）。</li>
+<li>在 Layers 展開 Test / 任務測試，點 Test Plan，按 Cmd+D（Windows 是 Ctrl+D）。複本會放在 Task Cards 右邊，並自動維持選取。</li>
+<li>在 Layers 點兩下複本的名字，改成 Walkthrough，按 Return（Windows 是 Enter）。</li>
 </ul>
 <p><code data-kind="複製">Walkthrough</code></p>
 <figure><img src="img/L2-01-Section-febbdfd5.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Test / 任務測試 底下多了 Walkthrough，標 ①；右側 Position 的 X 1320、Y 80，標 ②；畫布上 Test / 任務測試 裡三個框排成一排，Section 跟著變寬，標 ③"></figure>
-<p data-kind="看到">做完會看到：Layers 裡 Test / 任務測試 底下有 Task Cards、Walkthrough、Test Plan 三個。Walkthrough 的 X 是 1320、Y 是 80。Test / 任務測試 變寬了，不用改回。</p>
+<p data-kind="看到">做完會看到：Layers 裡 Test / 任務測試 底下有 Task Cards、Walkthrough、Test Plan 三個，Walkthrough 的 X 是 1320、Y 是 80。Test / 任務測試 變寬了，不用改回來。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
@@ -177,15 +157,15 @@
 <li>在 Layers 展開 Walkthrough，點第二個 Row，按住 Shift 點第四個 Row。</li>
 <li>按 Delete（Windows 是 Delete 或 Backspace）。</li>
 </ul>
-<p data-kind="看到">做完會看到：Walkthrough 剩標題和一列，還是測試計畫的字：測什麼。</p>
+<p data-kind="看到">做完會看到：Walkthrough 剩標題和一列，裡面還是測試計畫的字「測什麼」。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>換成走查清單</h3>
-<p>做法和第 1 節第 4 步一樣：按住 Cmd（Windows 是 Ctrl）點字，按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）讓整段選起，貼上，按兩次 Esc。</p>
+<p>做法和第 1 節第 4 步一樣：按住 Cmd（Windows 是 Ctrl）點選文字、按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）全選整段，貼上後按兩次 Esc。</p>
 <ul>
-<li>第一列的內文，換成走查清單的十一行。</li>
-<li>第一列的小標，換成「走查清單」。</li>
+<li>把第一列的內文換成走查清單的十一行。</li>
+<li>把第一列的小標換成「走查清單」。</li>
 <li>最後把標題換成「Walkthrough｜走查」。</li>
 </ul>
 <p>內文：</p>
@@ -204,41 +184,41 @@
 <p><code data-kind="複製">走查清單</code></p>
 <p>標題：</p>
 <p><code data-kind="複製">Walkthrough｜走查</code></p>
-<p data-kind="看到">做完會看到：Walkthrough 由上到下是標題「Walkthrough｜走查」、小標「走查清單」和十一條。小標還是粗的，內文還是一般的字。</p>
+<p data-kind="看到">做完會看到：Walkthrough 由上到下是標題「Walkthrough｜走查」、小標「走查清單」和十一條規則。小標維持粗體，內文維持一般字重。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>從一個起點播放，對著清單走查</h3>
 <ul>
-<li>點畫布的空白處，什麼都不選。</li>
-<li>右側點 Prototype 分頁。在 Flows 把滑鼠移到「工作室任務 App」那一列，點最右邊的播放鈕。</li>
-<li>每到一張新的畫面，對著第一列的十一條看一次。</li>
-<li>點畫面上的一顆按鈕。換到別張，就在那張再對一次清單。</li>
-<li>想回去按同一張上的別顆：點播放小視窗右上角的 ✕ 關掉，再從同一個起點播一次。</li>
-<li>走到新增任務時，照上面的示範按「建立任務」；關掉再播一次，這次按「取消」。</li>
-<li>遇到對不上清單的，記下是哪一張畫面、第幾條，寫在紙上也可以。</li>
-<li>按了完全沒有反應的，也記下是哪一張畫面、哪一顆。</li>
-<li>這個起點能按的都按過了，點 ✕ 關掉。</li>
+<li>點畫布空白處取消選取。</li>
+<li>右側切到 Prototype 分頁，在 Flows 把滑鼠移到「工作室任務 App」那一列，點最右邊的播放鈕。</li>
+<li>每到一張新畫面，就對著第一列的十一條檢查一次。</li>
+<li>點畫面上的一顆按鈕；如果切換到另一張畫面，就在那一張再對一次清單。</li>
+<li>想回去按同一張畫面上的其他按鈕時，點播放視窗右上角的 ✕ 關掉，再從同一個起點重新播放一次。</li>
+<li>走到新增任務時，照上面的示範先按「建立任務」，關掉再播放一次，這次改按「取消」。</li>
+<li>遇到對不上清單的地方，記下是哪一張畫面、第幾條（先寫在紙上也可以）。</li>
+<li>遇到按了完全沒反應的按鈕，也記下是哪一張畫面、哪一顆按鈕。</li>
+<li>這個起點能按的都測過後，點 ✕ 關掉播放視窗。</li>
 </ul>
 <figure><img src="img/L2-04-Flows-53c03643.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="第十章時的截圖，右側 Prototype 分頁的 Flows：滑鼠停在其中一列，標 ①；那一列最右邊方框裡有 ▷ 的播放鈕，標 ②。你的 Flows 現在有六列，播放鈕的位置一樣"></figure>
-<p data-kind="圖說">這是第十章時的截圖，那時 Flows 只有兩列。你的 Flows 現在有六列，播放鈕一樣在每一列的最右邊，這一步要移到的是「工作室任務 App」那一列。</p>
-<p data-kind="看到">做完會看到：這個起點走得到的畫面都對過清單，能按的都按過。</p>
+<p data-kind="圖說">這是第十章時的截圖，當時 Flows 只有兩列。你的 Flows 現在有六列，播放鈕一樣在每一列最右邊，這一步要移到的是「工作室任務 App」那一列。</p>
+<p data-kind="看到">做完會看到：這個起點走得到的畫面都對過清單，能按的按鈕也全部測過了。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>把對不上的記進 Walkthrough，再播下一個起點</h3>
-<p>一個起點記到好幾處，每一處都照下面前四項做一次，一處一列。</p>
+<h3>把對不上的記進 Walkthrough，再播放下一個起點</h3>
+<p>如果一個起點記了好幾處，每一處都照下面前四項做一次，一處一列。</p>
 <ul>
-<li>在畫布的主線，找到剛才那張畫面。畫面左上方的灰色小字就是它的名字。</li>
-<li>在 Layers 展開 Walkthrough，點最後一個 Row，按 Cmd+D（Windows 是 Ctrl+D）。最後面多出一列，字和上一列一樣。</li>
-<li>照第 3 步的做法，把新的那一列的小標換成「畫面名字｜第幾條」。按了沒反應、清單上沒有對得上的，寫「畫面名字｜清單沒有」。</li>
-<li>照第 3 步的做法，按住 Cmd（Windows 是 Ctrl）點新那一列的內文，按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）讓整段選起。直接打「看到：」那一行，按 Return（Windows 是 Enter）換行，再打「會怎樣：」那一行，按兩次 Esc。</li>
-<li>走到新增任務那一處：如果你按「建立任務」以後有出現提示，第 7 條就對得上，不用記。沒有提示，照上面「一筆紀錄怎麼寫」那一段自己組，寫完和下圖對一次。</li>
-<li>回到第 4 步，換 Flows 裡的下一個起點，直到每一個起點都播過。</li>
+<li>在畫布的主線找到剛才那張畫面，畫面左上方的灰色小字就是它的名字。</li>
+<li>在 Layers 展開 Walkthrough，點最後一個 Row，按 Cmd+D（Windows 是 Ctrl+D），最後面會多出一列（文字和上一列相同）。</li>
+<li>照第 3 步的做法，把新一列的小標換成「畫面名字｜第幾條」；如果是按了沒反應、清單上沒有對應條目的，就寫「畫面名字｜清單沒有」。</li>
+<li>接著改新一列的內文：按住 Cmd（Windows 是 Ctrl）點選內文、按 Return（Windows 是 Enter），再按 Cmd+A（Windows 是 Ctrl+A）全選整段。先打「看到：」那一行，按 Return（Windows 是 Enter）換行，再打「會怎樣：」那一行，完成後按兩次 Esc。</li>
+<li>新增任務那一處：如果你按「建立任務」後有出現提示，第 7 條就對得上、不用記；如果沒有提示，照前面「一筆紀錄怎麼寫」的示範自己寫一遍，寫完再和下圖核對。</li>
+<li>回到第 4 步，換 Flows 裡的下一個起點，直到每一個起點都播放過。</li>
 </ul>
 <figure><img src="img/L2-03-53dfb915.webp" width="1200" height="1072" loading="lazy" decoding="async" alt="做好的 Walkthrough，白底的框，最上面是「Walkthrough｜走查」；第一列小標「走查清單」，下面十一條，每條後面括號寫第幾章；第二列小標「Screen / New Task｜第 7 條」，下面兩行，「看到：」和「會怎樣：」"></figure>
-<p data-kind="圖說">圖裡只有示範那一筆。你走到的畫面、按到沒反應的按鈕，會在下面多記幾列。</p>
-<p data-kind="看到">做完會看到：Flows 裡的起點都播過一次。Walkthrough 第一列是走查清單，下面每一筆都是一個小標加「看到」「會怎樣」兩行。主線的畫面沒有改。</p>
+<p data-kind="圖說">圖裡只列出示範那一筆，你走到的其他畫面和按到沒反應的按鈕，會在下面多記幾列。</p>
+<p data-kind="看到">做完會看到：Flows 裡的起點都播放過一次；Walkthrough 第一列是走查清單，下面每一筆都是一個小標加上「看到」、「會怎樣」兩行；主線裡的畫面沒有改動。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
@@ -247,32 +227,31 @@
 <ol>
 <li>Test / 任務測試 裡有 Test Plan、Task Cards、Walkthrough 三個框，排成一排。</li>
 <li>Walkthrough 第一列是十一條走查清單，後面每一列是一筆紀錄。</li>
-<li>每一筆的「看到」，只有畫面上發生的事，沒有修法，也沒有「容易搞混」這種判斷。</li>
+<li>每一筆的「看到」只寫畫面上發生的事實，沒有修法，也沒有「容易搞混」這類判斷。</li>
 <li>主線的畫面都沒有改。</li>
-<li>關掉檔案，去做別的事，至少隔一小時再開始第 3 節。</li>
+<li>關掉檔案去做別的事，至少隔一小時再開始第 3 節。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>主線裡有幾張畫面，從哪個起點播都走不到</summary><p>沒有接任何連線的畫面，播放時到不了，成員用的時候也看不到。走查只看播放走得到的畫面。</p></details>
+<details><summary>主線裡有幾張畫面，從哪個起點播放都走不到</summary><p>沒有接任何連線的畫面在播放時到不了，成員實際使用時也看不到，走查只看播放走得到的畫面即可。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
 <li>拿走查清單看，和自己把原型點一遍，差在哪裡？</li>
-<li>示範那一筆，「看到」和「會怎樣」各寫了什麼？為什麼要分兩行？</li>
-<li>按「建立任務」以後清單沒有多一筆，為什麼不記？沒有提示，為什麼要記？</li>
-<li>走查完，為什麼先不改畫面，還要隔一段時間？</li>
-<li>走查做完了，為什麼還要照任務卡測？</li>
+<li>示範那一筆的「看到」和「會怎樣」各寫了什麼？為什麼要分兩行？</li>
+<li>按「建立任務」以後清單沒有多一筆，為什麼不用記？沒有提示，為什麼要記？</li>
+<li>走查完為什麼先不改畫面，還要隔一段時間？</li>
+<li>走查做完了，為什麼還要照任務卡測試？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>隔一段時間以後，第 3 節先存一個版本，把畫面改成 360 × 800，只看任務卡，從起點照著走，記下停在哪、第一次點錯哪裡。</p>
-</main>
+<p>隔一段時間之後，第 3 節先存一個版本，把畫面改成 360 × 800，只看任務卡從起點照著走，記下停在哪、第一次點錯哪裡。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH14-1.html">← 上一節：從必做寫出任務卡和測試計畫</a><a class="primary" href="CH14-3.html">下一節：換成 360 × 800，只看任務卡照著走 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch14/CH14-2.html","ch":14,"les":2,"steps":5,"chars":6409,"label":"第十四章 第 2 節：拿走查清單，一張畫面一張畫面看"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch14/CH14-2.html","ch":14,"les":2,"steps":5,"chars":6524,"label":"第十四章 第 2 節：拿走查清單，一張畫面一張畫面看"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

@@ -97,7 +97,7 @@
 
 <div class="step">
 <h3><span class="num">1</span>放大到手機畫面</h3>
-<p>在 Layers 點 <b>Screen / Login</b> 選取它，再點左上角的 <b>Figma 圖示</b> → <b>View</b> → <b>Zoom to selection</b>（放大到選取的東西）。為什麼要先放大？因為先前的畫面縮得很小，不放大會看不清楚卡片。</p>
+<p>在 Layers 點 <b>Screen / Login</b> 選取它，再點左上角的 <b>Figma 圖示</b> → <b>View</b> → <b>Zoom to selection</b>（放大到選取的東西）。先前的畫面縮得很小，放大之後畫卡片才會看得清楚。</p>
 <img src="img/L5-1-Zoom-a4dd97b0.webp" width="1440" height="1134" decoding="async" alt="View → Zoom to selection">
 <p class="see">做完會看到：手機畫面放大到填滿中間的畫布。</p>
 <img src="img/L5-2-bd00a639.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="放大完成">
@@ -114,7 +114,7 @@
 
 <div class="step">
 <h3><span class="num">3</span>改名 Login / Card，位置 X 24、Y 120</h3>
-<p>在 Layers 雙擊 Frame 1 的名字，改成 <b>Login / Card</b>，按 Enter。再到右邊 Position，X 打 <b>24</b>、Y 打 <b>120</b>，各按 Enter。</p>
+<p>在 Layers 對 Frame 1 的名字點兩下，改成 <b>Login / Card</b>，按 Enter。再到右邊 Position，X 打 <b>24</b>、Y 打 <b>120</b>，各按 Enter。</p>
 <img src="img/L5-4-eb017305.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="改名與位置">
 </div>
 
@@ -131,7 +131,7 @@
 <img src="img/L5-6-Card-6e96ba35.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="選 Card">
 <p class="see">做完會看到：卡片變白，從淺灰背景浮出來；Fill 顯示的是名字 <b>Card</b>，不是色碼。</p>
 <img src="img/L5-7-31ba7446.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="卡片變白">
-<p>為什麼要分兩種底色？因為手機背景淺灰（Surface）、卡片白（Card），兩者有一點差別，使用者一眼就看出「這一塊是一組的」。</p>
+<p>手機背景用淺灰（Surface）、卡片用白色（Card），兩者拉開一點差別，使用者一眼就能看出「這一塊是一組的」。</p>
 </div>
 
 <span class="part">第三段：把字搬進卡片</span>
@@ -141,7 +141,7 @@
 <p>在 Layers 按住「登入工作室」那一行，拖到 <b>Login / Card</b> 那一行上放開。看到它縮排到 Login / Card 下面才算成功；沒有縮排就再拖一次。</p>
 <img src="img/L5-8-03ce63aa.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="拖進卡片">
 <p class="see">做完會看到：「登入工作室」縮排到 Login / Card 下面。但畫面上<b>看不到字</b>，不用慌，這是正常的。</p>
-<p>為什麼看不到？因為字搬進卡片後，位置沒有變，還在原本手機畫面右邊很遠的地方（右邊 X、Y 是很大的數字）。卡片預設會把超出範圍的東西切掉，所以字被藏起來了。下一步把它移進卡片範圍就會出現。</p>
+<p>字搬進卡片後，位置還沒變，仍停在原本手機畫面右邊很遠的地方（右邊 X、Y 是很大的數字）；而卡片預設會把超出範圍的東西裁切隱藏，所以字暫時被藏起來了。下一步把它移進卡片範圍就會出現。</p>
 </div>
 
 <div class="step">
@@ -153,7 +153,7 @@
 
 <div class="step">
 <h3><span class="num">8</span>改名 Title</h3>
-<p>在 Layers 雙擊這一行的名字，改成 <b>Title</b>。</p>
+<p>在 Layers 對這一行的名字點兩下，改成 <b>Title</b>。</p>
 <img src="img/L5-10-Title-e308f4d9.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="改名 Title">
 <p>這時看一下右邊：Typography 已經是 <b>Type/Page title</b>（上一節套好的），不用再設。但 Fill 是 <b>000000</b>，這是 Figma 預設的純黑，不是色卡裡的顏色。</p>
 </div>
@@ -164,7 +164,7 @@
 <img src="img/L5-11-Text-8a948705.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="選 Text">
 <p class="see">做完會看到：Fill 顯示 <b>Text</b>。字的顏色從純黑變成色卡裡的深藍灰，肉眼幾乎看不出差別，但現在它跟著色卡走了。</p>
 <img src="img/L5-12-Title-abd6d647.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="Title 完成">
-<p>看不出差別，為什麼還要換？因為如果留著 000000，之後改色卡的 Text，這段字不會跟著變，畫面上就會有一個漏網的顏色。每一樣東西都選色卡，才能保證「改一次，全部跟著變」。</p>
+<p>雖然肉眼幾乎看不出差別，還是必須換成色卡的 Text。如果留著 000000，之後調整色卡裡的 Text，這段字就不會跟著變，畫面上會多出一個漏網的顏色。每一樣東西都套用色卡，才能保證「改一次，全部跟著變」。</p>
 </div>
 
 <div class="step">
@@ -173,7 +173,7 @@
 <ol>
   <li>在 Layers 按住這段字那一行，拖到 <b>Login / Card</b> 那一行上放開，看到它縮排到 Login / Card 下面才算成功。</li>
   <li>右邊 Position 的 X、Y 照下表填。</li>
-  <li>在 Layers 雙擊這一行的名字，改成下表的名字。</li>
+  <li>在 Layers 對這一行的名字點兩下，改成下表的名字。</li>
   <li>點 Fill 右邊的<b>四點圖示</b>，選下表的顏色，再點清單右上的 × 關掉。</li>
 </ol>
 <table>
@@ -197,7 +197,12 @@
 
 <div class="step">
 <h3><span class="num">12</span>改名、位置、尺寸、圓角</h3>
-<p>在 Layers 改名為 <b>Button / Draft</b>。右邊依序填：X <b>16</b>、Y <b>142</b>；W <b>322</b>、H <b>48</b>；Appearance 的 <b>Corner radius</b>（圓角）打 <b>8</b>。</p>
+<p>在 Layers 對這個框的名字點兩下，改成 <b>Button / Draft</b>，再到右邊依序設定：</p>
+<ul>
+  <li><b>Position</b>：X 填 <b>16</b>、Y 填 <b>142</b></li>
+  <li><b>Dimensions</b>：W 填 <b>322</b>、H 填 <b>48</b></li>
+  <li><b>Appearance 的 Corner radius（圓角）</b>：填 <b>8</b></li>
+</ul>
 <img src="img/L5-15-eb966393.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="按鈕尺寸與圓角">
 <ul>
   <li>W 322：卡片寬 354，左右各留 16。</li>
@@ -209,7 +214,7 @@
 
 <div class="step">
 <h3><span class="num">13</span>按鈕底色選 Primary</h3>
-<p>按鈕還選著。點 Fill 右邊的<b>四點圖示</b>，在跳出的清單選 <b>Primary</b>。點清單右上的 × 關掉。</p>
+<p>保持按鈕處於選取狀態，點 Fill 右邊的<b>四點圖示</b>，在跳出的清單選 <b>Primary</b>。點清單右上的 × 關掉。</p>
 <img src="img/L5-16-Primary-2616a8e8.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="按鈕 Primary">
 <p class="see">做完會看到：按鈕變成主色深綠，Fill 顯示 <b>Primary</b>。整張卡片裡只有這一塊是主色，眼睛最後會停在這裡：這就是使用者該按的地方。</p>
 </div>
@@ -223,16 +228,16 @@
 
 <div class="step">
 <h3><span class="num">15</span>用對齊按鈕放到正中間</h3>
-<p>「登入」還選取著。在右邊 Position 上方的 <b>Alignment</b> 那排按鈕，點<b>第二個（水平置中）</b>，再點<b>第五個（垂直置中）</b>。</p>
+<p>保持「登入」處於選取狀態，在右邊 Position 上方的 <b>Alignment</b> 那排按鈕，點<b>第二個（水平置中）</b>，再點<b>第五個（垂直置中）</b>。</p>
 <img src="img/L5-18-a3207261.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="置中">
 <p class="see">做完會看到：「登入」出現在按鈕正中間，X 145、Y 12。</p>
-<p>為什麼不自己算數字？因為只選一樣東西時，對齊按鈕會以它外面那一層（這裡是按鈕）為準置中，比自己算準，字改長改短後再按一次就好。</p>
+<p>不用自己算座標：只選取單一物件時，對齊按鈕會自動以它外面那一層（這裡是按鈕）為基準置中，比自己算更準，以後字改長改短再按一次就好。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">16</span>改名 Label，字的顏色選 Card</h3>
 <p>在 Layers 把「登入」改名為 <b>Label</b>。Typography 已經是 Type/Label。點 Fill 的四點圖示，選 <b>Card</b>。</p>
-<p>為什麼選 Card？因為按鈕上的字要白色，色卡裡的白色目前只有一個，名字叫 Card。名字是「卡片底色」，用在字上有點怪，但它就是同一個白，先用它。</p>
+<p>按鈕上的字需要白色，而色卡裡目前只有 Card 這一個白色。雖然名字叫「卡片底色」，用在字上有點怪，但它就是同一個白色，這裡先暫時借用它。</p>
 <img src="img/L5-19-419a80fc.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="完成">
 <p class="see">做完會看到：深綠按鈕上有白字「登入」。登入卡片完成。</p>
 </div>
@@ -276,7 +281,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-4.html">← 上一節：建立文字樣式</a><a class="primary" href="CH1-6.html">下一節：長句測試 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-5.html","ch":1,"les":5,"steps":16,"chars":4681,"label":"第一章 第 5 節：做登入卡片"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-5.html","ch":1,"les":5,"steps":16,"chars":4726,"label":"第一章 第 5 節：做登入卡片"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

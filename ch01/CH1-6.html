@@ -90,16 +90,16 @@
 <h3><span class="num">1</span>選 Message，看 Resizing</h3>
 <p>在左邊 Layers 點 <b>Message</b>（在 Login / Card 下面）。再看右邊，往下找到 <b>Layout</b> 區，裡面的 <b>Resizing</b> 有三個圖示。</p>
 <img src="img/L6-1-MessageResizing-5c517308.webp" width="1440" height="1136" decoding="async" alt="選 Message 看 Resizing">
-<p class="see">做完會看到：Resizing 的<b>第一個圖示（Auto width）</b>是選中的；下面的 W 192、H 24 是灰色的，不能填。為什麼是灰色？因為 Auto width 的寬度是字決定的，字有多長框就多寬。</p>
+<p class="see">做完會看到：Resizing 目前停在<b>第一個圖示（Auto width）</b>；下面的 W 192、H 24 是灰色的、無法填寫，因為 Auto width 的寬度由字數決定，字有多長、框就多寬。</p>
 </div>
 
 <h2 class="sub">第二段：塞一段長句</h2>
 
 <div class="step">
-<h3><span class="num">2</span>在畫布上雙擊這段字，讓整段反白</h3>
-<p>Message 還選著。把滑鼠移到中間畫布上「登入後檢視待處理的任務。」這段字，<b>連點兩下</b>。</p>
+<h3><span class="num">2</span>在畫布上點兩下這段字，讓整段反白</h3>
+<p>保持 Message 處於選取狀態，把滑鼠移到中間畫布上「登入後檢視待處理的任務。」這段字，<b>點兩下</b>。</p>
 <img src="img/L6-2-b8d3ad0c.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="雙擊整段反白">
-<p class="see">做完會看到：整段字變成藍底反白，表示正在編輯這段字，而且整段都選起來了。接下來打的字會直接取代它。</p>
+<p class="see">做完會看到：整段字變成藍底反白，表示正在編輯這段字，而且整段都已被選取。接下來打的字會直接取代它。</p>
 </div>
 
 <div class="step">
@@ -110,31 +110,31 @@
 <p>把卡片放大來看：</p>
 <img src="img/L6-3b-e5a898a7.webp" width="1216" height="600" loading="lazy" decoding="async" alt="長句近看">
 <p class="see">做完會看到：字排成一長行一路往右，到卡片右邊就被切斷了；右邊 W 變成 <b>736</b>，比整張卡片（354）寬了一倍多。</p>
-<p><b>為什麼會這樣？</b>因為 Auto width 不換行，字多長框就多長。第 5 節看過，卡片外面的東西會被切掉看不見，所以後半句消失了。這是<b>第一個問題：成員看不到完整的說明。</b></p>
+<p>Auto width 不會自動換行，字多長、框就往右撐多寬；第 5 節看過，超出卡片範圍的東西會被切掉看不見，所以後半句就消失了。這是我們遇到的<b>第一個問題：成員看不到完整的說明。</b></p>
 </div>
 
 <h2 class="sub">第三段：讓字在卡片裡換行</h2>
 
 <div class="step">
 <h3><span class="num">4</span>改成 Auto height</h3>
-<p>Message 還選著。在 Resizing 點<b>第二個圖示（Auto height）</b>。</p>
+<p>保持 Message 處於選取狀態，在 Resizing 點<b>第二個圖示（Auto height）</b>。</p>
 <img src="img/L6-4-Auto-height-61e88d7b.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="點 Auto height">
-<p class="see">做完會看到：第二個圖示變成選中，W 欄不再是灰色，可以填了。但畫面還沒變，W 仍是 736，先別急。</p>
-<p><b>為什麼畫面還沒變？</b>因為 Auto height 的意思是「寬度你決定，高度跟著字長」。你還沒決定寬度，它就沿用剛剛的 736，所以下一步要填寬度。</p>
+<p class="see">做完會看到：第二個圖示處於選取狀態，W 欄不再是灰色，可以填了。但畫面還沒變，W 仍是 736，先別急。</p>
+<p>畫面還沒變是因為 Auto height 代表「寬度由你決定，高度跟著字數自動變高」；在你還沒決定寬度前，它會沿用剛剛的 736，所以下一步要填入寬度。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">5</span>把 W 改成 322</h3>
 <p>點一下 <b>W</b> 欄（裡面的 736 會反白），打 <b>322</b>，按 Enter。</p>
 <img src="img/L6-5-W322-3a1bb548.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="W 填 322">
-<p><b>為什麼是 322？</b>因為卡片寬 354，左右各留 16 的空白，354 − 16 − 16 = 322。按鈕也是 322 寬，這樣說明文字和按鈕左右會切齊。</p>
+<p>卡片寬 354，左右各留 16 的空白，算出來剛好是 354 − 16 − 16 = 322；按鈕的寬度也是 322，這樣說明文字和按鈕左右就會切齊。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">6</span>看結果：字換行了</h3>
 <p>這一步不用點任何東西：看中間畫布上的卡片，再看右邊的 W 和 H。</p>
 <img src="img/L6-6-115edd6a.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="換成三行">
-<p class="see">做完會看到：長句在卡片裡換成 <b>3 行</b>，句尾「標記完成。」完整出現；右邊 W 322、H <b>72</b>（一行 24，三行 72），H 是 Figma 自己算的。第一個問題解決了：字不會再被切掉。</p>
+<p class="see">做完會看到：長句在卡片裡換成 <b>3 行</b>，句尾「標記完成。」完整出現；右邊 W 322、H <b>72</b>（一行 24，三行 72），H 是 Figma 自動算的。第一個問題解決了：字不會再被切掉。</p>
 </div>
 
 <h2 class="sub">第四段：看清楚第二個問題</h2>
@@ -144,15 +144,15 @@
 <p>在畫布上手機畫面右邊的空白處點一下，取消選取，讓藍色選取框消失，看清楚卡片。</p>
 <img src="img/L6-7-601bdd61.webp" width="1216" height="600" loading="lazy" decoding="async" alt="蓋到提示">
 <p class="see">做完會看到：說明的第三行「它標記完成。」和下面的「請輸入工作室帳號」<b>疊在一起</b>，兩行都看不清楚。</p>
-<p><b>為什麼會這樣？</b>因為卡片的高度是第 5 節填的 208，它是一張固定大小的紙，不會因為裡面的字變多就自己變高；「請輸入工作室帳號」的位置（Y 104）也是固定的，不會被往下推。字變長了，只能往下蓋住別人。這是<b>第二個問題：卡片不會跟著內容長高。</b></p>
-<p><b>為什麼現在不修？</b>當然，你可以自己算數字，把卡片拉高、把提示和按鈕往下移。但下次字又變了，就要再算一次、再移一次，畫面一多一定會漏。第三章會學 <b>Auto layout</b>，讓卡片自己跟著內容長高、裡面的東西自己往下排，那才是真正的解法。現在我們只要看懂問題出在哪就好。</p>
+<p>卡片的高度是第 5 節固定填好的 208，不會因為裡面的字變多就自動變高；「請輸入工作室帳號」的位置（Y 104）也是固定的，不會自動往下推。字變長之後，只好往下蓋住其他內容。這是<b>第二個問題：卡片不會跟著內容自動撐開。</b></p>
+<p><b>為什麼現在先不修？</b>當然，你可以手動算數字，把卡片拉高、把提示和按鈕往下移；但下次字一改，就要再算一次、移一次，畫面一多一定會漏。第三章會學 <b>Auto layout</b>，讓卡片跟著內容自動變高、裡面的元素自動往下排，那才是真正的解法。現在我們只要看懂問題出在哪就好。</p>
 </div>
 
 <h2 class="sub">第五段：恢復原樣</h2>
 
 <div class="step">
-<h3><span class="num">8</span>再次選 Message，雙擊讓整段反白</h3>
-<p>跟剛才一樣，在 Layers 點 <b>Message</b>，再到畫布上連點兩下這段字。</p>
+<h3><span class="num">8</span>再次選取 Message，點兩下讓整段反白</h3>
+<p>跟剛才一樣，在 Layers 點 <b>Message</b>，再到畫布上對這段字點兩下。</p>
 <img src="img/L6-8-a46b1caa.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="再次整段反白">
 <p class="see">做完會看到：三行字全部藍底反白。</p>
 </div>
@@ -163,7 +163,7 @@
 <span class="copy">登入後檢視待處理的任務。</span>
 <img src="img/L6-9-83f9f9b9.webp" width="1440" height="1134" loading="lazy" decoding="async" alt="恢復原句">
 <p class="see">做完會看到：說明回到一行，卡片和第 5 節做完時一樣；右邊 W 322、H 24，Resizing 仍是 <b>Auto height</b>。</p>
-<p><b>為什麼保留 Auto height？</b>因為這樣以後這段字變長，至少會在卡片裡換行，不會被切掉。剩下的「卡片不會長高」，留給第三章。</p>
+<p>保留 Auto height，以後這段字變長時，至少會在卡片裡自動換行、不會被切掉；剩下的「卡片不會跟著變高」問題，留給第三章處理。</p>
 </div>
 
 <span class="part">做完之後</span>
@@ -178,16 +178,16 @@
 <a class="btn" href="https://www.figma.com/design/dtoZeCT179DFgwHjOinKBP/" target="_blank" rel="noopener">打開範例對照</a>
 
 <h3>常見問題</h3>
-<details><summary>雙擊之後只有一部分字反白</summary><p>按 Esc 離開，回到 Layers 點 Message，再到畫布上雙擊一次。目標是整段反白再打字。</p></details>
-<details><summary>打字之後多出一段新的字</summary><p>表示雙擊時沒有進入 Message 的編輯，而是用到了文字工具。在 Layers 選那段多出來的字，按 Delete 刪掉，從第 2 步重來。</p></details>
+<details><summary>點兩下之後只有一部分字反白</summary><p>按 Esc 離開，回到 Layers 點 Message，再到畫布上點兩下。目標是整段反白再打字。</p></details>
+<details><summary>打字之後多出一段新的字</summary><p>表示點兩下時沒有進入 Message 的編輯，而是用到了文字工具。在 Layers 選那段多出來的字，按 Delete 刪掉，從第 2 步重來。</p></details>
 <details><summary>點了 Auto height，W 還是灰的</summary><p>看左邊 Layers 選到的是不是 Message。選到卡片或其他東西，右邊顯示的就不是這段字的設定。</p></details>
 <details><summary>打了 322，什麼都沒變</summary><p>要先點進 W 欄、看到裡面的數字反白再打，打完按 Enter。打完後看一下 W 是不是 322；如果 Opacity 之類的其他欄位數字變了，就是打到別的欄位，把那個欄位改回原來的值（Opacity 是 100%）。</p></details>
 
 <h2 class="sub">這一節學到的事</h2>
 <ul>
-  <li>文字框有寬度設定：<b>Auto width</b> 不換行、往右長；<b>Auto height</b> 寬度自己定、往下長。可能變長的字用 Auto height。</li>
+  <li>文字框有寬度設定：<b>Auto width</b> 不換行、框會往右變寬；<b>Auto height</b> 寬度由你決定、框會往下變高。可能變長的字用 Auto height。</li>
   <li>畫面要用「最長、最極端的內容」測過，不能只用剛好好看的短句。</li>
-  <li>固定高度的卡片不會跟著內容長高，長句會蓋到下面的東西。這要等第三章的 Auto layout 解決。</li>
+  <li>固定高度的卡片不會跟著內容自動變高，長句會蓋到下面的東西。這要等第三章的 Auto layout 解決。</li>
 </ul>
 
 <h3>自己想一想</h3>
@@ -205,7 +205,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH1-5.html">← 上一節：做登入卡片</a><a class="primary" href="CH1-7.html">下一節：對比檢查 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-6.html","ch":1,"les":6,"steps":9,"chars":3465,"label":"第一章 第 6 節：長句測試"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch01/CH1-6.html","ch":1,"les":6,"steps":9,"chars":3481,"label":"第一章 第 6 節：長句測試"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

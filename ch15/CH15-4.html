@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第十五章｜第 4 節：打開分層的徽章，匯出透明背景的 PNG｜UI/UX 設計師</title>
-<meta name="description" content="第 3 節匯出的畫面和對話框，四周都有底色，或是半透明的灰。第十六章做網站時，頁面上要放一個小小的狀態徽章，放在什麼顏色上都不能多出一塊白框。這一節打開課程準備的分層徽章檔，看它一層一層怎麼放，存一份還分層的原檔給之後要改圖的人，再匯出一張四周透明的 PNG，放進交付包。">
+<meta name="description" content="第 3 節匯出的畫面和對話框，四周都有底色或半透明灰底。第十六章做網站時，頁面上要放一個小小的狀態徽章，無論擺在什麼顏色上都不能多出一塊白框。這一節會打開課程準備的分層徽章檔，觀察它的圖層結構，先另存一份分層原檔給後續改圖的人，再匯出一張四周透明的 PNG 放進交付包。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第十五章｜第 4 節：打開分層的徽章，匯出透明背景的 PNG｜UI/UX 設計師">
-<meta property="og:description" content="第 3 節匯出的畫面和對話框，四周都有底色，或是半透明的灰。第十六章做網站時，頁面上要放一個小小的狀態徽章，放在什麼顏色上都不能多出一塊白框。這一節打開課程準備的分層徽章檔，看它一層一層怎麼放，存一份還分層的原檔給之後要改圖的人，再匯出一張四周透明的 PNG，放進交付包。">
+<meta property="og:description" content="第 3 節匯出的畫面和對話框，四周都有底色或半透明灰底。第十六章做網站時，頁面上要放一個小小的狀態徽章，無論擺在什麼顏色上都不能多出一塊白框。這一節會打開課程準備的分層徽章檔，觀察它的圖層結構，先另存一份分層原檔給後續改圖的人，再匯出一張四周透明的 PNG 放進交付包。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch15/CH15-4.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第十五章｜第 4 節：打開分層的徽章，匯出透明背景的 PNG｜UI/UX 設計師">
-<meta name="twitter:description" content="第 3 節匯出的畫面和對話框，四周都有底色，或是半透明的灰。第十六章做網站時，頁面上要放一個小小的狀態徽章，放在什麼顏色上都不能多出一塊白框。這一節打開課程準備的分層徽章檔，看它一層一層怎麼放，存一份還分層的原檔給之後要改圖的人，再匯出一張四周透明的 PNG，放進交付包。">
+<meta name="twitter:description" content="第 3 節匯出的畫面和對話框，四周都有底色或半透明灰底。第十六章做網站時，頁面上要放一個小小的狀態徽章，無論擺在什麼顏色上都不能多出一塊白框。這一節會打開課程準備的分層徽章檔，觀察它的圖層結構，先另存一份分層原檔給後續改圖的人，再匯出一張四周透明的 PNG 放進交付包。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch15/CH15-4.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,131 +53,121 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十五章 · 第 4 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十五章｜第 4 節</p>
 <h1>第十五章｜第 4 節：打開分層的徽章，匯出透明背景的 PNG</h1>
-<p data-kind="導言">第 3 節匯出的畫面和對話框，四周都有底色，或是半透明的灰。第十六章做網站時，頁面上要放一個小小的狀態徽章，放在什麼顏色上都不能多出一塊白框。這一節打開課程準備的分層徽章檔，看它一層一層怎麼放，存一份還分層的原檔給之後要改圖的人，再匯出一張四周透明的 PNG，放進交付包。</p>
-<p><strong>學完第 4 節，你會</strong>：說得出分層的檔和一般圖片差在哪；在 Affinity 打開 PSD，用眼睛開關圖層，看出每一層管什麼；說得出匯出透明的 PNG 前，為什麼要讓底色那一層關著；從 Export 存一份還分層的 PSD，再匯出一張透明的 PNG；說得出匯出和存檔差在哪，關檔時為什麼不存。</p>
+<p data-kind="導言">第 3 節匯出的畫面和對話框，四周都有底色或半透明灰底。第十六章做網站時，頁面上要放一個小小的狀態徽章，無論擺在什麼顏色上都不能多出一塊白框。這一節會打開課程準備的分層徽章檔，觀察它的圖層結構，先另存一份分層原檔給後續改圖的人，再匯出一張四周透明的 PNG 放進交付包。</p>
+<p><strong>學完第 4 節，你會</strong>：分得出分層原檔和一般圖片的差別；在 Affinity 打開 PSD 並用眼睛開關圖層；理解匯出透明 PNG 前為何要關閉底色圖層；透過 Export 分別輸出分層 PSD 與透明 PNG；說出匯出和存檔的差別，以及關檔時為何選不存。</p>
 
-<p data-kind="段">發出去之前，字和貼圖還拿得下來</p>
-<p>在手機上做限時動態，加了一行字、一個貼圖。發出去之前，字可以拖到別的地方，貼圖可以刪掉。存進相簿以後，字和貼圖就黏在照片上，再也拿不下來。</p>
-<p>設計的檔案也分這兩種。還能拆開來改的，叫做分層的檔：每一樣東西放在自己的一層，可以各自打開、關掉。存成 PNG 以後，看得到的每一層合成一張，就像存進相簿的那張照片。</p>
-<p>Figma 的 Layers 也是一層一層的，所以這件事你每天都在做。這一節換一個軟體，打開別人交來的分層檔。</p>
+<p data-kind="段">發出去之前，文字和貼圖都還能拆開改</p>
+<p>在手機上做限時動態時，還沒發布前，加進去的文字可以拖移、貼圖可以刪掉；一旦存進相簿，文字和貼圖就黏死在照片上，再也拿不下來。</p>
+<p>設計檔也分這兩種。還能拆開調整的叫分層原檔，每個元素各自放在一層，能單獨開啟或關閉；匯出成 PNG 後，所有可見圖層會合併成一張平面圖，就像存進相簿的照片。Figma 的 Layers 本身就是分層結構，這件事你每天都在做，這一節只是換另一套軟體來開別人交來的分層檔。</p>
 
-<p data-kind="段">PSD 是 Photoshop 的原檔，這一節用 Affinity 打開</p>
-<p>PSD 是 Photoshop 的原檔格式。Photoshop 是 Adobe 公司的修圖和繪圖軟體，很多設計師用它做圖，交出來的原檔就是 PSD。</p>
-<p>打開 PSD 不一定要 Photoshop。這一節用 Affinity，它是 Canva 公司出的設計軟體，有 Mac、Windows、iPad 版，用 Canva 帳號登入就能免費使用。</p>
-<p>Affinity 打得開 PSD，也能把檔案匯出成 PSD，裡面的圖層照樣分開。</p>
-<p>Affinity 沒有繁體中文。這一節寫英文的選單名稱，和前面各章寫 Figma 的英文介面一樣。你的 Affinity 選單如果不是英文，照第 2 步切成英文。</p>
+<p data-kind="段">用 Affinity 打開 Photoshop 的 PSD 原檔</p>
+<p>PSD 是 Adobe 修圖與繪圖軟體 Photoshop 的原檔格式，很多設計師交出來的分層圖檔都是 PSD。不過打開 PSD 不一定要裝 Photoshop——這一節我們用 Canva 公司推出的設計軟體 Affinity，支援 Mac、Windows 與 iPad，登入 Canva 帳號就能免費使用。Affinity 不但能開 PSD，也能把檔案重新匯出成保留分層的 PSD。</p>
+<p>Affinity 目前沒有繁體中文介面，所以講義使用英文選單名稱（和前面各章的 Figma 相同）。如果你的 Affinity 選單不是英文，請照第 2 步切過去。</p>
 
 <p data-kind="段">徽章檔有三層</p>
-<p>課程的徽章檔叫做 status-badge.psd，512 × 512。打開之後，右邊的 Layers 由上到下有三層：Check 是白色的勾勾，Card 是綠色的圓角方塊，Background 是一整片白底。</p>
-<p>Background 一打開就是關著的。它那一列最右邊的眼睛是閉著的，畫布上看不到它。需要白底的圖時，把眼睛打開就有；這一節要的是透明的圖，所以讓它關著。</p>
-<p>這一節只練開關圖層和匯出，徽章用課程檔原本的綠色，不換成你的品牌色。第十六章做網站的時候，頁面上用的就是這張綠色徽章。</p>
+<p>課程準備的徽章檔叫 status-badge.psd，尺寸 512 × 512。打開後右側 Layers 由上到下有三層：Check 是白色勾勾，Card 是綠色圓角方塊，Background 是一整片白底。</p>
+<p>打開檔案時，Background 這一層預設是關閉的——那一列最右邊的眼睛圖示閉著，畫布上看不到白底。需要白底圖時只要打開這層的眼睛就有；這一節要的是透明背景，因此保持關閉。</p>
+<p>這一節專注練習開關圖層與匯出流程，徽章維持課程檔原本的綠色，不必換成你的品牌色；第十六章做網站時，頁面上放的就是這張綠色徽章。</p>
 <figure><img src="img/L4-01-PSD-0127fcb4.webp" width="1440" height="904" decoding="async" alt="Affinity 打開 status-badge.psd。右上角寫 512 × 512px，標 ①；右邊 Layers 三層 Check、Card、Background，標 ②；Background 那一列最右邊的眼睛是閉著的，標 ③；畫布四周灰白相間的格子，標 ④"></figure>
 <p data-kind="圖說">④ 是畫布四周灰白相間的格子，表示那裡是透明的。</p>
 
-<p data-kind="段">灰白格子，表示那裡是透明的</p>
-<p>畫布四周灰白相間的格子，表示那裡什麼都沒有。格子是 Affinity 畫給你看的，匯出的時候不會出現在圖上。</p>
-<p>第 3 節說過，要透明的圖，匯出的那一層不能有底色。徽章檔把底色單獨放在 Background 這一層，關著它匯出，綠色方塊四周就是透明的。打開它匯出，四周就是白的，放在深色的網頁上，會多出一塊白框。</p>
+<p data-kind="段">灰白格子代表透明區域</p>
+<p>畫布四周灰白相間的格子，表示那裡沒有任何顏色；這些格子只是 Affinity 畫給你看透明範圍的提示，匯出時不會出現在圖片裡。</p>
+<p>第 3 節提過，想匯出透明圖片，圖層就不能有底色。這份徽章檔把白底獨立放在 Background 這一層：關著它匯出，綠色方塊四周就是透明的；如果打開它再匯出，四周就會變成白色，放到深色網頁上會多出一塊難看的白框。</p>
 <figure><img src="img/L4-10-ab6d3478.webp" width="1240" height="712" loading="lazy" decoding="async" alt="同一塊深色的底上放兩個徽章。左邊寫「白底的 PNG」，綠色方塊四周圍著一圈白色的方框；右邊寫「透明的 PNG」，只看得到綠色方塊，四周就是深色的底"></figure>
-<p data-kind="圖說">同一個徽章放在深色的底上。左邊是 Background 打開時匯出的，右邊是關著時匯出的。</p>
+<p data-kind="圖說">同一個徽章放在深色背景上：左邊是 Background 開啟時匯出的，右邊是關閉時匯出的。</p>
 <figure><img src="img/L4-02-4fcd7bed.webp" width="1440" height="904" loading="lazy" decoding="async" alt="Background 的眼睛打開了，標 ①；畫布四周從格子變成白色，標 ②；最上面的標題「status-badge.psd @ 298%」後面多了一個「*」，標 ③"></figure>
-<p data-kind="圖說">Background 打開，四周變白。標題後面的「*」表示檔案改過、還沒存。</p>
+<p data-kind="圖說">Background 開啟後四周變白，標題後方的「*」表示檔案有更動且尚未存檔。</p>
 
 <section data-kind="重點">
-<p><strong>UX 常識：要透明的圖用 PNG，照片才用 JPEG</strong></p>
-<p>MDN 是做 Firefox 瀏覽器的 Mozilla 寫給網頁開發者的技術文件，它的圖片格式指南說，PNG 存檔時不會失去細節，也可以有透明的地方，適合截圖、標誌、線條圖。</p>
-<p>JPEG 為了讓檔案小一點，會犧牲一些細節，而且沒有透明，適合照片。介面上的圖示，同一份指南建議優先用 SVG，第 3 節的勾勾圖示就是這樣存的。</p>
-<p>徽章是標誌一類的小圖，四周要透明，所以存成 PNG。</p>
+<p><strong>UX 常識：需要透明背景用 PNG，照片才用 JPEG</strong></p>
+<p>Firefox 開發商 Mozilla 維護的網頁技術文件 MDN Web Docs 在圖片格式指南中說明：PNG 存檔時不會損失細節且支援透明背景，適合截圖、標誌與線條圖；JPEG 為了縮小檔案會犧牲部分細節且不支援透明，適合照片；至於介面圖示，指南建議優先用 SVG（也就是第 3 節勾勾圖示的存法）。</p>
+<p>徽章屬於需要透明四周的標誌小圖，因此存成 PNG。</p>
 <p>出處：MDN Web Docs，〈Image file type and format guide〉，developer.mozilla.org。</p>
 </section>
 
-<p data-kind="段">要一份 PSD，從 Export 存</p>
-<p>Affinity 的 File 選單裡有 Save 和 Save As…，它們存的是 Affinity 自己的格式，不是 PSD。接手的人沒有 Affinity，就打不開。</p>
-<p>要另存一份 PSD，要從 File → Export → Export…。Export 視窗左邊是格式清單，點 PSD 會展開三種。</p>
-<p>選第一種 PSD (preserve accuracy)，它是預設的那一種。徽章只有三層簡單的圖，用它匯出，三層和名字都在，Background 也一樣關著。</p>
-<p>同一個 Export 視窗，在左邊點 PNG，就匯出 PNG。這個視窗會記住上次選的格式，第二次打開的時候停在 PSD，所以每次都要看清楚選的是哪一列。</p>
+<p data-kind="段">要另存 PSD，必須從 Export 匯出</p>
+<p>Affinity 的 File 選單裡雖然有 Save 和 Save As…，但它們存的是 Affinity 自家格式，沒有安裝 Affinity 的接手者打不開。想存成 PSD，必須走 File → Export → Export…：在 Export 視窗左邊格式清單點 PSD，選取預設的第一種 PSD (preserve accuracy)，就能保留這三層與名稱，且 Background 維持關閉。</p>
+<p>匯出 PNG 也在同一個 Export 視窗，改點左邊的 PNG 即可。要留意這個視窗會記住上次選的格式，第二次打開仍停在 PSD，所以每次匯出前都要先確認目前選取的格式。</p>
 
-<p data-kind="段">兩個檔，各給誰</p>
-<p>PSD 給之後要改圖的人。這一節沒有改圖，匯出的 PSD 和課程原檔一樣是三層；還是要匯出一份，是先練一次用 Affinity 交出 PSD。之後你改了徽章，也是從 Export 存一份 PSD 給接手的人。</p>
-<p>存的時候，名字改成 status-badge-layers，layers 是「圖層」，一看就知道這份還分層。</p>
-<p>一定要改名，是因為「下載」裡已經有一個 status-badge.psd，就是你從課程下載、正打開的那一份。不改名直接存，電腦會問要不要取代它，取代了，課程的原檔就被蓋掉。</p>
-<p>PNG 給網站用，名字照 status-badge，放進交付包的 exports，和 Icon、Overlay、Screen 三個資料夾放在一起。第十六章網站換圖的時候，找的就是這個名字。</p>
-<p>status-badge-layers.psd 先留在「下載」，第 6 節在交付包建 source 資料夾的時候，再把它放進去。</p>
+<p data-kind="段">PSD 和 PNG 兩個檔案各給誰</p>
+<p>PSD 是給後續要改圖的人。這一節雖然沒有修改圖案，仍要透過 Export 另存一份，先熟悉用 Affinity 交付 PSD 的流程。存檔時請把名字改成 status-badge-layers（layers 是「圖層」的意思，一看就知道保留分層），之所以一定要改名，是因為下載資料夾（Mac 稱「下載項目」，Windows 稱「下載」）裡已經有剛下載、正在開啟的 status-badge.psd，不改名直接存會跳出取代警告，蓋掉課程原檔。</p>
+<p>PNG 則是給網站使用，檔名維持 status-badge，直接放進交付包的 exports 裡，與 Icon、Overlay、Screen 三個資料夾並列（第十六章替換網站圖片時找的就是這個檔名）。至於 status-badge-layers.psd 先留在下載資料夾，等第 6 節在交付包建好 source 資料夾後再放進去。</p>
 
 <p data-kind="段">匯出不是存檔，關檔時選 Don't Save</p>
-<p>匯出是另外做一個新檔，打開的徽章檔沒有存過，標題後面的「*」還在。就算你沒開關任何一層，只匯出，關檔的時候 Affinity 也會問要不要存。</p>
-<p>這時選 Don't Save。打開的是課程的原檔，不存它，它就保持原樣；按 Save 存下去的，又是 Affinity 自己的格式。</p>
+<p>匯出只是另外產出新檔案，正在開啟的徽章檔本身沒有存過，標題後面的「*」仍在。即使你只匯出、沒更動圖層，關檔時 Affinity 還是會問要不要存檔。這時請選 Don't Save：一來讓課程原檔維持原樣，二來按 Save 存下去也只會變成 Affinity 專屬格式。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>眼睛點錯了，或點到別的層：再點一次那一層的眼睛，就回到原來的樣子。</p>
-<p>存 PSD 時跳出「already exists. Do you want to replace it?」：表示名字還是 status-badge。按 ① Cancel，會回到存檔的視窗，把名字改成 status-badge-layers 再存。不要按 ② Replace。</p>
+<p>眼睛點錯，或點到其他圖層：再點一次那一層的眼睛就會恢復原狀。</p>
+<p>存 PSD 時跳出「already exists. Do you want to replace it?」：代表檔名還是 status-badge。請按 ① Cancel 回到存檔視窗，把名字改成 status-badge-layers 再存，不要按 ② Replace。</p>
 <figure><img src="img/L4-08-Replace-01b6224b.webp" width="860" height="946" loading="lazy" decoding="async" alt="存檔時跳出的提示：status-badge.psd already exists. Do you want to replace it?。下面兩個按鈕，Cancel 標 ①，紅字的 Replace 標 ②"></figure>
-<p data-kind="圖說">名字還沒改就按了存，會跳出這個提示。按 ① Cancel。</p>
-<p>已經按了 Replace：「下載」裡的課程原檔被換掉了。照第 12 步關掉徽章、不存，把「下載」裡的 status-badge.psd 刪掉，照第 3 步重新下載，再從第 4 步做一次。</p>
-<p>匯出 PNG 時，預覽的四周是白的：Background 是開著的。按 Cancel 關掉 Export 視窗，點 Background 的眼睛關掉，再從第 10 步做一次。</p>
-<p>白底的 PNG 已經放進 exports 了：把它刪掉，關掉 Background 重新匯出，再放進去。</p>
-<p>關檔時按到 Save，跳出存檔的視窗：按 Cancel 回到徽章，再 File → Close，這次選 Don't Save。</p>
+<p data-kind="圖說">還沒改名就按下儲存會跳出這個提示，請按 ① Cancel。</p>
+<p>如果不小心按了 Replace：代表下載資料夾裡的課程原檔被覆蓋了。先照第 12 步關閉徽章不存檔，把下載資料夾裡的 status-badge.psd 刪掉，再照第 3 步重新下載，從第 4 步重做。</p>
+<p>匯出 PNG 時，預覽四周是白的：表示 Background 還開著。按 Cancel 關掉 Export 視窗，把 Background 的眼睛關掉後從第 10 步重來。</p>
+<p>白底 PNG 已經放進 exports 了：直接把它刪掉，關掉 Background 重新匯出再放入。</p>
+<p>關檔時誤按 Save 跳出存檔視窗：按 Cancel 回到徽章，重新選 File → Close，這次改選 Don't Save。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
-<h3>裝好 Affinity，登入</h3>
+<h3>安裝並登入 Affinity</h3>
 <ul>
-<li>已經裝好、登入過的，跳到第 2 步。</li>
-<li>到 affinity.studio 下載 Affinity，照畫面裝好。Mac 和 Windows 都有。</li>
-<li>第一次打開時選 <strong>Log in or sign up</strong>，用 Canva 帳號登入。沒有 Canva 帳號的，在這裡註冊一個，免費。</li>
+<li>已經安裝並登入過的，直接跳到第 2 步。</li>
+<li>到 affinity.studio 下載 Affinity 並依畫面安裝（Mac 和 Windows 皆有支援）。</li>
+<li>第一次開啟時選 <strong>Log in or sign up</strong>，用 Canva 帳號登入（沒有的話可當場免費註冊）。</li>
 </ul>
-<p data-kind="看到">做完會看到：Affinity 打開，最上面有選單列。</p>
+<p data-kind="看到">做完會看到：Affinity 開啟，最上方出現選單列。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>選單切成英文（選單不是英文才做）</h3>
+<h3>把選單切成英文（選單不是英文才需要做）</h3>
 <ul>
-<li>如果選單已經是 File、Edit、Document 這些英文字，跳到第 3 步。</li>
-<li>Mac：點最上面的 Affinity → <strong>Settings…</strong>。Windows：點 <strong>Edit</strong> → <strong>Settings…</strong>。選單是別的語言時，Mac 點最上面寫著 Affinity 的那一個選單，Windows 點左邊數來第二個選單，Settings 在裡面，名字後面有「…」。</li>
-<li>Settings 視窗左邊點 <strong>General</strong>，它是左邊清單的第一項（下面那張圖的 ①）。</li>
-<li>右邊往下捲，General 這一段的最後一列是 <strong>Language</strong>，右邊有一個下拉選單（下面那張圖的 ②）。Language 下面接著是 Machine Learning Models 那一段，捲到那裡就是捲過頭了。在下拉選單裡選 <strong>English (United Kingdom)</strong>，選項裡的英文字不會跟著介面語言變。</li>
-<li>關掉 Affinity，再打開一次。</li>
+<li>如果選單已經顯示 File、Edit、Document 等英文字，直接跳到第 3 步。</li>
+<li>Mac：點螢幕最上方 <strong>Affinity</strong> → <strong>Settings…</strong>。Windows：點 <strong>Edit</strong> → <strong>Settings…</strong>（若選單為其他語言，Mac 在最上方寫著 Affinity 的選單裡、Windows 在左邊數來第二個選單裡，找名字後方帶有「…」的項目）。</li>
+<li>在 Settings 視窗左欄點第一項 <strong>General</strong>（下圖 ①）。</li>
+<li>右欄往下捲到 General 區塊的最後一列 <strong>Language</strong>，點右邊的下拉選單（下圖 ②；若捲到下方的 Machine Learning Models 區塊就代表捲過頭了）。選取 <strong>English (United Kingdom)</strong>（選項裡的英文不會隨介面語言改變）。</li>
+<li>關閉 Affinity 再重新打開。</li>
 </ul>
-<figure><img src="img/L4-00-Settings-ba2b8c80.webp" width="1400" height="1090" loading="lazy" decoding="async" alt="Affinity 的 Settings 視窗。左邊選著 General，標 ①；右邊捲到 General 這一段最後的 Language 一列，下拉選單寫 Default，標 ②；下拉選單下面的小字 * Requires restart，標 ③；再下面是 Machine Learning Models 那一段的標題"></figure>
-<p data-kind="圖說">Language 在 General 的最下面，要往下捲才看得到。③ 的小字是說，改完要關掉 Affinity 重開才會換。</p>
-<p data-kind="看到">做完會看到：最上面的選單是 File、Edit、Document、Text、Vector、Pixel、Layer、View、Window、Help。</p>
+<figure><img src="img/L4-00-Settings-ba2b8c80.webp" width="1400" height="1090" loading="lazy" decoding="async" alt="Affinity 的 Settings 視窗。左邊選取 General，標 ①；右邊捲到 General 這一段最後的 Language 一列，下拉選單寫 Default，標 ②；下拉選單下面的小字 * Requires restart，標 ③；再下面是 Machine Learning Models 那一段的標題"></figure>
+<p data-kind="圖說">Language 位在 General 區塊最下方，要往下捲才看得到；③ 的小字表示改完須重開 Affinity 才會生效。</p>
+<p data-kind="看到">做完會看到：上方選單列顯示為 File、Edit、Document、Text、Vector、Pixel、Layer、View、Window、Help。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
 <h3>下載課程的徽章檔</h3>
 <ul>
-<li>點下面的按鈕。瀏覽器如果跳出存檔的視窗，存到「下載」。</li>
+<li>點下面的按鈕；如果瀏覽器跳出存檔視窗，存到下載資料夾。</li>
 </ul>
 <p><a data-kind="按鈕" href="下載/status-badge.psd" download>下載 status-badge.psd</a></p>
-<p data-kind="看到">做完會看到：「下載」裡有 status-badge.psd。</p>
+<p data-kind="看到">做完會看到：下載資料夾裡出現 status-badge.psd。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
 <h3>用 Affinity 打開徽章檔</h3>
 <ul>
 <li>在 Affinity 點 <strong>File</strong> → <strong>Open…</strong>。</li>
-<li>在「下載」裡選 status-badge.psd，按 <strong>Open</strong>（Windows 是「開啟」）。</li>
-<li>右上角如果跳出一個小框，不用理它，幾秒後會自己消失。</li>
+<li>到下載資料夾選取 status-badge.psd，按 <strong>Open</strong>（Windows 是「開啟」）。</li>
+<li>右上角如果跳出提示小框，不用理它，幾秒後會自動消失。</li>
 </ul>
-<p data-kind="看到">做完會看到：最上面寫 status-badge.psd，右上角寫 512 × 512px。右邊 Layers 由上到下是 Check、Card、Background，Background 的眼睛閉著。畫布四周是灰白格子。</p>
+<p data-kind="看到">做完會看到：視窗頂端顯示 status-badge.psd、右上角寫 512 × 512px；右側 Layers 由上到下是 Check、Card、Background（Background 的眼睛閉著），畫布四周是灰白格子。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
 <h3>打開 Background 看看，再關回去</h3>
 <ul>
 <li>點 Background 那一列最右邊的眼睛。</li>
-<li>看完，再點一次同一個眼睛。</li>
+<li>看完後，再點一次同一個眼睛關回去。</li>
 </ul>
-<p data-kind="看到">做完會看到：打開時，四周從格子變成白色，標題後面多一個「*」。關回去，四周又是灰白格子。</p>
+<p data-kind="看到">做完會看到：打開時四周從灰白格子變白色，標題後方多出「*」；關回去後四周又恢復灰白格子。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
 <h3>關掉 Check 看看，再打開</h3>
 <ul>
 <li>點 Check 那一列最右邊的眼睛。</li>
-<li>看完，再點一次同一個眼睛。</li>
+<li>看完後，再點一次同一個眼睛打開。</li>
 </ul>
 <figure><img src="img/L4-03-a9e56cd9.webp" width="1440" height="904" loading="lazy" decoding="async" alt="Check 那一列最右邊的眼睛關掉了，標 ①；畫布上的勾勾不見了，只剩綠色的圓角方塊"></figure>
-<p data-kind="看到">做完會看到：關掉時，勾勾不見，只剩綠色方塊。再打開，勾勾回來。最後 Check 和 Card 開著，Background 關著。</p>
+<p data-kind="看到">做完會看到：關掉時白色勾勾消失、只剩綠色方塊，再打開勾勾回來。最後維持 Check 與 Card 開啟、Background 關閉。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
@@ -186,111 +176,109 @@
 <li>點 <strong>File</strong> → <strong>Export</strong> → <strong>Export…</strong>。</li>
 </ul>
 <figure><img src="img/L4-04-Export-9226b994.webp" width="1400" height="1320" loading="lazy" decoding="async" alt="Affinity 的 File 選單打開，標 ①；選單下面的 Export，標 ②；右邊展開的 Export…，標 ③"></figure>
-<p data-kind="看到">做完會看到：跳出 Export 視窗，左邊是格式清單，中間是徽章的預覽。</p>
+<p data-kind="看到">做完會看到：跳出 Export 視窗，左邊是格式清單，中間是徽章預覽。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
 <h3>選 PSD，按 Export…</h3>
 <ul>
-<li>在左邊的清單點 <strong>PSD</strong>，下面會展開三種。</li>
+<li>在左欄清單點 <strong>PSD</strong>，底下會展開三種選項。</li>
 <li>點 <strong>PSD (preserve accuracy)</strong>。</li>
-<li>確認右上角寫 PSD (preserve accuracy)，按右下角的 <strong>Export…</strong>。</li>
+<li>確認右上角顯示 PSD (preserve accuracy)，點右下角的 <strong>Export…</strong>。</li>
 </ul>
 <figure><img src="img/L4-05-PSD-3c4f6624.webp" width="1440" height="1012" loading="lazy" decoding="async" alt="Export 視窗左邊的格式清單，PSD 標 ①，展開後的 PSD (preserve accuracy) 標 ②；右上角寫 PSD (preserve accuracy)，標 ③；右下角的 Export… 按鈕，標 ④"></figure>
-<p data-kind="看到">做完會看到：跳出存檔的視窗，名字那一格寫 status-badge。</p>
+<p data-kind="看到">做完會看到：跳出存檔視窗，檔名欄寫著 status-badge。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>改名 status-badge-layers，存到「下載」</h3>
+<h3>改名 status-badge-layers，存到下載資料夾</h3>
 <ul>
-<li>Mac：把 Save As 那一格改成 <strong>status-badge-layers</strong>。Windows：改「檔案名稱」那一格。</li>
-<li>確認位置是「下載」（英文介面寫 Downloads），按 <strong>Save</strong>（Windows 是「存檔」）。</li>
+<li>Mac：把 Save As 欄位改成 <strong>status-badge-layers</strong>。Windows：修改「檔案名稱」欄位。</li>
+<li>確認存檔位置是下載資料夾（英文介面寫 Downloads），按 <strong>Save</strong>（Windows 是「存檔」）。</li>
 </ul>
 <p><code data-kind="複製">status-badge-layers</code></p>
 <figure><img src="img/L4-09-layers-1c7e790c.webp" width="1400" height="256" loading="lazy" decoding="async" alt="存檔視窗的上半部，Save As 一格寫 status-badge-layers，標 ①；下面位置寫 Downloads，標 ②"></figure>
-<p data-kind="看到">做完會看到：存檔視窗和 Export 視窗都關掉，回到徽章。「下載」裡多一個 status-badge-layers.psd，原本的 status-badge.psd 還在。</p>
+<p data-kind="看到">做完會看到：存檔與 Export 視窗關閉並回到徽章；下載資料夾裡多了 status-badge-layers.psd，原本的 status-badge.psd 仍在。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
 <h3>再打開 Export 視窗，選 PNG</h3>
 <ul>
-<li>點 <strong>File</strong> → <strong>Export</strong> → <strong>Export…</strong>。視窗會停在上次選的 PSD。</li>
-<li>在左邊的清單點 <strong>PNG</strong>，再點它下面展開的第一個 <strong>PNG</strong>。</li>
-<li>看中間的預覽：徽章四周是灰白格子。如果是白的，照「做錯了怎麼退」關掉 Background。</li>
+<li>點 <strong>File</strong> → <strong>Export</strong> → <strong>Export…</strong>（視窗會停在上次選的 PSD）。</li>
+<li>在左欄清單點 <strong>PNG</strong>，再點下方展開的第一個 <strong>PNG</strong>。</li>
+<li>確認中間預覽的徽章四周是灰白格子（如果是白色，照「做錯了怎麼退」關掉 Background）。</li>
 </ul>
 <figure><img src="img/L4-06-PNG-c45ae457.webp" width="1440" height="1004" loading="lazy" decoding="async" alt="Export 視窗左邊的格式清單，PNG 標 ①，下面展開的第一個 PNG 標 ②；中間預覽四周的灰白格子，標 ③；右邊 Width、Height 都是 512 px，標 ④；右下角的 Export… 按鈕，標 ⑤"></figure>
-<p data-kind="看到">做完會看到：右上角寫 PNG，右邊 Width、Height 都是 512 px，預覽四周是灰白格子。</p>
+<p data-kind="看到">做完會看到：右上角寫 PNG，右側 Width 和 Height 都是 512 px，預覽四周為灰白格子。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
 <h3>按 Export…，存成 status-badge</h3>
 <ul>
-<li>按右下角的 <strong>Export…</strong>。</li>
-<li>名字那一格要是 <strong>status-badge</strong>，不是的話改成它。</li>
-<li>確認位置是「下載」，按 <strong>Save</strong>（Windows 是「存檔」）。</li>
+<li>點右下角的 <strong>Export…</strong>。</li>
+<li>確認名稱輸入格寫的是 <strong>status-badge</strong>；如果不是，就改成 <strong>status-badge</strong>。</li>
+<li>確認位置是下載資料夾，按 <strong>Save</strong>（Windows 是「存檔」）。</li>
 </ul>
 <p><code data-kind="複製">status-badge</code></p>
-<p data-kind="看到">做完會看到：回到徽章。「下載」裡多一個 status-badge.png。</p>
+<p data-kind="看到">做完會看到：回到徽章畫面，下載資料夾裡多了一個 status-badge.png。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>關掉徽章，不存</h3>
+<h3>關掉徽章，不存檔</h3>
 <ul>
 <li>點 <strong>File</strong> → <strong>Close</strong>。</li>
-<li>跳出「Save the document?」，按 <strong>Don't Save</strong>。</li>
+<li>跳出「Save the document?」時，點 <strong>Don't Save</strong>。</li>
 </ul>
 <figure><img src="img/L4-07-ec2e9cb9.webp" width="860" height="928" loading="lazy" decoding="async" alt="關檔時跳出的小視窗，寫 Save the document? status-badge.psd has been modified.，下面三個按鈕 Save、Don't Save、Cancel；Don't Save 標 ①"></figure>
-<p data-kind="看到">做完會看到：徽章關掉，Affinity 裡沒有打開的檔案。「下載」裡的 status-badge.psd 沒有變。</p>
+<p data-kind="看到">做完會看到：徽章關閉、Affinity 裡沒有開啟的檔案；下載資料夾裡的 status-badge.psd 保持原樣。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>PNG 放進交付包的 exports</h3>
+<h3>把 PNG 放進交付包的 exports</h3>
 <ul>
-<li>打開「下載」，找到 status-badge.png。</li>
-<li>打開桌面的交付包。</li>
+<li>打開下載資料夾，找到 status-badge.png。</li>
+<li>打開桌面的「交付包」資料夾。</li>
 <li>把 status-badge.png 拖到交付包裡的 exports 上放開。</li>
 </ul>
-<p data-kind="看到">做完會看到：exports 裡有 Icon、Overlay、Screen 三個資料夾，旁邊多一個 status-badge.png。status-badge-layers.psd 還在「下載」。</p>
+<p data-kind="看到">做完會看到：exports 裡原本有 Icon、Overlay、Screen 三個資料夾，旁邊多了一個 status-badge.png；status-badge-layers.psd 仍留在下載資料夾。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>交付包的 exports 最外層有 status-badge.png，和三個資料夾放在一起。</li>
-<li>status-badge.png 是 512 × 512。Mac 在 Finder 選起檔案按 Cmd+I（Windows 是按右鍵選「內容」，看「詳細資料」），找尺寸那一行。</li>
-<li>用 Affinity 的 File → Open… 打開 exports 裡的 status-badge.png，四周是灰白格子。</li>
-<li>這時 Layers 只有一層，名字叫 Background。這是 Affinity 替只有一層的圖取的名字，不是白底。看完 File → Close，問要不要存就選 Don't Save。</li>
-<li>用 Affinity 打開「下載」裡的 status-badge-layers.psd，Layers 有 Check、Card、Background 三層，Background 關著。看完一樣關掉，不存。</li>
-<li>「下載」裡的 status-badge.psd 還在，沒有被取代。</li>
+<li>交付包的 exports 最外層有 status-badge.png，與三個資料夾並列。</li>
+<li>status-badge.png 尺寸為 512 × 512（Mac 在 Finder 選取檔案按 Cmd+I，Windows 是按右鍵選「內容」看「詳細資料」，查看尺寸那一行）。</li>
+<li>用 Affinity 的 File → Open… 打開 exports 裡的 status-badge.png，四周呈現灰白格子。此時 Layers 只有一層且名叫 Background，這是 Affinity 替單層圖片取的預設名稱，不代表白底；看完按 File → Close，問要不要存就選 Don't Save。</li>
+<li>用 Affinity 打開下載資料夾裡的 status-badge-layers.psd，Layers 有 Check、Card、Background 三層且 Background 關閉；看完同樣關掉不存檔。</li>
+<li>下載資料夾裡原本的 status-badge.psd 仍在，沒有被取代。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>雙擊 PSD 檔，打開的是別的程式</summary><p>電腦預設用別的程式開 PSD，例如 Mac 的「預覽程式」，它只能看，不能開關圖層。關掉它，從 Affinity 的 File → Open… 打開。</p></details>
-<details><summary>Export 視窗一打開，選著的不是我要的格式</summary><p>Export 視窗會記住上次選的格式。照步驟在左邊的清單點對的那一列，看右上角寫的格式對了，再按 Export…。</p></details>
-<details><summary>選單是簡體中文，或是別的語言</summary><p>照第 2 步：Settings 在 Mac 最上面寫著 Affinity 的選單、Windows 左邊數來第二個選單裡。打開後點左邊清單第一項，右邊往下捲，第一段的最後一列有一個下拉選單，它下面接著是左邊清單第二項的標題。在這個下拉選單選 English (United Kingdom)，關掉 Affinity 重開。</p></details>
-<details><summary>打開 status-badge.png 時，Layers 裡的那一層叫 Background</summary><p>PNG 只有一層，Affinity 打開時替它取名 Background。看畫布四周：是灰白格子，就表示四周是透明的。</p></details>
+<details><summary>點兩下 PSD 檔，打開的卻是別的程式</summary><p>電腦預設會用其他程式開 PSD（例如 Mac 的「預覽程式」），它們只能看圖、不能開關圖層。關掉它，改從 Affinity 的 File → Open… 開啟。</p></details>
+<details><summary>Export 視窗一打開，選取的不是我要的格式</summary><p>Export 視窗會記住上一次選的格式。只要照步驟在左欄點選正確的格式，確認右上角名稱無誤後再按 Export… 即可。</p></details>
+<details><summary>選單是簡體中文或其他語言</summary><p>照第 2 步切回英文：Mac 點螢幕最上方寫著 Affinity 的選單，Windows 點左邊數來第二個選單，點進去開 Settings（名稱後方帶有「…」）。打開後點左欄第一項，右邊往下捲到底會看到該段最後一列的下拉選單（它下面緊接著是第二區塊的標題），在下拉選單選 English (United Kingdom)，最後關閉並重開 Affinity。</p></details>
+<details><summary>打開 status-badge.png 時，Layers 裡的那一層叫 Background</summary><p>PNG 合併後只有一層，Affinity 打開時會替它取名 Background。只要畫布四周呈現灰白格子，就代表背景是透明的。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>分層的檔和 PNG 差在哪？</li>
-<li>畫布四周的灰白格子是什麼意思？</li>
-<li>匯出透明的 PNG 前，為什麼要讓 Background 關著？</li>
-<li>徽章為什麼存成 PNG，不存成 JPEG？</li>
-<li>要另存一份 PSD，為什麼用 Export，不用 Save As？</li>
-<li>匯出 PSD 時，名字為什麼要改成 status-badge-layers？</li>
+<li>分層原檔和匯出的 PNG 差在哪裡？</li>
+<li>畫布四周的灰白格子代表什麼？</li>
+<li>匯出透明 PNG 前，為什麼要保持 Background 關閉？</li>
+<li>徽章為什麼存成 PNG，而不是 JPEG？</li>
+<li>要另存一份 PSD，為什麼得用 Export 而不用 Save As？</li>
+<li>匯出 PSD 時，檔名為什麼要改成 status-badge-layers？</li>
 <li>關檔時為什麼選 Don't Save？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>給工程師的規格、標註在 Figma 的 Handoff / 交付 裡，要用的圖都在交付包裡了。第 5 節換一群讀者：看作品的人。用自己的原型做兩張作品集，讓人先看到成果，再看到你修了什麼、為什麼這樣選。</p>
-</main>
+<p>給工程師的規格表和標註在 Figma 的 Handoff / 交付 裡，圖檔也都在交付包裡了。第 5 節換一群讀者——看作品的人：用自己的原型做出兩張作品集，先呈現成果，再說明過程與設計理由。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH15-3.html">← 上一節：照用途匯出畫面和圖示</a><a class="primary" href="CH15-5.html">下一節：把自己的原型做成兩張作品集 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-4.html","ch":15,"les":4,"steps":13,"chars":6120,"label":"第十五章 第 4 節：打開分層的徽章，匯出透明背景的 PNG"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch15/CH15-4.html","ch":15,"les":4,"steps":13,"chars":6105,"label":"第十五章 第 4 節：打開分層的徽章，匯出透明背景的 PNG"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

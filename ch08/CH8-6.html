@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第八章｜第 6 節：桌面表格和提醒｜UI/UX 設計師</title>
-<meta name="description" content="第 5 節填好了桌面的上半部：上方導覽、問候列、四張統計卡。這一節填下半部：主區放一張「待處理任務」表格，側區放三則今日提醒。表格裡的三件任務，就是手機待處理畫面的那三張卡。">
+<meta name="description" content="第 5 節填完了桌面的上半部（上方導覽、問候列、四張統計卡），這一節接著完成下半部：左邊主區放一張「待處理任務」表格，右邊側區放三則今日提醒。表格裡的三件任務，正對應手機待處理畫面的三張任務卡。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="弄一下工作室">
 <meta property="og:title" content="第八章｜第 6 節：桌面表格和提醒｜UI/UX 設計師">
-<meta property="og:description" content="第 5 節填好了桌面的上半部：上方導覽、問候列、四張統計卡。這一節填下半部：主區放一張「待處理任務」表格，側區放三則今日提醒。表格裡的三件任務，就是手機待處理畫面的那三張卡。">
+<meta property="og:description" content="第 5 節填完了桌面的上半部（上方導覽、問候列、四張統計卡），這一節接著完成下半部：左邊主區放一張「待處理任務」表格，右邊側區放三則今日提醒。表格裡的三件任務，正對應手機待處理畫面的三張任務卡。">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-6.html">
 <meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="第八章｜第 6 節：桌面表格和提醒｜UI/UX 設計師">
-<meta name="twitter:description" content="第 5 節填好了桌面的上半部：上方導覽、問候列、四張統計卡。這一節填下半部：主區放一張「待處理任務」表格，側區放三則今日提醒。表格裡的三件任務，就是手機待處理畫面的那三張卡。">
+<meta name="twitter:description" content="第 5 節填完了桌面的上半部（上方導覽、問候列、四張統計卡），這一節接著完成下半部：左邊主區放一張「待處理任務」表格，右邊側區放三則今日提醒。表格裡的三件任務，正對應手機待處理畫面的三張任務卡。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ch08/CH8-6.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:block;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;z-index:10}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
@@ -53,136 +53,93 @@
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第八章 · 第 6 節</span></header>
 <main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第八章｜第 6 節</p>
 <h1>第八章｜第 6 節：桌面表格和提醒</h1>
-<p data-kind="導言">第 5 節填好了桌面的上半部：上方導覽、問候列、四張統計卡。這一節填下半部：主區放一張「待處理任務」表格，側區放三則今日提醒。表格裡的三件任務，就是手機待處理畫面的那三張卡。</p>
-<p><strong>學完第 6 節，你會</strong>：說得出桌面為什麼把任務排成表格，手機為什麼用卡片；讓表頭和每一列上下對齊，知道關鍵是每一欄的寬度固定；把手機任務卡上用過的元件（勾選框、頭像、標籤）拼成表格的一列。</p>
+<p data-kind="導言">第 5 節填完了桌面的上半部（上方導覽、問候列、四張統計卡），這一節接著完成下半部：左邊主區放一張「待處理任務」表格，右邊側區放三則今日提醒。表格裡的三件任務，正對應手機待處理畫面的三張任務卡。</p>
+<p><strong>學完第 6 節，你會</strong>：說出桌面改用表格、手機改用卡片的考量；靠固定每欄寬度讓表頭與每一列上下對齊；把手機卡片上用過的勾選框、頭像和狀態標籤重新組合成表格列。</p>
 
 <p data-kind="段">主區和側區，換上真正的內容</p>
-<p>第二章把桌面分成兩塊：左邊跨 8 欄的主區放待處理清單，右邊跨 4 欄的側區放今日提醒。第三章排好了兩塊的位置。</p>
-<p>現在主區裡有兩張參考卡：上面一張任務卡，下面一張詳情卡。任務卡是第四章第 4 節從 Assets 換上的，詳情卡是第二章第 6 節做的。</p>
-<p>第二章說過，參考卡是示範用的：示範一件工作放進清單、放進詳情的時候長什麼樣子。真正的 App 會有很多件工作。</p>
-<p>當時也說，這兩張會先留著，等有了真正的任務再換。那是因為還沒有真正的內容可以放。現在手機上已經有三件待處理的任務，總覽這一頁要一次看到全部，不是只看一件。所以這一節把兩張參考卡拿掉，換成一張表格，三件任務都放進去。</p>
-<p>規則表「跨欄決策」那一行寫的「待處理清單」，就是這張表格。那一行的理由還是對的：要放標題、說明和期限，所以放主區跨 8 欄。只是放法從卡片換成了表格，第 7 節整理規則表時再一起改。表格的每一列，放的就是這三樣，再加上負責人和狀態。</p>
+<p>第二章把桌面下方分成跨 8 欄的主區與跨 4 欄的側區，第三章排好位置；目前主區裡放的是第二、四章留下的示範用任務卡與詳情卡參考。當初先擺著是為了展示單筆工作的樣貌，現在手機端已經有三件待處理任務，總覽頁應該一次看齊全部工作，所以這一節會拿掉兩張參考卡，改成容納三件任務的表格。</p>
+<p>規則表「跨欄決策」裡寫的「待處理清單」就是這張表格，當初放進跨 8 欄主區的理由（需要呈現標題、說明與期限）依然成立，只是呈現形式從卡片換成表格，第 7 節整理規則表時會再同步更新。表格每一列同樣包含這三項資訊，並加上負責人與狀態。</p>
 
 <p data-kind="段">手機用卡片，桌面用表格</p>
-<p>想一想你在電腦上看過的清單。網購的訂單紀錄、網路銀行的交易明細、Gmail 的收件匣、Google 試算表，都是一件事排成橫的一列，一列一列往下疊。</p>
-<p>它們有一個共同點：同一種資訊，排在同一條直線上。日期都在同一欄，金額都在同一欄。你要找「哪一筆金額最大」，眼睛只要沿著那一欄往下看。</p>
-<p>手機畫面窄，一件任務放不進一列。所以手機用卡片：一張卡由上往下排標題、說明、頭像和期限。</p>
-<p>桌面畫面寬，一件任務放得進一列。所以桌面用表格：任務、負責人、期限、狀態各佔一欄。要看哪一件最急，眼睛沿著期限那一欄往下看就好。</p>
-<p>放在一起看：上面是手機待處理畫面的第二張卡，下面是這一節要做的表格裡同一件任務。標題、說明、頭像、期限、標籤的內容都一樣，手機疊成一張卡，桌面排成一列。</p>
+<p>網購訂單、網銀明細、Gmail 收件匣或試算表，在電腦上都是把一筆資料橫向排成一列、逐列往下疊。好處在於同一類資訊都落在同一條垂直線上——想找最急的一筆，視線只要沿著「期限」那一欄直直往下掃即可。</p>
+<p>手機螢幕窄，一件任務塞不進單列，所以改用卡片垂直堆疊；桌面螢幕寬，一列就能並排呈現任務、負責人、期限與狀態。下圖把手機第二張任務卡和桌面表格的同一件任務上下對照，內容完全一樣，只是依螢幕寬度切換排版：</p>
 <figure><img src="img/L6-00a-7c1d2036.webp" width="1000" height="493" decoding="async" alt="上下兩塊。上面寫著「手機：任務卡，一張卡由上往下排」，一張白色卡片：最上面是黃色的「今天到期」標籤和右邊的 #A-097，下面是標題「確認首頁格線與跨欄」、灰色說明「手機四欄、桌面十二欄，主區跨 8 欄」，最下面是頭像晴和安、今天 17:00，右下角一個空的勾選框。下面寫著「桌面：表格的一列，上面是表頭」，淺灰的表頭寫著任務、負責人、期限、狀態；下面白色的一列，由左往右是勾選框和標題、說明，頭像晴和安，今天 17:00，「今天到期」標籤，各在自己那一欄的表頭下面"></figure>
-<p>表格有三個名字要先認識：</p>
-<p data-kind="範例">表頭：最上面那一列，寫著每一欄是什麼（任務、負責人、期限、狀態）<br>列：橫的一行，一件任務一列<br>欄：直的一行，同一種資訊放在同一欄</p>
-<p>這裡的「欄」是表格的直行。和第二章格線的「跨 8 欄」，不是同一個東西。</p>
+<p>先認識表格的三個基本名詞（這裡的「欄」指表格的縱向直排，和第二章格線系統的「跨 8 欄」不同）：</p>
+<p data-kind="範例">表頭：最上方那一排，標示每一欄是什麼（任務、負責人、期限、狀態）<br>列：橫向的一排，一件任務佔一列<br>欄：縱向的一直排，同一種資訊放在同一欄</p>
 
-<p data-kind="段">表格的零件</p>
-<p>表格放在主區這張卡片裡。卡片由上往下有三樣：標題列、表頭、三列任務。</p>
+<p data-kind="段">表格的結構與零件</p>
+<p>表格整塊包在主區卡片裡（比照統計卡套用白底 Card、圓角 16、層次 1 陰影、無外框），由上到下分成標題列 Header、表頭 Table head 和三列 Row：</p>
 <p data-kind="範例">Desktop / Main（由上往下，間距 0，上 24、下 8，左右 0）<br>　Header：「待處理任務」和四顆篩選標籤，兩邊推開；左右 24、下 16<br>　Table head：任務、負責人、期限、狀態；Type/Caption、Muted；淺灰底 Surface<br>　Row × 3：Task（勾選框＋標題、說明）、People（兩個頭像）、期限、Badge；最下面一條細線</p>
-<p>Header 是「頁首、標題列」，Table head 是「表頭」，Row 是「列」。列裡的格照欄取名：Task 是「任務」，People 是「人」，放負責人的頭像。</p>
-<p>主區卡片和第 5 節的統計卡一樣：白底 Card、圓角 16、層次 1 的陰影，沒有外框。</p>
-<p>標題從「待處理清單」改成「待處理任務」，和成品展示一樣。右邊四顆篩選標籤，就是第七章第 3 節做的 Chip，字和手機一樣：</p>
-<p data-kind="範例">待處理 3（選中）、今天 1、逾期 1、已完成 5</p>
-<p>表頭用小一號的灰字。它只告訴你這一欄是什麼，不是要讀的內容。底色用淺灰的 Surface，和下面的白色列分開。</p>
-<p>每一列裡，用的是和手機任務卡同一批元件：勾選框 Checkbox、頭像 Avatar 32、狀態標籤 Badge。兩個頭像一樣疊 −8，和第七章第 1 節一樣。</p>
-<p>列本身不是元件，是一般的框，和成品展示一樣。改了 Badge 這些主元件，手機和桌面會一起變；任務的字是各自打的，手機上的任務改了，桌面這一列要自己跟著改。</p>
-<p>三列的內容，照手機待處理畫面的三張卡：</p>
+<p>標題列名稱改為「待處理任務」，右側沿用第七章的 Chip 元件並同步手機數字（待處理 3 選中、今天 1、逾期 1、已完成 5）。表頭用較小的灰色字搭配淺灰底（Surface），用來區分欄位標示與資料內容。每一列則重複使用手機卡片的元件（Checkbox、Avatar 32 重疊 −8、Badge），列本身不另外做成元件（照成品展示），因此改動按鈕或標籤主元件會跨端同步，任務文字若在手機修改，桌面則需要手動跟著改。</p>
+<p>三列資料照手機待處理畫面的三張卡填入（編號 #A-102 等不放進表格）：</p>
 <table>
 <tr><th>列</th><th>任務（標題／說明）</th><th>負責人</th><th>期限</th><th>狀態</th></tr>
 <tr><td>1</td><td>整理交付包給客戶／匯出設計稿、規格說明與切圖</td><td>晴、安</td><td>週二 18:00（紅字 Error）</td><td>Error「逾期 1 天」</td></tr>
 <tr><td>2</td><td>確認首頁格線與跨欄／手機四欄、桌面十二欄，主區跨 8 欄</td><td>晴、安</td><td>今天 17:00</td><td>Warning「今天到期」</td></tr>
 <tr><td>3</td><td>登入畫面對比檢查／白字 × Primary 7.90 : 1，提示字 5.32 : 1</td><td>宇、晴</td><td>週五 12:00</td><td>Primary「進行中」</td></tr>
 </table>
-<p>手機卡片上的編號（#A-102 這些），表格不放。</p>
-<p>期限的字比手機卡片大一號、顏色深一點：Type/Label small、Text。</p>
-<p>在手機上，期限只是卡片角落的附帶資訊。在表格裡，期限自成一欄，要讓人往下比，所以字要清楚一點。</p>
-<p>逾期的那一列，期限改用紅色的 Error，和旁邊的「逾期 1 天」一起提醒。</p>
-<p>列和列之間，用一條 Border 細線隔開，做法是第 5 節上方導覽用過的「只留下面那條線」。最後一列下面就是卡片的邊，不加線。</p>
+<p>在表格裡「期限」自成一欄供快速比對，所以字體比手機放大一號並加深（Type/Label small、Text），逾期那列則改用紅色 Error 呼應旁邊的標籤。列與列之間用第 5 節學過的「僅下框線（Border）」分隔，最後一列緊靠卡片底緣不加線。</p>
 
-<p data-kind="段">欄要對齊：每一欄的寬度固定</p>
-<p>表格最重要的一件事：表頭和每一列，同一欄要上下對齊。對不齊，就失去「沿著一欄往下看」的好處。</p>
-<p>Auto layout 裡的東西，寬度預設是 Hug，跟著內容走。表頭的「任務」只有兩個字，寬 24；第一列的任務格有勾選框、標題和說明，寬 214。兩邊都從左邊排起，第二欄開始的位置就不一樣，整張表對不齊：</p>
+<p data-kind="段">讓每一欄對齊的關鍵：固定欄寬</p>
+<p>表格最重要的是表頭與資料列上下對齊，否則就失去垂直掃讀的優勢。但 Auto layout 預設寬度是 Hug——表頭「任務」只有兩字（寬 24），第一列任務格有勾選框與標題說明（寬 214），各自從左邊排起就會像下圖一樣整排歪掉：</p>
 <figure><img src="img/L6-08-68e2b3bc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="主區卡片裡：上面是表頭，「任務、負責人、期限、狀態」四段灰色小字擠在左邊，標 ①；下面是第一列，勾選框和「整理交付包給客戶」、頭像晴和安、紅字週二 18:00、紅色標籤逾期 1 天，標 ②。表頭的「負責人」在列的標題上方，沒有對到頭像；Layers 裡 Table head 底下四段字，下面是 Row，標 ③"></figure>
-<p>解法是把每一欄的寬度固定：表頭那一格和列裡那一格，用同一個寬。不管裡面的字多長、多短，每一欄的起點都一樣。</p>
-<p>四個寬度照成品展示。任務那一欄要放標題和說明，最寬；負責人只放頭像，期限只有幾個字，狀態只有一顆標籤，窄一點就夠：</p>
+<p>解法是替表頭與每一列設定相同的固定欄寬：任務欄要放標題與說明所以最寬，其他三欄內容精簡則給適中寬度（列裡的狀態標籤因前三欄已固定、左緣自然對齊，目前不必額外固定寬，最寬的「逾期 1 天」寬 75 放得進 112）；任務格裡的標題與說明寬度改為 Fill container，字多時才會在該欄內自動換行而不擠到負責人欄：</p>
 <p data-kind="範例">任務 360、負責人 104、期限 120、狀態 112<br>24（左內距）＋ 360 ＋ 16 ＋ 104 ＋ 16 ＋ 120 ＋ 16 ＋ 112 ＋ 24（右內距）＝ 792，剛好是主區的寬</p>
-<p>列裡的狀態標籤不用固定寬。前面三格都固定了，標籤的左邊自然對齊。最寬的「逾期 1 天」是 75，放得進 112。</p>
-<p>任務那一格裡面的標題和說明，寬度改成 Fill container，跟著那一格走。字太長的時候，會在這一欄裡折行，不會跑到負責人那一欄。</p>
 <figure><img src="img/L6-09-848b633f.webp" width="1440" height="815" loading="lazy" decoding="async" alt="固定寬之後：表頭「任務」在最左、「負責人」「期限」「狀態」往右移，標 ①；下面第一列的頭像、週二 18:00、逾期 1 天，剛好在各自的表頭正下方，標 ②"></figure>
 
 <p data-kind="段">側區：今日提醒</p>
-<p>側區現在是第二章第 6 節放的兩則提醒：「10:00 和客戶確認交付時間」「下班前把交付包上傳到雲端」。當時用來示範：提醒每則只有一句，放在跨 4 欄的側區剛好。</p>
-<p>這一節換成成品展示的三則，把時間和事情分開寫：</p>
+<p>側區原本只有第二章示範用的兩句提醒，這一節改成成品展示的三則，並把時間抽到上方獨立一行方便按時間掃讀；每則左側加一條 4 × 40 的垂直圓角色條，讓三則視覺上清楚分開。前兩則的色條與時間用主色 Primary，17:00 那則因對應表格第二列「今天到期」，色條與時間同步改用 Warning，維持同一事件同色系的一致性：</p>
 <p data-kind="範例">09:30　和客戶確認交付格式<br>13:00　設計檢查會議<br>17:00　首頁格線截止</p>
-<p>提醒是照時間發生的事。時間獨立一行，放在上面，眼睛往下掃，先看到幾點。</p>
-<p>每則左邊有一條直的色條，讓三則一眼分得開。</p>
-<p>色條和時間用同一個顏色，平常是主色 Primary。</p>
-<p>17:00 那則用 Warning。它和表格第二列「確認首頁格線與跨欄」是同一件事，今天 17:00 到期。</p>
-<p>表格裡那一列的標籤，也是 Warning 的「今天到期」。同一件事，在畫面上用同一個顏色。</p>
 <p data-kind="範例">Reminder（由左往右，間距 12，上下各留 12，上下置中）<br>　色條：4 × 40，圓角 Full，Primary（17:00 那則 Warning）<br>　Text（由上往下，間距 0）<br>　　時間：Type/Label small，顏色和色條一樣<br>　　事情：Type/Body、Text</p>
-<p>側區也變成一張卡片，和主區一樣：Card 底、圓角 16、層次 1 的陰影。小標題「今日提醒」下面接三則提醒，間距 4。</p>
+<p>側區外框同樣設成 Card 底、圓角 16、層次 1 陰影的白色卡片，「今日提醒」下方接三則提醒（間距 4）。最後比照第 5 節統計卡的做法，把主區與側區的 H 都設成 Fill container，兩張卡片就會齊高 328。</p>
 
-<p data-kind="段">主區、側區，一樣高</p>
-<p>主區和側區照第 5 節統計卡的做法：兩張的 H 都改成 Fill container，跟著外面那一列，變成一樣高。</p>
-<p>那一列跟著比較高的主區，所以兩張都是 328。</p>
-
-<p data-kind="段">三個要先知道的操作</p>
-<p>第一個：選起一個「已經有東西」的框按 Shift+A，是那個框自己加上 Auto layout，第 5 節第 15 步做過。但 Figma 會先猜方向和大小，常常猜錯。</p>
-<p>這一節主區、側區都會這樣：主區縮成只包住標題的 90 × 60，側區縮成 96 高、跑到中間。截圖都放在步驟裡。這是正常的，照步驟把方向和大小改回來就好。</p>
-<p>第二個：按住 Cmd（Windows 是 Ctrl）在畫布上點，會直接選到最裡面那一層。點到標籤或頭像的時候，選到的是它裡面的字，右側看不到 Tone、Initial 這些設定。這時按 Shift+Enter，選回上一層，就是標籤或頭像本身。</p>
-<p>第三個：選顏色的時候，Libraries 清單裡可能有好幾個同名的顏色，例如 Material 3 Design Kit 也有 Error、Text、Warning。選你自己檔案那一組的，不要選 Material 3 的。</p>
+<p data-kind="段">三個事先提醒的操作細節</p>
+<p>第一，對已有內容的外框按 Shift+A（如本節的主區與側區）時，Figma 會先猜方向和大小——主區會暫時縮成 90 × 60、側區會縮成高 96 並跑到中間，這都是正常現象，照步驟調回方向與寬高就好。第二，按住 Cmd（Windows 是 Ctrl）在畫布點選標籤或頭像時，會直接選到裡面的文字而看不到右側的 Tone 或 Initial，這時按 Shift+Enter 即可回到上一層選取元件本身。第三，在 Libraries 選色時，請確認點選你自己檔案的那組變數，不要誤點到 Material 3 Design Kit 裡的同名顏色。</p>
 
 <p data-kind="段">做錯了怎麼退</p>
-<p>表頭和列對不齊：每一格點一下看 W。表頭和列的同一欄，要是同一個數字；看到 Hug 的，改成表上的寬度。</p>
-<p>主區或側區按了 Shift+A 之後縮小、跑位：這是 Figma 先猜的。照步驟改方向、W、H。改亂了，按 Cmd+Z（Windows 是 Ctrl+Z）退到按 Shift+A 之前，再做一次。</p>
-<p>在 Layers 按住 Shift 點，會把中間的每一行都選進來。只想選兩樣不相連的東西，改成按住 Cmd（Windows 是 Ctrl）點，或一樣一樣改。</p>
-<p>改字改到別列、顏色換錯：按 Cmd+Z（Windows 是 Ctrl+Z）退回去。</p>
-<p>刪錯東西：按 Cmd+Z（Windows 是 Ctrl+Z）退回去。</p>
+<p>若表頭和資料列對不齊，逐格檢查 W 是否符合欄寬表（看到 Hug 就改成指定數字）。主區或側區按 Shift+A 縮跑位時照步驟調回，調亂就按 Cmd+Z（Windows 是 Ctrl+Z）退到加 Auto layout 之前重來。在 Layers 想單獨選取不相鄰的兩行要按住 Cmd（Windows 是 Ctrl）點，改錯字、換錯色或誤刪一樣按 Cmd+Z（Windows 是 Ctrl+Z）退回。</p>
 
 <p data-kind="段">動手</p>
 <section data-kind="步驟" data-label="1">
-<h3>拿掉主區的兩張參考卡</h3>
+<h3>移除主區的兩張參考卡</h3>
 <ul>
-<li>在 Layers 展開 Screen / Desktop、Desktop / Body、Desktop / Columns、Desktop / Main。</li>
-<li>點 <strong>Card / Task</strong>，按住 Shift 點 <strong>Reference / Detail Card</strong>，按 Delete（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
+<li>在 Layers 展開 Screen / Desktop → Desktop / Body → Desktop / Columns → Desktop / Main。</li>
+<li>點選 <strong>Card / Task</strong>，按住 Shift 加選 <strong>Reference / Detail Card</strong>，按 Delete（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
 </ul>
-<figure><img src="img/L6-01-837e6c32.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 底下的 Card / Task 和 Reference / Detail Card 被選起，標 ①；畫布上主區的任務卡和下面的詳情卡，標 ②"></figure>
-<p data-kind="看到">做完會看到：Desktop / Main 底下只剩 Main / Title。主區只剩「待處理清單」那行字。</p>
+<figure><img src="img/L6-01-837e6c32.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 底下的 Card / Task 和 Reference / Detail Card 被選取，標 ①；畫布上主區的任務卡和下面的詳情卡，標 ②"></figure>
+<p data-kind="看到">做完會看到：Desktop / Main 底下只剩 Main / Title，主區僅留「待處理清單」這行字。</p>
 </section>
 
 <section data-kind="步驟" data-label="2">
-<h3>主區自己加上 Auto layout，改成由上往下</h3>
+<h3>替主區加上 Auto layout，改成由上往下</h3>
 <ul>
-<li>在 Layers 點 <strong>Desktop / Main</strong>，按 Shift+A。如果沒反應，點右側 Layout 標題右邊的圖示（滑鼠停上去會寫 Shift+A）。</li>
-<li>主區縮成 90 × 60，側區往左跑。這是正常的，繼續做下面幾項。</li>
-<li>Flow 改成<strong>由上往下</strong>。W 改成 <strong>792</strong>。側區會回到原位。</li>
-<li>在 Alignment 九宮格點左上那一格。Gap 改成 <strong>0</strong>。</li>
-<li>點 Padding 右邊的方框圖示，展開四邊。四格排成兩排：上排是左、上，下排是右、下。上那一格接 <strong>Space/24</strong>：滑鼠停在格子上，點右邊出現的小圖示，在 Space 底下點 24。</li>
-<li>下那一格用同樣的方法接 <strong>Space/8</strong>。左、右兩格改成 <strong>0</strong>。</li>
+<li>在 Layers 點 <strong>Desktop / Main</strong> 按 Shift+A（若無反應，點右側 Layout 標題右邊的圖示）；主區會暫時縮成 90 × 60、側區往左靠，先別管它繼續下一步。</li>
+<li>Flow 改為<strong>由上往下</strong>，W 改成 <strong>792</strong>（側區立刻歸位），Alignment 九宮格點左上，Gap 改成 <strong>0</strong>。</li>
+<li>點 Padding 右邊方框圖示展開四邊（上排為左、上；下排為右、下）：上套用 <strong>Space/24</strong>、下套用 <strong>Space/8</strong>、左右改為 <strong>0</strong>。</li>
 </ul>
-<figure><img src="img/L6-02-MainAutoLayout90x6-270b2ad1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選起，標 ①；畫布上主區縮成只包住「待處理清單」的小框，寫著 90 Hug × 60 Hug，標 ②；側區的「今日提醒」往左跑到主區原本的位置，標 ③；右側 Flow 是由左往右，W 90 Hug、H 60 Hug，標 ④；Auto layout 標題右邊的圖示，標 ⑤"></figure>
+<figure><img src="img/L6-02-MainAutoLayout90x6-270b2ad1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選取，標 ①；畫布上主區縮成只包住「待處理清單」的小框，寫著 90 Hug × 60 Hug，標 ②；側區的「今日提醒」往左跑到主區原本的位置，標 ③；右側 Flow 是由左往右，W 90 Hug、H 60 Hug，標 ④；Auto layout 標題右邊的圖示，標 ⑤"></figure>
 <figure><img src="img/L6-03-MainW792248-03e0edf1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 Flow 由上往下，標 ①；W 792，標 ②；Alignment 九宮格左上那一格，標 ③；Gap 0，標 ④；Padding 展開四邊：上 24、下 8、左右 0，右邊的方框圖示，標 ⑤；畫布上主區回到 792 × 60 Hug，標 ⑥"></figure>
-<p data-kind="看到">做完會看到：主區 792 寬，「待處理清單」在左上角。側區回到右邊。</p>
+<p data-kind="看到">做完會看到：主區恢復寬 792、「待處理清單」在左上角，側區回到右側。</p>
 </section>
 
 <section data-kind="步驟" data-label="3">
-<h3>主區變成一張卡片</h3>
+<h3>把主區設成白色卡片</h3>
 <ul>
-<li>Desktop / Main 選著，點 Fill 右邊的 +，點 Libraries，選 <strong>Card</strong>。</li>
-<li>滑鼠停在 Corner radius 的格子上，點右邊的小圖示，在 Radius 底下點 <strong>16</strong>。</li>
-<li>滑鼠停在 Effects 那一行，點右邊的四點圖示，在清單點 Elevation 底下的 <strong>1 卡片</strong>。</li>
+<li>保持選取 Desktop / Main，Fill 按 + 選 Libraries 裡的 <strong>Card</strong>。</li>
+<li>Corner radius 套用 Radius 底下的 <strong>16</strong>，Effects 點四點圖示選 Elevation 底下的 <strong>1 卡片</strong>。</li>
 </ul>
 <figure><img src="img/L6-04-MainCard16-285e2a6c.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 Corner radius 16，標 ①；Fill 是 Card，標 ②；Effects 是 Elevation/1 卡片，標 ③；畫布上主區變成一條白色的卡片，左邊是「待處理清單」，標 ④"></figure>
-<p data-kind="看到">做完會看到：主區是一條白色的卡片，四角圓的，有淡淡的陰影。</p>
+<p data-kind="看到">做完會看到：主區變成一條帶圓角與淡陰影的白色卡片。</p>
 </section>
 
 <section data-kind="步驟" data-label="4">
-<h3>改標題，放四顆篩選標籤</h3>
+<h3>修改標題，放入四顆篩選標籤</h3>
 <ul>
-<li>在畫布上雙擊「待處理清單」，選起整段字，換成「待處理任務」，按 Esc。</li>
-<li>點左邊的 Assets，搜尋 Chip。把寫著你自己檔案名稱的那一個，拖到標題右邊放開。它會排在標題下面，這是正常的，第 5 步再排好。</li>
-<li>在畫布上點這顆 Chip，按 Shift+A。Flow 改成<strong>由左往右</strong>。點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>8</strong>。</li>
-<li>在畫布上點 Chip，再按 Enter，選到裡面那一顆。按三次 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>點第二顆，在右側 Selected 點一下關掉，Label 換成「今天 1」。第三顆、第四顆照下表做一樣的事。第一顆不用改。</li>
-<li>在 Layers 雙擊包住四顆的框的名字，改成 Chips，按 Enter。</li>
+<li>在畫布上點兩下「待處理清單」全選文字，改為「待處理任務」按 Esc。</li>
+<li>點左邊的 Assets 搜尋 Chip，把自己檔案的那一個拖到標題右邊放開（先掉在標題下方很正常，第 5 步再排好）。</li>
+<li>點這顆 Chip 按 Shift+A，Flow 改<strong>由左往右</strong>，Gap 套用 <strong>Space/8</strong>。</li>
+<li>在畫布上點 Chip 後按 Enter 選到裡面那顆，按三次 Cmd+D（Windows 是 Ctrl+D）。</li>
+<li>依下表設定第二到第四顆（關掉 Selected 並改 Label，第一顆不動），再把外框改名為 Chips。</li>
 </ul>
 <table>
 <tr><th>第幾顆</th><th>Selected</th><th>Label</th></tr>
@@ -197,143 +154,124 @@
 <p><code data-kind="複製">已完成 5</code></p>
 <p><code data-kind="複製">Chips</code></p>
 <figure><img src="img/L6-05-Chip3-2c118dfc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="左邊 Assets 搜尋 Chip，第一個寫著工作室任務清單的 Chip，標 ①；畫布上「待處理任務」下面四顆標籤：待處理 3 是深色底，今天 1、逾期 1、已完成 5 是白底，標 ②；右側 Selected 開關和 Label 格子，標 ③"></figure>
-<p data-kind="看到">做完會看到：標題下面一排四顆標籤，只有「待處理 3」是主色底。</p>
+<p data-kind="看到">做完會看到：標題下方並排四顆篩選標籤，只有「待處理 3」為主色底。</p>
 </section>
 
 <section data-kind="步驟" data-label="5">
-<h3>標題和標籤包成 Header，兩邊推開</h3>
+<h3>標題和標籤包成 Header，兩端對齊</h3>
 <ul>
-<li>在 Layers 點 Chips，按住 Shift 點 Main / Title，按 Shift+A。</li>
-<li>Flow 改成<strong>由左往右</strong>。滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>點 Gap 右邊的小箭頭，選 <strong>Auto</strong>。在 Alignment 九宮格點中間那一排，標題和標籤上下置中。</li>
-<li>點 Padding 右邊的方框圖示，展開四邊（上排是左、上，下排是右、下）。左、右兩格接 <strong>Space/24</strong>，下那一格接 <strong>Space/16</strong>，上那一格改成 <strong>0</strong>。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Header，按 Enter。第 4 節的頁首元件也叫 Header；這一個在 Desktop / Main 底下。</li>
+<li>在 Layers 點 Chips，按住 Shift 點 Main / Title，按 Shift+A；Flow 改<strong>由左往右</strong>，W 改 <strong>Fill container</strong>。</li>
+<li>Gap 選 <strong>Auto</strong>，Alignment 九宮格點中間那一排（上下置中）。</li>
+<li>展開 Padding 四邊：左右套用 <strong>Space/24</strong>、下套用 <strong>Space/16</strong>、上改為 <strong>0</strong>。</li>
+<li>把外框改名為 Header（這個 Header 位在 Desktop / Main 底下，與第 4 節的頁首元件不同層）。</li>
 </ul>
 <p><code data-kind="複製">Header</code></p>
 <figure><img src="img/L6-06-Header2416-7edbddf5.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上「待處理任務」在左、標籤在右，包在一個 792 Fill × 52 Hug 的框裡，標 ①；右側 W 792 Fill，標 ②；Alignment 九宮格中間那一排，標 ③；Gap Auto，標 ④；Padding 左右 24、上 0、下 16，標 ⑤"></figure>
-<p>截圖裡 Layers 的名字還是 Frame 1，是改名之前拍的。</p>
-<p data-kind="看到">做完會看到：「待處理任務」貼左邊，四顆標籤貼右邊，離卡片左右邊都是 24。Header 792 × 52。</p>
+<p>截圖裡 Layers 尚未改名所以仍顯示 Frame 1。</p>
+<p data-kind="看到">做完會看到：「待處理任務」靠左、四顆標籤靠右、左右各留 24，Header 尺寸 792 × 52。</p>
 </section>
 
 <section data-kind="步驟" data-label="6">
-<h3>主區的高度改成 Fill</h3>
-<p>接下來要按 T 在卡片裡打字。主區現在跟著內容，剛好包住 Header，卡片下面沒有空白可以點。先讓主區撐高。</p>
+<h3>先把主區高度改成 Fill</h3>
+<p>主區現在緊貼 Header 沒有空白能點選打字，先把高度撐開方便操作。</p>
 <ul>
-<li>在 Layers 點 <strong>Desktop / Main</strong>。滑鼠停在 H 的格子上，等右邊出現小箭頭再點，選 <strong>Fill container</strong>。</li>
+<li>在 Layers 點 <strong>Desktop / Main</strong>，把 H 改成 <strong>Fill container</strong>。</li>
 </ul>
-<figure><img src="img/L6-15-MainHFill540-37bea3fe.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選起，底下只有 Header，標 ①；右側 H 540 Fill，標 ②；畫布上主區變成一張高高的卡片，「待處理任務」和四顆標籤在最上面，下面空出一大塊，標 ③"></figure>
-<p data-kind="看到">做完會看到：主區撐高到和側區一樣，540。Header 下面空出一大塊白色。</p>
+<figure><img src="img/L6-15-MainHFill540-37bea3fe.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Main 被選取，底下只有 Header，標 ①；右側 H 540 Fill，標 ②；畫布上主區變成一張高高的卡片，「待處理任務」和四顆標籤在最上面，下面空出一大塊，標 ③"></figure>
+<p data-kind="看到">做完會看到：主區撐高到與側區齊平的 540，Header 下方空出一大塊白色區域。</p>
 </section>
 
 <section data-kind="步驟" data-label="7">
-<h3>做表頭</h3>
-<p>新打的字，會沿用上一次用的文字樣式，顏色卻會回到黑色。所以每打一段新字，樣式和顏色都要看一下。</p>
+<h3>製作表頭</h3>
+<p>新輸入的文字會沿用前一段字級、顏色卻會回到黑色，記得檢查 Typography 與 Fill。</p>
 <ul>
-<li>按 T，在 Header 下面的空白處點一下，打「任務」，按 Esc。</li>
-<li>Typography 選 <strong>Type/Caption</strong>。點 Fill 的色塊，點 Libraries，選 <strong>Muted</strong>。</li>
-<li>按 Shift+A。看 Flow：如果不是由左往右，改成<strong>由左往右</strong>。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>16</strong>。</li>
-<li>Padding 左右那一格接 <strong>Space/24</strong>，上下那一格接 <strong>Space/8</strong>。</li>
-<li>滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。「任務」會跑到正中間。</li>
-<li>在 Alignment 九宮格點左邊中間那一格，「任務」回到左邊。</li>
-<li>點 Fill 右邊的 +，點 Libraries，選 <strong>Surface</strong>。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Table head，按 Enter。</li>
+<li>按 T，在 Header 下方空白處點一下，打「任務」按 Esc；Typography 選 <strong>Type/Caption</strong>，Fill 選 Libraries 裡的 <strong>Muted</strong>。</li>
+<li>按 Shift+A（確保 Flow 為<strong>由左往右</strong>），Gap 套用 <strong>Space/16</strong>，Padding 左右套用 <strong>Space/24</strong>、上下套用 <strong>Space/8</strong>。</li>
+<li>把 W 改成 <strong>Fill container</strong>（「任務」會先跑到中間），再把 Alignment 九宮格點回左邊中間讓字靠左。</li>
+<li>Fill 按 + 選 Libraries 裡的 <strong>Surface</strong>，在 Layers 把外框改名為 Table head。</li>
 </ul>
 <p><code data-kind="複製">任務</code></p>
 <p><code data-kind="複製">Table head</code></p>
 <figure><img src="img/L6-07-TableHeadFill248-057888cc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上 Header 下面一條淺灰底的長條，左邊是灰色小字「任務」，標 ①；Layers 裡 Desktop / Main 底下的 Table head，標 ②；右側 W 792 Fill，標 ③；Alignment 九宮格左邊中間那一格，標 ④；Gap 16，標 ⑤；Padding 左右 24、上下 8，標 ⑥"></figure>
-<p data-kind="看到">做完會看到：一條 792 × 32 的淺灰長條，最左邊是灰色小字「任務」。</p>
+<p data-kind="看到">做完會看到：一條 792 × 32 的淺灰長條，最左側是灰色小字「任務」。</p>
 </section>
 
 <section data-kind="步驟" data-label="8">
-<h3>表頭複製成四段</h3>
+<h3>表頭複製成四欄</h3>
 <ul>
-<li>在 Layers 展開 Table head，點「任務」。按三次 Cmd+D（Windows 是 Ctrl+D），變成四段「任務」。</li>
-<li>Layers 裡最上面那一段是最左邊那段。點最下面那一段，按 Enter，換成「狀態」，按 Esc。</li>
-<li>倒數第二段換成「期限」，第二段換成「負責人」。</li>
+<li>在 Layers 展開 Table head，點「任務」按三次 Cmd+D（Windows 是 Ctrl+D）複製出四段。</li>
+<li>Layers 由上到下對應畫面由左到右：依序把最下面那段改「狀態」、倒數第二段改「期限」、第二段改「負責人」（每次按 Enter 編輯、改完按 Esc）。</li>
 </ul>
 <p><code data-kind="複製">狀態</code></p>
 <p><code data-kind="複製">期限</code></p>
 <p><code data-kind="複製">負責人</code></p>
 <figure><img src="img/L6-16-be599785.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上表頭淺灰長條裡，任務、負責人、期限、狀態四段灰色小字擠在左邊，標 ①；Layers 裡 Table head 底下四段字，由上往下是任務、負責人、期限、狀態，標 ②；右側 Gap 16，標 ③"></figure>
-<p data-kind="看到">做完會看到：表頭由左往右是任務、負責人、期限、狀態，四段擠在左邊，中間隔 16。</p>
+<p data-kind="看到">做完會看到：表頭由左到右為任務、負責人、期限、狀態，暫時擠在左側（間距 16）。</p>
 </section>
 
 <section data-kind="步驟" data-label="9">
-<h3>第一列：任務那一格</h3>
+<h3>第一列：任務格</h3>
 <ul>
-<li>點左邊的 Assets，搜尋 Checkbox。把寫著你自己檔案名稱的那一個，拖進主區卡片的空白處放開。它會排在表頭下面。</li>
-<li>如果右側 Checked 是開的，點一下關掉。</li>
-<li>按 T，在卡片空白處點一下，打「整理交付包給客戶」，按 Esc。Typography 選 <strong>Type/Label</strong>，Fill 選 <strong>Text</strong>。</li>
-<li>再按 T，在卡片空白處點一下，打「匯出設計稿、規格說明與切圖」，按 Esc。Typography 選 <strong>Type/Supporting</strong>，Fill 選 <strong>Muted</strong>。</li>
-<li>在畫布上點說明那段字，按住 Shift 點標題那段字，按 Shift+A。兩段上下疊著，間距 0。在 Layers 雙擊這個框的名字，改成 Text，按 Enter。</li>
-<li>在 Layers 點 Checkbox，按住 Shift 點 Text，按 Shift+A。Flow 改成<strong>由左往右</strong>。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>12</strong>。在 Alignment 九宮格點左邊中間那一格。在 Layers 雙擊這個框的名字，改成 Task，按 Enter。</li>
+<li>點左邊的 Assets 搜尋 Checkbox，把自己檔案的那一個拖進主區卡片空白處放開（排在表頭下方），關掉右側 Checked。</li>
+<li>按 T 在卡片空白處點一下，打「整理交付包給客戶」按 Esc（Typography <strong>Type/Label</strong>、Fill <strong>Text</strong>）。</li>
+<li>再按 T 點一下，打「匯出設計稿、規格說明與切圖」按 Esc（Typography <strong>Type/Supporting</strong>、Fill <strong>Muted</strong>）。</li>
+<li>選取說明與標題按 Shift+A（間距 0），改名為 Text；再選取 Checkbox 與 Text 按 Shift+A，Flow 改<strong>由左往右</strong>、Gap 套用 <strong>Space/12</strong>、Alignment 點左邊中間，改名為 Task。</li>
 </ul>
 <p><code data-kind="複製">整理交付包給客戶</code></p>
 <p><code data-kind="複製">匯出設計稿、規格說明與切圖</code></p>
 <p><code data-kind="複製">Text</code></p>
 <p><code data-kind="複製">Task</code></p>
 <figure><img src="img/L6-17-Task214x46-bd8ceaed.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上表頭下面，空的勾選框在左，右邊是「整理交付包給客戶」和灰色的「匯出設計稿、規格說明與切圖」，寫著 214 Hug × 46 Hug，標 ①；Layers 裡 Task 底下是 Checkbox 和 Text，標 ②；右側 Flow 由左往右，W 214 Hug、H 46 Hug，標 ③；Alignment 九宮格左邊中間那一格、Gap 12，標 ④"></figure>
-<p data-kind="看到">做完會看到：空的勾選框在左，右邊是標題和灰色說明，兩行上下置中。Task 214 × 46。</p>
+<p data-kind="看到">做完會看到：左邊是空勾選框、右邊是上下置中的標題與灰色說明，Task 尺寸 214 × 46。</p>
 </section>
 
 <section data-kind="步驟" data-label="10">
 <h3>第一列：負責人、期限、狀態</h3>
 <ul>
-<li>點 Assets，搜尋 Avatar，把你自己檔案的那一個拖進主區卡片。Size 是 32，Initial 是「晴」。</li>
-<li>按 Cmd+D（Windows 是 Ctrl+D），右側 Initial 改成「安」。</li>
-<li>在 Layers 點第一個 Avatar，按住 Shift 點第二個，按 Shift+A。Flow 改成<strong>由左往右</strong>，Gap 改成 <strong>-8</strong>。在 Layers 雙擊這個框的名字，改成 People，按 Enter。</li>
-<li>按 T，在卡片空白處點一下，打「週二 18:00」，按 Esc。Typography 選 <strong>Type/Label small</strong>，Fill 選 <strong>Error</strong>。</li>
-<li>點 Assets，搜尋 Badge，把你自己檔案的那一個拖進主區卡片。右側 Tone 選 <strong>Error</strong>，Label 換成「逾期 1 天」。</li>
+<li>點 Assets 搜尋 Avatar，把自己檔案的頭像拖進主區卡片（Size 32、Initial「晴」），按 Cmd+D（Windows 是 Ctrl+D）並把第二顆 Initial 改成「安」。</li>
+<li>在 Layers 選取兩個 Avatar 按 Shift+A，Flow 改<strong>由左往右</strong>、Gap 改 <strong>-8</strong>，改名為 People。</li>
+<li>按 T 在卡片空白處點一下，打「週二 18:00」按 Esc（Typography <strong>Type/Label small</strong>、Fill <strong>Error</strong>）。</li>
+<li>點 Assets 搜尋 Badge 拖進主區卡片，右側 Tone 選 <strong>Error</strong>、Label 改為「逾期 1 天」。</li>
 </ul>
 <p><code data-kind="複製">安</code></p>
 <p><code data-kind="複製">People</code></p>
 <p><code data-kind="複製">週二 18:00</code></p>
 <p><code data-kind="複製">逾期 1 天</code></p>
 <figure><img src="img/L6-18-8d74f1c3.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上 Task 下面由上往下排著：疊在一起的頭像晴和安、紅字週二 18:00、紅色的「逾期 1 天」標籤，標 ①；Layers 裡 Task 下面是 People（底下兩個 Avatar）、週二 18:00、Badge，標 ②；右側 Tone 是 Error、Label 是逾期 1 天，標 ③"></figure>
-<p data-kind="看到">做完會看到：Task 下面依序排著兩個疊在一起的頭像、紅字「週二 18:00」、紅色的「逾期 1 天」標籤。現在它們還是由上往下排，下一步包成一列。</p>
+<p data-kind="看到">做完會看到：Task 下方暫時垂直排著頭像組、紅字期限與紅色標籤，下一步包成橫向資料列。</p>
 </section>
 
 <section data-kind="步驟" data-label="11">
-<h3>四格包成一列，加下面那條線</h3>
+<h3>把四格包成一列並加上底線</h3>
 <ul>
-<li>在 Layers 點 Task，按住 Shift 點 Badge，四樣一起選起。按 Shift+A。Flow 改成<strong>由左往右</strong>。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>16</strong>。在 Alignment 九宮格點左邊中間那一格。</li>
-<li>Padding 左右那一格接 <strong>Space/24</strong>，上下那一格接 <strong>Space/12</strong>。</li>
-<li>滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>點 Stroke 右邊的 +。跳出色盤時，切到 Libraries，搜尋 Border，選 <strong>Border</strong>。這時四邊都有線，高度先變成 72。</li>
-<li>點 Stroke 那一區 Weight 右邊的方框圖示，在選單點 <strong>Bottom</strong>（第 5 節第 15 步同法）。高度變成 71。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Row，按 Enter。</li>
+<li>在 Layers 點 Task，按住 Shift 點 Badge 選取四格，按 Shift+A；Flow 改<strong>由左往右</strong>，Gap 套用 <strong>Space/16</strong>，Alignment 點左邊中間。</li>
+<li>Padding 左右套用 <strong>Space/24</strong>、上下套用 <strong>Space/12</strong>，W 改成 <strong>Fill container</strong>。</li>
+<li>Stroke 按 + 選 Libraries 裡的 <strong>Border</strong>（高暫變 72），再點 Weight 右邊方框圖示選 <strong>Bottom</strong>（第 5 節第 15 步同法），高度變成 71；在 Layers 改名為 Row。</li>
 </ul>
 <p><code data-kind="複製">Row</code></p>
 <figure><img src="img/L6-08-68e2b3bc.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="主區卡片裡：上面是表頭四段灰色小字擠在左邊，標 ①；下面是第一列，勾選框和標題、頭像、紅字期限、紅色標籤排成一列，下面一條細線，標 ②；表頭的「負責人」沒有對到頭像；Layers 裡 Table head 底下四段字，下面是 Row，標 ③"></figure>
-<p data-kind="看到">做完會看到：第一列排成橫的一列，下面一條細線，792 × 71。表頭和這一列對不齊，下一步處理。</p>
+<p data-kind="看到">做完會看到：第一列橫向排開、底部帶一條細線（792 × 71），目前尚未和表頭對齊，下一步鎖定欄寬。</p>
 </section>
 
 <section data-kind="步驟" data-label="12">
-<h3>每一欄的寬度固定</h3>
-<p>W 打了數字，就從 Hug 變成固定的寬。</p>
+<h3>固定每一欄寬度</h3>
+<p>在 W 欄位直接輸入數字就會從 Hug 轉為固定寬度。</p>
 <ul>
-<li>在 Layers 展開 Row，點 Task，W 改成 <strong>360</strong>。點 People，W 改成 <strong>104</strong>。點「週二 18:00」，W 改成 <strong>120</strong>。Badge 不用改。</li>
-<li>展開 Task，點 Text。滑鼠停在 W 的格子上，點右邊的小箭頭，選 <strong>Fill container</strong>。</li>
-<li>展開 Text，點標題那段字，按住 Shift 點說明那段字，W 一樣選 <strong>Fill container</strong>。</li>
-<li>收起 Row，展開 Table head。「任務」W 改成 <strong>360</strong>，「負責人」<strong>104</strong>，「期限」<strong>120</strong>，「狀態」<strong>112</strong>。</li>
+<li>在 Layers 展開 Row：將 Task 設為 W <strong>360</strong>、People 設為 W <strong>104</strong>、「週二 18:00」設為 W <strong>120</strong>（Badge 不改）。</li>
+<li>展開 Task 把 Text 的 W 改成 <strong>Fill container</strong>；再展開 Text，將標題與說明的 W 同樣改成 <strong>Fill container</strong>。</li>
+<li>收起 Row、展開 Table head：把「任務」設 <strong>360</strong>、「負責人」<strong>104</strong>、「期限」<strong>120</strong>、「狀態」<strong>112</strong>。</li>
 </ul>
 <figure><img src="img/L6-09-848b633f.webp" width="1440" height="815" loading="lazy" decoding="async" alt="固定寬之後：表頭任務、負責人、期限、狀態，標 ①；下面第一列的勾選框和標題、頭像、週二 18:00、逾期 1 天，剛好在各自的表頭正下方，標 ②"></figure>
-<p data-kind="看到">做完會看到：表頭的「負責人」在頭像正上方，「期限」在週二 18:00 正上方，「狀態」在標籤正上方。Text 寬 328，就是 360 扣掉勾選框 20 和間距 12。</p>
+<p data-kind="看到">做完會看到：表頭與第一列的四欄精準上下對齊；Text 寬度為 328（360 扣掉勾選框 20 與間距 12）。</p>
 </section>
 
 <section data-kind="步驟" data-label="13">
-<h3>複製兩列，改字</h3>
-<p>這一步用按住 Cmd（Windows 是 Ctrl）點，直接選到要改的那段字。點到標籤或頭像時，右側沒有 Tone、Initial，就按 Shift+Enter，選回標籤或頭像本身。</p>
+<h3>複製出後兩列並修改內容</h3>
+<p>按住 Cmd（Windows 是 Ctrl）在畫布點選文字即可直接編輯；點到標籤或頭像時若右側看不到 Tone／Initial，按 Shift+Enter 回到元件外層即可。</p>
 <ul>
-<li>在 Layers 點 Row，按兩次 Cmd+D（Windows 是 Ctrl+D）。新的兩列排在下面。</li>
-<li>按住 Cmd（Windows 是 Ctrl）在畫布上點第二列的標題，按 Enter，照下表換掉，按 Esc。說明、期限也用同樣的方法換。</li>
-<li>第二列的期限：Fill 換成 <strong>Text</strong>。</li>
-<li>按住 Cmd（Windows 是 Ctrl）點第二列的標籤，按 Shift+Enter。右側 Tone 選 <strong>Warning</strong>，Label 換成「今天到期」。</li>
-<li>第三列照下表做一樣的事。頭像也是按住 Cmd（Windows 是 Ctrl）點、按 Shift+Enter，再改右側的 Initial。</li>
-<li>在 Layers 點第三個 Row，點 Stroke 右邊的 −，拿掉最後一列的線。</li>
+<li>在 Layers 點 Row，按兩次 Cmd+D（Windows 是 Ctrl+D）複製出第二、三列。</li>
+<li>照下表修改第二、三列的文字、頭像、期限顏色（改為 <strong>Text</strong>）與標籤屬性。</li>
+<li>在 Layers 點第三個 Row，按 Stroke 右邊的 − 拿掉最後一列底部的分隔線。</li>
 </ul>
 <table>
 <tr><th>列</th><th>標題</th><th>說明</th><th>頭像</th><th>期限</th><th>標籤</th></tr>
@@ -351,125 +289,110 @@
 <p><code data-kind="複製">週五 12:00</code></p>
 <p><code data-kind="複製">進行中</code></p>
 <figure><img src="img/L6-10-ce642e73.webp" width="1440" height="815" loading="lazy" decoding="async" alt="主區表格三列：整理交付包給客戶（晴、安，紅字週二 18:00，逾期 1 天）、確認首頁格線與跨欄（晴、安，今天 17:00，今天到期），列和列之間一條細線，標 ①；第三列登入畫面對比檢查（宇、晴，週五 12:00，進行中），下面沒有線，標 ②；Layers 裡 Row 底下是 Task、People、期限的字、Badge，標 ③"></figure>
-<p data-kind="看到">做完會看到：三列的說明都是一行，沒有折行。三顆標籤的左邊對齊。列高 71、71、70。</p>
+<p data-kind="看到">做完會看到：三列說明皆單行不折行、標籤左緣對齊，高度依序為 71、71、70。</p>
 </section>
 
 <section data-kind="步驟" data-label="14">
-<h3>側區自己加上 Auto layout，變成卡片</h3>
+<h3>替側區加上 Auto layout 並設成卡片</h3>
 <ul>
-<li>在 Layers 展開 Desktop / Aside，點 <strong>Reminder / 2</strong>，按 Delete（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
-<li>點 <strong>Desktop / Aside</strong>，按 Shift+A。如果沒反應，點右側 Layout 標題右邊的圖示。</li>
-<li>側區縮成 96 高，跑到中間。這是正常的：滑鼠停在 H 的格子上，等右邊出現小箭頭再點，選 <strong>Fill container</strong>。側區回到上面。</li>
-<li>點 Gap 右邊的小箭頭，選 Apply variable，在 Space 底下點 <strong>4</strong>。</li>
-<li>點 Padding 右邊的方框圖示，展開四邊（上排是左、上，下排是右、下）。上、左、右三格接 <strong>Space/24</strong>，下那一格接 <strong>Space/12</strong>。</li>
-<li>照第 3 步，Fill 選 <strong>Card</strong>，Corner radius 接 Radius 底下的 <strong>16</strong>，Effects 選 Elevation 底下的 <strong>1 卡片</strong>。</li>
+<li>在 Layers 展開 Desktop / Aside，點 <strong>Reminder / 2</strong> 按 Delete（Mac 是 delete 鍵，Windows 是 Delete 或 Backspace）。</li>
+<li>點 <strong>Desktop / Aside</strong> 按 Shift+A（或點右側 Layout 標題旁圖示）。側區會縮成高 96 並移到中間，這是正常的；只要滑鼠停在 H 欄位上、點右側小箭頭選 <strong>Fill container</strong>，側區就會回到上方。</li>
+<li>Gap 套用 <strong>Space/4</strong>；展開 Padding 四邊，上、左、右套用 <strong>Space/24</strong>，下套用 <strong>Space/12</strong>。</li>
+<li>照第 3 步設為 <strong>Card</strong> 底、Corner radius <strong>Radius/16</strong>、Effects <strong>Elevation/1 卡片</strong>。</li>
 </ul>
-<figure><img src="img/L6-11-AsideAutoLayout96-fdb1b293.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Aside 被選起，底下是 Aside / Title 和 Reminder / 1，標 ①；畫布上側區縮成 384 × 96 Hug，在主區旁邊的中間，標 ②；右側 W 384、H 96 Hug，標 ③"></figure>
+<figure><img src="img/L6-11-AsideAutoLayout96-fdb1b293.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Desktop / Aside 被選取，底下是 Aside / Title 和 Reminder / 1，標 ①；畫布上側區縮成 384 × 96 Hug，在主區旁邊的中間，標 ②；右側 W 384、H 96 Hug，標 ③"></figure>
 <figure><img src="img/L6-12-Aside-7c2155e5.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="側區變成一張白色卡片，和左邊主區的上緣切齊，裡面是「今日提醒」和一則提醒，標 ①"></figure>
-<p data-kind="看到">做完會看到：側區是一張白色卡片，上緣和主區切齊，兩張一樣高。兩張都從 540 變成 328。Screen / Desktop 下面空出一塊，畫面本身的高度不變，空著是正常的。</p>
+<p data-kind="看到">做完會看到：側區變成與主區上緣切齊、等高 328 的白色卡片（原本 540 縮為 328 後畫面下方多出空白，這是正常的）。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
-<h3>做第一則提醒</h3>
-<p>Layers 裡這則提醒的名字是 Reminder / 1，是第二章取的。等一下複製成三則，裡面那段字的名字都會是 Reminder / 1，不影響。</p>
-<p>新加的東西會排在 Auto layout 的最後面。選起它按 ↑，它會和上面那一樣換位置，往上移一格。</p>
+<h3>製作第一則提醒</h3>
+<p>原本的圖層名稱 Reminder / 1 保留不影響使用。在 Auto layout 裡新加入的物件會排在最後面，選取後按方向鍵 ↑ 就能與上一個圖層交換順序、往上移一格。</p>
 <ul>
-<li>按住 Cmd（Windows 是 Ctrl）在畫布上點「10:00 和客戶確認交付時間」，按 Enter，換成「和客戶確認交付格式」，按 Esc。</li>
-<li>按 T，在側區卡片的空白處點一下，打「09:30」，按 Esc。Typography 選 <strong>Type/Label small</strong>，Fill 選 <strong>Primary</strong>。</li>
-<li>「09:30」排在最下面。按 ↑，把它移到「和客戶確認交付格式」上面。</li>
-<li>在 Layers 按住 Shift 點「和客戶確認交付格式」，按 Shift+A。兩段上下疊著，間距 0。在 Layers 雙擊這個框的名字，改成 Text，按 Enter。</li>
-<li>按 R，在側區卡片下面的空白處拖出一個小方塊。W 改成 <strong>4</strong>、H 改成 <strong>40</strong>。</li>
-<li>Corner radius 接 Radius 底下的 <strong>Full</strong>。Fill 選 <strong>Primary</strong>。按 ↑，把它移到 Text 上面。</li>
-<li>在 Layers 點這個矩形，按住 Shift 點 Text，按 Shift+A。Flow 改成<strong>由左往右</strong>，色條跑到字的左邊。</li>
-<li>在 Alignment 九宮格點左邊中間那一格。Gap 接 <strong>Space/12</strong>。Padding 上下那一格接 <strong>Space/12</strong>，左右維持 0。</li>
-<li>在 Layers 雙擊這個框的名字，改成 Reminder，按 Enter。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點畫布上的「10:00 和客戶確認交付時間」，按 Enter 改為「和客戶確認交付格式」按 Esc。</li>
+<li>按 T 在側區空白處點一下，打「09:30」按 Esc（Typography <strong>Type/Label small</strong>、Fill <strong>Primary</strong>），再按 ↑ 把它移到「和客戶確認交付格式」上方。</li>
+<li>在 Layers 按住 Shift 加選「和客戶確認交付格式」，按 Shift+A（間距 0），改名為 Text。</li>
+<li>按 R 在側區下方空白處拖出一個矩形，設 W <strong>4</strong>、H <strong>40</strong>、Corner radius <strong>Radius/Full</strong>、Fill <strong>Primary</strong>，按 ↑ 移到 Text 上方。</li>
+<li>在 Layers 選取這個矩形和 Text 按 Shift+A，Flow 改<strong>由左往右</strong>、Alignment 點左邊中間、Gap 套用 <strong>Space/12</strong>、Padding 上下套用 <strong>Space/12</strong>（左右 0），改名為 Reminder。</li>
 </ul>
 <p><code data-kind="複製">和客戶確認交付格式</code></p>
 <p><code data-kind="複製">09:30</code></p>
 <p><code data-kind="複製">Reminder</code></p>
 <figure><img src="img/L6-19-Reminder-2d0f4007.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上側區卡片「今日提醒」下面一則提醒：左邊一條細色條，右邊 09:30 在上、和客戶確認交付格式在下，寫著 336 Fill × 68 Hug，標 ①；Layers 裡 Reminder 底下是 Rectangle 3 和 Text，標 ②；右側 Flow 由左往右，W 336 Fill、H 68 Hug，標 ③；Alignment 九宮格左邊中間那一格、Gap 12，Padding 左右 0、上下 12，標 ④"></figure>
-<p data-kind="看到">做完會看到：「今日提醒」下面一則提醒，左邊一條細細的主色色條，右邊主色的「09:30」在上、「和客戶確認交付格式」在下。Reminder 336 × 68。</p>
+<p data-kind="看到">做完會看到：「今日提醒」下方出現第一則提醒（336 × 68），左側主色色條搭配主色時間與深色事件文字。</p>
 </section>
 
 <section data-kind="步驟" data-label="16">
-<h3>複製成三則，17:00 用 Warning</h3>
+<h3>複製成三則，17:00 改用 Warning</h3>
 <ul>
 <li>在 Layers 點 Reminder，按兩次 Cmd+D（Windows 是 Ctrl+D）。</li>
-<li>按住 Cmd（Windows 是 Ctrl）在畫布上點第二則的時間，按 Enter，換成「13:00」，按 Esc。事情換成「設計檢查會議」。</li>
-<li>第三則：時間換成「17:00」，事情換成「首頁格線截止」。</li>
-<li>在 Layers 展開第三個 Reminder，點矩形，Fill 換成 <strong>Warning</strong>。</li>
-<li>展開 Text，點「17:00」，Fill 換成 <strong>Warning</strong>。</li>
+<li>用按住 Cmd（Windows 是 Ctrl）點選的方式，把第二則改為「13:00」「設計檢查會議」，第三則改為「17:00」「首頁格線截止」。</li>
+<li>在 Layers 展開第三個 Reminder，分別點選裡面的矩形與 Text 底下的「17:00」，將 Fill 換成 <strong>Warning</strong>。</li>
 </ul>
 <p><code data-kind="複製">13:00</code></p>
 <p><code data-kind="複製">設計檢查會議</code></p>
 <p><code data-kind="複製">17:00</code></p>
 <p><code data-kind="複製">首頁格線截止</code></p>
 <figure><img src="img/L6-13-1d0ce795.webp" width="1440" height="815" loading="lazy" decoding="async" alt="側區卡片裡三則提醒：09:30 和客戶確認交付格式、13:00 設計檢查會議、17:00 首頁格線截止，標 ①；第三則的色條和 17:00 是黃褐色的 Warning，標 ②；Layers 裡三個 Reminder，每個底下是 Rectangle 和 Text，標 ③；主區表格和側區提醒兩張卡一樣高，標 ④"></figure>
-<p data-kind="看到">做完會看到：三則提醒，前兩則是主色，17:00 那則的色條和時間是 Warning。側區還是 328，和主區一樣高。</p>
+<p data-kind="看到">做完會看到：三則提醒前兩則為主色、17:00 那則為黃褐色 Warning，側區維持與主區齊高 328。</p>
 </section>
 
 <section data-kind="步驟" data-label="17">
 <h3>規則表加一行：桌面</h3>
-<p>這一行的「用表格」是設計判斷：訪談裡沒有人說要用表格。回應接回第一章開場，工作室有人整天坐在電腦前，桌面畫面就是給他們看的。</p>
+<p>這裡註記「用表格」屬於設計判斷，同時把回應連回第一章訪談中電腦端與手機端並用的情境。</p>
 <ul>
 <li>複製下面這一行。</li>
-<li>在 Layers 收起其他畫面，展開 Rules，點「元件　主元件放在……」那一段字。</li>
-<li>按 Enter，再按 →，游標跳到最後面（「浮動按鈕」那一行的最後）。</li>
-<li>按 Enter 換行，貼上，按 Esc。</li>
-<li>在 Layers 點 <strong>Rules</strong>，H 改成 <strong>4032</strong>。你的字數不一樣時，改到最後一行下面留一點空白為止。</li>
-<li>點 <strong>主線</strong>，看 H：規則表的 H 加 20 比 3860 大，就改成那個數字；比 3860 小，維持 3860。</li>
+<li>在 Layers 展開 Rules，點「元件　主元件放在……」按 Enter、按 → 跳到「浮動按鈕」行尾，按 Enter 換行貼上後按 Esc。</li>
+<li>點 <strong>Rules</strong> 把 H 改成 <strong>4032</strong>（字數不同時調到最後一行下方留有一點空白為止）；再點 <strong>主線</strong>，若規則表 H ＋ 20 大於 3860 就改成該數。</li>
 </ul>
 <p><code data-kind="複製">桌面　主區「待處理任務」用表格：表頭和每一列都分四欄，任務 360、負責人 104、期限 120、狀態 112，每欄寬度固定，上下才對得齊｜列和列之間一條 Border 下框，最後一列不加｜期限字 Type/Label small、Text，逾期的用 Error｜側區「今日提醒」三則：左邊色條 4 × 40（圓角 Full）、時間 Type/Label small 在上、事情在下，快截止的色條和時間用 Warning｜主區、側區高度都 Fill，兩區一樣高｜用表格（設計判斷）：坐在電腦前一次看好幾筆，同一欄上下對齊，期限和狀態好比對｜回應：「有人整天坐在電腦前，也有人剛到客戶現場，手上只有手機」</code></p>
 <p data-kind="範例">主線 H：規則表的 H 4032 ＋ 20 ＝ 4052，比 3860 大，改成 4052</p>
 <figure><img src="img/L6-14-bae0fb59.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="畫布上規則表最後幾行：頁首、浮動按鈕，最下面多了「桌面　主區「待處理任務」用表格……」，標 ①"></figure>
-<p data-kind="看到">做完會看到：「元件、圓角與陰影」最後一行是桌面，在浮動按鈕下面。整張規則表都在主線裡。</p>
+<p data-kind="看到">做完會看到：「元件、圓角與陰影」最後一行是「桌面」，整張規則表收在主線內。</p>
 </section>
 
 <p data-kind="段">做完之後</p>
 <section data-kind="重點">
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
-<li>Desktop / Main 底下沒有 Card / Task、Reference / Detail Card。</li>
-<li>Desktop / Main：由上往下、Gap 0、內距上 Space/24、下 Space/8、左右 0；W 792 固定、H Fill；Card 底、Radius/16、Elevation/1 卡片，沒有外框。</li>
-<li>Header：「待處理任務」和 Chips（待處理 3 選中、今天 1、逾期 1、已完成 5，間距 Space/8），由左往右、Gap Auto、上下置中，左右 Space/24、下 Space/16，W Fill，792 × 52。</li>
-<li>Table head：任務 360、負責人 104、期限 120、狀態 112，Type/Caption、Muted；Gap Space/16，內距左右 Space/24、上下 Space/8，Surface 底，W Fill，792 × 32。</li>
-<li>三個 Row：Task 360（Checkbox ＋ Text，Gap Space/12）、People 104（兩個 Avatar 32，Gap −8）、期限 120（Type/Label small）、Badge；Gap Space/16，內距左右 Space/24、上下 Space/12，W Fill。前兩列只有下框線 Border，第三列沒有線。</li>
-<li>三列的字、頭像、期限顏色、標籤照第 13 步的表；第一列期限 Error，另外兩列 Text。</li>
-<li>Desktop / Aside：由上往下、Gap Space/4、內距上左右 Space/24、下 Space/12；W 384 固定、H Fill；Card 底、Radius/16、Elevation/1 卡片。底下是 Aside / Title 和三個 Reminder。</li>
-<li>每個 Reminder：由左往右、Gap Space/12、上下內距 Space/12、上下置中，336 × 68；色條 4 × 40、Radius/Full；時間 Type/Label small、事情 Type/Body、Text。17:00 那則色條和時間 Warning，另外兩則 Primary。</li>
-<li>Desktop / Main、Desktop / Aside 都是 328 高。</li>
-<li>規則表最後一行是「桌面」，Rules H 4032；主線 H 4052 以上。</li>
+<li>Desktop / Main 已移除兩張參考卡，設為直排、Gap 0、內距上 Space/24 下 Space/8 左右 0、W 792、H Fill、Card 底、Radius/16、Elevation/1 卡片（無外框）。</li>
+<li>Header（792 × 52，W Fill）：「待處理任務」與 Chips（待處理 3 選中、今天 1、逾期 1、已完成 5，間距 Space/8）橫排 Gap Auto、上下置中，內距左右 Space/24 下 Space/16。</li>
+<li>Table head（792 × 32，W Fill）：任務 360、負責人 104、期限 120、狀態 112（Type/Caption、Muted），Gap Space/16、內距左右 Space/24 上下 Space/8、Surface 底。</li>
+<li>三個 Row 外框：橫排、Gap Space/16、內距左右 Space/24 上下 Space/12、W Fill；前兩列僅加下框線 Border，第三列無框線。</li>
+<li>每個 Row 內容：Task 360（Checkbox ＋ Text，Gap Space/12）、People 104（兩個 Avatar 32，Gap −8）、期限 120（Type/Label small，首列 Error 其餘 Text）、Badge；三列文案與標籤照第 13 步表格。</li>
+<li>Desktop / Aside（W 384、H Fill）：直排、Gap Space/4、內距上左右 Space/24 下 Space/12、Card 底、Radius/16、Elevation/1 卡片，內含 Aside / Title 與三個 Reminder。</li>
+<li>每個 Reminder（336 × 68）：橫排置中、Gap Space/12、上下內距 Space/12；色條 4 × 40（Radius/Full），時間 Type/Label small、事件 Type/Body（Text）；17:00 用 Warning，其餘用 Primary。</li>
+<li>Desktop / Main 與 Desktop / Aside 齊高 328；規則表最後一行是「桌面」，Rules H 為 4032、主線 H 為 4052 以上。</li>
 </ol>
 </section>
 
 <h3>常見問題</h3>
-<details><summary>主區按了 Shift+A，縮成一個小框，側區跑到左邊</summary><p>主區自己加上 Auto layout 的時候，Figma 先猜成由左往右、寬高跟著內容，所以只包住標題。照第 2 步把 Flow 改成由上往下、W 改成 792，側區就回來。改亂了，按 Cmd+Z（Windows 是 Ctrl+Z）退到按 Shift+A 之前，再做一次。</p></details>
-<details><summary>側區按了 Shift+A，跑到中間</summary><p>側區的高度變成跟著內容，外面那一列又是上下置中，所以它停在中間。把側區的 H 改成 Fill container，就回到上面，和主區一樣高。</p></details>
-<details><summary>在 Layers 選了東西，按 Shift+A 沒反應</summary><p>按鍵被 Layers 接走了。點右側 Layout 標題右邊的圖示，效果和 Shift+A 一樣。</p></details>
-<details><summary>按 T 點下去，字沒有放進主區卡片</summary><p>主區跟著內容的時候，卡片下面沒有空白，點到的是卡片外面。照第 6 步先把主區的 H 改成 Fill container，再按 T 點卡片裡的空白處。字放錯地方，按 Cmd+Z（Windows 是 Ctrl+Z）退回去。</p></details>
-<details><summary>新打的字是黑色的，或樣式不對</summary><p>新打的字會沿用上一次用的文字樣式，顏色卻會回到黑色。照步驟重新選 Typography 和 Fill。</p></details>
-<details><summary>表頭和列還是對不齊</summary><p>一格一格點，看 W。表頭的「任務」和列的 Task 都要是 360，「負責人」和 People 都要是 104，「期限」和期限的字都要是 120。看到 Hug 的，改成這個數字。</p></details>
-<details><summary>點了標籤，右側沒有 Tone 和 Label</summary><p>按住 Cmd（Windows 是 Ctrl）點，選到的是標籤裡面的字。按 Shift+Enter，選回標籤本身。頭像也一樣。</p></details>
-<details><summary>點了字按 Enter，沒有進到打字</summary><p>剛才點的是 Layers，按鍵被 Layers 接走了。按住 Cmd（Windows 是 Ctrl）在畫布上點那段字，再按 Enter。</p></details>
-<details><summary>17:00 那則，說明字也一起變成 Warning</summary><p>在 Layers 按住 Shift 點，會把中間的每一行都選進來，包括說明字。按 Cmd+Z（Windows 是 Ctrl+Z）退回去，照第 16 步一樣一樣改：先點矩形改 Warning，再點 17:00 改 Warning。</p></details>
-<details><summary>規則表那一行貼錯位置</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z）退回去。退不回去的時候，選起貼錯的那一段刪掉，再點「浮動按鈕」那一行的最後，換行重新貼上。</p></details>
+<details><summary>主區按了 Shift+A 縮成小框、側區跑到左邊</summary><p>Figma 預設猜成橫排與 Hug；照第 2 步將 Flow 改由上往下、W 改 792，側區就會歸位（調亂按 Cmd+Z（Windows 是 Ctrl+Z）重來）。</p></details>
+<details><summary>側區按了 Shift+A 後跑到中間</summary><p>高度剛變成 Hug 又遇上外層垂直置中；將側區 H 改成 Fill container 即回到上方並與主區齊高。</p></details>
+<details><summary>在 Layers 選了物件按 Shift+A 沒反應</summary><p>按鍵被 Layers 攔截了，改點右側 Layout 標題右邊的圖示效果相同。</p></details>
+<details><summary>按 T 點下去，字沒有放進主區卡片裡</summary><p>主區還是 Hug 時下方沒空白可點；照第 6 步先把主區 H 改成 Fill container 再按 T（放錯先按 Cmd+Z（Windows 是 Ctrl+Z）退回）。</p></details>
+<details><summary>新打的字變成黑色，或樣式不對</summary><p>新文字會沿用上一次字級但顏色常回黑色，照步驟重新設定 Typography 與 Fill 即可。</p></details>
+<details><summary>表頭和資料列還是對不齊</summary><p>逐格檢查 W：任務與 Task 應為 360、負責人與 People 為 104、期限與日期字為 120，看到 Hug 就改成對應數字。</p></details>
+<details><summary>點了標籤或頭像，右側看不到 Tone 或 Initial</summary><p>按住 Cmd（Windows 是 Ctrl）點選到的是裡面的文字層；按 Shift+Enter 回到元件本身即可。</p></details>
+<details><summary>點了字按 Enter 沒進入打字狀態</summary><p>剛點的是 Layers 列表。按住 Cmd（Windows 是 Ctrl）直接在畫布上點那段字，再按 Enter。</p></details>
+<details><summary>17:00 那則提醒連事件文字也變成 Warning 了</summary><p>在 Layers 按住 Shift 會連中間的圖層一起選進來。按 Cmd+Z（Windows 是 Ctrl+Z）退回，分開先改矩形、再改「17:00」。</p></details>
+<details><summary>規則表那一行貼錯位置了</summary><p>按 Cmd+Z（Windows 是 Ctrl+Z）退回；無法退回時選取誤貼文字刪除，再點在「浮動按鈕」行尾換行重貼。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
 <ol>
-<li>手機的任務用卡片，桌面的任務用表格，為什麼？</li>
-<li>表頭和列要對齊，靠的是什麼？如果每一格都是 Hug，會發生什麼事？</li>
-<li>表格三列的內容，和手機上哪裡對得上？為什麼只有三列？</li>
-<li>17:00 那則提醒為什麼用 Warning？</li>
+<li>為什麼手機用卡片呈現任務，桌面卻改用表格？</li>
+<li>讓表頭和資料列上下對齊的關鍵是什麼？如果每格都維持 Hug 會發生什麼事？</li>
+<li>表格裡的三列任務分別對應手機上哪三張卡片？為什麼只有三列？</li>
+<li>17:00 那則提醒為什麼要改用 Warning 色系？</li>
 </ol>
 </section>
 
 <h3>接下來</h3>
-<p>桌面填完了：上方導覽、問候列、統計卡、任務表格和今日提醒，數字和任務都和手機對得上。到了第 7 節，把桌面拉寬、拉窄，手機也縮到 360 看一次，確認畫面變寬變窄都不會擠壞。</p>
-</main>
+<p>桌面畫面已經全部填完，數字與任務都和手機對齊。第 7 節是第八章的收尾：測試把桌面拉寬、拉窄，再把手機三張主畫面縮到寬 360，確保各種螢幕尺寸下都排得好，最後統一核對規則表。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH8-5.html">← 上一節：桌面上方導覽和統計</a><a class="primary" href="CH8-7.html">下一節：畫面變寬變窄 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-21">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-6.html","ch":8,"les":6,"steps":17,"chars":12377,"label":"第八章 第 6 節：桌面表格和提醒"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch08/CH8-6.html","ch":8,"les":6,"steps":17,"chars":9833,"label":"第八章 第 6 節：桌面表格和提醒"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
