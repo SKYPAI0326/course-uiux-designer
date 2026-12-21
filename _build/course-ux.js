@@ -135,21 +135,8 @@
     } catch (e) {}
   }
 
-  function estimateTime(steps, chars) {
-    var c = chars || 0;
-    var readMin = Math.max(2, Math.round(c / 420));
-    if (!steps || steps <= 0) {
-      var hi = Math.max(readMin + 2, Math.round(readMin * 1.3));
-      return '約 ' + readMin + '–' + hi + ' 分鐘閱讀';
-    }
-    var low = Math.max(5, Math.round((readMin + steps * 1.6) / 5) * 5);
-    var high = Math.max(low + 5, Math.round((readMin + steps * 2.5) / 5) * 5);
-    return '約 ' + low + '–' + high + ' 分鐘';
-  }
-
-  function formatMeta(steps, chars) {
-    var t = estimateTime(steps, chars);
-    return steps > 0 ? (t + ' · 共 ' + steps + ' 步') : (t + ' · 純閱讀');
+  function formatMeta(steps) {
+    return steps > 0 ? ('共 ' + steps + ' 步') : '純閱讀';
   }
 
   function syncTopbarHeight() {
@@ -659,7 +646,7 @@
     }
   }
 
-  // ── 章目錄：顯示預估時間、步數、完成狀態與本章進度 ──
+  // ── 章目錄：顯示步數、完成狀態與本章進度 ──
   function enhanceToc() {
     var store = loadStore();
     var ch = MAP[String(PAGE.ch)];
@@ -686,7 +673,7 @@
 
       var row = document.createElement('span');
       row.className = 'ux-toc-meta';
-      row.textContent = formatMeta(info.s, info.c);
+      row.textContent = formatMeta(info.s);
 
       if (store.done[key]) {
         if (!isAp) doneCount++;
@@ -1228,7 +1215,7 @@
       return pins;
     }
 
-    // 7. h1 下方的元資訊列（預估時間、步驟進度、自動收合、本頁導覽）
+    // 7. h1 下方的元資訊列（步驟進度、自動收合、本頁導覽）
     var h1 = main.querySelector('h1');
     if (h1) {
       var bar = document.createElement('div');
@@ -1236,17 +1223,6 @@
 
       var topRow = document.createElement('div');
       topRow.className = 'ux-meta-row';
-
-      var timeSpan = document.createElement('span');
-      timeSpan.className = 'ux-meta-item ux-meta-time';
-      timeSpan.textContent = estimateTime(totalSteps, PAGE.chars);
-      topRow.appendChild(timeSpan);
-
-      var sep = document.createElement('span');
-      sep.className = 'ux-meta-sep';
-      sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '·';
-      topRow.appendChild(sep);
 
       var progSpan = document.createElement('span');
       progSpan.className = totalSteps > 0 ? 'ux-meta-item ux-meta-prog' : 'ux-meta-item';
