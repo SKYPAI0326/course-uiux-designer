@@ -1,6 +1,6 @@
 /* UI/UX 共學講義：外殼互動增強（執行時載入，不更動靜態正文 HTML）
  * Wave 1 + 2：步驟焦點／可收合已完成／底部下一步、子項打勾、截圖放大檢視（含標註說明）、
- * 快捷鍵鍵帽與 Mac/Windows 強調切換、寬螢幕常駐側邊目錄（含概念段與做錯怎麼退）＋ScrollSpy、
+ * 快捷鍵鍵帽與 Mac/Windows 強調切換、寬螢幕可展開收合側邊大綱（含概念段與做錯怎麼退）＋ScrollSpy、
  * 黏性進度條、頁內跳轉返回膠囊、一鍵複製盤與點擊即複製、語意區塊辨識、檢查清單互動、
  * 全課章節切換抽屜、深淺暖白主題與字級切換、首頁總進度與篩選、進度匯出匯入、附錄 51 則速查篩選。
  */
@@ -16,9 +16,9 @@
   var PREF_KEY = 'uiux_prefs_v1';
   var REL = PAGE.type === 'home' ? '' : '../';
 
-  // ── 偏好設定（主題、字級、OS 強調、自動收合已完成） ──
+  // ── 偏好設定（主題、字級、OS 強調、自動收合已完成、側邊大綱展開狀態） ──
   function loadPrefs() {
-    var def = { theme: 'light', font: 'md', os: 'all', autoCollapse: false };
+    var def = { theme: 'light', font: 'md', os: 'all', autoCollapse: false, railOpen: false };
     try {
       var raw = localStorage.getItem(PREF_KEY);
       if (raw) {
@@ -28,6 +28,7 @@
           if (obj.font === 'sm' || obj.font === 'md' || obj.font === 'lg') def.font = obj.font;
           if (obj.os === 'mac' || obj.os === 'win' || obj.os === 'all') def.os = obj.os;
           def.autoCollapse = !!obj.autoCollapse;
+          def.railOpen = !!obj.railOpen;
         }
       }
     } catch (e) {}
@@ -1274,19 +1275,19 @@
         var panel = document.createElement('div');
         panel.className = 'ux-jump-panel';
         panel.hidden = true;
-        panel.appendChild(buildQuickPins(function () {
+        function closeMetaPanel() {
           panel.hidden = true;
           toggle.setAttribute('aria-expanded', 'false');
-        }));
-        panel.appendChild(buildFullOutline(function () {
-          panel.hidden = true;
-          toggle.setAttribute('aria-expanded', 'false');
-        }));
+          toggle.textContent = '本頁導覽 ▾';
+        }
+        panel.appendChild(buildQuickPins(closeMetaPanel));
+        panel.appendChild(buildFullOutline(closeMetaPanel));
 
         toggle.addEventListener('click', function () {
           var open = panel.hidden;
           panel.hidden = !open;
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.textContent = open ? '本頁導覽 ▴' : '本頁導覽 ▾';
         });
         ctrls.appendChild(toggle);
         topRow.appendChild(ctrls);
@@ -1368,21 +1369,39 @@
       }
     }
 
-    // 9. 寬螢幕常駐側邊目錄（≥1240px）＋ ScrollSpy
+    // 9. 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀）＋ ScrollSpy
     if (totalSteps > 0 || conceptSections.length >= 2) {
       var rail = document.createElement('aside');
-      rail.className = 'ux-side-rail';
+      rail.className = 'ux-side-rail is-collapsed';
       rail.setAttribute('aria-label', '本頁大綱與步驟進度');
 
-      var railHead = document.createElement('div');
-      railHead.className = 'ux-side-head';
-      railHead.innerHTML = '<span>本頁大綱</span>';
-      rail.appendChild(railHead);
+      var railToggle = document.createElement('button');
+      railToggle.type = 'button';
+      railToggle.className = 'ux-side-toggle';
+      railToggle.setAttribute('aria-expanded', 'false');
+      railToggle.setAttribute('aria-controls', 'ux-side-body');
+      railToggle.title = '展開本頁大綱';
+
+      var railTitle = document.createElement('span');
+      railTitle.className = 'ux-side-title';
+      railTitle.textContent = '本頁大綱';
+      var railChevron = document.createElement('span');
+      railChevron.className = 'ux-side-chevron';
+      railChevron.setAttribute('aria-hidden', 'true');
+      railChevron.textContent = '展開 ▾';
+      railToggle.appendChild(railTitle);
+      railToggle.appendChild(railChevron);
+      rail.appendChild(railToggle);
+
+      var railBody = document.createElement('div');
+      railBody.className = 'ux-side-body';
+      railBody.id = 'ux-side-body';
+      railBody.hidden = true;
 
       var railProg = document.createElement('div');
       railProg.className = 'ux-side-prog';
       progressTexts.push(railProg);
-      rail.appendChild(railProg);
+      railBody.appendChild(railProg);
 
       if (totalSteps > 0) {
         var rTrack = document.createElement('div');
@@ -1391,7 +1410,7 @@
         rFill.className = 'ux-prog-fill';
         rTrack.appendChild(rFill);
         progressFills.push(rFill);
-        rail.appendChild(rTrack);
+        railBody.appendChild(rTrack);
 
         var railActs = document.createElement('div');
         railActs.className = 'ux-side-actions';
@@ -1402,11 +1421,46 @@
         rFoldBtn.addEventListener('click', toggleAutoCollapse);
         autoCollapseBtns.push(rFoldBtn);
         railActs.appendChild(rFoldBtn);
-        rail.appendChild(railActs);
+        railBody.appendChild(railActs);
       }
 
-      rail.appendChild(buildFullOutline(null));
+      railBody.appendChild(buildFullOutline(null));
+      rail.appendChild(railBody);
       document.body.appendChild(rail);
+
+      function setRailOpen(open, persist) {
+        rail.classList.toggle('is-collapsed', !open);
+        railBody.hidden = !open;
+        railToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        railToggle.title = open ? '收合本頁大綱' : '展開本頁大綱';
+        railChevron.textContent = open ? '收合 ▴' : '展開 ▾';
+        if (persist) {
+          PREFS.railOpen = open;
+          savePrefs(PREFS);
+        }
+        if (open) {
+          var curLink = railBody.querySelector('.ux-jump-link.is-current');
+          if (curLink) {
+            var bodyRect = railBody.getBoundingClientRect();
+            var linkRect = curLink.getBoundingClientRect();
+            var targetTop = linkRect.top - bodyRect.top + railBody.scrollTop - railBody.clientHeight / 2 + curLink.offsetHeight / 2;
+            railBody.scrollTop = Math.max(0, targetTop);
+          }
+        }
+      }
+
+      railToggle.addEventListener('click', function () {
+        setRailOpen(railBody.hidden, true);
+      });
+      rail.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !railBody.hidden) {
+          e.preventDefault();
+          setRailOpen(false, true);
+          railToggle.focus();
+        }
+      });
+
+      setRailOpen(!!PREFS.railOpen, false);
 
       // ScrollSpy
       if (window.IntersectionObserver) {
