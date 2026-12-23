@@ -83,6 +83,7 @@
 <p data-kind="段">最下面留一段緩衝空白</p>
 <p>底部導覽高度為 100，固定疊在畫面最下方。等日後畫面可以往下滑時，滑到最底端必須讓最後一張卡片停在底部導覽上方、不被遮住，因此我們要把畫面的下內距改成 140（比底部導覽多留 40 的緩衝空白）。現在畫面還不能捲動，改完當下看不出差異，下面示意圖呈現的是之後滑到最底的對照：</p>
 <figure data-kind="示意"><div style="display:flex;flex-wrap:wrap;gap:24px;max-width:560px;font-size:13px;color:#1E293B"><div style="flex:1;min-width:220px"><div style="margin-bottom:6px;color:#64748B">下內距 0</div><div style="position:relative;height:300px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#F1F5F9"><div style="position:absolute;left:14px;right:14px;bottom:20px"><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;height:60px;margin-bottom:12px"></div><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;padding:10px 12px;height:96px;box-sizing:border-box"><span style="background:#E8F0EC;color:#245B45;font-size:11px;padding:2px 8px;border-radius:999px">進行中</span><div style="font-weight:600;margin-top:8px">登入畫面對比檢查</div><div style="display:flex;align-items:center;margin-top:10px;color:#64748B;font-size:11px">週五 12:00<span style="flex:1"></span><span style="width:14px;height:14px;border:1.5px solid #76859A;border-radius:4px"></span></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#F8FAFC;border-top:1px solid #CBD5E1;display:flex;align-items:center;justify-content:center;color:#64748B">底部導覽 100</div></div></div><div style="flex:1;min-width:220px"><div style="margin-bottom:6px;color:#64748B">下內距 140</div><div style="position:relative;height:300px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#F1F5F9"><div style="position:absolute;left:14px;right:14px;bottom:87px"><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;height:60px;margin-bottom:12px"></div><div style="border:1px solid #CBD5E1;border-radius:8px;background:#fff;padding:10px 12px;height:96px;box-sizing:border-box"><span style="background:#E8F0EC;color:#245B45;font-size:11px;padding:2px 8px;border-radius:999px">進行中</span><div style="font-weight:600;margin-top:8px">登入畫面對比檢查</div><div style="display:flex;align-items:center;margin-top:10px;color:#64748B;font-size:11px">週五 12:00<span style="flex:1"></span><span style="width:14px;height:14px;border:1.5px solid #76859A;border-radius:4px"></span></div></div><div style="height:25px;border:1.5px dashed #DC2626;border-bottom:none;color:#DC2626;font-size:11px;text-align:center;line-height:23px">多出來的 40</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#F8FAFC;border-top:1px solid #CBD5E1;display:flex;align-items:center;justify-content:center;color:#64748B">底部導覽 100</div></div></div></div><figcaption>畫面滑到最底的樣子。左：下內距 0，最後一張卡片的下半截被底部導覽蓋住，勾選框點不到。右：下內距 140，最後一張停在底部導覽上面，中間還空 40。</figcaption></figure>
+<p>以後只要畫面可以捲動，底部又有固定的東西（例如底部導覽、貼底的按鈕），都要在內容最下面留空白。算法是：固定區塊的高度，加上一段緩衝。這裡是 100＋40＝140。換成別的畫面，先看固定區塊多高，再加緩衝；40 是這門課選的數字，不是固定標準。</p>
 
 <p data-kind="段">同步桌面那張卡片</p>
 <p>桌面主區裡也有一張編號 #A-102 的「整理交付包」，和手機第一張是同一件任務，但它的標籤還停在「進行中」，期限也是舊文字。第五章第 5 節當初是為了讓三張卡片展示不同的狀態分類（Tone）才這樣留著；現在既然手機端已標示逾期，桌面端也要一併改齊，避免兩個畫面說法矛盾。</p>
@@ -235,6 +236,7 @@
 
 <section data-kind="步驟" data-label="11">
 <h3>在畫面最下面留 140 內距</h3>
+<p>底部導覽固定疊在畫面最下面，會蓋住後面的內容。這一步先在畫面底部留出空白，之後滑到最底時，最後一張卡片才會停在導覽上面，勾選框也點得到。</p>
 <p>Padding 四格的位置依序是：左上（左）、右上（上）、左下（右）、右下（下），這裡要改的是右下那一格。</p>
 <ul>
 <li>在 Layers 點 <strong>Screen / Tasks</strong>。</li>
@@ -299,7 +301,7 @@
 <p>清單上的三件任務定好了。第 3 節會在清單上方做出摘要的大數字，再加一排篩選標籤，讓人只看自己想找的任務。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH7-1.html">← 上一節：任務卡分成三列</a><a class="primary" href="CH7-3.html">下一節：摘要數字和篩選 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-23">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch07/CH7-2.html","ch":7,"les":2,"steps":12,"chars":5519,"label":"第七章 第 2 節：換成自己的任務"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch07/CH7-2.html","ch":7,"les":2,"steps":12,"chars":5706,"label":"第七章 第 2 節：換成自己的任務"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
