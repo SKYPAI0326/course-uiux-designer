@@ -371,6 +371,38 @@ def count_steps(main_html):
     return len(re.findall(r'<section\b[^>]*\bdata-kind="步驟"|<div\b[^>]*\bclass="[^"]*\bstep\b', main_html))
 
 
+_CONCEPT_MAP = None
+_CONCEPT_MAP_USED = set()
+
+
+def concept_map_for(key, main_html, src_path, where):
+    """concept-map.json 裡這一頁的對照；標題、步驟編號、定稿版本對不上就失敗。沒有對照回傳 None。"""
+    global _CONCEPT_MAP
+    if _CONCEPT_MAP is None:
+        p = HERE / "concept-map.json"
+        _CONCEPT_MAP = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+    entry = _CONCEPT_MAP.get(key)
+    if entry is None:
+        return None
+    _CONCEPT_MAP_USED.add(key)
+    ver = re.fullmatch(r"(.+\.v\d+)(?:\.m\d+)?\.html", nfc(src_path.name))
+    if not ver or ver.group(1) != nfc(entry["src"]):
+        fail(f"concept-map.json 的 {key} 是照 {entry['src']} 對的，現在上架的是 {src_path.name}：請重新確認對照再改 src")
+    titles = {text_of(t) for t in re.findall(r'<p data-kind="段">(.*?)</p>', main_html, re.S)}
+    steps = set(re.findall(r'<section data-kind="步驟" data-label="([^"]+)"', main_html))
+    hands = [h["title"] for h in entry.get("handsOn", [])]
+    for t in hands + list(entry["concepts"]):
+        if t not in titles:
+            fail(f"concept-map.json 的 {key} 寫了「{t}」，{where} 沒有這個段標題")
+    for t, targets in entry["concepts"].items():
+        for x in targets:
+            if isinstance(x, int) and str(x) not in steps:
+                fail(f"concept-map.json 的 {key}「{t}」指到第 {x} 步，{where} 沒有這一步")
+            if isinstance(x, str) and x not in hands:
+                fail(f"concept-map.json 的 {key}「{t}」指到「{x}」，它要先列在 handsOn")
+    return {k: v for k, v in entry.items() if k != "src"}
+
+
 def ux_scripts(page_meta, rel_prefix):
     payload = json.dumps(page_meta, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f'<script>window.__UIUX_PAGE={payload};</script>\n'
@@ -526,6 +558,9 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
             les_no = 0 if stem.startswith("R0-") else int(re.match(r"^L(\d+)-", stem).group(1))
             page_meta = {"type": "lesson", "key": f"{ch['dir']}/{fname}", "ch": n, "les": les_no,
                          "steps": steps, "chars": chars, "label": f"{ch_label} {it['no']}：{it['t']}"}
+            cmap = concept_map_for(page_meta["key"], tpl["main"], path, where)
+            if cmap:
+                page_meta["map"] = cmap
             ch_items[str(les_no)] = {"f": fname, "no": it["no"], "t": it["t"], "s": steps, "c": chars}
             if k == 0:
                 prev = ("index.html", f"{ch_label}目錄")
@@ -675,6 +710,9 @@ def main():
             fail(f"第 {ch['no']} 章 status 只能是 open 或 soon")
     if not opened:
         fail("至少要有一章 status=open")
+    stale = [k for k in (_CONCEPT_MAP or {}) if not k.startswith("_") and k not in _CONCEPT_MAP_USED]
+    if stale:
+        fail(f"concept-map.json 有對不到任何講義頁的鍵：{stale}")
     write_course_ux(out_dir, course_map)
     build_home(cfg, manifest, out_dir, theme, built, opened)
     print(f"輸出到：{out_dir}")

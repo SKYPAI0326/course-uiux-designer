@@ -820,9 +820,28 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
         afterAnchor = { id: el.id, label: '做完之後／檢查' };
       } else if (txt) {
         if (!el.id) el.id = 'sec-' + (idx + 1);
-        conceptSections.push({ id: el.id, label: txt });
+        conceptSections.push({ id: el.id, label: txt, el: el });
       }
     });
+
+    // 1b. 對照表（_build/concept-map.json → PAGE.map）：概念區裡其實是動手的段（例如判斷練習）
+    //     移到大綱的動手組，「直接跳到動手」改跳到第一段
+    var CMAP = PAGE.map || null;
+    var handsOnSections = [];
+    if (CMAP && CMAP.handsOn) {
+      CMAP.handsOn.forEach(function (h) {
+        for (var i = 0; i < conceptSections.length; i++) {
+          if (conceptSections[i].label === h.title) {
+            var sec = conceptSections.splice(i, 1)[0];
+            sec.short = h.short || h.title;
+            sec.el.classList.add('ux-sec-handson');
+            handsOnSections.push(sec);
+            break;
+          }
+        }
+      });
+      if (handsOnSections.length) handsOnAnchor = { id: handsOnSections[0].id, label: handsOnSections[0].label };
+    }
 
     // 辨識 UX 常識框與自我檢查清單
     var checkLists = [];
@@ -1099,6 +1118,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
         jumpLinksById[id].push(a);
         a.addEventListener('click', function () {
           rememberReturnOrigin();
+          openConcept(id);
           // 若目標是已收合步驟，自動展開
           stepMeta.forEach(function (s) {
             if (s.id === id && collapsedSet[s.num]) {
@@ -1151,6 +1171,17 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
 
         var ul2 = document.createElement('ol');
         ul2.className = 'ux-jump-list';
+        handsOnSections.forEach(function (sec) {
+          var li = document.createElement('li');
+          li.className = 'ux-jump-extra';
+          var a = document.createElement('a');
+          a.href = '#' + sec.id;
+          a.className = 'ux-jump-link';
+          a.textContent = sec.label;
+          registerLink(sec.id, a);
+          li.appendChild(a);
+          ul2.appendChild(li);
+        });
         stepMeta.forEach(function (s, idx) {
           var li = document.createElement('li');
           var a = document.createElement('a');
@@ -1692,6 +1723,163 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
 
     syncProgressUI();
 
+    // ── 17 用到的函式 ──
+    var conceptFolds = {}; // 段 id → { el, body, btn }
+
+    function setConceptOpen(f, open) {
+      f.body.hidden = !open;
+      f.el.classList.toggle('ux-folded', !open);
+      f.btn.textContent = open ? '收起' : '展開這段';
+      f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    // 展開收起的段；回傳有沒有展開。段在返回位置上方時，返回位置跟著往下移
+    function openConcept(id) {
+      var f = conceptFolds[id];
+      if (!f || !f.body.hidden) return false;
+      var marker = f.body.nextElementSibling;
+      var before = marker ? marker.getBoundingClientRect().top + window.scrollY : 0;
+      var titleY = f.el.getBoundingClientRect().top + window.scrollY;
+      setConceptOpen(f, true);
+      if (marker && returnState && returnState.y > titleY) {
+        returnState.y += (marker.getBoundingClientRect().top + window.scrollY) - before;
+      }
+      return true;
+    }
+
+    function stepByNum(num) {
+      for (var i = 0; i < stepMeta.length; i++) if (stepMeta[i].num === String(num)) return stepMeta[i];
+      return null;
+    }
+
+    function makeJumpLink(text, el, stepNum) {
+      var a = document.createElement('a');
+      a.href = '#' + el.id;
+      a.textContent = text;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        rememberReturnOrigin();
+        if (stepNum && collapsedSet[stepNum]) { delete collapsedSet[stepNum]; syncProgressUI(); }
+        if (openConcept(el.id)) {
+          // 剛展開時版面會一下變高，平滑捲動會被打斷：等版面更新後直接定位
+          requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return a;
+    }
+
+    function appendLinks(box, label, links) {
+      box.appendChild(document.createTextNode(label));
+      links.forEach(function (a, i) {
+        if (i) box.appendChild(document.createTextNode(' ／ '));
+        box.appendChild(a);
+      });
+    }
+
+    function linkConceptsAndSteps() {
+      if (!CMAP || !CMAP.concepts) return;
+      var handsByTitle = {};
+      handsOnSections.forEach(function (h) { handsByTitle[h.label] = h; });
+      var secByTitle = {};
+      conceptSections.forEach(function (c) { secByTitle[c.label] = c; });
+      var reverse = {}; // 's:3' 或 'h:<標題>' → [概念段]
+
+      Object.keys(CMAP.concepts).forEach(function (title) {
+        var sec = secByTitle[title];
+        if (!sec) return;
+        var links = [];
+        CMAP.concepts[title].forEach(function (t) {
+          var key, a;
+          if (typeof t === 'number') {
+            var s = stepByNum(t);
+            if (!s) return;
+            key = 's:' + s.num;
+            a = makeJumpLink('第 ' + s.num + ' 步', s.el, s.num);
+          } else {
+            var h = handsByTitle[t];
+            if (!h) return;
+            key = 'h:' + t;
+            a = makeJumpLink(h.short, h.el, null);
+          }
+          links.push(a);
+          (reverse[key] = reverse[key] || []).push(sec);
+        });
+        if (!links.length) return;
+        var uses = document.createElement('span');
+        uses.className = 'ux-uses';
+        appendLinks(uses, '用在：', links);
+        sec.el.appendChild(uses);
+      });
+
+      function addWhy(afterEl, label, secs) {
+        if (!secs || !secs.length) return;
+        var p = document.createElement('p');
+        p.className = 'ux-why';
+        appendLinks(p, label, secs.map(function (c) { return makeJumpLink(c.label, c.el, null); }));
+        afterEl.insertAdjacentElement('afterend', p);
+      }
+      stepMeta.forEach(function (s) {
+        var h3 = s.el.querySelector('h3');
+        if (h3) addWhy(h3, '這一步的說明：', reverse['s:' + s.num]);
+      });
+      handsOnSections.forEach(function (h) {
+        addWhy(h.el, '這一段的說明：', reverse['h:' + h.label]);
+      });
+    }
+
+    // 已勾過步驟的人回來時，把第一步之前的概念段收成標題（第一次讀的人不收）
+    function foldConceptsOnReturn() {
+      if (!totalSteps || countChecked() === 0) return;
+      var firstStep = stepMeta[0].el;
+      var STOP = 'p[data-kind="段"], section[data-kind="步驟"], div.step, .part';
+      var folded = [];
+      conceptSections.forEach(function (sec) {
+        var el = sec.el;
+        if (!el.matches('p[data-kind="段"]')) return;
+        if (!(el.compareDocumentPosition(firstStep) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+        var parts = [];
+        var n = el.nextElementSibling;
+        while (n && !n.matches(STOP)) {
+          if (!n.classList.contains('ux-why')) parts.push(n);
+          n = n.nextElementSibling;
+        }
+        if (!parts.length) return;
+        // 緊接第一步的段是動手的開場（有些篇沒有「動手」段標），不收
+        if (n && n.matches('section[data-kind="步驟"], div.step')) return;
+        if (parts.some(function (x) { return x.querySelector('section[data-kind="步驟"], div.step'); })) return;
+        var body = document.createElement('div');
+        body.className = 'ux-concept-body';
+        parts[0].insertAdjacentElement('beforebegin', body);
+        parts.forEach(function (x) { body.appendChild(x); });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-concept-toggle';
+        var f = { el: el, body: body, btn: btn };
+        btn.addEventListener('click', function () { setConceptOpen(f, f.body.hidden); });
+        var uses = el.querySelector('.ux-uses');
+        if (uses) el.insertBefore(btn, uses); else el.appendChild(btn);
+        conceptFolds[el.id] = f;
+        setConceptOpen(f, false);
+        folded.push(f);
+      });
+      if (!folded.length) return;
+      var note = document.createElement('p');
+      note.className = 'ux-concept-note';
+      note.appendChild(document.createTextNode('你已經開始做這一節，前面的說明先收成標題，點「展開這段」就能再讀。'));
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'ux-concept-toggle';
+      all.textContent = '全部展開';
+      all.addEventListener('click', function () {
+        folded.forEach(function (f) { setConceptOpen(f, true); });
+        note.remove();
+      });
+      note.appendChild(all);
+      folded[0].el.insertAdjacentElement('beforebegin', note);
+    }
+
     // 13. 截圖放大檢視（Lightbox + alt 標註說明）
     enhanceLightbox(main);
 
@@ -1703,6 +1891,10 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
 
     // 16. 跨章節／跨步驟引用自動轉為超連結
     autoLinkReferences(main, PAGE.ch, PAGE.les, rememberReturnOrigin);
+
+    // 17. 概念段與步驟互相連結（PAGE.map），以及回來時收合概念段（只動外殼，不改正文）
+    linkConceptsAndSteps();
+    foldConceptsOnReturn();
   }
 
   // ── 截圖 Lightbox ──
