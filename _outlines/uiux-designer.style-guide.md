@@ -9,7 +9,7 @@ extends: _style_guide_template.md
 
 - 語氣：技術友善、紮實、清楚、可驗證。每段直接交代角色、動作、畫面結果或檢查方式。
 - 學員視角固定使用「你」。頁面不能出現內部代號、機器試點標籤、授課調度或製作流程備註。
-- 延續課程系統的 V4 CCS 無印風：使用 `_規範/design-tokens.md` 的 `--c-*` 色彩、Shippori Mincho 標題與 Noto Sans TC 內文；新頁面以 `_規範/lesson-template-v3.html` 為結構來源。
+- 視覺以本倉 `_build/theme.css` 為準：冷色系編輯風格，色彩用 `--bg`／`--ink`／`--accent` 等變數（主色 `#1e736b`），有冷白、柔暖、深色三種主題；標題 Shippori Mincho、內文 Noto Sans TC，內文欄寬 780px。頁面一律由 `_build/build.py` 把共學講義（第一章為 `.tpl`，第二章起為定稿）套上外殼產生，不再以 `_規範/lesson-template-v3.html` 為結構來源。
 - 章節頁要有進度條、情境、任務、操作、驗收與下一單元入口。卡片只用來承載可執行任務，不用來堆疊標籤。
 
 ## 固定情境與角色
@@ -33,10 +33,10 @@ extends: _style_guide_template.md
 
 ## 平台與證據標記
 
-- 主要環境：Google Chrome、Figma 網頁版 Starter／Free。頁面必須標出本單元平台版本與測試日期。
+- 主要環境：Google Chrome、Figma 網頁版 Starter／Free。平台版本記在頁尾的 `data-platform-version` 屬性（來自 `_build/chapters.json`），頁面上不顯示平台版本與測試日期。
 - 已在 `PROBE-A.md` 實測的 Component、Variant、Instance 路徑可教；Form、List、獨立 Button、完整 Prototype、Photoshop、GitHub 與公開部署仍須依證據標為 `CONDITIONAL` 或 `NOT_RUN`。
 - `MACHINE_READY_PENDING_HUMAN` 只代表機器驗證完成，不能當作學員冷讀通過。
-- 教案可使用 `A4` 等內部 unit_id；學員頁顯示「第 04 堂」與中文單元名稱，不顯示 A/B 編號。
+- 教案可使用 `A4` 等內部 unit_id；學員頁用「第七章｜第 2 節」的章節格式（開場顯示為「開場」；第一章的頁面標題沿用舊格式「第一章｜節名」）與中文標題，不顯示 A/B 編號。
 
 ## 文案檢查
 
