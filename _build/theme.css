@@ -341,6 +341,7 @@ main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px
 /* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
 .ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
 .ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
 .ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
 .ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
 .ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
@@ -411,7 +412,7 @@ code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
 /* 跨章節引用連結 */
 a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
 a.ux-ref:hover{color:var(--accent)}
-a.ux-ref-ext::after{content:"↗";font-size:.78em;margin-left:2px;display:inline-block}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
 
 /* 常見問題全部展開列 */
 .ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

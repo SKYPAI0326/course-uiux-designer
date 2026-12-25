@@ -135,6 +135,24 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     } catch (e) {}
   }
 
+  // 可勾選清單項：讓鍵盤（Tab 移到項目、空白鍵或 Enter）也能勾選，並告訴螢幕閱讀器勾選狀態
+  function makeKeyCheckable(li) {
+    li.setAttribute('tabindex', '0');
+    li.setAttribute('role', 'checkbox');
+    li.setAttribute('aria-checked', li.classList.contains('is-checked') ? 'true' : 'false');
+    li.addEventListener('keydown', function (e) {
+      if (e.target !== li) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        li.click();
+      }
+    });
+  }
+
+  function syncKeyChecked(li) {
+    li.setAttribute('aria-checked', li.classList.contains('is-checked') ? 'true' : 'false');
+  }
+
   function formatMeta(steps) {
     return steps > 0 ? ('共 ' + steps + ' 步') : '純閱讀';
   }
@@ -1562,6 +1580,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           var sel = window.getSelection ? window.getSelection().toString() : '';
           if (sel && sel.trim().length > 0) return;
           var checked = li.classList.toggle('is-checked');
+          syncKeyChecked(li);
           if (checked) subSet[liIdx] = true;
           else delete subSet[liIdx];
           var arr = Object.keys(subSet).map(Number).sort(function (a, b) { return a - b; });
@@ -1570,6 +1589,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           else delete store.substeps[key][s.num];
           saveStore(store);
         });
+        makeKeyCheckable(li);
       });
     });
 
@@ -1606,12 +1626,14 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           var sel = window.getSelection ? window.getSelection().toString() : '';
           if (sel && sel.trim().length > 0) return;
           var on = li.classList.toggle('is-checked');
+          syncKeyChecked(li);
           if (on) cSet[i] = true;
           else delete cSet[i];
           store.checks[key] = Object.keys(cSet).map(Number);
           saveStore(store);
           syncCheckCount();
         });
+        makeKeyCheckable(li);
       });
       syncCheckCount();
     });
@@ -2011,7 +2033,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           if (lesInfo) {
             var base = targetCh === curCh ? lesInfo.f : ('../' + chInfo.dir + '/' + lesInfo.f);
             url = base + (targetStep ? '#step-' + targetStep : '');
-            tip = '在新分頁開啟：第 ' + targetCh + ' 章 ' + lesInfo.no + '《' + lesInfo.t + '》' + (targetStep ? '（第 ' + targetStep + ' 步）' : '');
+            tip = '前往：第 ' + targetCh + ' 章 ' + lesInfo.no + '《' + lesInfo.t + '》' + (targetStep ? '（第 ' + targetStep + ' 步）' : '');
           }
         }
 
@@ -2024,10 +2046,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
         a.className = samePage ? 'ux-ref ux-ref-local' : 'ux-ref ux-ref-ext';
         a.href = url;
         a.title = tip;
-        if (!samePage) {
-          a.target = '_blank';
-          a.rel = 'noopener';
-        } else if (onLocalJump) {
+        if (samePage && onLocalJump) {
           a.addEventListener('click', onLocalJump);
         }
         a.textContent = m[0];
