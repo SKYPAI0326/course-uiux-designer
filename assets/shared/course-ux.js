@@ -985,6 +985,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     var autoCollapseBtns = [];
     var jumpLinksById = {};
     var finishBtn = null;
+    var resumeBtn = null;
 
     function countChecked() {
       return stepMeta.filter(function (s) { return !!checkedSet[s.num]; }).length;
@@ -1000,8 +1001,16 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           ? ('已完成 ' + doneN + '／' + totalSteps + ' 步')
           : (store.done[key] ? '已標記讀完' : '純閱讀');
       });
-      if (topJumpBtn) {
-        topJumpBtn.textContent = '步驟 ' + doneN + '／' + totalSteps + ' ▾';
+      if (topJumpBtn && totalSteps > 0) {
+        topJumpBtn.textContent = '大綱 ' + doneN + '／' + totalSteps + ' ▾';
+        topJumpBtn.setAttribute('aria-label', '本頁大綱，已完成 ' + doneN + '／' + totalSteps + ' 步');
+      }
+      if (resumeBtn) {
+        var nextS = getFirstUncheckedStep();
+        resumeBtn.hidden = !nextS;
+        if (nextS) {
+          resumeBtn.textContent = doneN === 0 ? '直接跳到動手 ↓' : '繼續第 ' + nextS.num + ' 步 ↓';
+        }
       }
 
       var activeStep = getFirstUncheckedStep();
@@ -1247,6 +1256,28 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       progressTexts.push(progSpan);
       topRow.appendChild(progSpan);
 
+      if (totalSteps > 0) {
+        resumeBtn = document.createElement('button');
+        resumeBtn.type = 'button';
+        resumeBtn.className = 'ux-resume-step';
+        resumeBtn.addEventListener('click', function () {
+          var target = null;
+          if (countChecked() === 0 && handsOnAnchor) target = document.getElementById(handsOnAnchor.id);
+          if (!target) {
+            var act = getFirstUncheckedStep() || stepMeta[0];
+            if (act) {
+              if (collapsedSet[act.num]) { delete collapsedSet[act.num]; syncProgressUI(); }
+              target = act.el;
+            }
+          }
+          if (target) {
+            rememberReturnOrigin();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        topRow.appendChild(resumeBtn);
+      }
+
       var ctrls = document.createElement('div');
       ctrls.className = 'ux-meta-controls';
 
@@ -1313,14 +1344,16 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
 
     // 8. 頂部列：黏性進度條＋隨時可用的「步驟進度快跳」
     var topbar = document.querySelector('header.topbar');
-    if (topbar && totalSteps > 0) {
-      var topTrack = document.createElement('div');
-      topTrack.className = 'ux-top-prog-track';
-      var topFill = document.createElement('div');
-      topFill.className = 'ux-top-prog-fill';
-      topTrack.appendChild(topFill);
-      progressFills.push(topFill);
-      topbar.appendChild(topTrack);
+    if (topbar && (totalSteps > 0 || conceptSections.length >= 2)) {
+      if (totalSteps > 0) {
+        var topTrack = document.createElement('div');
+        topTrack.className = 'ux-top-prog-track';
+        var topFill = document.createElement('div');
+        topFill.className = 'ux-top-prog-fill';
+        topTrack.appendChild(topFill);
+        progressFills.push(topFill);
+        topbar.appendChild(topTrack);
+      }
 
       if (topToolsWrap) {
         var popWrap = document.createElement('div');
@@ -1330,14 +1363,14 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
         topJumpBtn.type = 'button';
         topJumpBtn.className = 'ux-tool-btn';
         topJumpBtn.setAttribute('aria-expanded', 'false');
-        topJumpBtn.textContent = '步驟 0／' + totalSteps + ' ▾';
+        topJumpBtn.textContent = totalSteps > 0 ? ('大綱 0／' + totalSteps + ' ▾') : '本頁大綱 ▾';
 
         var pop = document.createElement('div');
         pop.className = 'ux-popover';
         pop.hidden = true;
         var popHead = document.createElement('div');
         popHead.className = 'ux-pop-head';
-        popHead.textContent = '本頁快速跳轉';
+        popHead.textContent = '本頁大綱';
         pop.appendChild(popHead);
         pop.appendChild(buildQuickPins(function () {
           pop.hidden = true;
