@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集製作器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#1e293b;background:#f5f7fa}
+main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;height:100vh}
+#form{overflow:auto;padding:24px 24px 0;background:#fff;border-right:1px solid #cbd5e1}
+#view{width:100%;height:100%;border:0;background:#fff}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 8px}
+p{margin:0 0 12px;color:#526075;font-size:14px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+label small{font-weight:400;color:#526075}
+input,textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #76859a;border-radius:6px;background:#fff;color:inherit}
+input[type=color]{height:44px;padding:4px}textarea{min-height:76px;resize:vertical}#paste{min-height:130px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid #245b45;border-radius:6px;background:#fff;color:#245b45;cursor:pointer}
+button.main{background:#245b45;color:#fff;width:100%}
+:focus-visible{outline:3px solid #1e293b;outline-offset:2px}
+.msg{font-size:14px;margin:8px 0;white-space:pre-line}.bad{color:#b91c1c}.ok{color:#166534}
+.bar{position:sticky;bottom:0;background:#fff;padding:12px 0 24px;margin-top:24px;border-top:1px solid #cbd5e1}
+@media(max-width:900px){main{display:block;height:auto}#view{height:80vh}}
+</style>
+</head>
+<body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
+#_gate-field{position:relative;display:flex;align-items:center}
+#_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus-visible{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}
+#_gate-eye{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}
+#_gate-eye:hover{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}
+#_gate-btn{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:var(--accent-dark,#155953)}
+#_gate-err{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}
+</style>
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+
+<main>
+<div id="form">
+  <h1>作品集製作器</h1>
+  <p>資料只留在這台電腦，不會上傳。文字會自動暫存，圖片不會；做完請下載。</p>
+
+  <h2>1. 貼上 LLM 整理好的文字</h2>
+  <textarea id="paste" aria-label="貼上 LLM 整理好的文字" placeholder="從【App 名稱】開始，整段貼上"></textarea>
+  <p></p><button id="fill">填進下面的欄位</button>
+  <div class="msg" id="fillMsg" role="status"></div>
+
+  <h2>2. 逐欄確認</h2>
+  <p>每一句都要是真的，而且你在面試時說得出來。說不出來的就刪掉。</p>
+  <div id="fields"></div>
+
+  <h2>3. 選圖片</h2>
+  <p>從 Figma 匯出的 PNG 或 JPG。</p>
+  <div id="images"></div>
+
+  <h2>已經做過一次，想再修改？</h2>
+  <label for="reopen">選上次下載的 index.html</label>
+  <input type="file" id="reopen" accept=".html">
+
+  <div class="bar">
+    <div class="msg" id="saveMsg" role="status"></div>
+    <button class="main" id="save">下載 index.html</button>
+  </div>
+</div>
+<iframe id="view" title="作品集預覽"></iframe>
+</main>
+<script>
+// [名稱, 類型, 必填, 補充說明]。名稱要和提示詞裡的【】相同。
+const FIELDS = [
+  ['App 名稱','input',1],['一句話介紹','input',1,'給誰用、解決什麼'],
+  ['我的名字','input',0,'會公開，可用英文名'],['聯絡方式','input',0,'會公開，不想放就留空'],
+  ['我的角色','textarea',1],['使用工具','input',0],
+  ['要解決的問題','textarea',1],
+  ['步驟 1','input',1],['步驟 2','input',1],['步驟 3','input',1],['步驟 4','input',1],
+  ['怎麼測試','textarea',0],['發現的問題','textarea',0],['修正方式','textarea',0],
+  ['取捨 1 標題','input',1],['取捨 1 說明','textarea',1],
+  ['取捨 2 標題','input',1],['取捨 2 說明','textarea',1],
+  ['取捨 3 標題','input',1],['取捨 3 說明','textarea',1],
+  ['下一步','textarea',0,'還沒解決、之後想改的地方'],
+  ['原型連結','input',0,'Figma 的分享連結，https 開頭'],['品牌色','color',0]
+];
+const IMAGES = [['步驟 1 畫面',1],['步驟 2 畫面',1],['步驟 3 畫面',1],['步驟 4 畫面',1],['修正前',0],['修正後',0]];
+const KEY = 'portfolio-maker';
+const $ = id => document.getElementById(id);
+const pics = {};
+let text = {'品牌色':'#245b45'};
+try { Object.assign(text, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+FIELDS.forEach(([name,type,req,hint],i) => {
+  const l = document.createElement('label'); l.htmlFor = 'f'+i; l.textContent = name + ' ';
+  const s = document.createElement('small'); s.textContent = [req ? '必填' : '', hint].filter(Boolean).join('，'); l.append(s);
+  const f = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+  if (type === 'color') f.type = 'color';
+  f.id = 'f'+i; f.value = text[name] || '';
+  f.oninput = () => { text[name] = f.value.trim(); changed(); };
+  $('fields').append(l, f);
+});
+IMAGES.forEach(([name,req],i) => {
+  const l = document.createElement('label'); l.htmlFor = 'p'+i; l.textContent = name + ' ';
+  const s = document.createElement('small'); s.id = 's'+i; s.textContent = req ? '必填' : '修正前後要兩張都有才會顯示'; l.append(s);
+  const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/png,image/jpeg,image/webp'; f.id = 'p'+i;
+  f.onchange = async () => {
+    if (!f.files[0]) return;
+    try { pics[name] = await shrink(f.files[0]); s.textContent = '已放入'; }
+    catch (e) { delete pics[name]; s.textContent = '這個檔打不開，請換 PNG 或 JPG'; }
+    changed();
+  };
+  $('images').append(l, f);
+});
+
+// 縮到寬 800 以內，六張圖合成一個檔也不會太大
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onerror = no;
+    im.onload = () => {
+      const k = Math.min(1, 800 / im.naturalWidth), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .9));
+    };
+    im.src = url;
+  });
+}
+
+function parse(raw) {
+  const out = {}, names = FIELDS.map(f => f[0]), squash = s => s.replace(/\s+/g,'');
+  const re = /【([^】]+)】([^【]*)/g; let m;
+  while ((m = re.exec(raw.replace(/\*\*|```\w*/g,'')))) {
+    const name = names.find(n => squash(n) === squash(m[1]));
+    const val = m[2].replace(/^\s*(\d+\s*字以內)?\s*[:：]?/,'').trim();
+    if (name) out[name] = /^[（(]?未提供[）)]?$/.test(val) ? '' : val;
+  }
+  return out;
+}
+$('fill').onclick = () => {
+  const got = parse($('paste').value), n = Object.keys(got).length, msg = $('fillMsg');
+  if (!n) { msg.className = 'msg bad'; msg.textContent = '沒有讀到內容。請確認貼上的文字有【App 名稱】這種標記。'; return; }
+  setText(got);
+  const lack = FIELDS.filter(f => f[2] && !text[f[0]]).map(f => f[0]);
+  msg.className = 'msg ' + (lack.length ? 'bad' : 'ok');
+  msg.textContent = '填好 ' + n + ' 欄。' + (lack.length ? '\n還沒有內容：' + lack.join('、') : '請往下逐欄確認。');
+};
+function setText(o) {
+  Object.assign(text, o);
+  FIELDS.forEach(([n],i) => { $('f'+i).value = text[n] || ''; });
+  changed();
+}
+
+const esc = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const para = s => esc(s).replace(/\n+/g,'<br>');
+function lum(h) { return [1,3,5].map(i => parseInt(h.substr(i,2),16)/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4).reduce((a,v,i) => a + v*[.2126,.7152,.0722][i], 0); }
+
+function page(t, p) {
+  const brand = /^#[0-9a-f]{6}$/i.test(t['品牌色']) ? t['品牌色'] : '#245b45';
+  const onWhite = 1.05 / (lum(brand) + .05);          // 主色太淺時，字改用深色才讀得到
+  const accent = onWhite >= 4.5 ? brand : '#1e293b', onBrand = onWhite >= 4.5 ? '#fff' : '#111827';
+  const img = (n, alt) => p[n] ? `<img data-key="${n}" src="${p[n]}" alt="${esc(alt)}">` : `<div class="empty">${n}</div>`;
+  const sec = (h, body) => `<section><h2>${h}</h2><div>${body}</div></section>`;
+  const link = /^https:\/\//i.test(t['原型連結'] || '') ? t['原型連結'] : '';
+  const mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t['聯絡方式'] || '');
+  const tested = t['怎麼測試'] || t['發現的問題'] || t['修正方式'];
+  const pair = p['修正前'] && p['修正後'];
+  const facts = [['角色','我的角色'],['工具','使用工具']].filter(f => t[f[1]]).map(f => `<dt>${f[0]}</dt><dd>${para(t[f[1]])}</dd>`).join('');
+  return `<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t['App 名稱'])}｜${esc(t['我的名字'] || '作品集')}</title>
+<meta name="description" content="${esc(t['一句話介紹'])}">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#1e293b;background:#fff;overflow-wrap:anywhere}
+.w{max-width:1080px;margin:auto;padding:0 24px}header{background:${brand}1a;padding:64px 0}
+.hero{display:grid;grid-template-columns:1fr 280px;gap:64px;align-items:center}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.2;margin:0 0 16px}.lead{font-size:20px;margin:0 0 32px}
+dl{display:grid;grid-template-columns:56px 1fr;gap:8px 16px;margin:0 0 32px}dt{font-weight:700}dd{margin:0}
+.btn{display:inline-block;background:${brand};color:${onBrand};padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none}
+img{display:block;width:100%;height:auto;border:1px solid #cbd5e1;border-radius:16px}
+section{padding:56px 0;border-bottom:1px solid #cbd5e1}h2{font-size:28px;line-height:1.35;margin:0 0 24px;color:${accent}}
+h3{font-size:18px;margin:0 0 8px}p{margin:0 0 16px;max-width:42em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding:0;margin:0}.steps p{margin:12px 0 0}.steps b{color:${accent}}
+.test{display:grid;grid-template-columns:1fr minmax(0,560px);gap:48px;align-items:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}figure{margin:0}figcaption{font-weight:700;margin-bottom:8px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.empty{aspect-ratio:9/19;border:2px dashed #76859a;border-radius:16px;display:grid;place-items:center;color:#526075}
+main section:last-child{border:0}footer.w{padding-top:32px;padding-bottom:48px;font-size:15px;border-top:1px solid #cbd5e1}footer a{color:${accent}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:40px}.hero>div:last-child{max-width:280px}header{padding:40px 0}.steps{grid-template-columns:1fr 1fr;gap:32px 16px}.why,.test{grid-template-columns:1fr}.pair{gap:16px}section{padding:40px 0}}
+@media print{@page{size:A4;margin:12mm}body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.w{padding:0 4mm}header{padding:7mm 0}.hero{grid-template-columns:1fr 38mm;gap:10mm}h1{font-size:30pt}.lead{font-size:14pt}h2{font-size:17pt;margin-bottom:5mm;break-after:avoid}section{padding:6mm 0;break-inside:avoid}footer.w{padding:5mm 4mm 0;break-before:avoid}.steps{grid-template-columns:repeat(4,1fr);gap:5mm}.why{grid-template-columns:repeat(3,1fr);gap:7mm}.test{grid-template-columns:1fr 86mm;gap:8mm}.pair{grid-template-columns:1fr 1fr;gap:6mm}li,figure,.why>div,.pair,.steps{break-inside:avoid}}
+</style></head><body>
+<header><div class="w hero"><div><h1>${esc(t['App 名稱'] || 'App 名稱')}</h1><p class="lead">${para(t['一句話介紹'] || '一句話介紹')}</p><dl>${facts}</dl>${link ? `<a class="btn" href="${esc(link)}">打開可操作的原型</a>` : ''}</div>
+<div>${p['步驟 2 畫面'] ? `<img src="${p['步驟 2 畫面']}" alt="${esc(t['App 名稱'])}的主要畫面">` : '<div class="empty">步驟 2 畫面</div>'}</div></div></header>
+<main class="w">
+${sec('要解決的問題', `<p>${para(t['要解決的問題'])}</p>`)}
+${sec('主要流程', `<ol class="steps">${[1,2,3,4].map(n => `<li>${img('步驟 '+n+' 畫面', '步驟 '+n+'：'+(t['步驟 '+n]||''))}<p><b>${n}</b>　${para(t['步驟 '+n])}</p></li>`).join('')}</ol>`)}
+${tested || pair ? sec('測試與修正', `<div class="${pair ? 'test' : ''}"><div>` + [['怎麼測試','怎麼測試'],['發現的問題','發現的問題'],['修正方式','修正方式']].filter(f => t[f[1]]).map(f => `<h3>${f[0]}</h3><p>${para(t[f[1]])}</p>`).join('') + '</div>' + (pair ? `<div class="pair"><figure><figcaption>修正前</figcaption>${img('修正前','修正前的畫面')}</figure><figure><figcaption>修正後</figcaption>${img('修正後','修正後的畫面')}</figure></div>` : '') + '</div>') : ''}
+${sec('三個設計取捨', `<div class="why">${[1,2,3].map(n => `<div><h3>${esc(t['取捨 '+n+' 標題'])}</h3><p>${para(t['取捨 '+n+' 說明'])}</p></div>`).join('')}</div>`)}
+${t['下一步'] ? sec('下一步', `<p>${para(t['下一步'])}</p>`) : ''}
+</main>
+<footer class="w">${t['我的名字'] ? `<strong>${esc(t['我的名字'])}</strong>　` : ''}${mail ? `<a href="mailto:${esc(t['聯絡方式'])}">${esc(t['聯絡方式'])}</a>` : esc(t['聯絡方式'])}<br>課程專題作品。網頁版型由課程提供。</footer>
+<script type="application/json" id="portfolio-data">${JSON.stringify(t).replace(/</g,'\\u003c')}<\/script>
+</body></html>`;
+}
+
+let timer;
+function changed() {
+  try { localStorage.setItem(KEY, JSON.stringify(text)); } catch (e) {}
+  $('saveMsg').textContent = '';
+  clearTimeout(timer); timer = setTimeout(() => {
+    const v = $('view'), y = v.contentWindow ? v.contentWindow.scrollY : 0;
+    v.onload = () => v.contentWindow.scrollTo(0, y);
+    v.srcdoc = page(text, pics);
+  }, 250);
+}
+$('save').onclick = () => {
+  const lack = FIELDS.filter(f => f[2] && !text[f[0]]).map(f => f[0]).concat(IMAGES.filter(f => f[1] && !pics[f[0]]).map(f => f[0]));
+  if (text['原型連結'] && !/^https:\/\//i.test(text['原型連結'])) lack.push('原型連結要用 https:// 開頭');
+  if (!!pics['修正前'] !== !!pics['修正後']) lack.push('修正前、修正後要兩張都放，或都不放');
+  const msg = $('saveMsg');
+  if (lack.length) { msg.className = 'msg bad'; msg.textContent = '還差：' + lack.join('、'); return; }
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([page(text, pics)], {type:'text/html'}));
+  a.href = url; a.download = 'index.html'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  msg.className = 'msg ok'; msg.textContent = '已下載。檔名必須是 index.html；如果變成 index (1).html，請改回來再上傳。';
+};
+$('reopen').onchange = async e => {
+  if (!e.target.files[0]) return;
+  const d = new DOMParser().parseFromString(await e.target.files[0].text(), 'text/html'), j = d.getElementById('portfolio-data');
+  if (!j) { $('saveMsg').className = 'msg bad'; $('saveMsg').textContent = '這個檔不是用製作器下載的作品集。'; return; }
+  d.querySelectorAll('img[data-key]').forEach(i => { pics[i.dataset.key] = i.getAttribute('src'); });
+  IMAGES.forEach(([n],i) => { if (pics[n]) $('s'+i).textContent = '已放入'; });
+  setText(JSON.parse(j.textContent));
+};
+changed();
+</script>
+</body>
+</html>

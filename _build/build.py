@@ -647,6 +647,11 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
             else:
                 rows.append(f'<tr class="is-soon"><td class="unit-no">{label}</td><td class="unit-name">{e(ch["title"])}</td>'
                             f'<td class="unit-status"><span class="status-soon">陸續開放中</span></td></tr>')
+    # 3 小時收尾包（獨立頁，不由本程式產生）：不用 is-open，才不算進首頁進度與章節篩選
+    rows.append('<tr><th class="phase-heading" colspan="3" scope="colgroup">附加</th></tr>')
+    rows.append('<tr class="is-extra"><td class="unit-no">收尾包</td><td class="unit-name">'
+                '<a class="unit-link" href="portfolio-pack/index.html">3 小時完成一頁作品集</a></td>'
+                '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     first_no = min(opened)
     ch, lead, toc = opened[first_no]
     ch_label = f"第{cn_num(first_no)}章"
