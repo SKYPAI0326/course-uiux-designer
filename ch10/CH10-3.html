@@ -74,6 +74,7 @@
 <tr><td>登入失敗</td><td>Screen / Login · 填錯</td><td>按「登入」到錯誤那張，再改好</td></tr>
 <tr><td>沒有任務</td><td>Screen / Tasks · 沒有任務</td><td>按「新增任務」，填表單（這一節新加）</td></tr>
 </table>
+<p>起點是給看原型的人選的。第九章第 5 節用過的 Present，側欄會列出這三個起點，主管點「沒有任務」，就從空的清單開始。自己邊做邊檢查時，選著那張畫面按 Shift+Space（Windows 也是 Shift+Space）就好，這一節的播放都這樣做。</p>
 
 <p data-kind="段">原型不能打字，點格子就當作改好了</p>
 <p>原型裡沒辦法真的打字。錯誤那張的「改好」，就用點一下來代替。</p>
@@ -174,17 +175,15 @@
 <section data-kind="步驟" data-label="3">
 <h3>播放「登入失敗」</h3>
 <ul>
-<li>點小視窗外、畫布的空白處，什麼都不選。</li>
-<li>看右側 Prototype 分頁的 Flows，列著兩個起點。</li>
-<li>滑鼠移到「登入失敗」那一列，右邊會出現三個小圖示，點最右邊那個播放鈕。</li>
+<li>在 Layers 的主線底下點 Screen / Login · 填錯，選起這張畫面。</li>
+<li>按 Shift+Space（Windows 也是 Shift+Space），畫布旁開出播放的小視窗。</li>
 <li>在播放的小視窗裡點「登入」，到錯誤那張。</li>
 <li>點紅框的密碼格，回到 Screen / Login。</li>
 <li>點「登入」，到待處理清單。</li>
 <li>看完，點小視窗右上角的 ✕ 關掉。</li>
 </ul>
-<figure><img src="img/L3-05-Flows-ef7283f9.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 Prototype 分頁的 Flows：工作室任務 App 和登入失敗兩列。滑鼠停在登入失敗那一列，標 ①；那一列右邊出現三個小圖示，最右邊方框裡有 ▷ 的播放鈕，標 ②"></figure>
 <figure><img src="img/L3-06-f896ac16.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="播放的小視窗：按了登入之後，密碼格變成紅框，下面一行紅字「帳號或密碼不正確，請檢查後再試一次」，標 ①"></figure>
-<p data-kind="圖說">什麼都不選按 Shift+Space（Windows 也是 Shift+Space），只會從第一個起點播。要播別的起點，從 Flows 那一列按。</p>
+<p data-kind="圖說">什麼都不選就按 Shift+Space（Windows 也是 Shift+Space），會從第一個起點「工作室任務 App」的 Screen / Login 開始。要從填錯那張播，先選起它。</p>
 <p data-kind="看到">做完會看到：小視窗從填錯那張開始。按「登入」出現紅框；點密碼格，紅框不見了；再按「登入」，到待處理清單。</p>
 </section>
 
@@ -336,7 +335,8 @@
 <section data-kind="步驟" data-label="15">
 <h3>播放「沒有任務」，走一遍新增任務</h3>
 <ul>
-<li>點畫布的空白處，滑鼠移到 Flows 的「沒有任務」那一列，點最右邊的播放鈕。</li>
+<li>在 Layers 的主線底下點 Screen / Tasks · 沒有任務，選起這張畫面。</li>
+<li>按 Shift+Space（Windows 也是 Shift+Space），畫布旁開出播放的小視窗，是「待處理的都做完了」那張空清單。</li>
 <li>點「＋ 新增任務」，到空白那張。</li>
 <li>點「取消」，回到沒有任務那張。</li>
 <li>再點一次「＋ 新增任務」，點「建立任務」，到錯誤那張。</li>
@@ -345,7 +345,6 @@
 <li>點右下角的 ＋，到空白那張；點畫面裡的〈，回到清單。</li>
 <li>看完，點小視窗右上角的 ✕ 關掉。</li>
 </ul>
-<figure><img src="img/L3-17-463a1b94.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="右側 Flows 列出三個起點，沒有任務那一列，標 ①；那一列最右邊的播放鈕，標 ②；畫布上開出播放的小視窗，是待處理的都做完了的空清單，「＋ 新增任務」按鈕，標 ③"></figure>
 <figure><img src="img/L3-18-555e1c58.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="播放的小視窗換成新增任務，標題格是空的，標 ①"></figure>
 <figure><img src="img/L3-19-6add3626.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="點了建立任務之後：標題格變成紅框，下面一行紅字「請填寫任務標題」，標 ①"></figure>
 <figure><img src="img/L3-20-ba2ff2db.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="填好的那張按了建立任務之後，回到待處理清單：本週進度 5 / 8 件已完成，標 ①；篩選第一顆是待處理 3，標 ②"></figure>
@@ -410,8 +409,8 @@
 <p><strong>檢查自己做對了沒</strong></p>
 <ol>
 <li>點畫布的空白處，Flows 是三個起點：工作室任務 App、登入失敗、沒有任務。沒有 Flow 1。</li>
-<li>從「登入失敗」播：按「登入」到錯誤那張，點密碼格回到 Screen / Login。</li>
-<li>從「沒有任務」播：新增任務、建立、補上標題、再建立，每一下都換到對的那一張。</li>
+<li>選起 Screen / Login · 填錯，按 Shift+Space（Windows 也是 Shift+Space）播放：按「登入」到錯誤那張，點密碼格回到 Screen / Login。</li>
+<li>選起 Screen / Tasks · 沒有任務，按 Shift+Space（Windows 也是 Shift+Space）播放：新增任務、建立、補上標題、再建立，每一下都換到對的那一張。</li>
 <li>清單的 ＋ 和沒有任務的「新增任務」，都打開標題空著的那張。</li>
 <li>三張新增任務的〈和「取消」：· 空白 是 Click ↩ Back，另外兩張是 Click → Screen / Tasks。</li>
 <li>流程圖第二排是五個方框，多了「建立任務」那條斜線；畫面清單是十五張畫面；主線的 W 是 7480。</li>
@@ -419,7 +418,7 @@
 </section>
 
 <h3>常見問題</h3>
-<details><summary>點了 Flows 的播放鈕，開出來的不是那一條路</summary><p>滑鼠停的可能是別一列。看清楚那一列的名字，再點同一列最右邊的播放鈕。什麼都不選按 Shift+Space（Windows 也是 Shift+Space），只會從第一個起點「工作室任務 App」播。</p></details>
+<details><summary>播放一開始是 Screen / Login，不是要播的那一張</summary><p>第 3 步按「登入」直接到待處理清單、沒有紅框，或第 15 步開出來的不是空的清單，都是這個情況。什麼都不選就按 Shift+Space（Windows 也是 Shift+Space），會從第一個起點「工作室任務 App」的 Screen / Login 開始。點小視窗右上角的 ✕ 關掉，在 Layers 的主線底下點要播的那一張（Screen / Login · 填錯，或 Screen / Tasks · 沒有任務），再按一次 Shift+Space（Windows 也是 Shift+Space）。</p></details>
 <details><summary>播放時點標題格，沒有反應</summary><p>連線可能接在 Field 或 Value 上，只有格子裡面那一小塊有反應。選起 Input / 標題，看 Interactions 底下有沒有一列；沒有，就在 Layers 點 Field 或 Value，把那一列用 − 刪掉，再照第 8 步選到 Input / 標題重接。</p></details>
 <details><summary>點「＋」，到的是錯誤那張</summary><p>Destination 選到了 · 錯誤。選起 FAB，點 Interactions 底下那一列，Destination 重選 Screen / New Task · 空白。</p></details>
 <details><summary>在填好那張按返回，回到了錯誤那張</summary><p>填好那張的〈接成了 Back。選起它的 Icon / back，點 Interactions 底下那一列，Action 改成 Navigate to，Destination 選 Screen / Tasks。</p></details>
@@ -441,7 +440,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH10-2.html">← 上一節：清單接到詳情，再接返回</a><a class="primary" href="CH10-4.html">下一節：按鈕互動時切換狀態 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-30">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch10/CH10-3.html","ch":10,"les":3,"steps":18,"chars":10433,"label":"第十章 第 3 節：串接出錯時的流程"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch10/CH10-3.html","ch":10,"les":3,"steps":18,"chars":10870,"label":"第十章 第 3 節：串接出錯時的流程"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
