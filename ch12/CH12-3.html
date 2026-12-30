@@ -68,7 +68,7 @@
 <p>原型裡，一顆按鈕按下去只會去一個地方。第一件工作的確認對話框，「標記為完成」已經接到完成那條路，它不會有時成功、有時失敗。</p>
 <p>開場說過，失敗是另外接的一條示範流程。這一節用第二件工作來接。Screen / Detail · 第二件 的「標記為完成」，第十章拿掉了連線，第 1 節也沒有接，現在正好空著。把它接到失敗那條路，看的人從第二件按下去，就看得到失敗的樣子。</p>
 <p>這樣接有一個代價。從登入一路點到第二件，按「標記為完成」，也會走到失敗；失敗的對話框請人再按一次，再按還是失敗。第二件在這個原型裡，就是專門用來示範失敗的，第一件照舊走完成那條路。</p>
-<p>為了不用每次從登入點起，這一節也加一個起點「完成失敗」，從第二件的詳情開始播。做完，檔裡有五個起點。</p>
+<p>為了讓看原型的人不用每次從登入點起，這一節也加一個起點「完成失敗」，從第二件的詳情開始播。做完，檔裡有五個起點，Present 的側欄會列出它們。自己邊做邊檢查時，和第 2 節一樣，選著第二件的詳情按 Shift+Space（Windows 也是 Shift+Space） 就好。</p>
 
 <p data-kind="段">在打開的對話框裡換一個：Swap overlay</p>
 <p>從第二件按「標記為完成」，確認對話框蓋上來。再按對話框裡的「標記為完成」，這時沒成功，要讓看的人看到失敗的對話框。這一刻，確認對話框還開著。</p>
@@ -316,15 +316,15 @@
 <section data-kind="步驟" data-label="14">
 <h3>從「完成失敗」播放</h3>
 <ul>
-<li>點畫布的空白處，什麼都不選。</li>
-<li>照第 2 節第 8 步，在 Flows 把滑鼠移到「完成失敗」那一列，點最右邊的播放鈕。</li>
+<li>在 Layers 的主線底下點 Screen / Detail · 第二件，選起這張畫面。</li>
+<li>按 Shift+Space（Windows 也是 Shift+Space），畫布旁開出播放的小視窗。</li>
 <li>按下方的「標記為完成」。</li>
 <li>按對話框裡的「標記為完成」。</li>
 <li>按「關閉」。</li>
 <li>看完，點播放小視窗右上角的 ✕ 關掉。</li>
 </ul>
 <p data-kind="看到">做完會看到：確認對話框淡入，摘要是第二件。按「標記為完成」，對話框在原地換成紅色 x 的那一個，後面沒有變得更暗。按「關閉」，回到第二件的詳情。和說明段那張播放圖一樣。</p>
-<p data-kind="看到">想確認第一件沒被改到，從「工作室任務 App」播：登入、點第一張卡、按「標記為完成」，再按對話框裡的「標記為完成」，卡片照舊變成已完成。</p>
+<p data-kind="看到">想確認第一件沒被改到，點畫布的空白處，什麼都不選，再按 Shift+Space（Windows 也是 Shift+Space），會從第一個起點「工作室任務 App」的登入開始播：登入、點第一張卡、按「標記為完成」，再按對話框裡的「標記為完成」，卡片照舊變成已完成。</p>
 </section>
 
 <section data-kind="步驟" data-label="15">
@@ -428,6 +428,7 @@ Overlay / 完成失敗：沒有標記成功，說要再按一次 → 標記完�
 <details><summary>Overlay 清單裡有兩個 Overlay / 確認完成</summary><p>第 2 步的名字沒改好，複本還叫 Overlay / 確認完成。回到畫布點兩下複本的框名，改成 Overlay / 確認完成 · 第二件。</p></details>
 <details><summary>搜尋格找不到「改錯用 Reset instance」</summary><p>你的規則表那一行的寫法和講義的不一樣。直接點兩下規則表，點「覆寫」那一行的最後面，打上「｜失敗的對話框換圖示 x、Error 色」。</p></details>
 <details><summary>畫面清單的字，超出了 IA / 工作室 的下緣</summary><p>你的清單比講義的長一點，就可能超出。在 Layers 點 IA / 工作室，把右側的 H 加大，直到字都在框裡面。</p></details>
+<details><summary>播放一開始是登入畫面</summary><p>什麼都不選就按 Shift+Space（Windows 也是 Shift+Space），會從第一個起點「工作室任務 App」的 Screen / Login 開始。點小視窗右上角的 ✕ 關掉，在 Layers 的主線底下點 Screen / Detail · 第二件，再按一次 Shift+Space（Windows 也是 Shift+Space）。</p></details>
 
 <section data-kind="讀完之後">
 <p>不看講義，試著用自己的話回答：</p>
@@ -446,7 +447,7 @@ Overlay / 完成失敗：沒有標記成功，說要再按一次 → 標記完�
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH12-2.html">← 上一節：讓 Toast 自動出現、自動收起</a><span class="nav-right"><a href="index.html">回到第十二章目錄</a><a class="primary" href="../ch13/index.html">下一章：第十三章｜讓長清單能捲動，導覽與浮動按鈕不擋內容 →</a></span></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-30">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch12/CH12-3.html","ch":12,"les":3,"steps":19,"chars":11500,"label":"第十二章 第 3 節：沒成功時，原地切換成失敗提示對話框"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch12/CH12-3.html","ch":12,"les":3,"steps":19,"chars":11842,"label":"第十二章 第 3 節：沒成功時，原地切換成失敗提示對話框"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
