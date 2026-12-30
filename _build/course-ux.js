@@ -2105,7 +2105,7 @@
   // ── 快捷鍵鍵帽與雙系統視覺強調（零刪減） ──
   function enhanceShortcuts(main) {
     var SKIP = { A: 1, CODE: 1, PRE: 1, KBD: 1, SCRIPT: 1, STYLE: 1, BUTTON: 1, FIGCAPTION: 1, H1: 1, H2: 1, SUMMARY: 1 };
-    var KEY_RE = /(⌥⌘[A-Z]|(?:Cmd|Ctrl|Shift|Option|Alt)(?:\+(?:Cmd|Ctrl|Shift|Option|Alt|[A-Z0-9]))+|\b(?:Enter|Esc|Delete|Backspace|Return|Tab)\b)/g;
+    var KEY_RE = /(⌥⌘[A-Z]|(?:Cmd|Ctrl|Shift|Option|Alt)(?:\+(?:Cmd|Ctrl|Shift|Option|Alt|Space|Enter|Return|Esc|Delete|Backspace|Tab|Home|End|[A-Z0-9](?![A-Za-z])))+|\b(?:Enter|Esc|Delete|Backspace|Return|Tab)\b)/g;
     var PAREN_RE = /(（[^）]{2,50}）)/g;
 
     function buildKeyFragment(str) {
