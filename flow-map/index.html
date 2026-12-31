@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看一眼就知道每一頁怎麼去哪裡：完整的流程圖｜UI/UX 設計師</title>
+<meta name="description" content="把做到第十四章的原型畫成一張完整的流程圖：每條線標出點哪裡、怎麼換、是不是自己發生、是不是蓋上來的一層。">
+<link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/flow-map/">
+<meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/flow-map/">
+<meta property="og:title" content="看一眼就知道每一頁怎麼去哪裡：完整的流程圖">
+<style>
+*{box-sizing:border-box}
+:root{--g:#245b45;--g2:#1b4535;--gl:#e8f0ec;--ink:#1e293b;--mut:#52606d;--line:#d5dde3;
+--c-in:#2f5fd0;--c-out:#7b3fc4;--c-dis:#138a7c;--c-smart:#c27a00;--c-inst:#6b7280;--c-close:#64748b;--dur:900ms}
+body{margin:0;font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f6f8f7;overflow-wrap:anywhere}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.wide{max-width:1760px;margin:0 auto;padding:0 24px}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--g);color:#fff;padding:36px 0 40px}
+.hero a{color:#fff}
+.crumb{margin:0 0 10px;font-size:14px;opacity:.9}
+.hero h1{font-size:30px;line-height:1.35;margin:0 0 12px}
+.lead{margin:0;max-width:760px;font-size:17px}
+main{padding-bottom:72px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 12px;padding-left:12px;border-left:5px solid var(--g)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-22px}
+.key{background:#fff;border:1px solid var(--line);border-top:4px solid var(--g);border-radius:10px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.key p{margin:0;font-size:15px}
+.key .key-h{font-weight:700;margin-bottom:6px;font-size:16px}
+.legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin-top:28px}
+.legend h2{border:0;padding:0;margin:14px 0 8px;font-size:18px}
+.chips{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+.chips li{font-size:15px;display:flex;align-items:center;gap:10px}
+.chips .a,.chips .sw{min-width:118px;text-align:center;flex:none}
+.small{font-size:14px;color:var(--mut)}
+.a{display:inline-block;font-weight:700;font-size:13px;line-height:1.5;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.a-in{background:#dbe7ff;color:#1d3f8f}
+.a-out{background:#eadcfb;color:#5b2591}
+.a-back{background:#fff;color:#334155;border:1.5px dashed #64748b;padding:1px 8px}
+.a-dis{background:#d3f0ec;color:#0e5a51}
+.a-smart{background:#fde9c4;color:#7a4300}
+.a-inst{background:#e5e7eb;color:#374151}
+.a-close{background:#fff;color:#334155;border:1.5px dashed #64748b;padding:1px 8px}
+.t{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:4px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.t-judge{background:#fff4dd;color:#7a4b00;border:1px solid #e9c77a}
+.t-copy{background:#e6effc;color:#23408e;border:1px solid #b5c8ef}
+.sw{display:inline-flex;align-items:center;justify-content:center;height:24px}
+.sw svg{display:block}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;background:var(--gl);padding:1px 5px;border-radius:4px}
+.plain{padding-left:20px}.plain li{margin:6px 0}
+.back{margin-top:48px;text-align:center}
+
+/* 控制列 */
+.tours{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tours button,.ctl button{font:inherit;font-size:14px;line-height:1.4;padding:7px 14px;border:1px solid var(--g);border-radius:999px;background:#fff;color:var(--g2);cursor:pointer;min-height:36px}
+.tours button[aria-pressed="true"]{background:var(--g);color:#fff}
+.tours button small{display:block;font-size:12px;opacity:.8}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ctl .play{background:var(--g);color:#fff;font-weight:700}
+.ctl .play[disabled]{opacity:.45;cursor:default}
+.ctl label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.ctl input{width:18px;height:18px;accent-color:var(--g)}
+
+/* 圖 */
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapin{position:relative;min-width:1300px}
+#map{display:block;width:100%;height:auto}
+.phonewrap.inmap{position:absolute;left:calc(1436 / 1670 * 100%);top:calc(318 / 840 * 100%);transform-origin:0 0}
+#phoneslot:empty{display:none}
+#map text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.node rect.box{fill:#fff;stroke:#334155;stroke-width:1.5}
+.node.ov rect.box{fill:#f1f5f9}
+.node rect.sheet{fill:#fff;stroke:#94a3b8;stroke-width:1.2}
+.node .k{font-size:12px;fill:#64748b}
+.node .n{font-size:15px;font-weight:700;fill:var(--ink)}
+.node{cursor:pointer}
+.node:hover rect.box,.node:focus-visible rect.box{stroke:var(--g);stroke-width:2.5}
+.node.cur rect.box{stroke:var(--g);stroke-width:3}
+.start rect{fill:var(--g)}
+.start text{font-size:12px;fill:#fff;font-weight:700}
+.badge rect{fill:#fff;stroke:#64748b;stroke-width:1.2;stroke-dasharray:4 3}
+.badge text{font-size:12px;fill:#334155;font-weight:700}
+.badge{cursor:pointer}
+.badge:hover rect,.badge:focus-visible rect{stroke:var(--g);stroke-width:2}
+.copy text{font-size:12px;fill:#23408e}
+.copy rect{fill:#e6effc;stroke:#b5c8ef}
+.edge{cursor:pointer}
+.edge path.ln{fill:none;stroke-width:2.2}
+.edge path.hit{fill:none;stroke:transparent;stroke-width:16}
+.edge.close path.ln{stroke-dasharray:6 5}
+.pill rect{fill:#fff;stroke-width:1.2}
+.pill text{font-size:13px;fill:var(--ink)}
+.pill text.an{font-weight:700}
+.pill:hover rect{stroke-width:2.4}
+.edge:hover path.ln,.edge:focus-visible path.ln{stroke-width:4}
+.edge.cur path.ln{stroke-width:4.5;stroke-dasharray:9 6;animation:flow .6s linear infinite}
+.edge.close.cur path.ln{stroke-dasharray:6 5}
+@keyframes flow{to{stroke-dashoffset:-15}}
+.dim{opacity:.16;transition:opacity .25s}
+.node,.edge,.badge,.copy,.start{transition:opacity .25s}
+#dot{pointer-events:none}
+
+/* 下方播放區 */
+.stagebox{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.phone{width:188px;height:388px;border:8px solid #1f2937;border-radius:26px;background:#1f2937;position:relative;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;border-radius:18px;background:#fff}
+.layer{position:absolute;inset:0}
+.delaybar{height:6px;border-radius:3px;background:#e5e7eb;overflow:hidden;margin:10px 0 0;width:188px}
+.delaybar i{display:block;height:100%;width:0;background:var(--c-smart)}
+.info h3{margin:0 0 4px;font-size:18px}
+.info .step{font-size:13px;color:var(--mut);margin:0 0 6px}
+.info table{border-collapse:collapse;font-size:15px;width:100%;max-width:640px}
+.info th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:6px 12px 6px 0;white-space:nowrap;vertical-align:top;width:88px}
+.info td{padding:6px 0;border-bottom:1px solid #edf0f2;vertical-align:top}
+.info tr:last-child td{border-bottom:0}
+.info .what{margin:10px 0 0;font-size:15px;background:var(--gl);border-radius:8px;padding:8px 12px;max-width:640px}
+.info ul.outs{margin:4px 0 0;padding-left:18px;font-size:15px}
+.info ul.outs button{font:inherit;color:var(--g);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+.replay{margin-top:10px;font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--g);border-radius:999px;background:#fff;color:var(--g2);cursor:pointer}
+
+/* 示意畫面 */
+.scr{position:absolute;inset:0;background:#fff;font-size:9px;line-height:1.3;color:#334155}
+.scr .bar{height:14px}
+.scr .ttl{font-size:12px;font-weight:700;padding:6px 10px 4px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.scr .ttl .bk{font-weight:400;color:#64748b}
+.scr .cps{display:flex;gap:4px;padding:2px 10px 6px}
+.scr .cp{border:1px solid #cbd5e1;border-radius:9px;padding:1px 7px;font-size:8.5px;color:#475569;background:#fff}
+.scr .cp.on{background:var(--g);border-color:var(--g);color:#fff}
+.scr .card{margin:5px 10px;border:1px solid #d5dde3;border-radius:7px;padding:6px 7px;background:#fff;transition:background var(--dur) ease-out,border-color var(--dur) ease-out}
+.scr .card b{display:block;height:6px;width:70%;background:#94a3b8;border-radius:3px;margin-bottom:4px}
+.scr .card i{display:block;height:4px;width:45%;background:#cbd5e1;border-radius:2px}
+.scr .hb{display:inline-block;width:64px;height:9px;border-radius:3px;background:#94a3b8}
+.scr s.v{display:block;width:60%;height:6px;margin-top:4px;background:#64748b;border-radius:3px}
+.scr s.lb{display:block;width:30%;height:5px;background:#cbd5e1;border-radius:2px}
+.scr .fld.err em.eb{display:block;width:70%;height:5px;background:#e8a6a0;border-radius:2px;margin-top:4px}
+.ovl .dlg .hb2{width:60%;height:9px;background:#94a3b8;border-radius:3px;margin:2px auto 6px}
+.ovl .dlg .lb2{width:50%;height:6px;background:#cbd5e1;border-radius:3px;margin:0 auto}
+.ovl .toast .tb{display:inline-block;width:70%;height:7px;background:#94a3b8;border-radius:3px;vertical-align:middle}
+.cap{width:188px;font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5;text-align:center}
+.scr .card .tag{float:right;font-size:7.5px;font-weight:700;padding:0 4px;min-width:12px;min-height:11px;border-radius:3px;background:#e2e8f0;color:#475569;font-style:normal;transition:background var(--dur) ease-out,color var(--dur) ease-out}
+.scr .card.ok{background:#e9f5ef;border-color:#9ccbb2}
+.scr .card.ok .tag{background:var(--g);color:#fff}
+.scr .fab{position:absolute;right:12px;bottom:44px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-size:18px;line-height:30px;text-align:center;transition:opacity var(--dur) ease-out}
+.scr .tab{position:absolute;left:0;right:0;bottom:0;height:32px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;background:#fff}
+.scr .tab span{width:14px;height:14px;border-radius:4px;background:#cbd5e1}
+.scr .tab span:first-child{background:var(--g)}
+.scr .fld{margin:6px 10px;font-size:8.5px;color:#475569}
+.scr .fld div{height:20px;border:1px solid #cbd5e1;border-radius:5px;margin-top:2px;padding:3px 6px;font-size:8.5px;color:#334155}
+.scr .fld.err div{border:1.5px solid #b42318}
+.scr .fld.err em{display:block;color:#b42318;font-style:normal;font-size:8px;margin-top:2px}
+.scr .btn{margin:8px 10px 0;height:24px;border-radius:6px;background:var(--g);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.scr .btn.off{background:#cbd5e1}
+.scr .btn.sec{background:#fff;color:var(--g2);border:1px solid var(--g)}
+.scr .row2{display:flex;gap:6px;margin:8px 10px 0}.scr .row2 .btn{flex:1;margin:0}
+.scr .emp{margin:34px 10px 0;text-align:center;color:#64748b}
+.scr .emp .ic{width:46px;height:46px;border-radius:50%;background:#e2e8f0;margin:0 auto 8px}
+.scr .blk{margin:6px 10px;height:7px;background:#e2e8f0;border-radius:3px}
+.scr .blk.s{width:55%}
+.scr .act{position:absolute;left:0;right:0;bottom:0;padding:8px 10px 10px;border-top:1px solid #e2e8f0;background:#fff}
+.scr .act .btn{margin:0}
+.ovl{position:absolute;inset:0}
+.ovl .dimbg{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.ovl .dlg{position:absolute;left:14px;right:14px;top:120px;background:#fff;border-radius:10px;padding:12px 10px 10px;font-size:9px;color:#334155;text-align:center}
+.ovl .dlg .h{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ovl .dlg .x{width:22px;height:22px;border-radius:50%;background:#b42318;color:#fff;font-weight:700;line-height:22px;margin:0 auto 6px;font-size:12px}
+.ovl .dlg .row2{display:flex;gap:6px;margin-top:10px}
+.ovl .dlg .btn{flex:1;height:22px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9px}
+.ovl .dlg .btn.sec{background:#fff;color:var(--g2);border:1px solid var(--g)}
+.ovl .toast{position:absolute;left:26px;right:26px;bottom:48px;background:#1f2937;color:#fff;border-radius:8px;padding:7px 10px;font-size:9px;text-align:center}
+
+@media (max-width:760px){
+  .hero h1{font-size:24px}
+  .keys{grid-template-columns:1fr;margin-top:-18px}
+  .chips{grid-template-columns:1fr}
+  .stagebox{grid-template-columns:1fr;justify-items:center}
+  .info{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .edge.cur path.ln{animation:none}
+}
+@media print{
+  body{background:#fff}.hero{background:#fff;color:var(--ink);padding:0}.hero a{color:var(--g)}
+  .tours,.ctl,.stagebox,.back{display:none}.key,.legend{box-shadow:none;break-inside:avoid}
+  .a,.t{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
+#_gate-field{position:relative;display:flex;align-items:center}
+#_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus-visible{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}
+#_gate-eye{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}
+#_gate-eye:hover{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}
+#_gate-btn{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:var(--accent-dark,#155953)}
+#_gate-err{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}
+</style>
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+<header class="hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">UI/UX 設計師課程</a>　／　附加</p>
+    <h1>看一眼就知道每一頁怎麼去哪裡：完整的流程圖</h1>
+    <p class="lead">第九章第 3 節的流程圖，畫的是方框、箭頭和「按了什麼」。這一頁把做到第十四章的原型畫成一張完整的流程圖，每條線也標出畫面怎麼換、是不是自己發生的、是不是蓋上來的一層。這一頁只是看看，不用照著做。</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+<section class="keys" aria-labelledby="k-title">
+  <h2 id="k-title" class="sr">比第九章那張多了三件事</h2>
+  <div class="key">
+    <p class="key-h">線的顏色：怎麼換</p>
+    <p>顏色就是那條連線的 Animation，和<a href="../animation-checklist/index.html">連線與動畫對照清單</a>的標籤同一套。</p>
+  </div>
+  <div class="key">
+    <p class="key-h">⏱：不用點，時間到自己換</p>
+    <p>標了時間的線是 After delay。沒有人按，時間到就換。</p>
+  </div>
+  <div class="key">
+    <p class="key-h">疊起來的方框：蓋上來的一層</p>
+    <p>Overlay 蓋在畫面上，底下那張還在。虛線是 Close overlay：拿掉這一層，露出底下那張。</p>
+  </div>
+</section>
+
+<section class="legend" aria-labelledby="lg-title">
+  <h2 id="lg-title">怎麼看這張圖</h2>
+  <ul class="chips">
+    <li><span class="a a-in">Move in ←</span>往裡走一層，從右邊推進來</li>
+    <li><span class="a a-out">Move out →</span>用 Navigate to 退回，往右退出去</li>
+    <li><span class="a a-dis">Dissolve</span>換到另一個地方，淡入淡出</li>
+    <li><span class="a a-smart">Smart animate</span>同一張畫面，只有一部分變了</li>
+    <li><span class="a a-inst">Instant</span>錯誤、滑過、按下，立刻換</li>
+    <li><span class="a a-close">Close overlay</span>拿掉蓋上來的這一層，照打開時的反過來淡出</li>
+    <li><span class="a a-back">〈 Back</span>沒有畫線：照進來的路反過來播，回到來的那一張</li>
+    <li><span class="sw"><svg width="96" height="20" aria-hidden="true"><rect x="1" y="1" width="94" height="18" rx="9" fill="#245b45"/><text x="48" y="14" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">▶ 起點</text></svg></span>Flows 裡的起點，從這裡開始播</li>
+  </ul>
+  <p class="small">每條線上的小標籤：第一行是點哪裡（或 ⏱ 幾毫秒後），第二行是換法；蓋上一層的，第三行寫 Open overlay 或 Swap overlay。沒寫的都是 Navigate to。<span class="t t-copy">和 Screen / Tasks 一樣</span>是複製畫面時帶來的連線，沒有另外畫。</p>
+</section>
+</div>
+
+<div class="wide">
+<section id="whole" aria-labelledby="map-title">
+  <h2 id="map-title">一、整張圖</h2>
+  <p class="small">點任何一條線、方框或〈 Back，下面會播那一步怎麼換。選一條路，只亮那條路，按「播放這條路」一步一步走。手機上可以左右滑看整張圖。</p>
+  <div class="tours" id="tours" role="group" aria-label="選一條路"></div>
+  <div class="ctl">
+    <button type="button" class="play" id="play" disabled>▶ 播放這條路</button>
+    <label><input type="checkbox" id="slow" checked>慢放 3 倍（實際是 Ease out、300ms）</label>
+  </div>
+  <div class="mapbox" id="mapbox"><div class="mapin" id="mapin"><svg id="map" viewBox="0 0 1670 840" role="group" aria-labelledby="map-title"></svg>
+    <div class="phonewrap" id="phonewrap">
+      <div class="phone"><div class="stage" id="stage"></div></div>
+      <div class="delaybar" id="delaybar" hidden><i></i></div>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div></div>
+
+  <div class="stagebox" aria-live="polite">
+    <div id="phoneslot"></div>
+    <div class="info" id="info">
+      <h3>先點一條線</h3>
+      <p class="small">左邊會用示意畫面播那一條的換法。畫面只是示意，不是你 Figma 檔裡的樣子。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="use" aria-labelledby="use-title">
+  <h2 id="use-title">二、這張圖拿來做什麼</h2>
+  <ul class="plain">
+    <li><b>接連線的時候</b>：照著線一條一條接。每條線都寫了點哪裡、換法是什麼，接完一條找下一條，不會漏。</li>
+    <li><b>檢查的時候</b>：同一種去法，顏色應該一樣。往裡走一層是藍色，用 Navigate to 退回是紫色，錯誤是灰色。顏色跳出來的那一條，回頭確認是不是故意的。</li>
+    <li><b>交給別人的時候</b>：測試的人看得出要從哪個起點走、會走到哪裡；寫程式的人看得出每一頁怎麼換，不用一張一張點開原型問。</li>
+  </ul>
+</section>
+
+<section id="out" aria-labelledby="out-title">
+  <h2 id="out-title">三、沒有畫進來的</h2>
+  <ul class="plain">
+    <li>Screen / Login · 空白：「登入」是停用的，沒有連線。</li>
+    <li>Screen / Confirm：只是看效果的照片，原型接的是 Overlay / 確認完成。</li>
+    <li>桌面版畫面：原型用手機畫面串。</li>
+    <li>Screen / Tasks · 標籤換行、Screen / Tasks · 標籤左右滑：只拿來比，不接進主線，連線和 Screen / Tasks 一樣。「標籤左右滑」有自己的起點。</li>
+    <li>修正前 / Screen / Tasks · 沒有任務：修之前的紀錄，放在主線外面，播放走不到它。</li>
+    <li>按鈕的滑過、按下：設在 Components 區 Button 元件組的版本上，不是畫面之間的連線，全部是 Instant。</li>
+    <li>捲動、Fixed、Sticky：不是連線，設在右側 Prototype 分頁最下面的 Preferences 區。</li>
+  </ul>
+  <p>每一條線該怎麼設、出處在哪一節，看<a href="../animation-checklist/index.html">到第十四章為止：連線與動畫對照清單</a>。</p>
+</section>
+
+<p class="back"><a href="../index.html">回課程目錄</a></p>
+</div>
+</main>
+
+<script>
+(function(){
+const SVGNS='http://www.w3.org/2000/svg';
+const X=[40,316,592,868,1144,1420],Y=[40,210,400,560,720],W=140,H=64;
+const N={
+ login:{c:0,r:1,k:'Screen',n:'Login',start:'工作室任務 App'},
+ loginErr:{c:0,r:2,k:'Screen',n:'Login · 錯誤'},
+ loginWrong:{c:0,r:3,k:'Screen',n:'Login · 填錯',start:'登入失敗'},
+ done:{c:1,r:0,k:'Screen',n:'Tasks · 已完成'},
+ tasks:{c:1,r:1,k:'Screen',n:'Tasks'},
+ empty:{c:1,r:4,k:'Screen',n:'Tasks · 沒有任務',start:'沒有任務'},
+ detail:{c:2,r:1,k:'Screen',n:'Detail'},
+ detail2:{c:2,r:2,k:'Screen',n:'Detail · 第二件',start:'完成失敗'},
+ ntBlank:{c:2,r:4,k:'Screen',n:'New Task · 空白'},
+ confirm:{c:3,r:1,k:'Overlay',n:'確認完成',base:'detail'},
+ confirm2:{c:3,r:2,k:'Overlay',n:'確認完成 · 第二件',base:'detail2'},
+ ntErr:{c:3,r:4,k:'Screen',n:'New Task · 錯誤'},
+ before:{c:4,r:1,k:'Screen',n:'Tasks · 完成前',start:'完成任務'},
+ fail:{c:4,r:2,k:'Overlay',n:'完成失敗',base:'detail2'},
+ nt:{c:4,r:4,k:'Screen',n:'New Task',sub:'（填好的那張）'},
+ after:{c:5,r:1,k:'Screen',n:'Tasks · 完成後'},
+ toast:{c:5,r:0,k:'Overlay',n:'Toast',base:'after'}
+};
+const full=id=>N[id].k+' / '+N[id].n;
+const AN={in:'Move in ←',out:'Move out →',dis:'Dissolve',smart:'Smart animate',inst:'Instant',close:'Close overlay',back:'〈 Back'};
+const ACT={nav:'Navigate to',open:'Open overlay',swap:'Swap overlay',close:'Close overlay',back:'Back'};
+// 連線資料：照「到第十四章為止：連線與動畫對照清單」
+const E=[
+ {id:'e1',f:'login',t:'tasks',hit:'Button / 登入',lb:'登入',act:'nav',an:'dis',src:'10-1、11-1',p:[[180,242],[316,242]],l:[248,242]},
+ {id:'e2',f:'loginWrong',t:'loginErr',hit:'Button / 登入',lb:'登入',act:'nav',an:'inst',src:'10-3',p:[[151,560],[151,464]],l:[151,512]},
+ {id:'e3',f:'loginErr',t:'login',hit:'Input / 密碼（紅框那格）',lb:'點密碼格',act:'nav',an:'inst',src:'10-3',p:[[151,400],[151,274]],l:[151,337]},
+ {id:'e7',f:'tasks',t:'done',hit:'Chip「已完成 5」',lb:'已完成 5',act:'nav',an:'dis',judge:1,src:'10-5、11-1',p:[[346,210],[346,104]],l:[346,157]},
+ {id:'e8',f:'done',t:'tasks',hit:'Chip「待處理 3」',lb:'待處理 3',act:'nav',an:'dis',judge:1,src:'10-5、11-1',p:[[431,104],[431,210]],l:[431,157]},
+ {id:'e4',f:'tasks',t:'detail',hit:'第一個 Card / Task',lb:'第一張卡',act:'nav',an:'in',src:'10-2、11-1',p:[[456,232],[592,232]],l:[524,232]},
+ {id:'e5',f:'tasks',t:'detail2',hit:'第二個 Card / Task',lb:'第二張卡',act:'nav',an:'in',judge:1,src:'10-2、11-1',p:[[456,258],[512,258],[512,432],[592,432]],l:[512,350]},
+ {id:'e6',f:'tasks',t:'ntBlank',hit:'FAB（右下角 ＋）',lb:'＋',act:'nav',an:'in',judge:1,src:'10-3、11-1',p:[[359,274],[359,680],[626,680],[626,720]],l:[487,680]},
+ {id:'e9',f:'empty',t:'ntBlank',hit:'Button（＋ 新增任務，在 Tasks / Empty 底下）',lb:'＋ 新增任務',act:'nav',an:'in',judge:1,src:'10-3、11-1',p:[[456,752],[592,752]],l:[524,752]},
+ {id:'e10',f:'detail',t:'confirm',hit:'Button（標記為完成，在 Action bar 底下）',lb:'標記為完成',act:'open',an:'dis',src:'12-1',p:[[732,226],[868,226]],l:[800,186]},
+ {id:'e11',f:'confirm',t:'detail',hit:'第一個 Button（取消）',lb:'取消',act:'close',an:'close',src:'12-1',p:[[868,258],[732,258]],l:[800,300]},
+ {id:'e12',f:'confirm',t:'before',hit:'第二個 Button（標記為完成）',lb:'標記為完成',act:'nav',an:'dis',src:'12-1',p:[[1008,242],[1144,242]],l:[1076,242]},
+ {id:'e13',f:'before',t:'after',hit:'整張畫面本身',delay:800,lb:'⏱ 800ms',act:'nav',an:'smart',src:'11-2',p:[[1284,242],[1420,242]],l:[1352,242]},
+ {id:'e14',f:'after',t:'toast',hit:'整張畫面本身（點框名選起）',delay:300,lb:'⏱ 300ms',act:'open',an:'dis',src:'12-2',p:[[1467,210],[1467,104]],l:[1424,157]},
+ {id:'e15',f:'toast',t:'after',hit:'整個框 Overlay / Toast（不是裡面的 Toast）',delay:4000,lb:'⏱ 4000ms',act:'close',an:'close',src:'12-2',p:[[1522,104],[1522,210]],l:[1584,157]},
+ {id:'e16',f:'detail2',t:'confirm2',hit:'Button（標記為完成，在 Action bar 底下）',lb:'標記為完成',act:'open',an:'dis',src:'12-3',p:[[732,416],[868,416]],l:[800,376]},
+ {id:'e17',f:'confirm2',t:'detail2',hit:'第一個 Button（取消）',lb:'取消',act:'close',an:'close',src:'12-3',p:[[868,448],[732,448]],l:[800,488]},
+ {id:'e18',f:'confirm2',t:'fail',hit:'第二個 Button（標記為完成）',lb:'標記為完成',act:'swap',an:'dis',src:'12-3',p:[[1008,432],[1144,432]],l:[1076,432]},
+ {id:'e19',f:'fail',t:'detail2',hit:'第二個 Button（關閉）',lb:'關閉',act:'close',an:'close',src:'12-3',p:[[1214,464],[1214,532],[626,532],[626,464]],l:[1044,532]},
+ {id:'e20',f:'ntBlank',t:'ntErr',hit:'Button / 建立任務',lb:'建立任務',act:'nav',an:'inst',src:'10-3',p:[[732,752],[868,752]],l:[800,752]},
+ {id:'e21',f:'ntErr',t:'nt',hit:'Input / 標題（紅框那格）',lb:'點標題格',act:'nav',an:'inst',src:'10-3',p:[[1008,752],[1144,752]],l:[1076,752]},
+ {id:'e22',f:'ntErr',t:'tasks',hit:'Icon / back（〈）、Button / 取消',lb:'〈／取消',act:'nav',an:'out',judge:1,src:'10-3、11-1',p:[[919,720],[919,650],[418,650],[418,274]],l:[919,688]},
+ {id:'e23',f:'nt',t:'tasks',hit:'Icon / back（〈）、Button / 取消、Button / 建立任務',lb:'〈／取消／建立任務',act:'nav',an:'out',judge:1,judgeNote:'「取消」一定是 Move out →；〈 和「建立任務」自己判斷',src:'10-3、11-1',p:[[1214,720],[1214,650],[418,650],[418,274]],l:[1214,688]},
+ // Back：沒有目的地，回到來的那一張
+ {id:'b1',f:'detail',t:'tasks',hit:'Icon / back（〈）',lb:'〈 Back',act:'back',an:'back',src:'10-2、11-1',badge:[732,282]},
+ {id:'b2',f:'detail2',t:'tasks',hit:'Icon / back（〈）',lb:'〈 Back',act:'back',an:'back',copy:1,src:'10-2',badge:[732,472]},
+ {id:'b3',f:'ntBlank',t:'?',hit:'Icon / back（〈）、Button / 取消',lb:'〈／取消 Back',act:'back',an:'back',src:'10-3',badge:[732,792]}
+];
+const EI={};E.forEach(e=>EI[e.id]=e);
+const TOURS=[
+ {id:'all',name:'全部',sub:'',steps:[]},
+ {id:'t1',name:'完成一筆任務',sub:'從「工作室任務 App」',steps:['e1','e4','e10','e12','e13','e14','e15']},
+ {id:'t2',name:'看詳情、切已完成',sub:'從「工作室任務 App」',steps:['e1','e4','b1','e7','e8']},
+ {id:'t3',name:'新增任務，填錯再改',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e23']},
+ {id:'t4',name:'登入失敗',sub:'從「登入失敗」',steps:['e2','e3','e1']},
+ {id:'t5',name:'完成失敗',sub:'從「完成失敗」',steps:['e16','e18','e19']},
+ {id:'t6',name:'沒有任務',sub:'從「沒有任務」',steps:['e9','b3']},
+ {id:'t7',name:'完成任務',sub:'從「完成任務」',steps:['e13','e14','e15']}
+];
+const COL={in:'var(--c-in)',out:'var(--c-out)',dis:'var(--c-dis)',smart:'var(--c-smart)',inst:'var(--c-inst)',close:'var(--c-close)',back:'var(--c-close)'};
+const HEX={in:'#2f5fd0',out:'#7b3fc4',dis:'#138a7c',smart:'#c27a00',inst:'#6b7280',close:'#64748b'};
+const svg=document.getElementById('map');
+const el=(n,a,p)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,cls,anchor)=>{const t=el('text',{x,y,'text-anchor':anchor||'middle'},p);if(cls)t.setAttribute('class',cls);t.textContent=s;return t};
+
+// 箭頭
+const defs=el('defs',{},svg);
+for(const k in HEX){const m=el('marker',{id:'ar-'+k,viewBox:'0 0 10 10',refX:'9',refY:'5',markerUnits:'userSpaceOnUse',markerWidth:'13',markerHeight:'13',orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:HEX[k]},m)}
+
+const gEdges=el('g',{},svg),gNodes=el('g',{},svg),gLabels=el('g',{},svg);
+const pathD=pts=>{let d='M'+pts[0].join(',');for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];
+  if(i<pts.length-1){const [x2,y2]=pts[i+1];const r=10;const dx1=Math.sign(x1-x0),dy1=Math.sign(y1-y0),dx2=Math.sign(x2-x1),dy2=Math.sign(y2-y1);
+   d+=' L'+(x1-dx1*r)+','+(y1-dy1*r)+' Q'+x1+','+y1+' '+(x1+dx2*r)+','+(y1+dy2*r)}else d+=' L'+x1+','+y1}return d};
+
+// 方框
+const NODE_EL={};
+for(const id in N){const o=N[id],x=X[o.c],y=Y[o.r];
+ const g=el('g',{class:'node'+(o.k==='Overlay'?' ov':''),tabindex:'0',role:'button','aria-label':full(id)+(o.start?'，起點：'+o.start:''),'data-id':id},gNodes);
+ if(o.k==='Overlay'){el('rect',{class:'sheet',x:x+8,y:y-6,width:W,height:H,rx:8},g);el('rect',{class:'sheet',x:x+4,y:y-3,width:W,height:H,rx:8},g)}
+ el('rect',{class:'box',x,y,width:W,height:H,rx:8},g);
+ txt(g,x+W/2,y+(o.sub?20:25),o.k+' /','k');
+ txt(g,x+W/2,y+(o.sub?38:45),o.n,'n');
+ if(o.sub)txt(g,x+W/2,y+54,o.sub,'k');
+ NODE_EL[id]=g;
+ if(o.start){const sg=el('g',{class:'start'},gLabels);const s='▶ '+o.start;const t=txt(sg,x+12,y-6,s,'', 'start');
+  requestAnimationFrame(()=>{});o._st=sg;o._stt=t}
+}
+// 連線
+const EDGE_EL={};
+E.forEach(e=>{
+ if(e.badge){const g=el('g',{class:'badge',tabindex:'0',role:'button','aria-label':full(e.f)+' 的 '+e.hit+'：Back，回到來的那一張','data-id':e.id},gLabels);
+  const t=txt(g,0,0,e.lb,'','end');e._g=g;e._t=t;EDGE_EL[e.id]=g;return}
+ const g=el('g',{class:'edge'+(e.an==='close'?' close':''),tabindex:'0',role:'button','data-id':e.id,
+  'aria-label':full(e.f)+'，'+(e.delay?'過 '+e.delay+'ms 自己換':'點 '+e.hit)+'，'+ACT[e.act]+(e.act==='close'?'，回到 '+full(e.t):'，到 '+full(e.t)+'，'+AN[e.an])},gEdges);
+ const d=pathD(e.p);
+ el('path',{class:'hit',d},g);
+ const ln=el('path',{class:'ln',d,stroke:HEX[e.an],'marker-end':'url(#ar-'+e.an+')'},g);
+ e._ln=ln;
+ const pg=el('g',{class:'pill'},gLabels);pg.dataset.id=e.id;
+ const lines=[e.lb];if(e.an!=='close')lines.push(AN[e.an]);else lines.push('Close overlay');
+ if(e.act==='open'||e.act==='swap')lines.push(ACT[e.act]);
+ const lh=15,h0=lines.length*lh;
+ const rect=el('rect',{rx:6,stroke:HEX[e.an]},pg);
+ const ts=lines.map((s,i)=>{const t=txt(pg,e.l[0],e.l[1]-h0/2+lh*i+10,s,i===1?'an':'');if(i===1)t.setAttribute('fill',HEX[e.an]==='#6b7280'?'#374151':HEX[e.an]);return t});
+ e._pill=pg;e._rect=rect;e._ts=ts;e._h0=h0;EDGE_EL[e.id]=g;
+ pg.style.cursor='pointer';
+});
+// 複製時帶來的說明
+const COPY=[
+ {x:466,y:76,anchor:'start',s:'＋：也到 New Task · 空白（Move in，複製時帶來）',ids:['done']},
+ {x:1214,y:296,anchor:'middle',s:'兩張卡、＋、已完成 5：和 Screen / Tasks 一樣',ids:['before']}
+];
+COPY.forEach(c=>{const g=el('g',{class:'copy'},gLabels);const t=txt(g,c.x,c.y,c.s,'',c.anchor);c._g=g;c._t=t});
+
+function layoutLabels(){
+ for(const id in N){const o=N[id];if(!o._st)continue;const b=o._stt.getBBox();const r=el('rect',{x:b.x-6,y:b.y-2,width:b.width+12,height:b.height+4,rx:(b.height+4)/2},null);o._st.insertBefore(r,o._stt)}
+ E.forEach(e=>{
+  if(e.badge){const b=e._t.getBBox();const x=e.badge[0]-b.width-14,y=e.badge[1];e._t.setAttribute('x',e.badge[0]-7);e._t.setAttribute('y',y+12);
+   const r=el('rect',{x,y,width:b.width+14,height:17,rx:5});e._g.insertBefore(r,e._t);return}
+  let w=0;e._ts.forEach(t=>w=Math.max(w,t.getBBox().width));w+=12;
+  e._rect.setAttribute('x',e.l[0]-w/2);e._rect.setAttribute('y',e.l[1]-e._h0/2-3);e._rect.setAttribute('width',w);e._rect.setAttribute('height',e._h0+6);
+ });
+ COPY.forEach(c=>{const b=c._t.getBBox();const r=el('rect',{x:b.x-6,y:b.y-2,width:b.width+12,height:b.height+4,rx:4});c._g.insertBefore(r,c._t)});
+}
+const dot=el('circle',{id:'dot',r:7,fill:'#245b45',stroke:'#fff','stroke-width':2.5,opacity:0},svg);
+
+// 狀態
+let tour='all',cur=null,playing=false,token=0;
+const slowEl=document.getElementById('slow');
+const dur=()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;return red?0:(slowEl.checked?900:300)};
+const setDur=()=>document.documentElement.style.setProperty('--dur',dur()+'ms');
+slowEl.addEventListener('change',setDur);setDur();
+
+function tourSet(){const t=TOURS.find(t=>t.id===tour);if(!t.steps.length)return null;const es=new Set(t.steps),ns=new Set();t.steps.forEach(s=>{const e=EI[s];ns.add(e.f);if(N[e.t])ns.add(e.t)});return{es,ns}}
+function paint(){
+ const s=tourSet();
+ for(const id in N){const on=!s||s.ns.has(id);NODE_EL[id].classList.toggle('dim',!on);if(N[id]._st)N[id]._st.classList.toggle('dim',!on)}
+ E.forEach(e=>{const on=!s||s.es.has(e.id);EDGE_EL[e.id].classList.toggle('dim',!on);if(e._pill)e._pill.classList.toggle('dim',!on);EDGE_EL[e.id].classList.toggle('cur',cur===e.id)});
+ COPY.forEach(c=>c._g.classList.toggle('dim',!!s&&!c.ids.some(i=>s.ns.has(i))));
+ for(const id in N)NODE_EL[id].classList.toggle('cur',cur==='n:'+id);
+}
+// 起點列
+const tb=document.getElementById('tours');
+TOURS.forEach(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',t.id===tour?'true':'false');b.innerHTML=t.name+(t.sub?'<small>'+t.sub+'</small>':'');
+ b.addEventListener('click',()=>{token++;playing=false;tour=t.id;cur=null;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');playBtn.disabled=!t.steps.length;paint();
+  if(t.steps.length)showStep(t.steps[0],0,t,true)});tb.appendChild(b)});
+const playBtn=document.getElementById('play');
+playBtn.addEventListener('click',async()=>{const t=TOURS.find(t=>t.id===tour);if(!t.steps.length)return;const my=++token;playing=true;playBtn.disabled=true;
+ for(let i=0;i<t.steps.length;i++){if(my!==token)break;await showStep(t.steps[i],i,t,false,my);if(my!==token)break;await wait(900,my)}
+ if(my===token){playing=false;playBtn.disabled=false}});
+const wait=(ms,my)=>new Promise(r=>setTimeout(r,ms));
+
+// 示意畫面
+const cards=(n,ok)=>{let h='';for(let i=0;i<n;i++)h+='<div class="card'+(ok&&ok.includes(i)?' ok':'')+'"><em class="tag">'+(ok&&ok.includes(i)?'✓':'')+'</em><b></b><i></i></div>';return h};
+const list=(on,body,fab)=>'<div class="bar"></div><div class="ttl"><span class="hb"></span></div><div class="cps"><span class="cp'+(on==='p'?' on':'')+'">待處理</span><span class="cp'+(on==='d'?' on':'')+'">已完成</span></div>'+body+(fab?'<div class="fab">＋</div>':'')+'<div class="tab"><span></span><span></span><span></span></div>';
+const login=(v)=>'<div class="bar"></div><div class="ttl" style="margin-top:40px;justify-content:center"><span class="hb"></span></div>'+
+ '<div class="fld">帳號<div>'+(v==='blank'?'':'<s class="v"></s>')+'</div></div>'+
+ '<div class="fld'+(v==='err'?' err':'')+'">密碼<div>'+(v==='blank'?'':'••••••')+'</div>'+(v==='err'?'<em class="eb"></em>':'')+'</div>'+
+ '<div class="btn">登入</div><div class="btn sec" style="margin-top:6px">用公司帳號登入</div>';
+const detail=(two)=>'<div class="bar"></div><div class="ttl"><span class="bk">〈</span><span class="hb"></span></div><div class="blk" style="height:12px;width:'+(two?'60%':'75%')+'"></div><div class="blk s"></div><div class="blk"></div><div class="blk"></div><div class="blk s"></div><div class="act"><div class="btn">標記為完成</div></div>';
+const form=(v)=>'<div class="bar"></div><div class="ttl"><span class="bk">〈</span><span class="hb"></span></div><div class="fld'+(v==='err'?' err':'')+'">標題<div>'+(v==='ok'?'<s class="v"></s>':'')+'</div>'+(v==='err'?'<em class="eb"></em>':'')+'</div><div class="fld"><s class="lb"></s><div></div></div><div class="fld"><s class="lb"></s><div></div></div><div class="row2"><div class="btn sec">取消</div><div class="btn">建立任務</div></div>';
+const SCR={
+ login:()=>login('ok'),loginWrong:()=>login('wrong'),loginErr:()=>login('err'),
+ tasks:()=>list('p',cards(3),1),before:()=>list('p',cards(3),1),after:()=>list('p',cards(3,[0])),
+ done:()=>list('d',cards(3,[0,1,2]),1),
+ empty:()=>list('p','<div class="emp"><div class="ic"></div><div class="blk" style="width:60%;margin:0 auto"></div><div class="btn" style="margin:12px 20px 0">＋ 新增任務</div></div>'),
+ detail:()=>detail(0),detail2:()=>detail(1),
+ ntBlank:()=>form('blank'),ntErr:()=>form('err'),nt:()=>form('ok')
+};
+const OV={
+ confirm:()=>'<div class="dimbg"></div><div class="dlg"><div class="hb2"></div><div class="lb2"></div><div class="row2"><div class="btn sec">取消</div><div class="btn">標記為完成</div></div></div>',
+ confirm2:()=>'<div class="dimbg"></div><div class="dlg"><div class="hb2"></div><div class="lb2" style="width:40%"></div><div class="row2"><div class="btn sec">取消</div><div class="btn">標記為完成</div></div></div>',
+ fail:()=>'<div class="dimbg"></div><div class="dlg"><div class="x">x</div><div class="hb2"></div><div class="lb2"></div><div class="row2"><div class="btn">關閉</div></div></div>',
+ toast:()=>'<div class="toast"><span class="tb"></span></div>'
+};
+const stage=document.getElementById('stage');
+function mkScreen(id){const d=document.createElement('div');d.className='layer scr';d.dataset.id=id;d.innerHTML=SCR[id]();return d}
+function mkOv(id){const d=document.createElement('div');d.className='layer ovl';d.dataset.id=id;d.innerHTML=OV[id]();return d}
+function setStageTo(id){stage.innerHTML='';const o=N[id];if(o.k==='Overlay'){stage.appendChild(mkScreen(o.base));stage.appendChild(mkOv(id))}else stage.appendChild(mkScreen(id));cap()}
+function cap(){const ids=[...stage.children].map(c=>c.dataset.id);document.getElementById('cap').textContent=ids.map(full).join('，上面蓋著 ')}
+const anim=(node,kf,ms)=>ms?node.animate(kf,{duration:ms,easing:'ease-out',fill:'forwards'}).finished:Promise.resolve();
+
+async function runDemo(e,my){await runDemo0(e,my);if(my===token)cap()}
+async function runDemo0(e,my){
+ const ms=dur();
+ const from=e.f;setStageTo(from);
+ const bar=document.getElementById('delaybar');bar.hidden=!e.delay;
+ if(e.delay){const i=bar.firstElementChild;i.style.transition='none';i.style.width='0';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  i.style.transition='width '+e.delay+'ms linear';i.style.width='100%';await wait(e.delay);if(my!==token)return}
+ else await wait(350);
+ if(my!==token)return;
+ moveDot(e,ms);
+ const top=stage.lastElementChild;
+ if(e.act==='back'){
+  const prev=e.t==='?'?(lastFrom[e.f]||'tasks'):e.t;const under=mkScreen(prev);stage.insertBefore(under,stage.firstChild);
+  await anim(top,[{transform:'translateX(0)'},{transform:'translateX(100%)'}],ms);top.remove();return}
+ if(e.act==='close'){await anim(top,[{opacity:1},{opacity:0}],ms);top.remove();
+  if(e.f==='fail'){/* Swap 之後收起，露出第二件詳情 */}return}
+ if(e.act==='open'){const ov=mkOv(e.t);ov.style.opacity=ms?0:1;stage.appendChild(ov);await anim(ov,[{opacity:0},{opacity:1}],ms);return}
+ if(e.act==='swap'){const old=top.querySelector('.dlg');const nw=mkOv(e.t);const nd=nw.querySelector('.dlg');nw.querySelector('.dimbg').remove();nd.style.opacity=ms?0:1;stage.appendChild(nw);
+  await Promise.all([anim(old,[{opacity:1},{opacity:0}],ms),anim(nd,[{opacity:0},{opacity:1}],ms)]);top.remove();nw.insertBefore(Object.assign(document.createElement('div'),{className:'dimbg'}),nd);return}
+ // Navigate to
+ if(e.an==='smart'){const c=top.querySelector('.card');const tag=c.querySelector('.tag');const fab=top.querySelector('.fab');
+  c.classList.add('ok');setTimeout(()=>{tag.textContent='✓'},ms/2);if(fab)fab.style.opacity=0;await wait(ms);top.dataset.id=e.t;return}
+ const nx=mkScreen(e.t);
+ if(e.an==='inst'){stage.innerHTML='';stage.appendChild(nx);return}
+ if(e.an==='dis'){nx.style.opacity=ms?0:1;stage.appendChild(nx);const olds=[...stage.children].filter(c=>c!==nx);
+  await Promise.all([anim(nx,[{opacity:0},{opacity:1}],ms),...olds.map(o=>anim(o,[{opacity:1},{opacity:0}],ms))]);olds.forEach(o=>o.remove());return}
+ if(e.an==='in'){const olds=[...stage.children];nx.style.transform=ms?'translateX(100%)':'none';stage.appendChild(nx);await anim(nx,[{transform:'translateX(100%)'},{transform:'translateX(0)'}],ms);olds.forEach(o=>o.remove());return}
+ if(e.an==='out'){stage.insertBefore(nx,stage.firstChild);const olds=[...stage.children].filter(c=>c!==nx);await Promise.all(olds.map(o=>anim(o,[{transform:'translateX(0)'},{transform:'translateX(100%)'}],ms)));olds.forEach(o=>o.remove());return}
+}
+const lastFrom={ntBlank:'empty'};
+function moveDot(e,ms){
+ if(!e._ln||!ms){dot.setAttribute('opacity',0);return}
+ const L=e._ln.getTotalLength(),t0=performance.now(),T=Math.max(ms,500);dot.setAttribute('fill',HEX[e.an]);dot.setAttribute('opacity',1);
+ const f=now=>{const k=Math.min(1,(now-t0)/T);const p=e._ln.getPointAtLength(L*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);if(k<1)requestAnimationFrame(f);else setTimeout(()=>dot.setAttribute('opacity',0),250)};
+ requestAnimationFrame(f);
+}
+const info=document.getElementById('info');
+const CN=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'];
+const cn=s=>{const [c,l]=s.split('-');return '第'+CN[+c]+'章第 '+l+' 節'};
+const chip=e=>'<span class="a a-'+(e.an==='close'?'close':e.an)+'">'+(e.an==='close'?'沒有這一格，照打開時的反過來淡出':e.an==='back'?'沒有這一格，照進來的路反過來播':AN[e.an])+'</span>';
+function whatText(e){
+ const to=e.t==='?'?'':full(e.t);
+ if(e.act==='back')return '回到來的那一張。'+(e.f==='ntBlank'?'從清單來就回清單，從沒有任務來就回沒有任務。':'從清單進來，就退回清單。');
+ if(e.act==='close')return '拿掉 '+full(e.f)+' 這一層，露出底下的 '+to+'。';
+ if(e.act==='open')return '把 '+to+' 蓋到畫面上，底下的 '+full(e.f)+' 留著。';
+ if(e.act==='swap')return '把蓋著的這一層，原地換成 '+to+'，後面不會更暗。';
+ if(e.an==='smart')return '換到 '+to+'。第一張卡在原地變成已完成，卡片都沒有移動，＋ 淡出。';
+ if(N[e.f].k==='Overlay')return '換到 '+to+'。蓋著的這一層會跟著換掉，不用先接 Close overlay。';
+ return '換到 '+to+'。';
+}
+async function showStep(id,i,t,still,my){
+ const e=EI[id];cur=id;paint();
+ const stepLine=t&&t.steps.length?'<p class="step">'+t.name+'：第 '+(i+1)+' 步，共 '+t.steps.length+' 步</p>':'';
+ info.innerHTML=stepLine+'<h3>'+full(e.f)+(e.t==='?'?'':' → '+full(e.t))+'</h3><table>'+
+  '<tr><th>點哪裡</th><td>'+(e.delay?'不用點：After delay，Delay '+e.delay+'ms（設在'+e.hit+'）':e.hit)+(e.copy?'<span class="t t-copy">複製時帶來</span>':'')+'</td></tr>'+
+  '<tr><th>動作</th><td>'+ACT[e.act]+(e.act==='nav'||e.act==='open'||e.act==='swap'?' → '+full(e.t):'')+'</td></tr>'+
+  '<tr><th>換法</th><td>'+chip(e)+(e.judge?'<span class="t t-judge">自己判斷</span>':'')+(e.judgeNote?'<br><span class="small">'+e.judgeNote+'</span>':'')+'</td></tr>'+
+  '<tr><th>出處</th><td class="small">'+e.src.split('、').map(cn).join('、')+'</td></tr></table>'+
+  '<p class="what">'+whatText(e)+'</p><button type="button" class="replay">再播一次</button>';
+ info.querySelector('.replay').addEventListener('click',()=>{const m=++token;playing=false;playBtn.disabled=!TOURS.find(x=>x.id===tour).steps.length;runDemo(e,m)});
+ const m=my||++token;
+ await runDemo(e,m);
+}
+function pick(id){token++;playing=false;const t=TOURS.find(x=>x.id===tour);playBtn.disabled=!t.steps.length;
+ const i=t.steps.indexOf(id);showStep(id,i,i>=0?t:null)}
+function pickNode(id){token++;cur='n:'+id;paint();setStageTo(id);document.getElementById('delaybar').hidden=true;const o=N[id];
+ const outs=E.filter(e=>e.f===id);
+ info.innerHTML='<h3>'+full(id)+(o.sub||'')+'</h3>'+(o.start?'<p class="small">起點：'+o.start+'</p>':'')+(o.k==='Overlay'?'<p class="small">蓋在 '+full(o.base)+' 上面的一層。</p>':'')+
+  (outs.length?'<p class="small" style="margin:6px 0 0">從這張出去：</p><ul class="outs">'+outs.map(e=>'<li><button type="button" data-e="'+e.id+'">'+(e.delay?'⏱ '+e.delay+'ms':e.lb)+'：'+(e.act==='back'?'Back':e.act==='close'?'Close overlay':AN[e.an])+(e.t==='?'?'':' → '+full(e.t))+'</button></li>').join('')+'</ul>':'<p class="small">沒有從這張出去的連線。</p>')+
+  (id==='done'?'<p class="small">另外，＋ 是複製時帶來的，到 New Task · 空白，Move in ←。三張卡沒有連線。</p>':'')+
+  (id==='before'?'<p class="small">另外，兩張卡、＋、已完成 5 是複製時帶來的，和 Screen / Tasks 一樣。</p>':'');
+ info.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.e)));
+}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('[data-id]');if(!g)return;const id=g.dataset.id;if(N[id]&&g.classList.contains('node'))pickNode(id);else if(EI[id])pick(id)});
+svg.addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const g=ev.target.closest('[data-id]');if(!g)return;ev.preventDefault();const id=g.dataset.id;if(g.classList.contains('node'))pickNode(id);else pick(id)});
+
+// 寬螢幕：示意手機放在圖的右下空白處；圖要左右滑時，放到下面
+const mapbox=document.getElementById('mapbox'),mapin=document.getElementById('mapin'),pw=document.getElementById('phonewrap'),slot=document.getElementById('phoneslot');
+function placePhone(){const scroll=mapbox.scrollWidth>mapbox.clientWidth+2;
+ if(scroll){if(pw.parentNode!==slot)slot.appendChild(pw);pw.classList.remove('inmap');pw.style.transform=''}
+ else{if(pw.parentNode!==mapin)mapin.appendChild(pw);pw.classList.add('inmap');pw.style.transform='scale('+(mapin.clientWidth/1670*1.12)+')'}}
+addEventListener('resize',placePhone);placePhone();
+// 字型載入後再量標籤寬度
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{layoutLabels();paint();setStageTo('login')});
+})();
+</script>
+</body></html>

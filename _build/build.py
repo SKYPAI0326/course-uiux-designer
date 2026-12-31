@@ -656,6 +656,10 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
     rows.append('<tr class="is-extra"><td class="unit-no">對照清單</td><td class="unit-name">'
                 '<a class="unit-link" href="animation-checklist/index.html">到第十四章為止：連線與動畫對照清單</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
+    # 完整流程圖展示（獨立頁，不由本程式產生）：同收尾包，不用 is-open
+    rows.append('<tr class="is-extra"><td class="unit-no">流程圖</td><td class="unit-name">'
+                '<a class="unit-link" href="flow-map/index.html">看一眼就知道每一頁怎麼去哪裡：完整的流程圖</a></td>'
+                '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     first_no = min(opened)
     ch, lead, toc = opened[first_no]
     ch_label = f"第{cn_num(first_no)}章"
