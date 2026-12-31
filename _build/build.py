@@ -660,6 +660,10 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
     rows.append('<tr class="is-extra"><td class="unit-no">流程圖</td><td class="unit-name">'
                 '<a class="unit-link" href="flow-map/index.html">看一眼就知道每一頁怎麼去哪裡：完整的流程圖</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
+    # 帶作品集去面試（收尾包附加頁，獨立頁，不由本程式產生）：同收尾包，不用 is-open
+    rows.append('<tr class="is-extra"><td class="unit-no">面試</td><td class="unit-name">'
+                '<a class="unit-link" href="portfolio-pack/interview.html">帶作品集去面試：怎麼介紹、印哪些、怎麼講 AI 幫了什麼</a></td>'
+                '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     first_no = min(opened)
     ch, lead, toc = opened[first_no]
     ch_label = f"第{cn_num(first_no)}章"

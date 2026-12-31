@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帶作品集去面試</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#1e293b;background:#fff;overflow-wrap:anywhere}
+main{max-width:800px;margin:auto;padding:48px 24px 80px}h1{font-size:34px;line-height:1.3;margin:0 0 12px}h2{font-size:22px;line-height:1.4;margin:48px 0 8px;padding-top:24px;border-top:1px solid #cbd5e1}
+h3{font-size:18px;margin:28px 0 4px}
+li{margin:6px 0}.get{background:#e8f0ec;padding:12px 16px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #cbd5e1}th{white-space:nowrap}
+.say{background:#f5f7fa;border-left:4px solid #245b45;padding:2px 12px}
+a{color:#245b45}:focus-visible{outline:3px solid #1e293b;outline-offset:2px}
+@media (max-width:600px){th{white-space:normal}table{font-size:15px}th,td{padding:6px 4px}}
+@media print{h2{break-after:avoid}tr,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
+#_gate-field{position:relative;display:flex;align-items:center}
+#_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus-visible{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}
+#_gate-eye{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}
+#_gate-eye:hover{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}
+#_gate-btn{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:var(--accent-dark,#155953)}
+#_gate-err{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}
+</style>
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+<main>
+<h1>帶作品集去面試</h1>
+<p>作品集做好之後，面試時它就是你講話的地方。看作品的人想知道你做了什麼、怎麼想的，所以面試官會指著畫面問你為什麼這樣做。</p>
+<p>這份作品的主體是你做的。案子是課程給的，從第九章起，你把主管的話整理成需求摘要，列出要哪些畫面，畫了流程圖和線框；畫面、元件和原型，都是你在 Figma 一步一步做出來的。你也照著任務測過一次，改好了一個問題。</p>
+<p>AI 和課程工具只在幾個地方幫忙。3 小時收尾包裡，LLM 把你回答的內容整理成短句，作品集製作器把你的畫面和文字排成網頁；第十六章的網站，是拿課程寫好的程式，換上你的品牌色、App 名稱、任務和徽章。這些都是把你設計好的東西接到網頁上。</p>
+<p>面試時先講你規劃和設計了什麼，再照實講哪一段有工具幫忙，最後把一路留下來的檔案打開給對方看。這一頁從清點檔案開始，接著是列印、前一天的檢查、兩分鐘的介紹，最後找同學練一次。</p>
+<p>除了課程的案子，你可能也做了自己的作品，題目是你自己想的。那一份從發想開始都是你做的。你看到一個問題，想出要做什麼，再整理需求、畫流程和線框，在 Figma 設計畫面、做原型。之後也許請 AI 幫你把設計接成 HTML 網頁，或 Android 手機能裝的 APK。這是面試時最完整的一份，講的時候從發想講起。</p>
+<p>做完 3 小時收尾包的人、做完第十五、十六章的人，和有自己作品的人，都可以照這一頁準備。手上的東西有點差別，用到的地方會標出是哪一條路線。</p>
+
+<h2>1. 先清點手上有什麼</h2>
+<p>先把做過的東西找齊。下表每一列是一樣東西，空著的格子代表那條路線沒做它。</p>
+<table>
+<tr><th>東西</th><th>3 小時收尾包</th><th>第十五、十六章</th></tr>
+<tr><td>給人看的作品集</td><td>作品集網址，和存好的 PDF（2 頁）</td><td>交付包 portfolio/Showcase 資料夾裡的 Hero.png、Process.png</td></tr>
+<tr><td>能點的原型</td><td>Figma 原型連結</td><td>Figma 原型連結（在 Share 視窗按 Copy prototype link）</td></tr>
+<tr><td>能操作的網站</td><td></td><td>第十六章的公開網址</td></tr>
+<tr><td>修正前、修正後</td><td>作品集上那兩張，和 Figma 裡留底的那份</td><td>Figma 的 Test / 任務測試，和交付包的 tests/任務測試.png</td></tr>
+<tr><td>設計原檔</td><td>Figma 設計檔</td><td>Figma 設計檔，和交付包 source 裡的 .fig</td></tr>
+<tr><td>做過的紀錄</td><td>和 LLM 的訪談對話（裡面是你自己回答的原話，不要刪）</td><td>Figma 版本紀錄「交付 v1」、GitHub 上每一筆版本紀錄、規則表上你寫的理由</td></tr>
+</table>
+
+<h3>自己的作品</h3>
+<ul>
+<li>發想時留下的東西：筆記、草圖、和人聊過之後記下的話，有什麼就帶什麼。</li>
+<li>Figma 裡的需求、畫面清單、流程和線框，做法照第九章。</li>
+<li>Figma 設計檔和原型連結。</li>
+<li>請 AI 寫 HTML 或 APK 的對話紀錄，從頭留著，不要刪。</li>
+<li>做出來的東西：HTML 放上網路的網址，或先裝在自己手機上的 APK，面試時打開給對方用。</li>
+</ul>
+
+<h2>2. 要印的東西</h2>
+<p>面試現場不一定有螢幕可以用。帶幾張印好的紙，面試官可以一邊聽你講一邊翻，面試完也能留著再看，網路不通時你也有東西可以講。挑一眼看得懂的那幾張來印就夠了，規格表整包留在電腦裡，面試官想看再打開。</p>
+
+<h3>收尾包：印作品集 PDF</h3>
+<ul>
+<li>作品集 PDF 兩頁，A4 直式、單面，印 2 份。一份給面試官，一份自己拿著，講到哪一段就指哪裡。面試官不只一位，就照人數多印。</li>
+<li>能印彩色就印彩色。手邊只有黑白印表機也可以，範例 PDF 轉成灰階後，字和畫面都還讀得出來。</li>
+</ul>
+
+<h3>第十五、十六章：印 Process.png，Hero.png 選印</h3>
+<ul>
+<li>Process.png 一張就有流程四步、修正前後和三則取捨，過程靠它講。用 A4 橫式印 2 份。</li>
+<li>Hero.png 是成果的那一張，想讓對方先看到 App 的樣子，就和 Process.png 印一樣的份數，一樣用橫式。</li>
+<li>tests/任務測試.png 不印。它寬 4288，縮進 A4 後字會小到讀不出來，要看就在電腦上放大。</li>
+</ul>
+
+<h3>兩條路線都一樣</h3>
+<ul>
+<li>提示詞、LLM 輸出的那段文字、規格表整包都不印。</li>
+<li>做一張連結卡，交給面試官，讓他回去還打得開你的作品。收尾包的人寫作品集網址，第十六章的人寫公開網址，有自己作品的人寫那一份的網址。原型連結很長，照著打不方便，面試後再寄給對方。連結卡用電腦打字印出來，字放大一點，一張 A4 可以裁成好幾張。</li>
+<li>替自己寫一張講稿卡，寫下第 4 節的六段。面試前讀熟，面試時放在手邊，忘了下一句再看一眼。</li>
+</ul>
+
+<h3>怎麼印</h3>
+<ol>
+<li>PDF：打開後按 Cmd+P（Windows 是 Ctrl+P），目的地選你的印表機。</li>
+<li>PNG：把圖拖進 Chrome 或 Edge 的分頁，按 Cmd+P（Windows 是 Ctrl+P），版面配置選橫向，目的地選你的印表機。</li>
+<li>先印一張，看字讀不讀得清楚，再印其他份。</li>
+<li>家裡沒有印表機：在 Chrome 或 Edge 的列印視窗，目的地選「另存為 PDF」，PNG 也先存成 PDF，再存進隨身碟，拿到超商的多功能事務機印。</li>
+</ol>
+
+<h2>3. 面試前一天，每個連結打開一次</h2>
+<p>做完作品集之後，你可能又改過 Figma 或重新上傳過檔案。面試前一天，照下面把要用的東西再打開一次。</p>
+<ol>
+<li>用手機打開作品集網址（第十六章的人打開公開網址），從頭看到尾。</li>
+<li>用無痕視窗打開 Figma 原型連結，確認沒登入 Figma 的人也看得到，按一次播放。</li>
+<li>電腦和手機各存一份作品集 PDF（第十五章的人存 Hero.png、Process.png），網路不通時直接打開。要放進手機，可以寄給自己，在手機上打開後存起來。</li>
+<li>打開 Figma 設計檔，找到修正前那一張，和你要講的那一則取捨，記住它們在 Layers 的哪裡。</li>
+<li>第十六章的人：打開 GitHub repo 首頁，把 README.md 裡的三個連結各點一次。</li>
+</ol>
+<p class="get">手上有：打得開的連結、存在手機裡的備份，和找得到的修正前那張。</p>
+
+<h2>4. 兩分鐘介紹，照作品集的順序講</h2>
+<p>作品集本來就是照「這是什麼、怎麼做、改了什麼」排的。照著它的順序講，面試官看著手上的紙就跟得上。第十五章的兩張圖沒有收尾包作品集那麼多段，表格最後一欄寫了每一段對到圖上的哪裡，圖上沒有的就用講的。下面的範例句，用的是收尾流程裡的範例作品集「工作室任務 App」，裡面的小晴是示範用的名字。你講的時候換成自己的內容。</p>
+<table>
+<tr><th>講什麼</th><th>收尾包作品集的哪一段</th><th>範例句</th><th>第十五章的兩張圖</th></tr>
+<tr><td>這是什麼</td><td>一句話介紹、要解決的問題</td><td>「這是工作室任務 App，讓小型設計工作室的人一眼知道今天先做哪一件。原本大家每次都要回群組問主管。」</td><td>Hero 的 App 名字；要解決的問題用講的</td></tr>
+<tr><td>我做了哪些</td><td>角色</td><td>「案子是課程給的。我從主管的需求開始整理，列出要哪些畫面、畫流程和線框，再在 Figma 設計畫面、做元件、把原型串起來。作品集的文字是 LLM 幫我整理的，網頁版型是課程的工具。」</td><td>用講的</td></tr>
+<tr><td>走一次</td><td>主要流程、原型</td><td>「我播給您看。登入以後點任務卡，按標記為完成，最後在確認視窗再按一次。」</td><td>Process 左欄的四步，再播原型</td></tr>
+<tr><td>測出什麼、改了什麼</td><td>測試與修正</td><td>「我把手機畫面改成 360 寬走一遍，發現任務都做完時，新增任務的按鈕被底部導覽蓋住，也捲不動。我改成可以往下捲，按鈕就露出來了。」</td><td>Process 中間的修正前、修正後</td></tr>
+<tr><td>一則取捨</td><td>三個設計取捨，挑一則</td><td>「只有標記完成會跳確認，因為它會通知別人，也不容易收回。其他小動作不跳，常跳的話，大家會不看就按掉。」</td><td>Process 右欄的三則取捨</td></tr>
+<tr><td>還沒解決的</td><td>下一步</td><td>「360 寬時，本週進度那張卡右邊還會超出一點，這是我下一個要改的。」</td><td>用講的</td></tr>
+</table>
+<p>介紹自己的作品時，順序一樣，「我做了哪些」那一段從發想講起，例如：「這個題目是我自己想的。我發現（你看到的問題），先整理需求、列出要哪些畫面、畫流程和線框，再在 Figma 設計畫面、做元件、把原型串起來。最後請 AI 照這份設計寫成 HTML，我再拿設計檔一張一張對過。」括號裡換成你自己看到的問題。</p>
+<p>講到「走一次」時，可以把手機或滑鼠交給面試官，讓他自己點。取捨只挑一則，挑你最說得出原因的那一則，對方想聽再講另外兩則。最後講還沒解決的地方，讓對方知道你自己也看得到哪裡還要改。</p>
+
+<h2>5. 被問「這是 AI 做的嗎？」</h2>
+<p>課程用了哪些工具和範本，照實說就好。把它講成全部自己從零做，或作品集上留著一句你說不出來由的話，對方一追問就接不下去。講的順序都一樣，先講你規劃和設計的部分，再講工具幫你接上了哪一段。下面是幾種常見情況的講法。</p>
+<table>
+<tr><th>情況</th><th>可以這樣說</th></tr>
+<tr><td>作品集的文字（收尾包）</td><td class="say">「文字是我先回答一連串問題，請 LLM 整理成短句，我再逐句讀過，刪掉不是我做的、說不出理由的句子。寫的都是我做過的事，哪一句您都可以問我。」</td></tr>
+<tr><td>網頁版型（收尾包）</td><td class="say">「網頁版型是課程的作品集製作器產生的，裡面的畫面、文字和品牌色是我放的。」</td></tr>
+<tr><td>網站程式（第十六章）</td><td class="say">「網站是從課程給的範本改的。我換了品牌色、App 名稱、任務和徽章，每改一處就存一筆版本紀錄。」</td></tr>
+<tr><td>題目和資料（課程的案子）</td><td class="say">「題目和範例資料是課程給的。需求摘要、畫面清單、流程和線框，是我照課程的步驟一樣一樣做出來的。」</td></tr>
+<tr><td>照課程步驟做的部分（課程的案子）</td><td class="say">「版面和流程是照課程的步驟做的。我自己決定的是品牌色、任務內容、三則取捨裡選哪一種做法，還有測試後修的那一處。」</td></tr>
+<tr><td>「你們同學的作品怎麼都長得差不多？」</td><td class="say">「我們做的是同一個案子，所以流程很像。我的品牌色、任務內容是自己定的，測試時發現的問題和修法也是我自己的，像剛才那個捲不到的按鈕。」</td></tr>
+<tr><td>自己的作品，用 AI 把設計做成 HTML 或 APK</td><td class="say">「題目是我自己想的，需求、流程和畫面都是我在 Figma 規劃和設計的，原型也是我串的。之後我請 AI 照這份設計寫成 HTML（或 Android 的 APK），再拿設計檔一張一張對過，對不上的地方再請它改。」</td></tr>
+</table>
+
+<h3>拿得出來的證據</h3>
+<p>說完之後，對方要是想看，就打開檔案給他看。下面這些，都是你一步一步做的時候留下來的。</p>
+<ul>
+<li>規劃的過程：Figma 裡的 IA / 工作室（需求摘要和畫面清單）、Flow / 完成一筆任務、Wireframe / Tasks，是第九章你在畫原型之前整理的。對方問「這些畫面怎麼決定的」，就打開它們。</li>
+<li>Figma 設計檔：圖層的名字、元件、顏色變數都是你建的。對方想看，可以當場在 Variables 改一個顏色，畫面跟著一起變，看完按 Cmd+Z（Windows 是 Ctrl+Z）改回來。</li>
+<li>修正前那一張：收尾包的人，是收尾流程第 2 步先複製留底的那份；沿用第十四章測試結果的人，和第十五、十六章的人一樣，在 Test / 任務測試。</li>
+<li>發想和 AI 的對話紀錄（自己的作品）：對方問題目怎麼來的，拿出發想時的筆記或草圖。對方問「程式是你寫的嗎」，打開你請 AI 寫程式的那段對話，讓他看你怎麼描述設計、哪裡要它改。</li>
+<li>和 LLM 的訪談對話（收尾包）：對方問起文字怎麼來的，打開給他看，裡面是你自己回答的原話。</li>
+<li>版本紀錄（第十五、十六章）：Figma 的版本紀錄在左上角 Figma 的選單 → File → Show version history，裡面有「交付 v1」，免費方案只看得到 30 天。GitHub 的紀錄在 repo 首頁檔案清單右上角的 Commits，每一筆都寫著改了什麼，會一直留著。</li>
+<li>規則表（第十五、十六章）：三則取捨是從規則表的三行縮出來的。打開規則表那三行，對方就看得到你當時怎麼寫。</li>
+</ul>
+
+<h3>這幾句不要說</h3>
+<ul>
+<li>「全部是我自己從零做的。」對方一問網頁怎麼寫、版型怎麼來，就接不下去。</li>
+<li>把請同學試用說成「做了使用者研究」，或補上沒有的人數、成效。收尾流程最後的「放進履歷時怎麼寫」也是這樣分的。</li>
+<li>作品集上留著你說不出理由的句子。收尾流程第 3 步已經要你刪過一次，面試前再讀一遍。</li>
+</ul>
+
+<h2>6. 現場出狀況時</h2>
+<p>面試當天，連結打不開、被問到沒準備的事都可能遇到。下面是幾種狀況的接法。</p>
+<ul>
+<li>原型連結打不開：拿出印好的作品集，照紙上的流程四步講，最後說「原型連結我面試後再寄給您」。</li>
+<li>作品集網址或第十六章的公開網址打不開：打開手機或電腦裡存的那一份，網站就拿 Process 那張講流程。</li>
+<li>線上面試：開會前先把作品集網址、原型連結和 Figma 設計檔各開一個分頁。分享畫面時選那一個瀏覽器視窗，桌面上的其他東西就不會被看到。要給對方連結，貼在會議的聊天室。</li>
+<li>被問到沒做過的事，例如「有沒有做使用者研究」：照實說沒有，再說你做了什麼，例如請同學試用一次，或自己照任務卡走一遍。</li>
+<li>講到一半忘了下一句：低頭看作品集的下一段，它的順序就是第 4 節的順序。第十五章的人看講稿卡。</li>
+</ul>
+
+<h2>7. 面試前，找同學練一次</h2>
+<p>找一位同學，花十分鐘照下面練一次。練的時候卡住的句子，在面試前先補好。</p>
+<ol>
+<li>拿著印好的作品集，照第 4 節的六段講給同學聽，請同學計時兩分鐘。</li>
+<li>請同學指著作品集上任何一句問「為什麼？」，你回答以後再問一次「為什麼？」。</li>
+<li>答不出來的那一句，回 Figma 或規則表找原因。找不到，就從作品集刪掉：收尾包照收尾流程第 7 步改好、重新上傳，再重新存一次 PDF；第十五章的人改好 Process 那張，重新匯出。印好的那幾份也要重印。</li>
+<li>再請同學問一題「如果重做，你會改哪裡？」，用作品集「下一步」那一段回答（第十五章的人用講稿卡的最後一段）。</li>
+</ol>
+<p class="get">手上有：讀熟的講稿卡、印好的作品集和連結卡，和每一句都說得出原因的作品集。</p>
+</main></body>
+</html>
