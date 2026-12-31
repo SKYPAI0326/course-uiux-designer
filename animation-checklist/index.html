@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>到第十三章為止：連線與動畫對照清單｜UI/UX 設計師</title>
-<meta name="description" content="做完第十三章後，對照 Figma 原型每張畫面、每顆按鈕該接的連線、換法與捲動設定。">
+<title>到第十四章為止：連線與動畫對照清單｜UI/UX 設計師</title>
+<meta name="description" content="做完第十四章後，對照 Figma 原型每張畫面、每顆按鈕該接的連線、換法與捲動設定。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
-<meta property="og:title" content="到第十三章為止：連線與動畫對照清單">
+<meta property="og:title" content="到第十四章為止：連線與動畫對照清單">
 <style>
 *{box-sizing:border-box}
 :root{--g:#245b45;--g2:#1b4535;--gl:#e8f0ec;--ink:#1e293b;--mut:#52606d;--line:#d5dde3}
@@ -143,8 +143,8 @@ h3.flow{font-size:16px;margin:22px 0 6px}
 <header class="hero">
   <div class="wrap">
     <p class="crumb"><a href="../index.html">UI/UX 設計師課程</a>　／　附加</p>
-    <h1>到第十三章為止：連線與動畫對照清單</h1>
-    <p class="lead">做完第十三章第 4 節之後，拿這一頁對照你的 Figma 檔：每一張畫面、每一顆按鈕、每一層蓋上來的對話框，該接什麼連線、選什麼換法，哪些清單要捲、哪些東西要固定，有沒有漏掉。</p>
+    <h1>到第十四章為止：連線與動畫對照清單</h1>
+    <p class="lead">做完第十四章第 5 節之後，拿這一頁對照你的 Figma 檔：每一張畫面、每一顆按鈕、每一層蓋上來的對話框，該接什麼連線、選什麼換法，哪些清單要捲、哪些東西要固定，有沒有漏掉。</p>
   </div>
 </header>
 
@@ -190,6 +190,7 @@ h3.flow{font-size:16px;margin:22px 0 6px}
     <li><a href="#s-before">完成前</a></li>
     <li><a href="#s-overlay">對話框與 Toast</a></li>
     <li><a href="#layers">蓋上來的四層</a></li>
+    <li><a href="#s-fix">修正前</a></li>
     <li><a href="#scroll">捲動與固定</a></li>
     <li><a href="#buttons">按鈕的滑過、按下</a></li>
     <li><a href="#none">不用設的畫面</a></li>
@@ -461,6 +462,22 @@ h3.flow{font-size:16px;margin:22px 0 6px}
       <li>在標籤上按住拖曳只會捲動，不會跳到已完成清單（13-3 常見問題）。</li>
     </ul>
   </article>
+
+  <h3 id="s-fix" class="group">修正前（第十四章第 5 節新增）</h3>
+
+  <article class="screen">
+    <h4>修正前 / Screen / Tasks · 沒有任務（在 Test / 任務測試 裡，360 × 800）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr class="muted"><td data-l="點哪裡">Button（＋ 新增任務，在 Tasks / Empty 底下）<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 空白</td><td data-l="Animation"><span class="a a-in">Move in ←</span></td><td data-l="出處" class="src">14-5 第 2 步，留著不刪</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>這一張是修之前的紀錄，放在主線外面，播放走不到它；不改、不修，也不設捲動（14-5）。</li>
+      <li>複製它不會多一個起點，起點還是六個。</li>
+    </ul>
+  </article>
 </section>
 
 <section id="layers">
@@ -479,7 +496,7 @@ h3.flow{font-size:16px;margin:22px 0 6px}
 </section>
 
 <section id="scroll">
-  <h2>四、捲動與固定（第十三章）</h2>
+  <h2>四、捲動與固定（第十三、十四章）</h2>
   <p>捲動不是連線，設在右側 Prototype 分頁最下面的 <b>Preferences</b> 區：選起畫面，看得到 Scroll overflow；選起畫面裡的東西，看得到 Position。內容比畫面長才捲，放得下的畫面保持 No scrolling（13-1）。</p>
   <table class="grid">
     <thead><tr><th>畫面</th><th>Scroll overflow</th><th>Position 設 Fixed</th><th>下內距</th><th>其他</th><th>出處</th></tr></thead>
@@ -490,7 +507,9 @@ h3.flow{font-size:16px;margin:22px 0 6px}
       <tr><td data-l="畫面">Screen / Tasks · 完成後</td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">只有 Tab bar（沒有「＋」）</td><td data-l="下內距">畫面 140 改 0，清單 204</td><td data-l="其他">—</td><td data-l="出處" class="src">13-4 第 4～6 步</td></tr>
       <tr><td data-l="畫面">Screen / Tasks · 標籤換行<span class="t t-copy">複製時帶來</span></td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">Tab bar、FAB</td><td data-l="下內距">畫面 0，清單 204</td><td data-l="其他">多一顆「進行中 1」，Filter chips 開著 Wrap，排成兩排</td><td data-l="出處" class="src">13-3 第 7、8 步</td></tr>
       <tr><td data-l="畫面">Screen / Tasks · 標籤左右滑<span class="t t-copy">複製時帶來</span></td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">Tab bar、FAB</td><td data-l="下內距">畫面 0，清單 204</td><td data-l="其他">多一顆「進行中 1」；<b>Filter chips</b>：Wrap 點掉、Clip content 勾、Scroll overflow 選 Horizontal，Position 維持 Scroll with parent</td><td data-l="出處" class="src">13-3 第 7、9、10 步</td></tr>
-      <tr class="muted"><td data-l="畫面">Screen / Tasks · 沒有任務、Detail 兩張、New Task、Login、Confirm、四層 Overlay</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">不動</td><td data-l="其他">放得下，不用捲</td><td data-l="出處" class="src">13-1、13-2、13-4</td></tr>
+      <tr><td data-l="畫面">Screen / Tasks · 沒有任務（主線裡那一張）</td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">只有 Tab bar（沒有「＋」）</td><td data-l="下內距">畫面 140 改 0，Tasks / Empty 140</td><td data-l="其他">第十三章在 402 放得下不設；第十四章換到 360 × 800 放不下，第 5 節修</td><td data-l="出處" class="src">14-5 第 4～6 步</td></tr>
+      <tr class="muted"><td data-l="畫面">修正前 / Screen / Tasks · 沒有任務</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">畫面 140，Tasks / Empty 0（修之前的樣子）</td><td data-l="其他">360 × 800，留著當紀錄</td><td data-l="出處" class="src">14-5 第 2、3 步</td></tr>
+      <tr class="muted"><td data-l="畫面">Detail 兩張、New Task、Login、Confirm、四層 Overlay</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">不動</td><td data-l="其他">放得下，不用捲</td><td data-l="出處" class="src">13-1、13-2、13-4</td></tr>
     </tbody>
   </table>
   <ul class="notes">
@@ -498,6 +517,7 @@ h3.flow{font-size:16px;margin:22px 0 6px}
     <li>Sticky 要設在畫面直接底下的 Tasks / Pending，設在裡面的 Filter chips 會整塊捲走。三樣要一起有：捲得到頂（五張卡）、底色、First on top（13-3）。</li>
     <li>改成 First on top 後，畫布上已完成清單的底部導覽和「＋」被卡片蓋住，播放時還在最上面，不用改回去（13-3 常見問題）。</li>
     <li>從詳情返回，清單回到最上面，不是設錯，原型本來就這樣（13-4）。</li>
+    <li>畫面大小：第十四章第 3 節把主線的手機畫面改成 360 × 800 測試，第 5 節第 9 步改回 402 × 874。做完第十四章，主線 21 張手機畫面都是 402 × 874，只有修正前那一張是 360 × 800。</li>
   </ul>
 </section>
 
@@ -532,12 +552,13 @@ h3.flow{font-size:16px;margin:22px 0 6px}
 
 <section id="rules">
   <h2>七、規則表</h2>
-  <p>最下面的「原型」小標題底下，同一段字有四行：</p>
+  <p>最下面的「原型」小標題底下，同一段字有五行：</p>
   <div class="rule"><b>點了沒反應</b>　先開熱區提示，看藍框在不在整顆按鈕上，再選那一塊查四件事｜返回沒反應，看是不是從中間那張開始播<span class="src">10-6</span></div>
   <div class="rule"><b>轉場</b>　往裡走 Move in ←｜Back 不用設，Navigate to 退回用 Move out →｜換地方 Dissolve｜錯誤、滑過、按下 Instant｜原地變了 Smart animate，配不起來先查名字、再查層級｜都用 Ease out、300ms<span class="src">11-3</span></div>
   <div class="rule"><b>蓋上一層</b>　打開用 Open overlay，收起用 Close overlay｜自己出現又收起的 Toast 用 After delay｜已經打開的要換成另一個，用 Swap overlay，不疊第二層<span class="src">12-3 第 17 步；字多一行，Rules 和主線要拉高（第 18 步）</span></div>
   <div class="rule"><b>捲動</b>　內容比畫面長才捲：畫面開 Vertical，放得下的不設｜空白放在清單的下內距，畫面的內距捲動時不算｜捲動時要一直在的設 Fixed：底部導覽、浮動按鈕｜到頂停住用 Sticky：設在畫面直接底下那一層，加底色，Canvas stacking 改 First on top｜標籤一排放不下：換行（開 Wrap），或左右滑（Wrap 點掉、Clip content 打勾、Scroll overflow 選 Horizontal）｜完成前、完成後設一樣<span class="src">13-4 第 10 步；Rules、主線再拉高（範例是 4580、4600）</span></div>
-  <p>第十二章、第十三章也改了上面幾行：</p>
+  <div class="rule"><b>回歸</b>　修完先重做那一步，再從起點走每張卡，360 × 800、402 × 874 各走一次｜放不放得下看最小的尺寸：沒有任務 360 放不下，開 Vertical；402 放得下，開了也不會多出捲動<span class="src">14-5 第 12 步；Rules、主線再拉高（範例是 4652、4672）</span></div>
+  <p>規則表其他幾行，第十二、十三章也改過：</p>
   <div class="rule"><b>回饋方式</b>　中間那段換成：Toast 層次 2，做成 Overlay / Toast：完成後一進來打開，4 秒後自己收起，離底部導覽 24<span class="src">12-2 第 7 步</span></div>
   <div class="rule"><b>覆寫</b>　最後補一句：｜失敗的對話框換圖示 x、Error 色<span class="src">12-3 第 19 步；只做一次，做兩次會接兩段</span></div>
   <div class="rule"><b>任務清單</b>　中間那段換成：超出的往下捲｜清單下內距 204（見「浮動按鈕」），滑到最底<span class="src">13-4 第 8 步</span></div>
@@ -575,6 +596,7 @@ h3.flow{font-size:16px;margin:22px 0 6px}
 
   <h3 class="flow">從「沒有任務」播</h3>
   <ul class="checks">
+    <li><label><input type="checkbox">在 402 × 874 一打開就看得到「＋ 新增任務」，往下捲也捲不動，這是對的（14-5）。</label></li>
     <li><label><input type="checkbox">點「＋ 新增任務」：從右邊推進來；按「取消」：退回沒有任務那張。</label></li>
   </ul>
 
