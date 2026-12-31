@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>到第十一章為止：連線與動畫對照清單｜UI/UX 設計師</title>
+<meta name="description" content="做完第十一章後，對照 Figma 原型每張畫面、每顆按鈕該接的連線與換法。">
+<link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
+<meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
+<meta property="og:title" content="到第十一章為止：連線與動畫對照清單">
+<style>
+*{box-sizing:border-box}
+:root{--g:#245b45;--g2:#1b4535;--gl:#e8f0ec;--ink:#1e293b;--mut:#52606d;--line:#d5dde3}
+body{margin:0;font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f6f8f7;overflow-wrap:anywhere}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--g);color:#fff;padding:36px 0 40px}
+.hero a{color:#fff}
+.crumb{margin:0 0 10px;font-size:14px;opacity:.9}
+.hero h1{font-size:30px;line-height:1.35;margin:0 0 12px}
+.lead{margin:0;max-width:720px;font-size:17px}
+main{padding-bottom:72px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 12px;padding-left:12px;border-left:5px solid var(--g)}
+h3{font-size:18px;margin:28px 0 10px}
+h3.group{color:var(--g);margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h4{font-size:17px;margin:0 0 10px;color:var(--g2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-22px}
+.key{background:#fff;border:1px solid var(--line);border-top:4px solid var(--g);border-radius:10px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.key p{margin:0;font-size:15px}
+.key .key-h{font-weight:700;margin-bottom:6px;font-size:16px}
+.legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin-top:28px}
+.legend h2{border:0;padding:0;margin:14px 0 8px;font-size:18px}
+.chips{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+.chips li{font-size:15px;display:flex;align-items:center;gap:10px}
+.chips .a{min-width:118px;text-align:center}
+.small{font-size:14px;color:var(--mut)}
+.toc{margin-top:20px}
+.toc h2{display:none}
+.toc ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-block;padding:6px 14px;border:1px solid var(--g);border-radius:999px;text-decoration:none;font-size:14px;background:#fff}
+.toc a:hover{background:var(--g);color:#fff}
+.a{display:inline-block;font-weight:700;font-size:13px;line-height:1.5;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.a-in{background:#dbe7ff;color:#1d3f8f}
+.a-out{background:#eadcfb;color:#5b2591}
+.a-back{background:#fff;color:#334155;border:1.5px dashed #64748b;padding:1px 8px}
+.a-dis{background:#d3f0ec;color:#0e5a51}
+.a-smart{background:#fde9c4;color:#7a4300}
+.a-inst{background:#e5e7eb;color:#374151}
+.t{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:4px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.t-judge{background:#fff4dd;color:#7a4b00;border:1px solid #e9c77a}
+.t-copy{background:#e6effc;color:#23408e;border:1px solid #b5c8ef}
+.t-del{background:#fde4e4;color:#9b1c1c;border:1px solid #f1b0b0}
+.small .t{margin:0 4px 0 0}.small .t~.t{margin-left:14px}
+.screen{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 6px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+table.grid{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}
+.grid th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.grid td{padding:9px 10px;border-bottom:1px solid #edf0f2;vertical-align:top}
+.grid tr:last-child td{border-bottom:0}
+.screen table.grid,#buttons table.grid{table-layout:fixed}
+.screen .grid th:nth-child(1),#buttons .grid th:nth-child(1){width:27%}
+.screen .grid th:nth-child(2),#buttons .grid th:nth-child(2){width:15%}
+.screen .grid th:nth-child(3),#buttons .grid th:nth-child(3){width:26%}
+.screen .grid th:nth-child(4),#buttons .grid th:nth-child(4){width:16%}
+.screen .grid th:nth-child(5),#buttons .grid th:nth-child(5){width:16%}
+.grid td .a{margin-bottom:2px}
+section>table.grid{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grid td.src,.src{color:var(--mut);font-size:13px}
+tr.muted td{color:var(--mut);background:#fafbfb}
+tr.warn td{background:#fff6f6}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;background:var(--gl);padding:1px 5px;border-radius:4px}
+.tip{background:var(--gl);border-radius:8px;padding:10px 14px;font-size:15px}
+.notes{margin:4px 0 12px;padding-left:20px;font-size:15px}
+.notes li{margin:4px 0}
+.plain{padding-left:20px}.plain li{margin:6px 0}
+.rule{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:15px}
+.rule .src{display:block;margin-top:4px}
+h3.flow{font-size:16px;margin:22px 0 6px}
+.checks{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:10px}
+.checks li{border-bottom:1px solid #edf0f2}
+.checks li:last-child{border-bottom:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:pointer;min-height:44px}
+.checks input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--g)}
+.checks input:checked+*{color:var(--mut)}
+.back{margin-top:48px;text-align:center}
+@media (max-width:760px){
+  .hero h1{font-size:24px}
+  .keys{grid-template-columns:1fr;margin-top:-18px}
+  .chips{grid-template-columns:1fr}
+  .grid thead{display:none}
+  .grid tr{display:block;padding:8px 0;border-bottom:1px solid #edf0f2}
+  .grid tr:last-child{border-bottom:0}
+  .grid td{display:block;position:relative;border:0;padding:3px 4px 3px 104px;white-space:normal;min-height:26px}
+  .grid td::before{content:attr(data-l);position:absolute;left:4px;top:5px;width:96px;color:var(--mut);font-size:13px}
+  .screen table.grid,#buttons table.grid{table-layout:auto}
+  .grid td.src{white-space:normal}
+  section>table.grid{padding:4px 12px}
+}
+@media print{
+  body{background:#fff}.hero{background:#fff;color:var(--ink);padding:0}.hero a{color:var(--g)}
+  .toc,.back{display:none}.screen,.key,.legend{box-shadow:none;break-inside:avoid}
+  .a,.t{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
+#_gate-field{position:relative;display:flex;align-items:center}
+#_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus-visible{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}
+#_gate-eye{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}
+#_gate-eye:hover{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}
+#_gate-btn{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:var(--accent-dark,#155953)}
+#_gate-err{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}
+</style>
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+<header class="hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">UI/UX 設計師課程</a>　／　附加</p>
+    <h1>到第十一章為止：連線與動畫對照清單</h1>
+    <p class="lead">做完第十一章第 3 節之後，拿這一頁對照你的 Figma 檔：每一張畫面、每一顆按鈕，該接什麼連線、選什麼換法，有沒有漏掉。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="keys" aria-labelledby="k-title">
+  <h2 id="k-title" class="sr">先看這三件事</h2>
+  <div class="key">
+    <p class="key-h">第一～八章沒有要設的動畫</p>
+    <p>第五章做的滑過、按下只是畫好的版本，第十章第 4 節才接起來。第九章第 5 節只設起點。</p>
+  </div>
+  <div class="key">
+    <p class="key-h">快慢一律不改</p>
+    <p>只要 Animation 不是 Instant，Easing 都是 <code>Ease out</code>，Duration 都是 <code>300ms</code>（第十一章第 1 節）。下面的表不再逐列重複。</p>
+  </div>
+  <div class="key">
+    <p class="key-h">標「自己判斷」的沒有標準答案</p>
+    <p>第十一章第 1 節第 7 步的這幾條，你選得不一樣也可以，只要說得出是哪一種情況。唯一硬性的規定：用 Move out 退回的，方向一定要是 →。</p>
+  </div>
+</section>
+
+<section class="legend" aria-labelledby="lg-title">
+  <h2 id="lg-title">換法的標籤</h2>
+  <ul class="chips">
+    <li><span class="a a-in">Move in ←</span>往裡走一層，從右邊推進來</li>
+    <li><span class="a a-out">Move out →</span>用 Navigate to 退回，往右退出去</li>
+    <li><span class="a a-back">Back</span>沒有 Animation 這一格，照進來的路反過來播</li>
+    <li><span class="a a-dis">Dissolve</span>換到另一個地方，淡入淡出</li>
+    <li><span class="a a-smart">Smart animate</span>同一張畫面，只有一部分變了</li>
+    <li><span class="a a-inst">Instant</span>錯誤、滑過、按下，立刻換</li>
+  </ul>
+  <p class="small"><span class="t t-judge">自己判斷</span>沒有標準答案　<span class="t t-copy">複製時帶來</span>複製畫面時跟著過來，確認還在　<span class="t t-del">要刪掉</span>複製時帶來、但不該留</p>
+</section>
+
+<nav class="toc" aria-labelledby="toc-title">
+  <h2 id="toc-title">跳到</h2>
+  <ol>
+    <li><a href="#flows">起點</a></li>
+    <li><a href="#s-login">登入三張</a></li>
+    <li><a href="#s-tasks">清單三張</a></li>
+    <li><a href="#s-detail">詳情兩張</a></li>
+    <li><a href="#s-new">新增任務三張</a></li>
+    <li><a href="#s-before">完成前</a></li>
+    <li><a href="#buttons">按鈕的滑過、按下</a></li>
+    <li><a href="#none">不用設的畫面</a></li>
+    <li><a href="#rules">規則表</a></li>
+    <li><a href="#play">最後播一次</a></li>
+  </ol>
+</nav>
+
+<section id="flows">
+  <h2>一、起點</h2>
+  <p>什麼都不選時，右側 Prototype 分頁的 Flows 要有這四個起點：</p>
+  <table class="grid">
+    <thead><tr><th>起點名字</th><th>設在哪一張</th><th>出處</th></tr></thead>
+    <tbody>
+      <tr><td data-l="起點名字">工作室任務 App</td><td data-l="設在哪一張">Screen / Login</td><td data-l="出處" class="src">9-5 第 3 步</td></tr>
+      <tr><td data-l="起點名字">登入失敗</td><td data-l="設在哪一張">Screen / Login · 填錯</td><td data-l="出處" class="src">9-5 第 4 步</td></tr>
+      <tr><td data-l="起點名字">沒有任務</td><td data-l="設在哪一張">Screen / Tasks · 沒有任務</td><td data-l="出處" class="src">10-3 第 14 步</td></tr>
+      <tr><td data-l="起點名字">完成任務</td><td data-l="設在哪一張">Screen / Tasks · 完成前</td><td data-l="出處" class="src">11-2</td></tr>
+    </tbody>
+  </table>
+  <p class="tip">多了 <code>Flow 1</code>，那是 Figma 自己加的，刪掉（10-3 第 13 步）。</p>
+</section>
+
+<section>
+  <h2>二、每張畫面的連線與動畫</h2>
+  <p>「點哪裡」寫的是 Layers 裡要選起的名字。連線要接在這一層，不要接在裡面的 Label 或外面的 Sheet 上（10-1、10-6）。</p>
+
+  <h3 id="s-login" class="group">登入</h3>
+
+  <article class="screen">
+    <h4>Screen / Login</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Button / 登入</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-dis">Dissolve</span></td><td data-l="出處" class="src">10-1；10-6 重接；11-1 第 4 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">Button / 公司帳號（用公司帳號登入）</td><td colspan="3" data-l="設定">不接連線，只有從主元件帶來的滑過、按下</td><td data-l="出處" class="src">10-3、10-4</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Login · 填錯</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Button / 登入</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Login · 錯誤</td><td data-l="Animation"><span class="a a-inst">Instant</span> 不改</td><td data-l="出處" class="src">10-3 第 1 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Login · 錯誤</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Input / 密碼（紅框那格）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Login</td><td data-l="Animation"><span class="a a-inst">Instant</span> 不改</td><td data-l="出處" class="src">10-3 第 2 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">忘記密碼？、用公司帳號登入</td><td colspan="3" data-l="設定">不接，點了沒反應是對的</td><td data-l="出處" class="src">10-3</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <h3 id="s-tasks" class="group">清單</h3>
+
+  <article class="screen">
+    <h4>Screen / Tasks（待處理清單）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">第一個 Card / Task</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Detail</td><td data-l="Animation"><span class="a a-in">Move in ←</span></td><td data-l="出處" class="src">10-2 第 2 步；11-1 第 2 步</td></tr>
+        <tr><td data-l="點哪裡">第二個 Card / Task</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Detail · 第二件</td><td data-l="Animation"><span class="a a-in">Move in ←</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-2 第 8 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">FAB（右下角 ＋）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 空白</td><td data-l="Animation"><span class="a a-in">Move in ←</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 11 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Chip「已完成 5」</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks · 已完成</td><td data-l="Animation"><span class="a a-dis">Dissolve</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-5 第 6 步；11-1 第 7 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">第三張卡、其他篩選標籤、底部導覽</td><td colspan="3" data-l="設定">不接</td><td data-l="出處" class="src"></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Tasks · 已完成</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Chip「待處理 3」</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-dis">Dissolve</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-5 第 7 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">FAB（＋）<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 空白</td><td data-l="Animation"><span class="a a-in">Move in ←</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-5 第 5 步留著；11-1 第 7 步</td></tr>
+        <tr class="warn"><td data-l="點哪裡">三張 Card / Task<span class="t t-del">要刪掉</span></td><td colspan="3" data-l="設定">複製時帶來的 Click 要刪掉，三張都沒有連線，點了沒反應</td><td data-l="出處" class="src">10-5 第 5 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Tasks · 沒有任務</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Button（＋ 新增任務，在 Tasks / Empty 底下）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 空白</td><td data-l="Animation"><span class="a a-in">Move in ←</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 12 步；11-1 第 7 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <h3 id="s-detail" class="group">詳情</h3>
+
+  <article class="screen">
+    <h4>Screen / Detail</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Icon / back（〈）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Back</td><td data-l="Animation"><span class="a a-back">Back</span> 不用設</td><td data-l="出處" class="src">10-2 第 3 步；11-1</td></tr>
+        <tr class="muted"><td data-l="點哪裡">標記為完成</td><td colspan="3" data-l="設定">第十二章才接，現在點了沒反應是對的</td><td data-l="出處" class="src">10 開場</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Detail · 第二件</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Icon / back（〈）<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Back</td><td data-l="Animation"><span class="a a-back">Back</span> 不用設</td><td data-l="出處" class="src">10-2 第 5 步複製時帶來</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <h3 id="s-new" class="group">新增任務</h3>
+
+  <article class="screen">
+    <h4>Screen / New Task · 空白</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Icon / back（〈）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Back</td><td data-l="Animation"><span class="a a-back">Back</span> 不用設</td><td data-l="出處" class="src">10-3 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 取消</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Back</td><td data-l="Animation"><span class="a a-back">Back</span> 不用設</td><td data-l="出處" class="src">10-3 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 建立任務</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 錯誤</td><td data-l="Animation"><span class="a a-inst">Instant</span> 不改</td><td data-l="出處" class="src">10-3 第 6 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / New Task · 錯誤</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Input / 標題（紅框那格）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task</td><td data-l="Animation"><span class="a a-inst">Instant</span> 不改</td><td data-l="出處" class="src">10-3 第 8 步</td></tr>
+        <tr><td data-l="點哪裡">Icon / back（〈）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 9 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 取消</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 9 步；11-1 第 7 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / New Task（填好的那張）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Icon / back（〈）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 取消</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 5、6 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 建立任務</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 7 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <h3 id="s-before" class="group">完成前（第十一章第 2 節新增）</h3>
+
+  <article class="screen">
+    <h4>Screen / Tasks · 完成前</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">整張畫面本身（不是裡面的卡片或按鈕）</td><td data-l="觸發">After delay，Delay <code>800ms</code></td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks · 完成後</td><td data-l="Animation"><span class="a a-smart">Smart animate</span> 沒有方向</td><td data-l="出處" class="src">11-2</td></tr>
+        <tr class="muted"><td data-l="點哪裡">兩張卡、FAB、「已完成」標籤<span class="t t-copy">複製時帶來</span></td><td colspan="3" data-l="設定">四條都留著不刪，設定和 Screen / Tasks 一樣</td><td data-l="出處" class="src">11-2</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>Screen / Tasks 本身<b>不能</b>有 After delay（Delay 開頭的那一列）。有的話，一登入清單就會自己變成完成後（11-2 常見問題）。</li>
+      <li>Smart animate 要配得起來，完成前和完成後的 Tasks / Task list 底下都要是三個 <code>Card / Task</code>，名字一樣、縮排一樣深（11-3）。</li>
+    </ul>
+  </article>
+</section>
+
+<section id="buttons">
+  <h2>三、按鈕的滑過、按下</h2>
+  <p>這些設在 Components 區 Button 元件組的版本上，不是畫面上的按鈕。畫面上的按鈕，會在 Variant interactions 底下看到 Press、Hover 兩列，那是從主元件帶來的。全部維持 <span class="a a-inst">Instant</span>（11-1）。</p>
+  <table class="grid">
+    <thead><tr><th>在哪個版本設</th><th>觸發</th><th>動作</th><th>Animation</th><th>出處</th></tr></thead>
+    <tbody>
+      <tr><td data-l="在哪個版本設">Primary, Default</td><td data-l="觸發">While hovering</td><td data-l="動作">Change to → State：Hover</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 2 步</td></tr>
+      <tr><td data-l="在哪個版本設">Primary, Default</td><td data-l="觸發">While pressing</td><td data-l="動作">Change to → State：Pressed</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 3 步</td></tr>
+      <tr><td data-l="在哪個版本設">Primary, Hover</td><td data-l="觸發">While pressing</td><td data-l="動作">Change to → State：Pressed</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 5 步</td></tr>
+      <tr><td data-l="在哪個版本設">Secondary, Default</td><td data-l="觸發">While hovering</td><td data-l="動作">Change to → State：Hover</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 9 步</td></tr>
+      <tr><td data-l="在哪個版本設">Secondary, Default</td><td data-l="觸發">While pressing</td><td data-l="動作">Change to → State：Pressed</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 9 步</td></tr>
+      <tr><td data-l="在哪個版本設">Secondary, Hover</td><td data-l="觸發">While pressing</td><td data-l="動作">Change to → State：Pressed</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">10-4 第 10 步</td></tr>
+      <tr class="muted"><td data-l="在哪個版本設">Pressed、Disabled 四個版本</td><td colspan="3" data-l="設定">不設</td><td data-l="出處" class="src">10-4</td></tr>
+    </tbody>
+  </table>
+  <p class="tip">畫面上的「用公司帳號登入」不能有自己設的 Hover。Components 區的次要按鈕沒有拉線、只有這一顆有，就是設在使用處了，要刪掉（10-4 第 8 步）。</p>
+</section>
+
+<section id="none">
+  <h2>四、不用設的畫面</h2>
+  <p>這些畫面沒有接任何連線，點了沒反應是對的，不算漏做：</p>
+  <ul class="plain">
+    <li><b>Screen / Login · 空白</b>：「登入」是停用的（10-3）</li>
+    <li><b>Screen / Tasks · 完成後</b>：第十一章沒有接下一步，Toast 會一直停著（11-2），第十二章才處理</li>
+    <li><b>Screen / Confirm</b>：第十二章才接</li>
+    <li><b>桌面版畫面、Wireframe / Tasks · 已完成、流程圖</b></li>
+  </ul>
+</section>
+
+<section id="rules">
+  <h2>五、規則表「原型」那一區</h2>
+  <p>最下面的「原型」小標題底下，同一段字有兩行：</p>
+  <div class="rule"><b>點了沒反應</b>　先開熱區提示，看藍框在不在整顆按鈕上，再選那一塊查四件事｜返回沒反應，看是不是從中間那張開始播<span class="src">10-6</span></div>
+  <div class="rule"><b>轉場</b>　往裡走 Move in ←｜Back 不用設，Navigate to 退回用 Move out →｜換地方 Dissolve｜錯誤、滑過、按下 Instant｜原地變了 Smart animate，配不起來先查名字、再查層級｜都用 Ease out、300ms<span class="src">11-3</span></div>
+</section>
+
+<section id="play">
+  <h2>六、最後播一次，逐項打勾</h2>
+  <p class="small">勾選只是方便你對照，重新整理頁面就會清掉。</p>
+
+  <h3 class="flow">從「工作室任務 App」播</h3>
+  <ul class="checks">
+    <li><label><input type="checkbox">按「登入」：清單淡入。</label></li>
+    <li><label><input type="checkbox">點第一張卡：詳情從右邊推進來；按〈：往右退出去。</label></li>
+    <li><label><input type="checkbox">點第二張卡：到第二件，進出方向和第一張一樣。</label></li>
+    <li><label><input type="checkbox">點「已完成 5」、再點「待處理 3」：上半不動，下面的卡片整串淡入淡出。</label></li>
+    <li><label><input type="checkbox">點 ＋：新增任務從右邊推進來；按「取消」：往右退出去。</label></li>
+    <li><label><input type="checkbox">到新增任務按「建立任務」到錯誤、點標題格到填好：這兩下都是一下子換過去。</label></li>
+    <li><label><input type="checkbox">填好那張按〈、「取消」、「建立任務」：都往右退出去，回到清單。</label></li>
+    <li><label><input type="checkbox">滑鼠移到「登入」「建立任務」「取消」上會換色，按住會再變深。</label></li>
+  </ul>
+
+  <h3 class="flow">從「登入失敗」播</h3>
+  <ul class="checks">
+    <li><label><input type="checkbox">按「登入」：紅框立刻出現；點密碼格：紅框立刻消失。</label></li>
+  </ul>
+
+  <h3 class="flow">從「沒有任務」播</h3>
+  <ul class="checks">
+    <li><label><input type="checkbox">點「＋ 新增任務」：從右邊推進來；按「取消」：退回沒有任務那張。</label></li>
+  </ul>
+
+  <h3 class="flow">從「完成任務」播</h3>
+  <ul class="checks">
+    <li><label><input type="checkbox">不到一秒，第一張卡在原地變成已完成，卡片都沒有移動；數字換、Toast 淡入、＋ 淡出。</label></li>
+  </ul>
+</section>
+
+<p class="back"><a href="../index.html">回課程目錄</a></p>
+</main>
+
+</body></html>
