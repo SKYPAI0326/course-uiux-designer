@@ -5,15 +5,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>帶作品集去面試</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#1e293b;background:#fff;overflow-wrap:anywhere}
-main{max-width:800px;margin:auto;padding:48px 24px 80px}h1{font-size:34px;line-height:1.3;margin:0 0 12px}h2{font-size:22px;line-height:1.4;margin:48px 0 8px;padding-top:24px;border-top:1px solid #cbd5e1}
-h3{font-size:18px;margin:28px 0 4px}
-li{margin:6px 0}.get{background:#e8f0ec;padding:12px 16px;border-radius:8px}
-table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #cbd5e1}th{white-space:nowrap}
-.say{background:#f5f7fa;border-left:4px solid #245b45;padding:2px 12px}
-a{color:#245b45}:focus-visible{outline:3px solid #1e293b;outline-offset:2px}
-@media (max-width:600px){th{white-space:normal}table{font-size:15px}th,td{padding:6px 4px}}
-@media print{h2{break-after:avoid}tr,li{break-inside:avoid}}
+:root{
+  --g:#1B6B63;--g-dk:#134E48;--g-soft:#E4F0EC;--g-line:#B9D6CE;
+  --paper:#FFFDF9;--bg:#F1EEE6;--dot:#D6CFBF;
+  --ink:#26323A;--muted:#55636D;--line:#E1D9CB;--line-2:#CFC5B2;
+  --warn:#9A3412;--warn-soft:#FBEDE4;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;font:17px/1.85 var(--sans);color:var(--ink);overflow-wrap:anywhere;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+
+/* 頁首 */
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:84px}
+.crumb{margin:0 0 14px;font-size:14px;letter-spacing:.04em;opacity:.85}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,6vw,46px);line-height:1.25;margin:0 0 16px;letter-spacing:.02em}
+.hero .lead{margin:0;max-width:640px;font-size:18px;line-height:1.8}
+
+/* 路線選擇 */
+.picker{position:sticky;top:0;z-index:5;margin-top:-52px}
+.picker-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(38,50,58,.10);padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.picker-card legend,.picker-q{font-weight:700;font-size:15px;margin-right:2px}
+.picker fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1.5px solid var(--g-line);border-radius:999px;background:#fff;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pill span::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--g);background:#fff;transition:background .15s}
+.pill input:checked+span{background:var(--g);border-color:var(--g);color:#fff}
+.pill input:checked+span::before{background:#fff;border-color:#fff}
+.pill input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.progress{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.picker-hint{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
+
+/* 目錄 */
+.toc{margin:22px 0 8px}
+.toc ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-block;padding:4px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper);font-size:14px;text-decoration:none;color:var(--ink)}
+.toc a:hover{border-color:var(--g);color:var(--g)}
+
+/* 區塊：像 Figma 的 Frame */
+.frame{margin:48px 0 0}
+.frame-label{display:flex;align-items:baseline;gap:10px;margin:0 0 8px 4px;font-size:13px;color:var(--muted);letter-spacing:.03em}
+.frame-label b{font-family:var(--serif);font-size:30px;line-height:1;color:var(--g);font-weight:900}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:0 2px 0 rgba(38,50,58,.04)}
+.card>h2{font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.4;margin:0 0 12px}
+.card h3{font-size:18px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card p{margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+.intro p{font-size:17.5px}
+.intro p+p{margin-top:4px}
+
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.6;padding:1px 9px;border-radius:6px;background:var(--g-soft);color:var(--g-dk);white-space:nowrap;vertical-align:2px}
+.tag.ch{background:#E8ECF6;color:#2F4A7E}
+.tag.own{background:#F6ECDC;color:#7A4B12}
+
+.get{background:var(--g-soft);border-radius:10px;padding:12px 16px;margin:18px 0 0;font-weight:700;color:var(--g-dk)}
+.note{font-size:15px;color:var(--muted)}
+
+/* 勾選清單 */
+.lists{display:grid;gap:16px;margin-top:16px}
+.list{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#FBF8F1;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}
+.count{font-weight:400;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.list.done .count{color:var(--g);font-weight:700}
+.list ul{list-style:none;margin:0;padding:6px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:9px 16px;cursor:pointer;line-height:1.7}
+.check:hover{background:#FBF8F1}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:22px;height:22px;margin-top:3px;border:2px solid var(--line-2);border-radius:6px;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.box svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .2s}
+.check input:checked+.box{background:var(--g);border-color:var(--g)}
+.check input:checked+.box svg{stroke-dashoffset:0}
+.check input:focus-visible+.box{outline:3px solid var(--ink);outline-offset:2px}
+.check input:checked~.txt{color:var(--muted)}
+.txt small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
+.dont{list-style:none;margin:10px 0 0;padding:0}
+.dont li{position:relative;padding:8px 0 8px 30px;border-top:1px dashed var(--line)}
+.dont li:first-child{border-top:0}
+.dont li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:50%;border:2px solid var(--warn);background:linear-gradient(45deg,transparent 45%,var(--warn) 45%,var(--warn) 58%,transparent 58%)}
+.dont.ban li::before{border-color:var(--warn)}
+
+ol.steps{margin:6px 0 0;padding-left:1.4em}
+ol.steps li{margin:6px 0;padding-left:4px}
+
+/* 兩分鐘介紹 */
+.talk{list-style:none;margin:20px 0 0;padding:0;counter-reset:t}
+.talk>li{position:relative;padding:0 0 22px 56px;counter-increment:t}
+.talk>li::before{content:counter(t);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;font-family:var(--serif);font-weight:900;font-size:19px;display:grid;place-items:center}
+.talk>li::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:var(--g-line)}
+.talk>li:last-child::after{display:none}
+.talk h3{margin:4px 0 6px;font-size:18px}
+.where{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+.where span{margin-right:6px}
+.bubble{position:relative;margin:0;background:#fff;border:1px solid var(--g-line);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16.5px;line-height:1.8}
+.bubble::before{content:"範例";display:block;font-size:12px;font-weight:700;color:var(--g);letter-spacing:.08em;margin-bottom:2px}
+.why{margin:0 0 6px;font-size:15px;color:var(--g-dk)}
+.say-grid{display:grid;gap:12px;margin-top:16px}
+.say{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:10px;background:#fff;padding:12px 16px}
+.say h4{margin:0 0 6px;font-size:15.5px;color:var(--g-dk)}
+.say p{margin:0;font-size:16.5px}
+.evid{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.evid li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.evid b{color:var(--g-dk)}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.case{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.case h3{margin:0 0 6px;font-size:16.5px}
+.case p{margin:0;font-size:16px}
+.warnbox{background:var(--warn-soft);border-radius:10px;padding:4px 18px 10px;margin-top:22px}
+.warnbox h3{color:var(--warn);margin-top:14px}
+
+.tools{display:flex;justify-content:flex-end;gap:10px;margin:28px 0 0}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.btn.primary{background:var(--g);color:#fff}
+footer{padding:40px 0 72px;font-size:14px;color:var(--muted)}
+
+.qrmaker{margin-top:26px;border:1.5px dashed var(--g-line);border-radius:12px;padding:6px 20px 18px;background:#fff}
+.qrmaker h3{margin-top:16px}
+.qr-grid{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:start}
+.fld{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 10px}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:8px 10px;border:1.5px solid var(--line-2);border-radius:8px;background:#fff}
+.fld input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px var(--g-soft)}
+.qr-row{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.qr-msg{min-height:1.6em;margin:0;font-size:14px;color:var(--warn);font-weight:700}
+.qcard{border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:16px;text-align:center}
+.qcard .qn{font-family:var(--serif);font-weight:900;font-size:18px;margin:0 0 10px}
+.qcard .qi{margin:0 0 12px}
+.qcard .qi:last-child{margin-bottom:0}
+.qcard svg{display:block;width:150px;height:150px;margin:0 auto}
+.qcard .qt{font-weight:700;font-size:15px;margin-top:2px}
+.qcard .qu{font-size:11px;color:var(--muted);word-break:break-all;line-height:1.4}
+.qcard .qe{color:var(--muted);font-size:14px;padding:40px 0}
+.qr-sheet{display:none}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .card{padding:20px 18px}
+  .card>h2{font-size:23px}
+  .cases{grid-template-columns:1fr}
+  .qr-grid{grid-template-columns:1fr}
+  .qr-row{grid-template-columns:1fr}
+  .picker{position:relative}
+  html{scroll-padding-top:16px}
+  .progress{margin-left:0;flex-basis:100%}
+  .bar{flex:1}
+  .talk>li{padding-left:48px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .frame{animation:rise .5s ease both}
+  .frame:nth-of-type(2){animation-delay:.05s}.frame:nth-of-type(3){animation-delay:.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt}
+  .hero{background:#fff;color:var(--ink);border-bottom:2px solid var(--g)}
+  .hero::after,.picker,.toc,.tools{display:none}
+  .hero .wrap{padding:0 0 12px}
+  .frame{margin-top:18px;animation:none}
+  .card{box-shadow:none;padding:12px 4px;border:0}
+  .list,.say,.evid li,.case,.talk>li{break-inside:avoid}
+  .box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .frame-label b{font-size:20px}
+  body.print-lists #s0,body.print-lists #s4,body.print-lists #s5,body.print-lists #s6,body.print-lists footer{display:none}
+  body.print-lists .card>p,body.print-lists .card>h3,body.print-lists .warnbox,body.print-lists ol.steps{display:none}
+  body.print-lists .list-head{background:#fff}
+  body.print-qr>*:not(.wrap),body.print-qr .wrap>*:not(main),body.print-qr main>*:not(#s2),body.print-qr #s2 .frame-label,body.print-qr #s2 .card>*:not(.qr-sheet){display:none!important}
+  body.print-qr #s2,body.print-qr #s2 .card{margin:0;padding:0;border:0;background:none}
+  body.print-qr .qr-sheet{display:grid!important;grid-template-columns:90mm 90mm;grid-template-rows:128mm 128mm;width:180mm;margin:0 auto}
+  body.print-qr .qr-sheet .qcard{border:0;border-radius:0;outline:1px dashed #999;display:flex;flex-direction:column;justify-content:center;padding:5mm;overflow:hidden}
+  body.print-qr .qr-sheet .qu{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.print-qr .qr-sheet .qcard svg{width:32mm;height:32mm}
+  body.print-qr .qr-sheet .qcard .qi{margin-bottom:4mm}
+}
 </style>
 </head>
 <body>
@@ -45,142 +219,402 @@ a{color:#245b45}:focus-visible{outline:3px solid #1e293b;outline-offset:2px}
 </div>
 <script>
 (function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
-<main>
+
+<header class="hero">
+<div class="wrap">
+<p class="crumb">UI/UX 設計師｜附加｜3 小時收尾包</p>
 <h1>帶作品集去面試</h1>
-<p>作品集做好之後，面試時它就是你講話的地方。看作品的人想知道你做了什麼、怎麼想的，所以面試官會指著畫面問你為什麼這樣做。</p>
-<p>這份作品的主體是你做的。案子是課程給的，從第九章起，你把主管的話整理成需求摘要，列出要哪些畫面，畫了流程圖和線框；畫面、元件和原型，都是你在 Figma 一步一步做出來的。你也照著任務測過一次，改好了一個問題。</p>
-<p>AI 和課程工具只在幾個地方幫忙。3 小時收尾包裡，LLM 把你回答的內容整理成短句，作品集製作器把你的畫面和文字排成網頁；第十六章的網站，是拿課程寫好的程式，換上你的品牌色、App 名稱、任務和徽章。這些都是把你設計好的東西接到網頁上。</p>
-<p>面試時先講你規劃和設計了什麼，再照實講哪一段有工具幫忙，最後把一路留下來的檔案打開給對方看。這一頁從清點檔案開始，接著是列印、前一天的檢查、兩分鐘的介紹，最後找同學練一次。</p>
-<p>除了課程的案子，你可能也做了自己的作品，題目是你自己想的。那一份從發想開始都是你做的。你看到一個問題，想出要做什麼，再整理需求、畫流程和線框，在 Figma 設計畫面、做原型。之後也許請 AI 幫你把設計接成 HTML 網頁，或 Android 手機能裝的 APK。這是面試時最完整的一份，講的時候從發想講起。</p>
-<p>做完 3 小時收尾包的人、做完第十五、十六章的人，和有自己作品的人，都可以照這一頁準備。手上的東西有點差別，用到的地方會標出是哪一條路線。</p>
+<p class="lead">作品做好了，接下來要讓面試官在幾分鐘內看懂你會什麼。這一頁帶你盤點、列印、排好介紹的順序，也先想好被問到工具時怎麼回答。</p>
+</div>
+</header>
 
-<h2>1. 先清點手上有什麼</h2>
-<p>先把做過的東西找齊。下表每一列是一樣東西，空著的格子代表那條路線沒做它。</p>
-<table>
-<tr><th>東西</th><th>3 小時收尾包</th><th>第十五、十六章</th></tr>
-<tr><td>給人看的作品集</td><td>作品集網址，和存好的 PDF（2 頁）</td><td>交付包 portfolio/Showcase 資料夾裡的 Hero.png、Process.png</td></tr>
-<tr><td>能點的原型</td><td>Figma 原型連結</td><td>Figma 原型連結（在 Share 視窗按 Copy prototype link）</td></tr>
-<tr><td>能操作的網站</td><td></td><td>第十六章的公開網址</td></tr>
-<tr><td>修正前、修正後</td><td>作品集上那兩張，和 Figma 裡留底的那份</td><td>Figma 的 Test / 任務測試，和交付包的 tests/任務測試.png</td></tr>
-<tr><td>設計原檔</td><td>Figma 設計檔</td><td>Figma 設計檔，和交付包 source 裡的 .fig</td></tr>
-<tr><td>做過的紀錄</td><td>和 LLM 的訪談對話（裡面是你自己回答的原話，不要刪）</td><td>Figma 版本紀錄「交付 v1」、GitHub 上每一筆版本紀錄、規則表上你寫的理由</td></tr>
-</table>
+<div class="wrap">
+<div class="picker" id="picker">
+<div class="picker-card">
+<fieldset>
+<legend class="picker-q">你要準備哪一份？</legend>
+<label class="pill"><input type="checkbox" value="pack"><span>3 小時收尾包</span></label>
+<label class="pill"><input type="checkbox" value="ch"><span>第十五、十六章</span></label>
+<label class="pill"><input type="checkbox" value="own"><span>自己的作品</span></label>
+</fieldset>
+<div class="progress" aria-live="polite"><span id="prog-text">已勾 0 / 0</span><span class="bar"><i id="prog-bar"></i></span></div>
+<p class="picker-hint">可以選好幾份。選了以後，下面只留和它有關的內容；都不選就全部顯示。勾過的項目會記在這台電腦的瀏覽器裡。</p>
+</div>
+</div>
 
-<h3>自己的作品</h3>
-<ul>
-<li>發想時留下的東西：筆記、草圖、和人聊過之後記下的話，有什麼就帶什麼。</li>
-<li>Figma 裡的需求、畫面清單、流程和線框，做法照第九章。</li>
-<li>Figma 設計檔和原型連結。</li>
-<li>請 AI 寫 HTML 或 APK 的對話紀錄，從頭留著，不要刪。</li>
-<li>做出來的東西：HTML 放上網路的網址，或先裝在自己手機上的 APK，面試時打開給對方用。</li>
-</ul>
-
-<h2>2. 要印的東西</h2>
-<p>面試現場不一定有螢幕可以用。帶幾張印好的紙，面試官可以一邊聽你講一邊翻，面試完也能留著再看，網路不通時你也有東西可以講。挑一眼看得懂的那幾張來印就夠了，規格表整包留在電腦裡，面試官想看再打開。</p>
-
-<h3>收尾包：印作品集 PDF</h3>
-<ul>
-<li>作品集 PDF 兩頁，A4 直式、單面，印 2 份。一份給面試官，一份自己拿著，講到哪一段就指哪裡。面試官不只一位，就照人數多印。</li>
-<li>能印彩色就印彩色。手邊只有黑白印表機也可以，範例 PDF 轉成灰階後，字和畫面都還讀得出來。</li>
-</ul>
-
-<h3>第十五、十六章：印 Process.png，Hero.png 選印</h3>
-<ul>
-<li>Process.png 一張就有流程四步、修正前後和三則取捨，過程靠它講。用 A4 橫式印 2 份。</li>
-<li>Hero.png 是成果的那一張，想讓對方先看到 App 的樣子，就和 Process.png 印一樣的份數，一樣用橫式。</li>
-<li>tests/任務測試.png 不印。它寬 4288，縮進 A4 後字會小到讀不出來，要看就在電腦上放大。</li>
-</ul>
-
-<h3>兩條路線都一樣</h3>
-<ul>
-<li>提示詞、LLM 輸出的那段文字、規格表整包都不印。</li>
-<li>做一張連結卡，交給面試官，讓他回去還打得開你的作品。收尾包的人寫作品集網址，第十六章的人寫公開網址，有自己作品的人寫那一份的網址。原型連結很長，照著打不方便，面試後再寄給對方。連結卡用電腦打字印出來，字放大一點，一張 A4 可以裁成好幾張。</li>
-<li>替自己寫一張講稿卡，寫下第 4 節的六段。面試前讀熟，面試時放在手邊，忘了下一句再看一眼。</li>
-</ul>
-
-<h3>怎麼印</h3>
+<nav class="toc" aria-label="這一頁的段落">
 <ol>
+<li><a href="#s0">先讀這段</a></li>
+<li><a href="#s1">1 盤點</a></li>
+<li><a href="#s2">2 要印的東西</a></li>
+<li><a href="#s3">3 前一天</a></li>
+<li><a href="#s4">4 兩分鐘介紹</a></li>
+<li><a href="#s5">5 被問是不是 AI 做的</a></li>
+<li><a href="#s6">6 現場出狀況</a></li>
+<li><a href="#s7">7 找同學練</a></li>
+</ol>
+</nav>
+
+<main>
+<section class="frame" id="s0" aria-labelledby="h0">
+<div class="frame-label">先讀這段</div>
+<div class="card intro">
+<h2 id="h0">面試官想從作品裡看到什麼</h2>
+<p>面試官看作品，想知道你遇到問題時怎麼想、怎麼做。他會看你怎麼找出要解決的問題，怎麼把想法做成畫面和能點的原型，測試後改了什麼，還有每個決定背後的理由。研究使用者體驗的顧問公司 Nielsen Norman Group 談作品集時也提醒，很多人以為只要放最後做好的畫面，看的人其實想知道要解決什麼問題、你在裡面做了什麼、有哪些限制、改過幾次。</p>
+<p>你做出來的作品，這些都有。這一頁帶你把它們找齊、印好、排好要講的順序，面試時讓對方很快看懂你會什麼。</p>
+<p data-route="own">自己的作品是從發想開始做的，最看得出你怎麼想，有的話就優先講它。</p>
+<p>作品裡有些地方是工具幫忙的，例如 AI 整理文字、範本把畫面排成網頁。面試時先講你的判斷和設計，工具一句帶過就好，第 5 節有現成的講法。</p>
+<p class="note">出處：Nielsen Norman Group，Rachel Krause，〈5 Steps to Creating a UX-Design Portfolio〉，2019。</p>
+</div>
+</section>
+
+<section class="frame" id="s1" aria-labelledby="h1">
+<div class="frame-label"><b>1</b>盤點清單</div>
+<div class="card">
+<h2 id="h1">先把做過的東西找齊</h2>
+<p>照你選的那一份，一樣一樣找出來，找到就勾起來。</p>
+<div class="lists">
+<div class="list" data-route="pack"><div class="list-head"><span>3 小時收尾包</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="p1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">作品集網址<small>收尾流程第 5 步拿到的</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="p2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">存好的作品集 PDF（2 頁）<small>收尾流程第 6 步存的</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="p3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 原型連結</span></label></li>
+<li><label class="check"><input type="checkbox" data-id="p4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">修正前、修正後<small>作品集上那兩張，和 Figma 裡留底的那份</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="p5"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 設計檔</span></label></li>
+</ul></div>
+<div class="list" data-route="ch"><div class="list-head"><span>第十五、十六章</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="c1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Hero.png、Process.png<small>交付包 portfolio/Showcase 資料夾裡</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 原型連結<small>在 Share 視窗按 Copy prototype link</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">第十六章的公開網址</span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">修正前、修正後<small>Figma 的 Test / 任務測試，和交付包的 tests/任務測試.png</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c5"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 設計檔<small>和交付包 source 裡的 .fig</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c6"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">版本紀錄<small>Figma 版本紀錄「交付 v1」、GitHub 上每一筆版本紀錄</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="c7"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">規則表上你寫的理由</span></label></li>
+</ul></div>
+<div class="list" data-route="own"><div class="list-head"><span>自己的作品</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="o1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">發想時留下的東西<small>筆記、草圖、和人聊過之後記下的話，有什麼就帶什麼</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="o2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 裡的需求、畫面清單、流程和線框<small>做法照第九章</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="o3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Figma 設計檔和原型連結</span></label></li>
+<li><label class="check"><input type="checkbox" data-id="o4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">請 AI 寫 HTML 或 APK 的對話紀錄<small>從頭留著，不要刪</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="o5"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">做出來的東西<small>HTML 放上網路的網址，或先裝在自己手機上的 APK，面試時打開給對方用</small></span></label></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="frame" id="s2" aria-labelledby="h2">
+<div class="frame-label"><b>2</b>列印清單</div>
+<div class="card">
+<h2 id="h2">要印的東西</h2>
+<p>面試現場不一定有螢幕可以用。帶幾張印好的紙，面試官可以一邊聽你講一邊翻，面試完也能留著再看，網路不通時你也有東西可以講。挑一眼看得懂的那幾張來印就夠了，規格表整包留在電腦裡，面試官想看再打開。</p>
+<div class="lists">
+<div class="list" data-route="pack"><div class="list-head"><span>3 小時收尾包</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="pp1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">作品集 PDF 兩頁，A4 直式、單面，印 2 份<small>一份給面試官，一份自己拿著，講到哪一段就指哪裡。面試官不只一位，就照人數多印。</small></span></label></li>
+</ul></div>
+<div class="list" data-route="ch"><div class="list-head"><span>第十五、十六章</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="cp1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Process.png，A4 橫式，印 2 份<small>一張就有流程四步、修正前後和三則取捨，過程靠它講。</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="cp2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">Hero.png（選印），A4 橫式<small>成果的那一張。想讓對方先看到 App 的樣子，就和 Process.png 印一樣的份數。</small></span></label></li>
+</ul></div>
+<div class="list"><div class="list-head"><span>每一份都要</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="ap1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">QR 卡，交給面試官<small>用下面的產生器做。面試官用手機一掃就打開你的作品，回去也還找得到。</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="ap2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">講稿卡，只給自己<small>寫下第 4 節的六段。面試前讀熟，面試時放在手邊，忘了下一句再看一眼。</small></span></label></li>
+</ul></div>
+</div>
+<div class="qrmaker" id="qr">
+<h3>做一張 QR 卡</h3>
+<p>把網址貼進左邊的格子，右邊會馬上出現 QR Code。收尾包的人貼作品集網址，第十六章的人貼公開網址，有自己作品的人貼那一份的網址，原型連結也可以一起放。貼好按「印出 QR 卡」，一張 A4 會印出四張一樣的卡，沿著虛線裁開，一張給一位面試官。印好先用自己的手機掃一次，確認打得開。</p>
+<div class="qr-grid">
+<div class="qr-form">
+<label class="fld">印在卡上的名字（可以不填）<input type="text" id="qr-name" autocomplete="off" placeholder="例如：小晴"></label>
+<div class="qr-row"><label class="fld">第 1 個的標題<input type="text" id="qr-t1" value="作品集"></label><label class="fld">網址<input type="url" id="qr-u1" inputmode="url" placeholder="https://"></label></div>
+<div class="qr-row"><label class="fld">第 2 個的標題<input type="text" id="qr-t2" value="原型"></label><label class="fld">網址<input type="url" id="qr-u2" inputmode="url" placeholder="https://"></label></div>
+<div class="qr-row"><label class="fld">第 3 個的標題<input type="text" id="qr-t3" value=""></label><label class="fld">網址<input type="url" id="qr-u3" inputmode="url" placeholder="https://（可以空著）"></label></div>
+<p class="qr-msg" id="qr-msg" role="status"></p>
+<p class="note">填的內容只存在這台電腦的瀏覽器裡。</p>
+</div>
+<div class="qr-preview"><div class="qcard" id="qr-card"></div></div>
+</div>
+<div class="tools"><button class="btn primary" type="button" id="qr-print">印出 QR 卡</button></div>
+</div>
+<div class="qr-sheet" id="qr-sheet" aria-hidden="true"></div>
+<p class="note" data-route="pack" style="margin-top:14px">能印彩色就印彩色。手邊只有黑白印表機也可以，範例 PDF 轉成灰階後，字和畫面都還讀得出來。</p>
+<div class="warnbox">
+<h3>這些不印</h3>
+<ul class="dont">
+<li>收尾流程的提示詞和文字稿、規格表整包。</li>
+<li data-route="ch">tests/任務測試.png。它寬 4288，縮進 A4 後字會小到讀不出來，要看就在電腦上放大。</li>
+</ul>
+</div>
+<h3>怎麼印</h3>
+<ol class="steps">
 <li>PDF：打開後按 Cmd+P（Windows 是 Ctrl+P），目的地選你的印表機。</li>
 <li>PNG：把圖拖進 Chrome 或 Edge 的分頁，按 Cmd+P（Windows 是 Ctrl+P），版面配置選橫向，目的地選你的印表機。</li>
 <li>先印一張，看字讀不讀得清楚，再印其他份。</li>
 <li>家裡沒有印表機：在 Chrome 或 Edge 的列印視窗，目的地選「另存為 PDF」，PNG 也先存成 PDF，再存進隨身碟，拿到超商的多功能事務機印。</li>
 </ol>
+</div>
+</section>
 
-<h2>3. 面試前一天，每個連結打開一次</h2>
+<section class="frame" id="s3" aria-labelledby="h3">
+<div class="frame-label"><b>3</b>前一天的檢查</div>
+<div class="card">
+<h2 id="h3">每個連結打開一次</h2>
 <p>做完作品集之後，你可能又改過 Figma 或重新上傳過檔案。面試前一天，照下面把要用的東西再打開一次。</p>
-<ol>
-<li>用手機打開作品集網址（第十六章的人打開公開網址），從頭看到尾。</li>
-<li>用無痕視窗打開 Figma 原型連結，確認沒登入 Figma 的人也看得到，按一次播放。</li>
-<li>電腦和手機各存一份作品集 PDF（第十五章的人存 Hero.png、Process.png），網路不通時直接打開。要放進手機，可以寄給自己，在手機上打開後存起來。</li>
-<li>打開 Figma 設計檔，找到修正前那一張，和你要講的那一則取捨，記住它們在 Layers 的哪裡。</li>
-<li>第十六章的人：打開 GitHub repo 首頁，把 README.md 裡的三個連結各點一次。</li>
-</ol>
+<div class="lists">
+<div class="list"><div class="list-head"><span>前一天</span><span class="count"></span></div><ul>
+<li data-route="pack ch"><label class="check"><input type="checkbox" data-id="d1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">用手機打開作品集網址，從頭看到尾<small>第十六章的人打開公開網址</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="d2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">用無痕視窗打開 Figma 原型連結，按一次播放<small>確認沒登入 Figma 的人也看得到</small></span></label></li>
+<li data-route="own"><label class="check"><input type="checkbox" data-id="d6"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">HTML 的網址用手機打開一次，或在手機上打開 APK 走一次<small>自己的作品</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="d3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">電腦和手機各存一份作品集 PDF<small>第十五章的人存 Hero.png、Process.png。網路不通時直接打開。要放進手機，可以寄給自己，在手機上打開後存起來。</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="d4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">打開 Figma 設計檔，找到修正前那一張和要講的那一則取捨<small>記住它們在 Layers 的哪裡</small></span></label></li>
+<li data-route="ch"><label class="check"><input type="checkbox" data-id="d5"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">打開 GitHub repo 首頁，把 README.md 裡的三個連結各點一次</span></label></li>
+</ul></div>
+</div>
 <p class="get">手上有：打得開的連結、存在手機裡的備份，和找得到的修正前那張。</p>
+</div>
+</section>
 
-<h2>4. 兩分鐘介紹，照作品集的順序講</h2>
-<p>作品集本來就是照「這是什麼、怎麼做、改了什麼」排的。照著它的順序講，面試官看著手上的紙就跟得上。第十五章的兩張圖沒有收尾包作品集那麼多段，表格最後一欄寫了每一段對到圖上的哪裡，圖上沒有的就用講的。下面的範例句，用的是收尾流程裡的範例作品集「工作室任務 App」，裡面的小晴是示範用的名字。你講的時候換成自己的內容。</p>
-<table>
-<tr><th>講什麼</th><th>收尾包作品集的哪一段</th><th>範例句</th><th>第十五章的兩張圖</th></tr>
-<tr><td>這是什麼</td><td>一句話介紹、要解決的問題</td><td>「這是工作室任務 App，讓小型設計工作室的人一眼知道今天先做哪一件。原本大家每次都要回群組問主管。」</td><td>Hero 的 App 名字；要解決的問題用講的</td></tr>
-<tr><td>我做了哪些</td><td>角色</td><td>「案子是課程給的。我從主管的需求開始整理，列出要哪些畫面、畫流程和線框，再在 Figma 設計畫面、做元件、把原型串起來。作品集的文字是 LLM 幫我整理的，網頁版型是課程的工具。」</td><td>用講的</td></tr>
-<tr><td>走一次</td><td>主要流程、原型</td><td>「我播給您看。登入以後點任務卡，按標記為完成，最後在確認視窗再按一次。」</td><td>Process 左欄的四步，再播原型</td></tr>
-<tr><td>測出什麼、改了什麼</td><td>測試與修正</td><td>「我把手機畫面改成 360 寬走一遍，發現任務都做完時，新增任務的按鈕被底部導覽蓋住，也捲不動。我改成可以往下捲，按鈕就露出來了。」</td><td>Process 中間的修正前、修正後</td></tr>
-<tr><td>一則取捨</td><td>三個設計取捨，挑一則</td><td>「只有標記完成會跳確認，因為它會通知別人，也不容易收回。其他小動作不跳，常跳的話，大家會不看就按掉。」</td><td>Process 右欄的三則取捨</td></tr>
-<tr><td>還沒解決的</td><td>下一步</td><td>「360 寬時，本週進度那張卡右邊還會超出一點，這是我下一個要改的。」</td><td>用講的</td></tr>
-</table>
-<p>介紹自己的作品時，順序一樣，「我做了哪些」那一段從發想講起，例如：「這個題目是我自己想的。我發現（你看到的問題），先整理需求、列出要哪些畫面、畫流程和線框，再在 Figma 設計畫面、做元件、把原型串起來。最後請 AI 照這份設計寫成 HTML，我再拿設計檔一張一張對過。」括號裡換成你自己看到的問題。</p>
-<p>講到「走一次」時，可以把手機或滑鼠交給面試官，讓他自己點。取捨只挑一則，挑你最說得出原因的那一則，對方想聽再講另外兩則。最後講還沒解決的地方，讓對方知道你自己也看得到哪裡還要改。</p>
+<section class="frame" id="s4" aria-labelledby="h4">
+<div class="frame-label"><b>4</b>兩分鐘介紹</div>
+<div class="card">
+<h2 id="h4">讓面試官很快抓到重點</h2>
+<p>作品集本來就是照「這是什麼、怎麼做、改了什麼」排的。照著它的順序講，面試官看著手上的紙就跟得上。<span data-route="ch">第十五章的兩張圖沒有收尾包作品集那麼多段，每一段下面標了對到圖上的哪裡，圖上沒有的就用講的。</span></p>
+<p>下面的範例句，用的是收尾流程裡的範例作品集「工作室任務 App」，裡面的小晴是示範用的名字。你講的時候換成自己的內容。</p>
+<ol class="talk">
+<li><h3>先說要解決的問題</h3>
+<p class="why">對方先知道這個 App 是為誰、解決什麼，後面的畫面才看得懂。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>一句話介紹、要解決的問題</span> <span data-route="ch"><span class="tag ch">第十五章</span>Hero 的 App 名字；要解決的問題用講的</span></p>
+<p class="bubble">「這是工作室任務 App，讓小型設計工作室的人一眼知道今天先做哪一件。原本大家每次都要回群組問主管。」</p></li>
+<li><h3>說清楚你負責的部分</h3>
+<p class="why">對方要判斷你能做什麼，就看這一段。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>角色</span> <span data-route="ch"><span class="tag ch">第十五章</span>用講的</span></p>
+<p class="bubble" data-route="pack ch">「這是課程專題。我從主管的需求整理出要哪些畫面和流程，畫面、元件和原型都是我在 Figma 做的。」</p>
+<div data-route="own"><p class="where" style="margin-top:10px"><span class="tag own">自己的作品</span>從發想講起，括號裡換成你自己看到的問題</p>
+<p class="bubble">「這個題目是我自己想的。我發現（你看到的問題），先整理需求、列出要哪些畫面、畫流程和線框，再在 Figma 設計畫面、做元件、把原型串起來。最後請 AI 照這份設計寫成 HTML，我再拿設計檔一張一張對過。」</p></div></li>
+<li><h3>讓對方自己點一次</h3>
+<p class="why">對方親手點過，流程一下就懂。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>主要流程、原型</span> <span data-route="ch"><span class="tag ch">第十五章</span>Process 左欄的四步，再播原型</span></p>
+<p class="bubble">「我播給您看。登入以後點任務卡，按標記為完成，最後在確認視窗再按一次。」</p></li>
+<li><h3>講你怎麼發現問題、怎麼改</h3>
+<p class="why">這一段看得出你會檢查自己的設計。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>測試與修正</span> <span data-route="ch"><span class="tag ch">第十五章</span>Process 中間的修正前、修正後</span></p>
+<p class="bubble">「我把手機畫面改成 360 寬走一遍，發現任務都做完時，新增任務的按鈕被底部導覽蓋住，也捲不動。我改成可以往下捲，按鈕就露出來了。」</p></li>
+<li><h3>挑一個決定講理由</h3>
+<p class="why">理由講得清楚，對方就知道你的設計是想過的。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>三個設計取捨，挑一則</span> <span data-route="ch"><span class="tag ch">第十五章</span>Process 右欄的三則取捨</span></p>
+<p class="bubble">「只有標記完成會跳確認，因為它會通知別人，也不容易收回。其他小動作不跳，常跳的話，大家會不看就按掉。」</p></li>
+<li><h3>最後講還想改的地方</h3>
+<p class="why">對方會知道你看得到自己的作品還差在哪裡。</p>
+<p class="where" data-route="pack ch"><span data-route="pack"><span class="tag">收尾包</span>下一步</span> <span data-route="ch"><span class="tag ch">第十五章</span>用講的</span></p>
+<p class="bubble">「360 寬時，本週進度那張卡右邊還會超出一點，這是我下一個要改的。」</p></li>
+</ol>
+<p>講到第 3 段時，把手機或滑鼠交給面試官，讓他自己點。第 5 段只挑一則，挑你最說得出原因的那一則，對方想聽再講另外兩則。</p>
+<p>應徵之前，先用一下對方公司的 App 或網站。三則取捨裡，挑一則和對方產品有關的來講，例如「貴公司的 App 也有確認視窗，我做的時候是這樣想的」，對方會知道你有先做功課。</p>
+</div>
+</section>
 
-<h2>5. 被問「這是 AI 做的嗎？」</h2>
-<p>課程用了哪些工具和範本，照實說就好。把它講成全部自己從零做，或作品集上留著一句你說不出來由的話，對方一追問就接不下去。講的順序都一樣，先講你規劃和設計的部分，再講工具幫你接上了哪一段。下面是幾種常見情況的講法。</p>
-<table>
-<tr><th>情況</th><th>可以這樣說</th></tr>
-<tr><td>作品集的文字（收尾包）</td><td class="say">「文字是我先回答一連串問題，請 LLM 整理成短句，我再逐句讀過，刪掉不是我做的、說不出理由的句子。寫的都是我做過的事，哪一句您都可以問我。」</td></tr>
-<tr><td>網頁版型（收尾包）</td><td class="say">「網頁版型是課程的作品集製作器產生的，裡面的畫面、文字和品牌色是我放的。」</td></tr>
-<tr><td>網站程式（第十六章）</td><td class="say">「網站是從課程給的範本改的。我換了品牌色、App 名稱、任務和徽章，每改一處就存一筆版本紀錄。」</td></tr>
-<tr><td>題目和資料（課程的案子）</td><td class="say">「題目和範例資料是課程給的。需求摘要、畫面清單、流程和線框，是我照課程的步驟一樣一樣做出來的。」</td></tr>
-<tr><td>照課程步驟做的部分（課程的案子）</td><td class="say">「版面和流程是照課程的步驟做的。我自己決定的是品牌色、任務內容、三則取捨裡選哪一種做法，還有測試後修的那一處。」</td></tr>
-<tr><td>「你們同學的作品怎麼都長得差不多？」</td><td class="say">「我們做的是同一個案子，所以流程很像。我的品牌色、任務內容是自己定的，測試時發現的問題和修法也是我自己的，像剛才那個捲不到的按鈕。」</td></tr>
-<tr><td>自己的作品，用 AI 把設計做成 HTML 或 APK</td><td class="say">「題目是我自己想的，需求、流程和畫面都是我在 Figma 規劃和設計的，原型也是我串的。之後我請 AI 照這份設計寫成 HTML（或 Android 的 APK），再拿設計檔一張一張對過，對不上的地方再請它改。」</td></tr>
-</table>
+<section class="frame" id="s5" aria-labelledby="h5">
+<div class="frame-label"><b>5</b>被問「這是 AI 做的嗎？」</div>
+<div class="card">
+<h2 id="h5">先講你的判斷，工具一句帶過</h2>
+<p>面試官問到工具，想弄清楚哪些判斷是你做的。照實講用了什麼工具，再接著講你自己決定了什麼，最後打開檔案給他看。講成全部自己從零做，對方一追問就接不下去。下面是幾種常見情況的講法。</p>
+<div class="say-grid">
+<div class="say" data-route="pack"><h4>作品集的文字 <span class="tag">收尾包</span></h4><p>「作品集裡寫的都是我自己做過的事，AI 幫我把文字整理過。哪一句您都可以問我。」</p></div>
+<div class="say" data-route="pack"><h4>網頁版型 <span class="tag">收尾包</span></h4><p>「網頁版型是課程的作品集製作器產生的，裡面的畫面、文字和品牌色是我放的。」</p></div>
+<div class="say" data-route="ch"><h4>網站程式 <span class="tag ch">第十六章</span></h4><p>「網站是從課程給的範本改的。我換了品牌色、App 名稱、任務和徽章，每改一處就存一筆版本紀錄。」</p></div>
+<div class="say" data-route="pack ch"><h4>題目和資料 <span class="tag">課程的案子</span></h4><p>「題目和範例資料是課程給的。需求摘要、畫面清單、流程和線框，是我照課程的步驟一樣一樣做出來的。」</p></div>
+<div class="say" data-route="pack ch"><h4>照課程步驟做的部分 <span class="tag">課程的案子</span></h4><p>「版面和流程是照課程的步驟做的。我自己決定的是品牌色、任務內容、三則取捨裡選哪一種做法，還有測試後修的那一處。」</p></div>
+<div class="say" data-route="pack ch"><h4>「你們同學的作品怎麼都長得差不多？」</h4><p>「我們做的是同一個案子，所以流程很像。我的品牌色、任務內容是自己定的，測試時發現的問題和修法也是我自己的，像剛才那個捲不到的按鈕。」</p></div>
+<div class="say" data-route="own"><h4>用 AI 把設計做成 HTML 或 APK <span class="tag own">自己的作品</span></h4><p>「題目是我自己想的，需求、流程和畫面都是我在 Figma 規劃和設計的，原型也是我串的。之後我請 AI 照這份設計寫成 HTML（或 Android 的 APK），再拿設計檔一張一張對過，對不上的地方再請它改。」</p></div>
+</div>
 
 <h3>拿得出來的證據</h3>
 <p>說完之後，對方要是想看，就打開檔案給他看。下面這些，都是你一步一步做的時候留下來的。</p>
-<ul>
-<li>規劃的過程：Figma 裡的 IA / 工作室（需求摘要和畫面清單）、Flow / 完成一筆任務、Wireframe / Tasks，是第九章你在畫原型之前整理的。對方問「這些畫面怎麼決定的」，就打開它們。</li>
-<li>Figma 設計檔：圖層的名字、元件、顏色變數都是你建的。對方想看，可以當場在 Variables 改一個顏色，畫面跟著一起變，看完按 Cmd+Z（Windows 是 Ctrl+Z）改回來。</li>
-<li>修正前那一張：收尾包的人，是收尾流程第 2 步先複製留底的那份；沿用第十四章測試結果的人，和第十五、十六章的人一樣，在 Test / 任務測試。</li>
-<li>發想和 AI 的對話紀錄（自己的作品）：對方問題目怎麼來的，拿出發想時的筆記或草圖。對方問「程式是你寫的嗎」，打開你請 AI 寫程式的那段對話，讓他看你怎麼描述設計、哪裡要它改。</li>
-<li>和 LLM 的訪談對話（收尾包）：對方問起文字怎麼來的，打開給他看，裡面是你自己回答的原話。</li>
-<li>版本紀錄（第十五、十六章）：Figma 的版本紀錄在左上角 Figma 的選單 → File → Show version history，裡面有「交付 v1」，免費方案只看得到 30 天。GitHub 的紀錄在 repo 首頁檔案清單右上角的 Commits，每一筆都寫著改了什麼，會一直留著。</li>
-<li>規則表（第十五、十六章）：三則取捨是從規則表的三行縮出來的。打開規則表那三行，對方就看得到你當時怎麼寫。</li>
+<ul class="evid">
+<li><b>規劃的過程</b>：Figma 裡的 IA / 工作室（需求摘要和畫面清單）、Flow / 完成一筆任務、Wireframe / Tasks，是你整理需求時留下的。對方問「這些畫面怎麼決定的」，就打開它們。</li>
+<li><b>Figma 設計檔</b>：圖層的名字、元件、顏色變數都是你建的。對方想看，可以當場在 Variables 改一個顏色，畫面跟著一起變，看完按 Cmd+Z（Windows 是 Ctrl+Z）改回來。</li>
+<li data-route="pack ch"><b>修正前那一張</b>：收尾包的人，是收尾流程第 2 步先複製留底的那份；沿用第十四章測試結果的人，和第十五、十六章的人一樣，在 Test / 任務測試。</li>
+<li data-route="own"><b>發想和 AI 的對話紀錄</b> <span class="tag own">自己的作品</span>：對方問題目怎麼來的，拿出發想時的筆記或草圖。對方問「程式是你寫的嗎」，打開你請 AI 寫程式的那段對話，讓他看你怎麼描述設計、哪裡要它改。</li>
+<li data-route="ch"><b>版本紀錄</b> <span class="tag ch">第十五、十六章</span>：Figma 的版本紀錄在左上角 Figma 的選單 → File → Show version history，裡面有「交付 v1」，免費方案只看得到 30 天。GitHub 的紀錄在 repo 首頁檔案清單右上角的 Commits，每一筆都寫著改了什麼，會一直留著。</li>
+<li data-route="ch"><b>規則表</b> <span class="tag ch">第十五、十六章</span>：三則取捨是從規則表的三行縮出來的。打開規則表那三行，對方就看得到你當時怎麼寫。</li>
 </ul>
 
+<div class="warnbox">
 <h3>這幾句不要說</h3>
-<ul>
+<ul class="dont">
 <li>「全部是我自己從零做的。」對方一問網頁怎麼寫、版型怎麼來，就接不下去。</li>
 <li>把請同學試用說成「做了使用者研究」，或補上沒有的人數、成效。收尾流程最後的「放進履歷時怎麼寫」也是這樣分的。</li>
 <li>作品集上留著你說不出理由的句子。收尾流程第 3 步已經要你刪過一次，面試前再讀一遍。</li>
 </ul>
+</div>
+</div>
+</section>
 
-<h2>6. 現場出狀況時</h2>
+<section class="frame" id="s6" aria-labelledby="h6">
+<div class="frame-label"><b>6</b>現場出狀況時</div>
+<div class="card">
+<h2 id="h6">幾種狀況的接法</h2>
 <p>面試當天，連結打不開、被問到沒準備的事都可能遇到。下面是幾種狀況的接法。</p>
-<ul>
-<li>原型連結打不開：拿出印好的作品集，照紙上的流程四步講，最後說「原型連結我面試後再寄給您」。</li>
-<li>作品集網址或第十六章的公開網址打不開：打開手機或電腦裡存的那一份，網站就拿 Process 那張講流程。</li>
-<li>線上面試：開會前先把作品集網址、原型連結和 Figma 設計檔各開一個分頁。分享畫面時選那一個瀏覽器視窗，桌面上的其他東西就不會被看到。要給對方連結，貼在會議的聊天室。</li>
-<li>被問到沒做過的事，例如「有沒有做使用者研究」：照實說沒有，再說你做了什麼，例如請同學試用一次，或自己照任務卡走一遍。</li>
-<li>講到一半忘了下一句：低頭看作品集的下一段，它的順序就是第 4 節的順序。第十五章的人看講稿卡。</li>
-</ul>
+<div class="cases">
+<div class="case"><h3>原型連結打不開</h3><p>拿出印好的作品集，照紙上的流程四步講，最後說「原型連結我面試後再寄給您」。</p></div>
+<div class="case"><h3>網址打不開</h3><p>作品集網址或第十六章的公開網址打不開：打開手機或電腦裡存的那一份，網站就拿 Process 那張講流程。</p></div>
+<div class="case"><h3>線上面試</h3><p>開會前先把作品集網址、原型連結和 Figma 設計檔各開一個分頁。分享畫面時選那一個瀏覽器視窗，桌面上的其他東西就不會被看到。要給對方連結，貼在會議的聊天室。</p></div>
+<div class="case"><h3>被問到沒做過的事</h3><p>例如「有沒有做使用者研究」：照實說沒有，再說你做了什麼，例如請同學試用一次，或自己照任務卡走一遍。</p></div>
+<div class="case"><h3>講到一半忘了下一句</h3><p>低頭看作品集的下一段，它的順序就是第 4 節的順序。第十五章的人看講稿卡。</p></div>
+</div>
+</div>
+</section>
 
-<h2>7. 面試前，找同學練一次</h2>
+<section class="frame" id="s7" aria-labelledby="h7">
+<div class="frame-label"><b>7</b>練習清單</div>
+<div class="card">
+<h2 id="h7">面試前，找同學練一次</h2>
 <p>找一位同學，花十分鐘照下面練一次。練的時候卡住的句子，在面試前先補好。</p>
-<ol>
-<li>拿著印好的作品集，照第 4 節的六段講給同學聽，請同學計時兩分鐘。</li>
-<li>請同學指著作品集上任何一句問「為什麼？」，你回答以後再問一次「為什麼？」。</li>
-<li>答不出來的那一句，回 Figma 或規則表找原因。找不到，就從作品集刪掉：收尾包照收尾流程第 7 步改好、重新上傳，再重新存一次 PDF；第十五章的人改好 Process 那張，重新匯出。印好的那幾份也要重印。</li>
-<li>再請同學問一題「如果重做，你會改哪裡？」，用作品集「下一步」那一段回答（第十五章的人用講稿卡的最後一段）。</li>
-</ol>
+<div class="lists">
+<div class="list"><div class="list-head"><span>練一次</span><span class="count"></span></div><ul>
+<li><label class="check"><input type="checkbox" data-id="r1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">拿著印好的作品集，照第 4 節的六段講給同學聽<small>請同學計時兩分鐘</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="r2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">請同學指著作品集上任何一句問「為什麼？」<small>你回答以後，再問一次「為什麼？」</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="r3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">答不出來的那一句，回 Figma 或規則表找原因<small>找不到，就從作品集刪掉：收尾包照收尾流程第 7 步改好、重新上傳，再重新存一次 PDF；第十五章的人改好 Process 那張，重新匯出。印好的那幾份也要重印。</small></span></label></li>
+<li><label class="check"><input type="checkbox" data-id="r4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="txt">再請同學問一題「如果重做，你會改哪裡？」<small>用作品集「下一步」那一段回答（第十五章的人用講稿卡的最後一段）</small></span></label></li>
+</ul></div>
+</div>
 <p class="get">手上有：讀熟的講稿卡、印好的作品集和連結卡，和每一句都說得出原因的作品集。</p>
-</main></body>
+<div class="tools"><button class="btn" type="button" id="reset">清空勾選</button><button class="btn primary" type="button" id="print-lists">只印勾選清單</button></div>
+</div>
+</section>
+</main>
+<footer>UI/UX 設計師課程｜附加頁｜搭配 3 小時收尾包使用</footer>
+</div>
+
+<script>
+// 精簡 QR Code 編碼器：位元組模式、錯誤修正等級 M、版本 1～40。
+// 演算法照 ISO/IEC 18004（寫法參考 Project Nayuki 的公開說明）。
+var QR=(function(){
+  var ECC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  var BLK=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  function rawMods(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+  function dataCw(v){return Math.floor(rawMods(v)/8)-ECC[v]*BLK[v];}
+  function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z&255;}
+  function divisor(d){var r=[];for(var i=0;i<d-1;i++)r.push(0);r.push(1);var root=1;for(i=0;i<d;i++){for(var j=0;j<r.length;j++){r[j]=mul(r[j],root);if(j+1<r.length)r[j]^=r[j+1];}root=mul(root,2);}return r;}
+  function remainder(data,div){var r=div.map(function(){return 0;});data.forEach(function(b){var f=b^r.shift();r.push(0);div.forEach(function(c,i){r[i]^=mul(c,f);});});return r;}
+  function utf8(s){return Array.from(new TextEncoder().encode(s));}
+  function encode(text){
+    var bytes=utf8(text),v,cap;
+    for(v=1;v<=40;v++){cap=dataCw(v)*8;var need=4+(v<10?8:16)+bytes.length*8;if(need<=cap)break;}
+    if(v>40)throw new Error('too long');
+    var bits=[];function put(val,n){for(var i=n-1;i>=0;i--)bits.push((val>>>i)&1);}
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(function(b){put(b,8);});
+    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(var p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    var dat=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var k=0;k<8;k++)b=(b<<1)|bits[i+k];dat.push(b);}
+    // 分塊加上錯誤修正碼、交錯
+    var nb=BLK[v],el=ECC[v],raw=Math.floor(rawMods(v)/8),nShort=nb-raw%nb,sLen=Math.floor(raw/nb);
+    var blocks=[],div=divisor(el),off=0;
+    for(i=0;i<nb;i++){var d=dat.slice(off,off+sLen-el+(i<nShort?0:1));off+=d.length;var e=remainder(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(e));}
+    var cw=[];for(i=0;i<blocks[0].length;i++)blocks.forEach(function(bl,j){if(i!=sLen-el||j>=nShort)cw.push(bl[i]);});
+    var size=v*4+17,M=[],F=[];
+    for(i=0;i<size;i++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false));}
+    function setF(x,y,d){M[y][x]=d;F[y][x]=true;}
+    for(i=0;i<size;i++){setF(6,i,i%2==0);setF(i,6,i%2==0);}
+    function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var x=cx+dx,y=cy+dy,dd=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<size&&y>=0&&y<size)setF(x,y,dd!=2&&dd!=4);}}
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    if(v>1){var na=Math.floor(v/7)+2,step=v==32?26:Math.ceil((v*4+4)/(na*2-2))*2,pos=[6];for(var q=size-7;pos.length<na;q-=step)pos.splice(1,0,q);
+      for(i=0;i<na;i++)for(var j=0;j<na;j++){if((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0))continue;
+        for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++)setF(pos[i]+dx2,pos[j]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!=1);}}
+    function format(mask){var data=(0<<3)|mask,r=data;for(var t=0;t<10;t++)r=(r<<1)^((r>>>9)*0x537);var bt=((data<<10)|r)^0x5412;
+      function g(n){return ((bt>>>n)&1)!=0;}
+      for(var t2=0;t2<=5;t2++)setF(8,t2,g(t2));setF(8,7,g(6));setF(8,8,g(7));setF(7,8,g(8));
+      for(t2=9;t2<15;t2++)setF(14-t2,8,g(t2));for(t2=0;t2<8;t2++)setF(size-1-t2,8,g(t2));for(t2=8;t2<15;t2++)setF(8,size-15+t2,g(t2));setF(8,size-8,true);}
+    format(0);
+    if(v>=7){var r2=v;for(var t=0;t<12;t++)r2=(r2<<1)^((r2>>>11)*0x1F25);var vb=(v<<12)|r2;
+      for(t=0;t<18;t++){var bit=((vb>>>t)&1)!=0,a=size-11+t%3,bb=Math.floor(t/3);setF(a,bb,bit);setF(bb,a,bit);}}
+    var idx=0;
+    for(var right=size-1;right>=1;right-=2){if(right==6)right=5;
+      for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){var x=right-j,up=((right+1)&2)==0,y=up?size-1-vert:vert;
+        if(!F[y][x]&&idx<cw.length*8){M[y][x]=((cw[idx>>>3]>>>(7-(idx&7)))&1)!=0;idx++;}}}
+    var masks=[function(x,y){return (x+y)%2==0;},function(x,y){return y%2==0;},function(x,y){return x%3==0;},function(x,y){return (x+y)%3==0;},
+      function(x,y){return (Math.floor(x/3)+Math.floor(y/2))%2==0;},function(x,y){return x*y%2+x*y%3==0;},function(x,y){return (x*y%2+x*y%3)%2==0;},function(x,y){return ((x+y)%2+x*y%3)%2==0;}];
+    function apply(m){for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!F[y][x]&&masks[m](x,y))M[y][x]=!M[y][x];}
+    function penalty(){var s=0,dark=0,x,y,run,c;
+      for(y=0;y<size;y++){run=1;for(x=1;x<size;x++){if(M[y][x]==M[y][x-1]){run++;if(run==5)s+=3;else if(run>5)s++;}else run=1;}}
+      for(x=0;x<size;x++){run=1;for(y=1;y<size;y++){if(M[y][x]==M[y-1][x]){run++;if(run==5)s+=3;else if(run>5)s++;}else run=1;}}
+      for(y=0;y<size-1;y++)for(x=0;x<size-1;x++){c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])s+=3;}
+      for(y=0;y<size;y++)for(x=0;x<size;x++)if(M[y][x])dark++;
+      s+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return s;}
+    var best=0,bestP=Infinity;
+    for(var m=0;m<8;m++){apply(m);format(m);var pp=penalty();if(pp<bestP){bestP=pp;best=m;}apply(m);}
+    apply(best);format(best);
+    return {size:size,modules:M,version:v};
+  }
+  function svg(text,label){
+    var q=encode(text),n=q.size+8,d='';
+    for(var y=0;y<q.size;y++)for(var x=0;x<q.size;x++)if(q.modules[y][x])d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="'+(label||'QR Code')+'"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+  }
+  return {encode:encode,svg:svg};
+})();
+</script>
+<script>
+(function(){
+  var KEY='uiux-interview-kit-v1';
+  var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){st={};}
+  st.c=st.c||{};st.r=st.r||[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var routes=[].slice.call(document.querySelectorAll('#picker input'));
+  var checks=[].slice.call(document.querySelectorAll('.check input'));
+  routes.forEach(function(r){r.checked=st.r.indexOf(r.value)>-1;});
+  checks.forEach(function(c){c.checked=!!st.c[c.dataset.id];});
+  function applyRoutes(){
+    var on=routes.filter(function(r){return r.checked;}).map(function(r){return r.value;});
+    st.r=on;
+    document.querySelectorAll('[data-route]').forEach(function(el){
+      var rs=el.getAttribute('data-route').split(' ');
+      el.hidden=on.length>0&&!rs.some(function(x){return on.indexOf(x)>-1;});
+    });
+  }
+  function visible(el){return !el.closest('[hidden]');}
+  function update(){
+    var vis=checks.filter(visible),done=vis.filter(function(c){return c.checked;});
+    document.getElementById('prog-text').textContent='已勾 '+done.length+' / '+vis.length;
+    document.getElementById('prog-bar').style.width=(vis.length?done.length/vis.length*100:0)+'%';
+    document.querySelectorAll('.list').forEach(function(l){
+      var v=[].slice.call(l.querySelectorAll('.check input')).filter(visible);
+      var d=v.filter(function(c){return c.checked;}).length;
+      l.querySelector('.count').textContent=v.length?(d===v.length?'完成 ':'')+d+' / '+v.length:'';
+      l.classList.toggle('done',v.length>0&&d===v.length);
+    });
+  }
+  routes.forEach(function(r){r.addEventListener('change',function(){applyRoutes();update();save();});});
+  checks.forEach(function(c){c.addEventListener('change',function(){st.c[c.dataset.id]=c.checked;update();save();});});
+  document.getElementById('reset').addEventListener('click',function(){
+    checks.forEach(function(c){c.checked=false;});st.c={};update();save();
+  });
+  document.getElementById('print-lists').addEventListener('click',function(){
+    document.body.classList.add('print-lists');print();
+  });
+  addEventListener('afterprint',function(){document.body.classList.remove('print-lists');});
+  var qf=['qr-name','qr-t1','qr-u1','qr-t2','qr-u2','qr-t3','qr-u3'];
+  st.q=st.q||{};
+  qf.forEach(function(id){var el=document.getElementById(id);if(st.q[id]!=null)el.value=st.q[id];el.addEventListener('input',function(){st.q[id]=el.value;save();drawQR();});});
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function drawQR(){
+    var name=document.getElementById('qr-name').value.trim(),items=[],bad=[];
+    [1,2,3].forEach(function(n){var u=document.getElementById('qr-u'+n).value.trim(),t=document.getElementById('qr-t'+n).value.trim();
+      if(!u)return;if(!/^https:\/\/\S+$/.test(u)){bad.push(n);return;}items.push({t:t,u:u});});
+    document.getElementById('qr-msg').textContent=bad.length?'第 '+bad.join('、')+' 個網址要用 https:// 開頭，中間不能有空格。':'';
+    var html=name?'<p class="qn">'+esc(name)+'</p>':'';
+    if(!items.length)html+='<p class="qe">貼上網址後，QR Code 會出現在這裡。</p>';
+    items.forEach(function(it){var s='';try{s=QR.svg(it.u,(it.t||'網址')+' 的 QR Code');}catch(e){s='<p class="qe">網址太長，做不出 QR Code。</p>';}
+      html+='<div class="qi">'+s+(it.t?'<div class="qt">'+esc(it.t)+'</div>':'')+'<div class="qu">'+esc(it.u)+'</div></div>';});
+    document.getElementById('qr-card').innerHTML=html;
+    document.getElementById('qr-sheet').innerHTML=new Array(5).join('<div class="qcard">'+html+'</div>');
+    document.getElementById('qr-print').disabled=!items.length;
+  }
+  document.getElementById('qr-print').addEventListener('click',function(){document.body.classList.add('print-qr');print();});
+  addEventListener('afterprint',function(){document.body.classList.remove('print-qr');});
+  drawQR();
+  applyRoutes();update();
+})();
+</script>
+</body>
 </html>
