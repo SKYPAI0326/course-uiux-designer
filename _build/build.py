@@ -664,6 +664,10 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
     rows.append('<tr class="is-extra"><td class="unit-no">面試</td><td class="unit-name">'
                 '<a class="unit-link" href="portfolio-pack/interview.html">帶作品集去面試：怎麼介紹、印哪些、怎麼講 AI 幫了什麼</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
+    # 換一套內容題目包（獨立頁，不由本程式產生）：同收尾包，不用 is-open
+    rows.append('<tr class="is-extra"><td class="unit-no">換內容</td><td class="unit-name">'
+                '<a class="unit-link" href="content-packs/index.html">換一套內容：8 組題目包，讓你的 App 和同學不一樣</a></td>'
+                '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     first_no = min(opened)
     ch, lead, toc = opened[first_no]
     ch_label = f"第{cn_num(first_no)}章"
