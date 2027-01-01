@@ -9,6 +9,8 @@
     該章只開放一部分時設 "partial": true，最後一份的下一頁按鈕不說「這一章做完了」。
   同一篇兩種都有就失敗。目錄一律是 _src/目錄.tpl（導覽，不在定稿範圍）。
   附錄「附-*」（定稿）：列在目錄，輸出成 CH{n}-appendix.html；不進上一節／下一節的順序，也不列在課程首頁，只有回目錄。
+  附加單元（chapters.json 的 "extras"，例如 EX1）：建法同一章，檔名用 "prefix"（EX1-0.html…），頁面標籤用 "label"（附加單元）；
+    不算進 16 章、不進課程地圖（course-ux.js 的章節抽屜），首頁列在「附加」區；最後一節的下一頁回課程總目錄。
   下載檔：正文的 href="下載/<檔名>" 指向 <章>/下載/<檔名>，原樣複製到輸出的 <章輸出資料夾>/下載/，連結不改寫、只加 download 屬性；來源缺檔就失敗。
 
 用法（在本倉 course-uiux-designer 根目錄執行）：
@@ -161,15 +163,19 @@ def export_webp(src_path, rel_key, img_dir, cache):
     fname = f"{stem_ascii}-{h}.webp" if stem_ascii else f"img-{h}.webp"
     img_dir.mkdir(parents=True, exist_ok=True)
     out_path = img_dir / fname
-    with Image.open(src_path) as im:
-        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
-            im = im.convert("RGBA")
-        else:
-            im = im.convert("RGB")
-        if im.width > IMG_MAX_WIDTH:
-            im = im.resize((IMG_MAX_WIDTH, round(im.height * IMG_MAX_WIDTH / im.width)), Image.LANCZOS)
-        w, ht = im.size
-        im.save(out_path, "WEBP", quality=IMG_WEBP_QUALITY, method=4)
+    if out_path.is_file() and out_path.stat().st_mtime >= src_path.stat().st_mtime:
+        with Image.open(out_path) as im:
+            w, ht = im.size
+    else:
+        with Image.open(src_path) as im:
+            if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+                im = im.convert("RGBA")
+            else:
+                im = im.convert("RGB")
+            if im.width > IMG_MAX_WIDTH:
+                im = im.resize((IMG_MAX_WIDTH, round(im.height * IMG_MAX_WIDTH / im.width)), Image.LANCZOS)
+            w, ht = im.size
+            im.save(out_path, "WEBP", quality=IMG_WEBP_QUALITY, method=4)
     res = (f"img/{fname}", w, ht)
     cache[rel_key] = res
     return res
@@ -329,17 +335,18 @@ def parse_toc(main):
     return items
 
 
-def out_name(stem, ch_no):
+def out_name(stem, prefix):
+    """prefix：一般章是 CH{n}，附加單元是 chapters.json 的 "prefix"（例如 EX1）。"""
     if stem == "目錄":
         return "index.html"
     if stem.startswith("附-"):
-        return f"CH{ch_no}-appendix.html"
+        return f"{prefix}-appendix.html"
     m = re.match(r"^R0-", stem)
     if m:
-        return f"CH{ch_no}-0.html"
+        return f"{prefix}-0.html"
     m = re.match(r"^L(\d+)-", stem)
     if m:
-        return f"CH{ch_no}-{int(m.group(1))}.html"
+        return f"{prefix}-{int(m.group(1))}.html"
     fail(f"不認得的講義檔名：{stem}（只支援 R0-*、L<數字>-*、附-*、目錄）")
 
 
@@ -472,8 +479,10 @@ def pager(prev, nxt, extra=None):
 
 
 # ── 建置 ─────────────────────────────────────────────
-def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None):
-    n = ch["no"]
+def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None, extra_unit=False):
+    # extra_unit：附加單元（chapters.json 的 "extras"），用 code／prefix／label 取代章號
+    n = ch["code"] if extra_unit else ch["no"]
+    prefix = ch["prefix"] if extra_unit else f"CH{n}"
     src = src_root / ch["src"] / "_src"
     chap_dir = src_root / ch["src"]
     if not src.is_dir():
@@ -486,9 +495,9 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
     toc = parse_toc(toc_tpl["main"])
     name_map = {"目錄.html": "index.html"}
     for stem in tpls:
-        name_map[f"{stem}.html"] = out_name(stem, n)
+        name_map[f"{stem}.html"] = out_name(stem, prefix)
     if len([s for s in tpls if s.startswith("附-")]) > 1:
-        fail(f"{ch['src']} 只支援一篇附錄（附-*），輸出檔名 CH{n}-appendix.html")
+        fail(f"{ch['src']} 只支援一篇附錄（附-*），輸出檔名 {prefix}-appendix.html")
     toc_stems = [it["href"][:-5] for it in toc]
     missing = [s for s in toc_stems if s not in tpls]
     extra = [s for s in tpls if s != "目錄" and s not in toc_stems]
@@ -497,7 +506,7 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
     if extra:
         fail(f"有講義沒列在目錄：{extra}")
 
-    ch_label = f"第{cn_num(n)}章"
+    ch_label = ch["label"] if extra_unit else f"第{cn_num(n)}章"
     dest = out_dir / ch["dir"]
     dest.mkdir(parents=True, exist_ok=True)
     img_dir = dest / "img"
@@ -573,6 +582,9 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
             elif not ch.get("partial") and next_ch:
                 nav_extra = ("index.html", f"回到{ch_label}目錄")
                 nxt = (f"../{next_ch['dir']}/index.html", f"下一章：第{cn_num(next_ch['no'])}章｜{next_ch['title']}")
+            elif extra_unit and not ch.get("partial"):
+                nav_extra = ("index.html", f"回到{ch_label}目錄")
+                nxt = ("../index.html", f"這個{ch_label}做完了，回到課程總目錄")
             else:
                 nxt = ("index.html", f"目前開放到這一節，回到{ch_label}目錄" if ch.get("partial")
                        else f"這一章做完了，回到{ch_label}目錄")
@@ -625,7 +637,7 @@ def verify_main(out, tpl_main, name_map, where):
         fail(f"{where} 的 <main> 內容和來源不同，位置 {i}：\n來源：{exp[i-40:i+60]!r}\n輸出：{got[i-40:i+60]!r}")
 
 
-def build_home(cfg, manifest, out_dir, theme, built, opened):
+def build_home(cfg, manifest, out_dir, theme, built, opened, extras=()):
     """課程總目錄：舊版首頁的 hero＋從哪裡開始＋總覽表。opened = {章號: (章設定, 目錄lead, [(檔名, 目錄項)])}。"""
     e = html.escape
     chapters, phases = manifest["chapters"], manifest["phases"]
@@ -649,6 +661,14 @@ def build_home(cfg, manifest, out_dir, theme, built, opened):
                             f'<td class="unit-status"><span class="status-soon">陸續開放中</span></td></tr>')
     # 3 小時收尾包（獨立頁，不由本程式產生）：不用 is-open，才不算進首頁進度與章節篩選
     rows.append('<tr><th class="phase-heading" colspan="3" scope="colgroup">附加</th></tr>')
+    # 附加單元（chapters.json 的 extras，本程式產生）：列出各節，同樣用 is-extra，不算進 16 章的進度與篩選
+    for ex, _, toc in extras:
+        parts = "".join(f'<li><a href="{ex["dir"]}/{f}"><span class="pn">{e(it["no"])}</span>{e(it["t"])}</a></li>'
+                        for f, it in toc)
+        rows.append(f'<tr class="is-extra"><td class="unit-no">{e(ex["label"])}</td><td class="unit-name">'
+                    f'<a class="unit-link" href="{ex["dir"]}/index.html">{e(ex["title"])}</a>'
+                    f'<ol class="unit-parts">{parts}</ol></td>'
+                    '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     rows.append('<tr class="is-extra"><td class="unit-no">收尾包</td><td class="unit-name">'
                 '<a class="unit-link" href="portfolio-pack/index.html">3 小時完成一頁作品集</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
@@ -709,12 +729,13 @@ def write_course_ux(out_dir, course_map):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(COURSE_DIR))
+    ap.add_argument("--source", default=None, help="講義來源根目錄（預設讀 chapters.json 的 source_root）")
     args = ap.parse_args()
     out_dir = Path(args.out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((HERE / "chapters.json").read_text(encoding="utf-8"))
     cfg = manifest["course"]
-    src_root = (REPO / manifest["source_root"]).resolve()
+    src_root = Path(args.source).resolve() if args.source else (REPO / manifest["source_root"]).resolve()
     theme = (HERE / "theme.css").read_text(encoding="utf-8")
     built = datetime.date.today().isoformat()
     report, opened, course_map = [], {}, {}
@@ -731,11 +752,19 @@ def main():
             fail(f"第 {ch['no']} 章 status 只能是 open 或 soon")
     if not opened:
         fail("至少要有一章 status=open")
+    # 附加單元：不進 next_by_no（第十六章的導覽不變）、不進 course_map（抽屜只認數字章號）
+    extras = []
+    for ex in manifest.get("extras", []):
+        if ex["status"] == "open":
+            lead, toc, _ = build_chapter(cfg, ex, src_root, out_dir, theme, built, report, extra_unit=True)
+            extras.append((ex, lead, toc))
+        elif ex["status"] != "soon":
+            fail(f"附加單元 {ex['code']} status 只能是 open 或 soon")
     stale = [k for k in (_CONCEPT_MAP or {}) if not k.startswith("_") and k not in _CONCEPT_MAP_USED]
     if stale:
         fail(f"concept-map.json 有對不到任何講義頁的鍵：{stale}")
     write_course_ux(out_dir, course_map)
-    build_home(cfg, manifest, out_dir, theme, built, opened)
+    build_home(cfg, manifest, out_dir, theme, built, opened, extras)
     print(f"輸出到：{out_dir}")
     print(f"{'檔案':<22}{'圖片':>4}{'大小':>10}  來源")  # 每頁都已注入本課密碼關卡
     for f, stem, nimg, size in report:

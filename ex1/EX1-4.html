@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附加單元｜第 4 節：確認和失敗，做成對話框的兩個變體｜UI/UX 設計師</title>
+<meta name="description" content="第十二章第 3 節做完成失敗的對話框時，是在使用處把勾換成 x、換成紅色、藏起「取消」。這一節把那個樣子收進主元件，Dialog 變成確認、失敗兩個變體，第十二章的失敗對話框改選失敗。最後把這個附加單元學的三種層，寫進規則表。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="弄一下工作室">
+<meta property="og:title" content="附加單元｜第 4 節：確認和失敗，做成對話框的兩個變體｜UI/UX 設計師">
+<meta property="og:description" content="第十二章第 3 節做完成失敗的對話框時，是在使用處把勾換成 x、換成紅色、藏起「取消」。這一節把那個樣子收進主元件，Dialog 變成確認、失敗兩個變體，第十二章的失敗對話框改選失敗。最後把這個附加單元學的三種層，寫進規則表。">
+<meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/ex1/EX1-4.html">
+<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="附加單元｜第 4 節：確認和失敗，做成對話框的兩個變體｜UI/UX 設計師">
+<meta name="twitter:description" content="第十二章第 3 節做完成失敗的對話框時，是在使用處把勾換成 x、換成紅色、藏起「取消」。這一節把那個樣子收進主元件，Dialog 變成確認、失敗兩個變體，第十二章的失敗對話框改選失敗。最後把這個附加單元學的三種層，寫進規則表。">
+<link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/ex1/EX1-4.html">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>:root{--bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;--ink:#344552;--muted:#52667A;--faint:#5B6E82;--accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;--tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);--bad:#B42318;--warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;--ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;--kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;--topbar-bg:rgba(247,250,252,.97);--overlay-bg:rgba(15,23,32,.84);--topbar-h:56px;--w:780px;--serif:'Shippori Mincho',serif;--sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--text:var(--ink);--primary:var(--accent);--soft:var(--surface)}html[data-theme="warm"]{--bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;--ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;--accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;--tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);--warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;--ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;--kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;--topbar-bg:rgba(250,247,241,.97)}html[data-theme="dark"]{--bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;--ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;--accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;--tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);--bad:#F87171;--warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;--ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;--kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;--topbar-bg:rgba(19,25,32,.97);--overlay-bg:rgba(7,11,16,.9)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:106.25%}html[data-font="sm"]{font-size:97%}html[data-font="lg"]{font-size:116%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}a:where(:visited){color:var(--visited)}a:where(:hover,:active){color:var(--accent-dark)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ux-top-tools .tag{margin-left:0}.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}main>.cap:first-child{margin:0 0 22px}main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}h2.sub{margin-top:52px}h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}p{margin:0 0 1.2em}ul,ol{padding-left:1.45rem;margin:14px 0 18px}li{margin:8px 0}.cap{font-size:.85rem;color:var(--muted);line-height:1.7}.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}.part[style*="margin-top:0"]{border-top:0;padding-top:0}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}.eg p:last-child{margin-bottom:0}.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}.see b{color:var(--accent-dark)}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}th{background:var(--surface);color:var(--ink);font-weight:700}@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}details:hover{border-color:var(--line-strong)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}details[open] summary::after{content:"−"}details p:last-child{margin-bottom:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}.btn:hover{background:var(--accent-dark)}.btn:active{background:var(--visited)}.btn::after{content:"↗";font-weight:400}.btn.go::after{content:"→"}.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}.toc li{margin:0;border-bottom:1px solid var(--line)}.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}.toc a:hover{background:var(--card)}.toc a:hover .t{color:var(--accent-dark)}.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}.checker .row{display:flex;flex-wrap:wrap;gap:12px}.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}.checker input:hover{border-color:var(--faint)}.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}.checker .preview .p1{font-size:16px;line-height:24px}.checker .preview .p2{font-size:14px;line-height:22px}.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}.checker .pass{background:var(--accent)}.checker .fail{background:var(--bad);color:#fff}.checker .err{color:var(--bad);font-size:1rem}.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}.nav .nav-right a.primary{margin-left:0}.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}.footer small{margin-left:auto;color:var(--faint)}.home{max-width:980px;padding-top:0}.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}.home .section{padding:48px 0;border-bottom:1px solid var(--line)}.home .section:last-child{border-bottom:0}.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}.start-copy{max-width:720px;color:var(--muted);margin:0}.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}.overview-table td{color:var(--muted);line-height:1.7}.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}.overview-table .unit-status{width:16%;white-space:nowrap}.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}.unit-parts li{margin:0 0 4px;break-inside:avoid}.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}.status-open{border-color:var(--accent);color:var(--accent-dark)}.status-soon{color:var(--muted);background:var(--surface)}.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}.pair figure{flex:1 1 0;min-width:0}.pair img{max-width:100%;height:auto}@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}main[data-正文] [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}main[data-正文] [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}main[data-正文] [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}main[data-正文] section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}main[data-正文] section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}main[data-正文] section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}main[data-正文] [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}main[data-正文] section[data-kind="重點"]>:last-child,main[data-正文] section[data-kind="讀完之後"]>:last-child{margin-bottom:0}main[data-正文] [data-kind="範例"],main[data-正文] blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}main[data-正文] blockquote p:last-of-type{margin-bottom:0}main[data-正文] cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}main[data-正文] [data-kind="圖說"],main[data-正文] [data-kind="註"],main[data-正文] figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}main[data-正文] figure{margin:16px 0}main[data-正文] figure>img,main[data-正文] figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}main[data-正文] figcaption{margin-top:6px}main[data-正文] a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}main[data-正文] a[data-kind="按鈕"]:hover{background:var(--accent-dark)}main[data-正文] a[data-kind="按鈕"]:active{background:var(--visited)}main[data-正文] a[data-kind="按鈕"]::after{content:"↗";font-weight:400}main[data-正文] a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}main[data-正文] span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}main[data-正文] pre[data-kind="複製"],main[data-正文] code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}figure[data-kind="示意"]{margin:20px 0}figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}main[data-正文] [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}.ux-concept-body[hidden]{display:none}main[data-正文] [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}.ux-meta-item{font-variant-numeric:tabular-nums}.ux-meta-prog{color:var(--accent-dark);font-weight:700}.ux-meta-time{color:var(--muted)}.ux-meta-sep{color:var(--faint)}.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.ux-resume-step[hidden]{display:none}.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}.ux-jump-group-title:first-child{margin-top:0}.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.ux-jump-list li{margin:0}.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}.ux-jump-link.is-done .ux-jt{color:var(--muted)}.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}.ux-jump-break{color:var(--accent-dark);font-weight:500}.ux-jump-rescue{color:var(--warn-ink);font-weight:700}.ux-pop-wrap{position:relative}.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}.ux-popover .ux-jump-list{grid-template-columns:1fr}.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}.ux-pref-group{margin-bottom:12px}.ux-pref-group:last-child{margin-bottom:0}.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}.ux-seg button:hover{border-color:var(--accent)}.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}.ux-side-rail{display:none}@media (min-width:1240px){.ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}.ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}.ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}.ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}.ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}.ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}.ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}.ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}.ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}.ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}.ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}.ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}.ux-side-body[hidden]{display:none}.ux-side-rail .ux-jump-list{grid-template-columns:1fr}.ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}.ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}.ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}}.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}.ux-step-now[hidden]{display:none}.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}main[data-正文] section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}main[data-正文] section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}main[data-正文] section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}main[data-正文] section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}main[data-正文] section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}.ux-sub-li:hover{background:var(--tint)}.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}.ux-sub-li.is-checked{color:var(--muted)}.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}.ux-zoom-wrap{position:relative;margin:14px 0}.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}.ux-zoom-img{cursor:zoom-in}.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}.ux-lightbox[hidden]{display:none}.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}.ux-lb-actions{display:flex;align-items:center;gap:8px}.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}.ux-lb-btn:hover{background:rgba(255,255,255,.26)}.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}.ux-copy-p{align-items:center}.ux-copy-p>code{padding:6px 10px}.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}a.ux-ref:hover{color:var(--accent)}a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ux-filter-count{font-size:.82rem;color:var(--muted)}.ux-hidden{display:none !important}.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}.ux-drawer-backdrop[hidden]{display:none}.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}.ux-drawer-lessons{list-style:none;margin:0;padding:0}.ux-drawer-lessons li{margin:2px 0}.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}.ux-modal-backdrop[hidden]{display:none}.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ux-return-pill:hover{background:var(--accent-dark)}.ux-return-pill[hidden]{display:none}.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}.ux-toast.is-show{opacity:1}@media (max-width:720px){main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}main[data-正文] section[data-kind="重點"],main[data-正文] section[data-kind="讀完之後"]{padding:16px 18px}.footer{display:block;padding:22px 20px}.footer small{display:block;margin:6px 0 0}h1{font-size:1.7rem;max-width:none}h2{font-size:1.3rem}.step{padding:18px 16px 8px}.step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}.step .num{width:28px;height:28px;font-size:.88rem}.box{padding:16px 18px}.toc a{grid-template-columns:64px 1fr;padding:12px 4px}.home .hero{padding:40px 0 34px}.home .hero h1{font-size:1.95rem}.home .section{padding:40px 0}.start-panel{padding:22px 18px}.unit-parts{columns:1}.overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}.overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.overview-table tr{border-top:1px solid var(--line);padding:12px 0}.overview-table td{border:0;padding:3px 12px;width:auto !important}.overview-table tr:has(.phase-heading){border-top:0;padding:0}.overview-table .phase-heading{border-top:2px solid var(--accent)}.ux-jump-list{grid-template-columns:1fr}.ux-top-tools{margin-left:0;width:100%}.ux-return-pill{right:14px;bottom:14px}}@media (pointer:coarse){.ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}.ux-copy-inline{min-height:36px}}@media (prefers-reduced-motion:reduce){*{transition:none !important}}@media print{.topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}body{background:#fff;color:#000}.ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main[data-正文] section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('uiux_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
+</head>
+<body>
+<style id="_gs">
+#_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
+#_gate-field{position:relative;display:flex;align-items:center}
+#_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus-visible{border-color:var(--accent,#1e736b);background:var(--card,#fcfdfe);outline:2px solid var(--accent,#1e736b);outline-offset:2px}
+#_gate-eye{position:absolute;right:6px;min-height:32px;padding:4px 8px;border:1px solid var(--line,#dee7ef);border-radius:4px;background:var(--card,#fcfdfe);color:var(--muted,#52667a);font-size:.75rem;font-family:inherit;cursor:pointer}
+#_gate-eye:hover{border-color:var(--accent,#1e736b);color:var(--accent-dark,#155953)}
+#_gate-btn{margin-top:12px;width:100%;min-height:44px;padding:11px;background:var(--accent,#1e736b);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.88rem;font-weight:500;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:var(--accent-dark,#155953)}
+#_gate-err{font-size:.8rem;color:var(--bad,#b42318);margin-top:10px;min-height:18px}
+</style>
+<div id="_gate" role="dialog" aria-modal="true" aria-labelledby="_gate-title">
+  <div id="_gate-box">
+    <div id="_gate-title">弄一下工作室</div>
+    <label id="_gate-sub" for="_gate-input">課程專屬講義<br>請輸入課程密碼</label>
+    <div id="_gate-field">
+      <input id="_gate-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button id="_gate-eye" type="button" aria-label="顯示密碼" aria-pressed="false">顯示</button>
+    </div>
+    <button id="_gate-btn" type="button" onclick="_gc()">進入課程</button>
+    <div id="_gate-err" role="alert" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+
+<a href="#main" class="skip-link">跳至主要內容</a>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">附加單元 · 第 4 節</span></header>
+<main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜附加單元｜第 4 節</p>
+<h1>附加單元｜第 4 節：確認和失敗，做成對話框的兩個變體</h1>
+<p data-kind="導言">第十二章第 3 節做完成失敗的對話框時，是在使用處把勾換成 x、換成紅色、藏起「取消」。這一節把那個樣子收進主元件，Dialog 變成確認、失敗兩個變體，第十二章的失敗對話框改選失敗。最後把這個附加單元學的三種層，寫進規則表。</p>
+<p><strong>學完第 4 節，你會</strong>：說得出一種層有另一種樣子時，什麼時候收進主元件做成變體，什麼時候留在使用處改；在 Dialog 主元件加一個變體，分成確認、失敗兩種；讓第十二章的失敗對話框改用失敗那一個，播放時照樣接得上；在規則表寫下對話框、底部面板、Toast 各是哪一種層、點外面關不關、什麼時候用。</p>
+
+<p data-kind="段">失敗的樣子，收進主元件</p>
+<p>第五章做按鈕的時候，一般、滑過、按下、停用是同一個元件的幾個變體。第 3 節的 Toast 也照這樣分成成功、警告。對話框也有兩種樣子：確認的那一個是綠色的勾、兩顆按鈕；失敗的那一個是紅色的 x、一顆「關閉」。</p>
+<p>第十二章第 3 節只有一個失敗的對話框，所以直接在使用處改。規則表「覆寫」那一行還特別補了一句，說它是例外。</p>
+<p>很多 App 的「已送出」和「送出失敗」視窗，框的大小、位置都一樣，換的只是圖示、顏色和按鈕。這種會在好幾個地方用到的樣子，就收進主元件。只有一處不一樣的，例如每個對話框各自的字，留在使用處改。</p>
+<p>收進主元件以後，下一個要做失敗對話框的地方，放一個 Dialog，在右側選失敗，圖示、顏色、按鈕就都對了。剩下兩件和第十二章一樣在使用處做：打失敗的字，把「關閉」接上 Close overlay。之後想調整失敗的樣子，只改主元件裡的失敗那一個。</p>
+<p>加變體的做法和第 3 節第 1～4 步一樣，差在對話框比較高，新的變體會蓋到下面的元件。</p>
+
+<p data-kind="段">字還是在使用處改</p>
+<p>對話框的標題和說明，是第八章做的 Title、Description 兩個屬性。加了變體以後，這兩個屬性由整組共用，主元件裡只有一組字。所以 Components 裡的失敗那一個，寫的也是「把這件任務標記為完成？」。</p>
+<p>這和第 3 節的 Toast 一樣，字在使用處改。第十二章的失敗對話框，標題「這件任務沒有標記成功」本來就是在使用處打的，這一節不用動。</p>
+
+<p data-kind="段">新的變體會蓋到下面的元件</p>
+<p>Add variant 加出來的變體，排在原本那一個的正下方。Dialog 高 360，下面緊接著 Tab item、Tab bar、Header 這些元件，新的那一個會整個蓋上去。</p>
+<p>所以整組對話框要移到 Components 的最下面，放在最後一個元件 Nav item 的下面。Components 原本的高度放不下，先把它拉高，再移整組。</p>
+<p data-kind="範例">Nav item 的下緣：2841<br>整組對話框的新位置：Y 2880（Nav item 下面空約 40）<br>整組對話框的高：780<br>Components 要的高：2880 ＋ 780 ＋ 40 ＝ 3700（原本是 2880）</p>
+
+<p data-kind="段">使用處選失敗，看起來不會變</p>
+<p>第十二章的失敗對話框，已經在使用處換過圖示、顏色，藏過「取消」。它改選失敗，畫面看起來一模一樣，因為失敗那一個本來就長這樣。</p>
+<p>使用處換過的圖示、顏色、藏起的按鈕，和失敗那一個一樣，Figma 就不再記成使用處的改動，改成照主元件。哪天選回確認，Figma 會把它們補回來，樣子還是紅色的 x。</p>
+<p>標題、說明的字，「關閉」接的 Close overlay，失敗那一個沒有，這些一直記在使用處。第二件確認對話框的「標記為完成」，連線也在使用處，照樣用 Swap overlay 換成失敗的對話框。改完播一次確認。</p>
+
+<p data-kind="段">第十五章的規格表不用改</p>
+<p>第十五章第 1 節量對話框，量的是 Overlay / 確認完成 裡的 Dialog：寬 354 固定，高跟著內容，360。改成變體以後，它還是確認，右側多一列 State，寬高的數字都一樣。規格表 Dialog 那一列不用改，開場說過，它只是沒有寫到失敗那一個。</p>
+
+<p data-kind="段">三種層，寫進規則表</p>
+<p>原型裡接了三種蓋上來的層。底部面板是第 1 節，Toast 的成功、警告是第 3 節，對話框是第十二章做的，這一節整理成兩個變體。開場比的四種裡，選單在第 2 節只畫成比較畫面，原型沒有接，所以「原型」這裡只寫三種。第 2 節選了選單的人，理由已經寫在規則表第 9 行。</p>
+<p>每一種寫三件事：是哪一種層、點外面關不關、什麼時候用。</p>
+<table>
+<thead><tr><th>哪一種層</th><th>點外面</th><th>什麼時候用</th></tr></thead>
+<tbody>
+<tr><td>對話框：確認、失敗</td><td>不關</td><td>要先回答才能往下，或是沒做成，要讓人先知道</td></tr>
+<tr><td>底部面板：選專案</td><td>關</td><td>從一格裡挑一個，挑錯了再點一次重挑</td></tr>
+<tr><td>Toast：成功、警告</td><td>不關，過 4 秒自己收起</td><td>做完了，看一眼就好，不用回答</td></tr>
+</tbody>
+</table>
+<p>規則表改三個地方。「覆寫」那一行，失敗對話框的例外改成變體的寫法。「回饋方式」那一行，補上警告和失敗，這是第 3 節說好留到這一節的。「原型」底下那段字，最後加三行，每一行寫一種層。</p>
+<p>三行裡也記下當初怎麼設，下次照著做：對話框的 Centered、Background 不勾是第十二章第 1 節；底部面板的 Bottom center、Move in ↑、勾 Background 是第 1 節；Toast 放在浮動按鈕上方 24、4 秒後用 Navigate to 換回清單是第 3 節。</p>
+<p>字變多了，下面的小標「原型」和它底下那段字不會自己往下移。照第 2 節第 10 步的算法，重算一次位置和高度。</p>
+
+<p data-kind="段">做錯了怎麼退</p>
+<p><strong>使用處換成失敗之後，播放斷了</strong>：在 Layers 點 Overlay / 完成失敗 裡的 Dialog，State 選回確認。換回來，樣子、字、連線都和換之前一樣。再播一次，還是斷的，就是連線的問題，照第十二章第 3 節的常見問題查。</p>
+<p><strong>改到了確認那一個</strong>：如果 Overlay / 確認完成、Overlay / 確認完成 · 第二件、第八章的 Screen / Confirm，這三個確認對話框也變紅、少了「取消」，就是改到確認那一個了。馬上按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 點 Dialog 底下的失敗，再改一次。</p>
+<p><strong>Add variant 加錯了</strong>：按 Cmd+Z（Windows 是 Ctrl+Z），退回原本的單一主元件。</p>
+<p><strong>規則表的字換錯了</strong>：按 Cmd+Z（Windows 是 Ctrl+Z）退回去，再換一次。</p>
+<p><strong>改了好幾下，想退回去</strong>：按 Cmd+Z（Windows 是 Ctrl+Z），一下退一步。</p>
+
+<p data-kind="段">動手</p>
+<section data-kind="步驟" data-label="1">
+<h3>Dialog 主元件加一個變體</h3>
+<ul>
+<li>在 Layers 展開主線、Components，點 Dialog，按 Shift+2（Windows 也是 Shift+2），畫布移到 Dialog。</li>
+<li>在畫布的 Dialog 上按右鍵，點 Main component，再點 Add variant。</li>
+</ul>
+<figure><img src="img/L4-01-1773b71a.webp" width="1440" height="1080" decoding="async" alt="畫布上 Dialog 按右鍵的選單，Main component 那一列亮起，標 ①；右邊冒出的子選單兩項 Publish selected components 和 Add variant，Add variant 標 ②"></figure>
+<p data-kind="看到">做完會看到：Dialog 外面多一圈紫色虛線，裡面上下兩個一樣的對話框。Layers 裡 Dialog 底下多了 Variant2、Default 兩列，新的 Variant2 是選著的。</p>
+</section>
+
+<section data-kind="步驟" data-label="2">
+<h3>新的變體改名「失敗」</h3>
+<p>剛加好的變體是選著的。右側 Current variant 底下，Property 1 那一格的 Variant2 已經反白，可以直接打字。</p>
+<ul>
+<li>打「失敗」，按 Return（Windows 是 Enter）。</li>
+</ul>
+<pre data-kind="複製">失敗</pre>
+<figure><img src="img/L4-02-bae4a25b.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Dialog 底下 Variant2、Default 兩列，標 ①；右側 Current variant 的 Property 1 那一格，Variant2 反白，標 ②；畫布上新的對話框在原本那一個下面，蓋住 Tab bar、Header 等元件的名字，標 ③"></figure>
+<p data-kind="看到">做完會看到：Layers 裡的 Variant2 變成失敗。畫布上新的那一個蓋著 Tab bar、Header，第 5、6 步移開。</p>
+</section>
+
+<section data-kind="步驟" data-label="3">
+<h3>屬性改名 State</h3>
+<ul>
+<li>點畫布上紫色虛線框上方的「Dialog」，要點在字上，選起整組。</li>
+<li>右側 Properties 底下，點「Property 1」那一行，名字反白之後，打「State」，按 Return（Windows 是 Enter）。</li>
+</ul>
+<pre data-kind="複製">State</pre>
+<p data-kind="看到">做完會看到：Properties 底下第一行是 State，下面還是 Title、Description 兩行。</p>
+</section>
+
+<section data-kind="步驟" data-label="4">
+<h3>原本那個改名「確認」</h3>
+<ul>
+<li>在 Layers 點 Dialog 底下的 Default。</li>
+<li>右側 Current variant 底下，State 那一格寫著 Default，點一下，改成「確認」，按 Return（Windows 是 Enter）。</li>
+</ul>
+<pre data-kind="複製">確認</pre>
+<p data-kind="看到">做完會看到：Layers 裡 Dialog 底下兩列是失敗和確認。點畫布上方的「Dialog」選起整組，Properties 寫著 State · 確認, 失敗。</p>
+</section>
+
+<section data-kind="步驟" data-label="5">
+<h3>Components 拉高到 3700</h3>
+<ul>
+<li>在 Layers 點主線底下的 Components。</li>
+<li>右側 H 那一格，2880 改成 3700，按 Return（Windows 是 Enter）。</li>
+</ul>
+<pre data-kind="複製">3700</pre>
+<p data-kind="看到">做完會看到：Components 往下變長，最下面空出一大塊。它的下緣還在主線裡面。</p>
+</section>
+
+<section data-kind="步驟" data-label="6">
+<h3>整組對話框移到 Components 最下面</h3>
+<ul>
+<li>在 Layers 點 Components 底下的 Dialog，前面是四個菱形的那一列，選起整組。</li>
+<li>右側 Y 那一格，改成 2880，按 Return（Windows 是 Enter）。</li>
+</ul>
+<pre data-kind="複製">2880</pre>
+<p data-kind="看到">做完會看到：整組對話框在 Nav item 下面，X 20、W 394、H 780。Tab bar、Header 的名字又看得到了，沒有別的元件被蓋住。</p>
+</section>
+
+<section data-kind="步驟" data-label="7">
+<h3>失敗的勾換成 x</h3>
+<ul>
+<li>在 Layers 展開 Dialog 底下的失敗，再展開 Icon，點 Icon / check。</li>
+<li>右側最上面寫著 check，點它右邊的小箭頭，打開 Swap instance。</li>
+<li>在搜尋格打 x，點 Icon / x。清單裡也會出現 Checkbox，不要點它。</li>
+</ul>
+<p data-kind="看到">做完會看到：下面那個對話框的勾換成 x，圓底還是淡綠色。上面確認那一個還是勾。</p>
+</section>
+
+<section data-kind="步驟" data-label="8">
+<h3>圓底和 x 換成 Error 色</h3>
+<p>Selection colors 會列出選起的那一層用到的顏色。圓底那一層選起來，會有兩列：寫著 Primary 的是 x 的線條，Primary Soft 是圓底。</p>
+<ul>
+<li>在 Layers 點失敗底下的 Icon，Icon / x 上面那一層，就是那個圓底。</li>
+<li>右側往下捲到 Selection colors。</li>
+<li>點 Primary 那一列的色塊，在清單上方的搜尋格打 Error，點 Error。</li>
+<li>點 Primary Soft 那一列的色塊，搜尋 Error，點 Error Soft。</li>
+<li>如果清單裡有好幾組 Error，選最上面那一組，那是你這個檔的顏色。</li>
+</ul>
+<figure><img src="img/L4-03-Error-37e564d4.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Dialog、失敗底下的 Icon 選著，標 ①；右側 Selection colors 兩列 Error 和 Error Soft，標 ②；打開的顏色清單搜尋 Error，最上面一組 Error 和 Error Soft，標 ③"></figure>
+<p data-kind="看到">做完會看到：失敗的圓底是淡紅色，x 是紅色。Selection colors 兩列是 Error 和 Error Soft。上面確認那一個還是綠色。</p>
+</section>
+
+<section data-kind="步驟" data-label="9">
+<h3>藏起失敗的「取消」</h3>
+<ul>
+<li>在 Layers 展開失敗底下的 Actions，裡面有兩個 Button，第一個是「取消」。</li>
+<li>滑鼠移到第一個 Button 那一列，點右邊出現的眼睛。</li>
+</ul>
+<p data-kind="看到">做完會看到：Layers 裡第一個 Button 變成淡灰色。失敗的對話框下方只剩一顆「標記為完成」，撐滿整排。</p>
+</section>
+
+<section data-kind="步驟" data-label="10">
+<h3>剩下那顆改成「關閉」</h3>
+<ul>
+<li>在 Layers 點失敗底下 Actions 裡的第二個 Button。</li>
+<li>點右側 Label 那一格，按 Cmd+A（Windows 是 Ctrl+A）全選，打「關閉」，按 Tab（Windows 也是 Tab）。</li>
+</ul>
+<pre data-kind="複製">關閉</pre>
+<figure><img src="img/L4-04-ce21df19.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="選起整組 Dialog，右側 Properties 第一行 State · 確認, 失敗，標 ①；Layers 裡 Dialog 底下的失敗展開，有 Icon / x、Text、Summary、Actions，Actions 裡第一個 Button 藏起，標 ②；畫布上兩個對話框，上面綠色的勾兩顆按鈕，下面紅色的 x 一顆關閉，標題都是把這件任務標記為完成？，標 ③；右側 Y 2880，標 ④"></figure>
+<p data-kind="圖說">圖是做完這一步、選起整組的樣子。</p>
+<p data-kind="看到">做完會看到：失敗的按鈕寫著「關閉」，306 寬，對話框還是 354 × 360。兩個變體的標題都是「把這件任務標記為完成？」，字在使用處改，這樣是對的。</p>
+</section>
+
+<section data-kind="步驟" data-label="11">
+<h3>第十二章的失敗對話框，選失敗</h3>
+<ul>
+<li>在 Layers 展開主線底下的 Overlay / 完成失敗，點 Dialog。右側 State 寫著確認。</li>
+<li>點 State 那一格，選失敗。</li>
+</ul>
+<figure><img src="img/L4-05-a11f45d0.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Layers 裡 Overlay / 完成失敗 底下的 Dialog 選著，標 ①；右側 State 那一格寫著失敗，標 ②；畫布上的對話框是紅色的 x、這件任務沒有標記成功、一顆關閉，標 ③"></figure>
+<p data-kind="看到">做完會看到：State 寫著失敗，畫布上的對話框看起來和換之前一樣：紅色的 x，標題「這件任務沒有標記成功」，一顆「關閉」。</p>
+</section>
+
+<section data-kind="步驟" data-label="12">
+<h3>播放：第二件的完成失敗</h3>
+<ul>
+<li>在 Layers 的主線底下點 Screen / Detail · 第二件，選起這張畫面。</li>
+<li>按 Shift+Space（Windows 也是 Shift+Space），畫布旁開出播放的小視窗。</li>
+<li>按下方的「標記為完成」，再按對話框裡的「標記為完成」，最後按「關閉」。</li>
+<li>看完，點播放小視窗右上角的 ✕ 關掉。</li>
+</ul>
+<p data-kind="看到">做完會看到：確認對話框淡入。按「標記為完成」，對話框在原地換成紅色 x 的那一個，後面一樣暗。按「關閉」，回到第二件的詳情。和第十二章第 3 節播出來的一樣。</p>
+</section>
+
+<section data-kind="步驟" data-label="13">
+<h3>播放：第一件照樣完成</h3>
+<ul>
+<li>在 Layers 的主線底下點 Screen / Detail，按 Shift+Space（Windows 也是 Shift+Space）。</li>
+<li>按下方的「標記為完成」，再按對話框裡的「標記為完成」。</li>
+<li>看完，點播放小視窗右上角的 ✕ 關掉。</li>
+</ul>
+<p data-kind="看到">做完會看到：對話框是綠色的勾和兩顆按鈕。按「標記為完成」，走到清單，第一張卡變成已完成，本週進度變成 6 / 8，和第十二章一樣。</p>
+</section>
+
+<section data-kind="步驟" data-label="14">
+<h3>規則表「覆寫」那一行，換掉例外</h3>
+<ul>
+<li>在畫布空白處點一下，按 Cmd+F（Windows 是 Ctrl+F），左邊打開搜尋格。</li>
+<li>在搜尋格貼上「｜失敗的對話框換圖示 x、Error 色」（「找：」下面那一段），按 Return（Windows 是 Enter）。</li>
+<li>點搜尋格右邊的設定圖示，選 Replace。</li>
+<li>複製「換成：」下面那一段，貼進 Replace with，點 Replace。</li>
+</ul>
+<p>找：</p>
+<pre data-kind="複製">｜失敗的對話框換圖示 x、Error 色</pre>
+<p>換成：</p>
+<pre data-kind="複製">｜同一個元件的另一種樣子做成變體，在使用處選（Dialog 的確認、失敗）</pre>
+<p data-kind="看到">做完會看到：畫面下方出現 Replaced 1 result on this page。「覆寫」那一行的最後一段換成「同一個元件的另一種樣子做成變體」，其他字沒變。搜尋格先不要關，下一步還要用。</p>
+</section>
+
+<section data-kind="步驟" data-label="15">
+<h3>「回饋方式」那一行，補上警告和失敗</h3>
+<ul>
+<li>點搜尋格，按 Cmd+A（Windows 是 Ctrl+A）全選，貼上「幾秒後自己消失，不用按」（「找：」下面那一段），按 Return（Windows 是 Enter）。</li>
+<li>點 Replace with，按 Cmd+A（Windows 是 Ctrl+A）全選，貼上「換成：」下面那一段，點 Replace。</li>
+<li>做完點搜尋格右邊的 ×，關掉搜尋。</li>
+</ul>
+<p>找：</p>
+<pre data-kind="複製">幾秒後自己消失，不用按</pre>
+<p>換成：</p>
+<pre data-kind="複製">幾秒後自己消失，不用按｜做完了但有一件要留意 → Toast 警告：Warning Soft 底、Text 的字、Warning 的鈴鐺｜沒做成 → 失敗的對話框擋在畫面上，按「關閉」才收</pre>
+<p data-kind="看到">做完會看到：「回饋方式」那一行，「幾秒後自己消失，不用按」後面多了警告和失敗兩段，後面「會影響別人、不容易收回」開始的字都還在。這一大段變長了，最後幾行會蓋到小標「原型」，第 17 步再移開。</p>
+</section>
+
+<section data-kind="步驟" data-label="16">
+<h3>「原型」底下補三行</h3>
+<ul>
+<li>在畫布上捲到規則表最下面，找到小標題「原型」。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點「原型」底下那段字，按 Return（Windows 是 Enter）。</li>
+<li>按 →，游標跳到整段字的最後面。</li>
+<li>按 Return（Windows 是 Enter）換行，貼上下面三行，按 Esc。</li>
+</ul>
+<pre data-kind="複製">對話框　要先回答才收：確認、失敗是 Dialog 的兩個變體｜Centered，點外面不關，深色底畫在那一層裡，Background 不勾
+底部面板　從一格裡挑一個，選錯再點一次重挑｜Bottom center、Move in ↑，點外面就關，勾 Background
+Toast　不用回答，自己走：State 成功、警告｜點外面不關｜有浮動按鈕的畫面，放在它上方 24｜建立後的 Toast，4 秒後用 Navigate to 換回清單；用 Close overlay 的話，按「＋」再按「取消」回來會又跳一次</pre>
+<figure><img src="img/L4-06-b9dbbdb2.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="規則表的小標原型，標 ①；原型底下那段字的最後三行，對話框、底部面板、Toast，標 ②"></figure>
+<p data-kind="圖說">圖是做完第 17 步的樣子。做到這一步時，上面那一大段的最後幾行還蓋著小標「原型」。</p>
+<p data-kind="看到">做完會看到：「原型」底下那段字，最後多了對話框、底部面板、Toast 三行，字的樣子和上面一樣。這段字變長，最後幾行可能被 Rules 的下緣切掉，下一步重算。</p>
+</section>
+
+<section data-kind="步驟" data-label="17">
+<h3>「原型」兩段往下移，規則表跟著變高</h3>
+<p>兩段一段一段改。一起選起來改 Y，兩段會跑到同一個位置。</p>
+<ul>
+<li>按住 Cmd（Windows 是 Ctrl）點「覆寫」那一行，選起它所在的那一大段字，記下右側的 Y 和 H。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點小標「原型」，Y 改成剛才的 Y ＋ H ＋ 32。</li>
+<li>按住 Cmd（Windows 是 Ctrl）點「原型」底下那段字，Y 改成小標的 Y ＋ 36，記下它的 H。</li>
+<li>在 Layers 展開主線，點 Rules，H 改成這段字的 Y ＋ H ＋ 16。</li>
+<li>在 Layers 點主線，H 改成 Rules 的 H ＋ 20。</li>
+</ul>
+<p data-kind="範例">「覆寫」所在的那一大段：Y 2072、H 2184<br>小標「原型」：2072 ＋ 2184 ＋ 32 ＝ 4288<br>「原型」底下那段字：4288 ＋ 36 ＝ 4324，H 576<br>Rules H：4324 ＋ 576 ＋ 16 ＝ 4916<br>主線 H：4916 ＋ 20 ＝ 4936</p>
+<p>範例是照講義的字算的。你的規則表字數不一樣，數字也會不一樣，照你自己的數字算。</p>
+<p data-kind="看到">做完會看到：小標「原型」、底下那段字、Rules、主線的數字，和你算的一樣。上面那一大段和小標「原型」中間空出一段，和其他段之間一樣寬。規則表的下緣沒有蓋到字，整張規則表都在主線裡。</p>
+</section>
+
+<p data-kind="段">做完之後</p>
+<p>確認、失敗現在是同一個對話框的兩種樣子，下次要用，在右側選就好。對話框、底部面板、Toast 三種層的規則，也都寫進規則表，打開檔案的人看得到每一種怎麼用。</p>
+<section data-kind="重點">
+<p><strong>檢查自己做對了沒</strong></p>
+<ol>
+<li>Dialog 主元件是一組，屬性 State，有確認、失敗兩個變體，還有 Title、Description；整組在 Components 裡 X 20、Y 2880，沒有蓋到別的元件；Components 高 3700。</li>
+<li>確認沒變：綠色的勾，「取消」和「標記為完成」兩顆。失敗：Error Soft 的圓底、Error 的 x，「取消」藏起，剩一顆「關閉」，對話框 354 × 360。</li>
+<li>Overlay / 完成失敗 裡的 Dialog 是失敗；Overlay / 確認完成、Overlay / 確認完成 · 第二件、Screen / Confirm 裡的是確認。</li>
+<li>播放第二件：確認對話框原地換成失敗的那一個，按「關閉」回到詳情。播放第一件：照樣走到清單。</li>
+<li>規則表「覆寫」那一行最後是「同一個元件的另一種樣子做成變體」；「回饋方式」那一行有警告和失敗；「原型」底下最後三行是對話框、底部面板、Toast。</li>
+<li>小標「原型」和底下那段字沒有蓋到上面的字；整張規則表都在主線裡。</li>
+</ol>
+</section>
+
+<h3>常見問題</h3>
+<details><summary>右鍵選單裡找不到 Add variant</summary><p>Add variant 收在 Main component 的子選單裡，滑鼠停在 Main component 上才會出現。子選單裡也沒有，就是選到的不是主元件，可能是 Overlay 裡的使用處。在 Layers 展開主線、Components，點 Dialog，前面是四菱形圖示的那一個，再按右鍵。</p></details>
+<details><summary>Components 裡的失敗那一個，標題寫的是「把這件任務標記為完成？」</summary><p>這樣是對的。標題和說明由整組共用一組字，主元件裡寫的是確認的字。失敗的字在使用處打，第十二章的 Overlay / 完成失敗 已經打好了。</p></details>
+<details><summary>確認對話框也變成紅色，或少了「取消」</summary><p>改到的是確認那一個。按 Cmd+Z（Windows 是 Ctrl+Z）退回去，在 Layers 點 Dialog 底下的失敗，展開它再改一次。</p></details>
+<details><summary>搜尋格貼上「找：」那一段，什麼都沒找到</summary><p>字要一個不差。直接從講義的複製框複製，中間的「｜」是全形的直線。第十二章第 3 節沒有補「覆寫」那一句的話，找不到第 14 步那一段是正常的：在搜尋格改找「改錯用 Reset instance」，Replace with 貼「改錯用 Reset instance｜同一個元件的另一種樣子做成變體，在使用處選（Dialog 的確認、失敗）」。</p></details>
+<details><summary>小標「原型」蓋到上面的字，或最後幾行被切掉</summary><p>第 17 步還沒做，或算的時候用了改字以前的 H。照第 17 步，先重新看一次「覆寫」那一大段的 H，再往下算。</p></details>
+<details><summary>按 Cmd+Z（Windows 是 Ctrl+Z），退到別的地方去了</summary><p>一下只退一步，選取也會跳回上一個選的圖層。退過頭了，按 Cmd+Shift+Z（Windows 是 Ctrl+Shift+Z）再做回來。</p></details>
+
+<section data-kind="讀完之後">
+<p>不看講義，試著用自己的話回答：</p>
+<ol>
+<li>失敗做成 Dialog 的變體以後，下一個要做失敗對話框的地方，要做哪幾步？</li>
+<li>Components 裡的失敗那一個，標題為什麼寫的是確認的字？</li>
+<li>第十二章的失敗對話框選了失敗以後，為什麼畫面看起來沒有變？</li>
+<li>對話框、底部面板、Toast，哪一種點外面會關？為什麼這樣決定？</li>
+</ol>
+</section>
+
+<h3>接下來</h3>
+<p>附加單元四節到這裡做完。整個附加單元做完的範例檔，放在開場那一篇，可以打開來和你的檔案對照。</p>
+</main>
+<nav class="nav" aria-label="上一節與下一節"><a href="EX1-3.html">← 上一節：按「建立任務」之後，跳出成功或警告</a><span class="nav-right"><a href="index.html">回到附加單元目錄</a><a class="primary" href="../index.html">這個附加單元做完了，回到課程總目錄 →</a></span></nav>
+<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2027-01-01">共學講義</small></footer>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ex1/EX1-4.html","ch":"EX1","les":4,"steps":17,"chars":7856,"label":"附加單元 第 4 節：確認和失敗，做成對話框的兩個變體"};</script>
+<script src="../assets/shared/course-ux.js" defer></script>
+</body>
+</html>
