@@ -51,7 +51,8 @@
 
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">第十三章 · 第 2 節</span></header>
-<main id="main" data-正文><p data-kind="位置">UI/UX 設計師｜第十三章｜第 2 節</p>
+<main id="main" data-正文><!-- 修飾｜課程:uiux-designer｜篇:CH13-L2｜版本:v4.m1｜日期:2027-01-01｜來源:v4｜通過:使用者「全部依照建議」2027-01-01（待決 1106A；沿用 v3.m1 修飾並同步 1075A 回補第八章第 4 節與第七章第 6 節引文，對齊 CH08-L4 v4 與 CH07-L6 v7 現行原句） -->
+<p data-kind="位置">UI/UX 設計師｜第十三章｜第 2 節</p>
 <h1>第十三章｜第 2 節：把底部導覽和「＋」固定在原位</h1>
 <p data-kind="導言">第 1 節讓清單捲得動，也把空白搬到了清單上。可是播放時，底部導覽和「＋」也跟著捲上來，停在卡片中間。這一節把它們固定在手機下面，捲動時不動，再看滑到最底時，第三張停在哪裡。</p>
 <p><strong>學完第 2 節，你會</strong>：分得出「不排進隊伍」和「捲動時不跟著走」是兩個不同的設定；用 Position 把底部導覽和「＋」固定在原位；說得出固定的東西會蓋住後面的內容，所以清單下面那段空白不能拿掉。</p>
@@ -84,7 +85,7 @@
 
 <p data-kind="段">固定的東西，會蓋住後面的內容</p>
 <p>固定之後，底部導覽和「＋」一直待在手機下面，內容從它們後面捲過去。它們蓋住的那一塊，內容要能再往上捲一點，才露得出來。</p>
-<p>第八章第 4 節說過：「最後一張卡下方已經沒有東西可以再捲，如果被按鈕蓋住勾選框就永遠點不到。」第 1 節把 204 從畫面搬到清單，就是為了這個時候。</p>
+<p>第八章第 4 節說過：「最後一張卡後面沒有東西了，被蓋住的地方，再怎麼滑都露不出來。」第 1 節把 204 從畫面搬到清單，就是為了這個時候。</p>
 <figure><img src="img/L2-05-9e9af183.webp" width="1108" height="1204" decoding="async" alt="底部導覽和「＋」固定之後，播放滑到最底的兩張手機畫面並排。① 空白留在畫面上：第三張卡只露出最上面的「進行中」標籤，下面被底部導覽蓋住，「＋」蓋在它的右上角。② 空白在清單上：三張卡都完整，第三張「登入畫面對比檢查」停在「＋」上面，勾選框看得到，底部導覽在最下面"></figure>
 <p data-kind="圖說">兩張都已經固定，都滑到最底。① 是空白還留在畫面上，② 是你第 1 節做完的樣子。</p>
 <p>① 的空白在畫面上，捲動的時候不算，第三張的下緣只捲到手機底部。底部導覽固定在那裡，就把第三張蓋住了。</p>
@@ -93,7 +94,7 @@
 
 <p data-kind="段">詳情的貼底列，這一節不設</p>
 <p>第七章第 6 節說過：</p>
-<blockquote><p>「日後串接原型時，畫面內容可以往下捲動，貼底列則固定不動，內容會從它後方滑過。」</p><cite>第七章第 6 節</cite></blockquote>
+<blockquote><p>「之後把畫面串成原型時，內容可以往下捲，貼底列留在原地，內容從它後面捲過去。」</p><cite>第七章第 6 節</cite></blockquote>
 <p>詳情最下面的「標記為完成」，也是捲動時要留在原位的東西。不過第 1 節看過，Screen / Detail 放得下，不用捲，沒有內容會從它後面捲過去。內容比畫面長，才需要固定它。第十四章換成比較矮的手機檢查的時候，再回來看詳情。</p>
 <p>你自己的詳情如果清單多了幾項、超出畫面，先在 Layers 點 Content，把 Design 分頁 H 那一格從 Fill container 改成 Hug contents（滑鼠停在 H 那一格上，點右邊的小箭頭）：Content 是 Fill container 的時候，高度跟著畫面，項目再多也不會變長，多的被它自己裁掉，畫面就沒有東西可以捲。改好之後，照第 1 節選起 Screen / Detail 開 Vertical，Action bar 照這一節設 Fixed。</p>
 
@@ -183,8 +184,8 @@
 <p>第 3 節看兩種特別的捲法：讓已完成清單上面的標題和篩選標籤捲到頂端停住，和讓多到一排放不下的篩選標籤左右滑，再比一比各在什麼時候用。</p>
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH13-1.html">← 上一節：讓清單捲得動，把空白留在清單上</a><a class="primary" href="CH13-3.html">下一節：讓標題停在頂端，比較換行和左右滑 →</a></nav>
-<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2026-12-30">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch13/CH13-2.html","ch":13,"les":2,"steps":4,"chars":4216,"label":"第十三章 第 2 節：把底部導覽和「＋」固定在原位"};</script>
+<footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2027-01-01">共學講義</small></footer>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch13/CH13-2.html","ch":13,"les":2,"steps":4,"chars":4210,"label":"第十三章 第 2 節：把底部導覽和「＋」固定在原位"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
