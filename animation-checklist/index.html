@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>到第十四章為止：連線與動畫對照清單｜UI/UX 設計師</title>
-<meta name="description" content="做完第十四章後，對照 Figma 原型每張畫面、每顆按鈕該接的連線、換法與捲動設定。">
+<title>到第十四章＋附加單元為止：連線與動畫對照清單｜UI/UX 設計師</title>
+<meta name="description" content="做完第十四章與附加單元（EX1）後，對照 Figma 原型每張畫面、每顆按鈕與蓋上來的層該接的連線、換法與捲動設定。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/animation-checklist/">
-<meta property="og:title" content="到第十四章為止：連線與動畫對照清單">
+<meta property="og:title" content="到第十四章＋附加單元為止：連線與動畫對照清單">
 <style>
 *{box-sizing:border-box}
 :root{--g:#245b45;--g2:#1b4535;--gl:#e8f0ec;--ink:#1e293b;--mut:#52606d;--line:#d5dde3}
@@ -143,8 +143,8 @@ h3.flow{font-size:16px;margin:22px 0 6px}
 <header class="hero">
   <div class="wrap">
     <p class="crumb"><a href="../index.html">UI/UX 設計師課程</a>　／　附加</p>
-    <h1>到第十四章為止：連線與動畫對照清單</h1>
-    <p class="lead">做完第十四章第 5 節之後，拿這一頁對照你的 Figma 檔：每一張畫面、每一顆按鈕、每一層蓋上來的對話框，該接什麼連線、選什麼換法，哪些清單要捲、哪些東西要固定，有沒有漏掉。</p>
+    <h1>到第十四章＋附加單元為止：連線與動畫對照清單</h1>
+    <p class="lead">做完第十四章第 5 節（或加上附加單元 EX1「彈出層補完」）之後，拿這一頁對照你的 Figma 檔：每一張畫面、每一顆按鈕、每一層蓋上來的對話框、面板與 Toast，該接什麼連線、選什麼換法，哪些清單要捲、哪些東西要固定，有沒有漏掉。第十五、十六章不新增 Figma 原型連線。</p>
   </div>
 </header>
 
@@ -170,11 +170,12 @@ h3.flow{font-size:16px;margin:22px 0 6px}
   <h2 id="lg-title">換法的標籤</h2>
   <ul class="chips">
     <li><span class="a a-in">Move in ←</span>往裡走一層，從右邊推進來</li>
+    <li><span class="a a-in">Move in ↑</span>底部面板由畫面底邊往上滑進來（附加單元）</li>
     <li><span class="a a-out">Move out →</span>用 Navigate to 退回，往右退出去</li>
     <li><span class="a a-back">Back</span>沒有 Animation 這一格，照進來的路反過來播</li>
     <li><span class="a a-dis">Dissolve</span>換到另一個地方，淡入淡出</li>
     <li><span class="a a-smart">Smart animate</span>同一張畫面，只有一部分變了</li>
-    <li><span class="a a-inst">Instant</span>錯誤、滑過、按下，立刻換</li>
+    <li><span class="a a-inst">Instant</span>錯誤、滑過、按下、原地換格子或收 Toast，立刻換</li>
   </ul>
   <p class="small"><span class="t t-judge">自己判斷</span>沒有標準答案　<span class="t t-copy">複製時帶來</span>複製畫面時跟著過來，確認還在　<span class="t t-del">要刪掉</span>複製時帶來、但不該留　<span class="t t-fix">要改</span>複製時帶來、但要改成別的</p>
 </section>
@@ -189,7 +190,8 @@ h3.flow{font-size:16px;margin:22px 0 6px}
     <li><a href="#s-new">新增任務三張</a></li>
     <li><a href="#s-before">完成前</a></li>
     <li><a href="#s-overlay">對話框與 Toast</a></li>
-    <li><a href="#layers">蓋上來的四層</a></li>
+    <li><a href="#s-ex1">附加單元 EX1</a></li>
+    <li><a href="#layers">蓋上來的七層</a></li>
     <li><a href="#s-fix">修正前</a></li>
     <li><a href="#scroll">捲動與固定</a></li>
     <li><a href="#buttons">按鈕的滑過、按下</a></li>
@@ -349,9 +351,14 @@ h3.flow{font-size:16px;margin:22px 0 6px}
       <tbody>
         <tr><td data-l="點哪裡">Icon / back（〈）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 7 步</td></tr>
         <tr><td data-l="點哪裡">Button / 取消</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 5、6 步</td></tr>
-        <tr><td data-l="點哪裡">Button / 建立任務</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 7 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 建立任務<span class="t t-fix">EX1 要改</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks · 建立後（沒做附加單元則停在 Screen / Tasks）</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">10-3 第 10 步；11-1 第 7 步；EX1-3 第 13 步</td></tr>
+        <tr><td data-l="點哪裡">Select / 專案（或 Select）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Open overlay → Overlay / 選專案</td><td data-l="Animation"><span class="a a-in">Move in ↑</span></td><td data-l="出處" class="src">EX1-1 第 7～9 步</td></tr>
+        <tr><td data-l="點哪裡">Options（Assignees 底下，負責人那一區）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 沒有負責人</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-3 第 24 步</td></tr>
       </tbody>
     </table>
+    <ul class="notes">
+      <li>Screen / New Task · 空白 和 · 錯誤 的「專案」與負責人都不接，只接填好的原本這一張（EX1-1、EX1-3）。</li>
+    </ul>
   </article>
 
   <h3 id="s-before" class="group">完成前（第十一章第 2 節新增）</h3>
@@ -478,21 +485,118 @@ h3.flow{font-size:16px;margin:22px 0 6px}
       <li>複製它不會多一個起點，起點還是六個。</li>
     </ul>
   </article>
+
+  <h3 id="s-ex1" class="group">附加單元 EX1：底部面板與建立任務 Toast（選上才做）</h3>
+  <p>以下七個畫面與層是附加單元 EX1「彈出層補完」新增的。主線教到第十六章沒上附加單元時，這一段不用對照。EX1 第 4 節把 Dialog 主元件整理成確認、失敗兩個變體，原本第十二章對話框的連線不變。</p>
+
+  <article class="screen">
+    <h4>Overlay / 選專案（X 4600、Y 960，402 × 244）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">第一個 Option（官網改版）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-1 第 13 步</td></tr>
+        <tr><td data-l="點哪裡">第二個 Option（品牌手冊）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task · 選好專案</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-1 第 12 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">第三個 Option（社群貼文）</td><td colspan="3" data-l="設定">不接，點了沒反應是對的</td><td data-l="出處" class="src">EX1-1</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>「官網改版」用 Navigate to 換回原本那張，不用 Close overlay，從「選好專案」那張打開才換得回來（EX1-1）。</li>
+      <li>點面板上方變暗處會自動往下滑走收起，靠的是勾選 Close when clicking outside，不用另外拉線（EX1-1 第 8 步）。</li>
+    </ul>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / New Task · 選好專案（X 5080、Y 960）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Select / 專案（Value 改品牌手冊）<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Open overlay → Overlay / 選專案</td><td data-l="Animation"><span class="a a-in">Move in ↑</span></td><td data-l="出處" class="src">EX1-1 第 10、11 步</td></tr>
+        <tr><td data-l="點哪裡">Icon / back（〈）、Button / 取消<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span></td><td data-l="出處" class="src">EX1-1 第 10 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 建立任務<span class="t t-fix">要改</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks · 建立後</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">EX1-3 第 13 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">負責人 Options</td><td colspan="3" data-l="設定">不接，只有原本的 Screen / New Task 能切換負責人</td><td data-l="出處" class="src">EX1-3</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Tasks · 建立後（X 3640、Y 1920）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">整張畫面本身（點框名選起）</td><td data-l="觸發">After delay，Delay <code>300ms</code></td><td data-l="動作 → 目的地">Open overlay → Overlay / Toast · 建立任務</td><td data-l="Animation"><span class="a a-dis">Dissolve</span></td><td data-l="出處" class="src">EX1-3 第 12 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">兩張卡、FAB、「已完成 5」<span class="t t-copy">複製時帶來</span></td><td colspan="3" data-l="設定">四條留著不刪，設定和 Screen / Tasks 一樣</td><td data-l="出處" class="src">EX1-3 第 8 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Overlay / Toast · 建立任務（X 4120、Y 1920）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">整個框 Overlay / Toast · 建立任務<span class="t t-fix">要改</span></td><td data-l="觸發">After delay，Delay <code>4000ms</code></td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-3 第 11 步</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>裡面的 Toast State 為成功、Message 改「已建立任務，已通知小安」、Y 改 622（在「＋」上方 24）；字在使用處改，不改主元件（EX1-3 第 10 步）。</li>
+      <li>這裡一定要改成 Navigate to Screen / Tasks，不能留複製來的 Close overlay：否則收起後按「＋」再按「取消」，回到建立後會又跳一次 Toast（EX1-3）。</li>
+    </ul>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / New Task · 沒有負責人（X 5080、Y 1920）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">Options（Assignees 底下，負責人那一區）</td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / New Task</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-3 第 21 步</td></tr>
+        <tr><td data-l="點哪裡">Button / 建立任務<span class="t t-fix">要改</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks · 建立後 · 警告</td><td data-l="Animation"><span class="a a-out">Move out →</span><span class="t t-judge">自己判斷</span></td><td data-l="出處" class="src">EX1-3 第 22 步</td></tr>
+        <tr><td data-l="點哪裡">Icon / back（〈）、Button / 取消<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">On click</td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-out">Move out →</span></td><td data-l="出處" class="src">EX1-3 第 19 步</td></tr>
+        <tr class="warn"><td data-l="點哪裡">Select / 專案（或 Select）<span class="t t-del">要刪掉</span></td><td colspan="3" data-l="設定">複製時帶來的 Open overlay 要刪掉，這一張點「專案」沒反應</td><td data-l="出處" class="src">EX1-3 第 23 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Screen / Tasks · 建立後 · 警告（X 6520、Y 1920）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">整張畫面本身（點框名選起）<span class="t t-fix">要改</span></td><td data-l="觸發">After delay，Delay <code>300ms</code></td><td data-l="動作 → 目的地">Open overlay → Overlay / Toast · 警告</td><td data-l="Animation"><span class="a a-dis">Dissolve</span></td><td data-l="出處" class="src">EX1-3 第 18 步</td></tr>
+        <tr class="muted"><td data-l="點哪裡">兩張卡、FAB、「已完成 5」<span class="t t-copy">複製時帶來</span></td><td colspan="3" data-l="設定">四條留著不刪，設定和 Screen / Tasks 一樣</td><td data-l="出處" class="src">EX1-3 第 17 步</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="screen">
+    <h4>Overlay / Toast · 警告（X 7000、Y 1920）</h4>
+    <table class="grid">
+      <thead><tr><th>點哪裡</th><th>觸發</th><th>動作 → 目的地</th><th>Animation</th><th>出處</th></tr></thead>
+      <tbody>
+        <tr><td data-l="點哪裡">整個框 Overlay / Toast · 警告<span class="t t-copy">複製時帶來</span></td><td data-l="觸發">After delay，Delay <code>4000ms</code></td><td data-l="動作 → 目的地">Navigate to → Screen / Tasks</td><td data-l="Animation"><span class="a a-inst">Instant</span></td><td data-l="出處" class="src">EX1-3 第 15 步，不用再改</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>裡面的 Toast State 改選「警告」（淡黃底 Warning Soft、黃褐鈴鐺 Warning、深字 Text），Message 改「已建立，還沒有負責人」，Y 維持 622（EX1-3 第 16 步）。</li>
+    </ul>
+  </article>
 </section>
 
 <section id="layers">
-  <h2>三、蓋上來的四層</h2>
-  <p>Position、Background、Close when clicking outside 這三格記在<b>那一層自己身上</b>，不在連線上（12-3）。Swap overlay 的小視窗沒有這三格。四層都一樣：</p>
+  <h2>三、蓋上來的七層</h2>
+  <p>Position、Background、Close when clicking outside 這三格記在<b>那一層自己身上</b>，不在連線上（12-3）。Swap overlay 的小視窗沒有這三格。第十二章的四層與附加單元的兩層 Toast 都是整張 402 × 874 透明框；只有底部面板 <code>Overlay / 選專案</code> 改了三格：</p>
   <table class="grid">
     <thead><tr><th>這一層</th><th>大小、填色</th><th>Position</th><th>Background</th><th>Close when clicking outside</th></tr></thead>
     <tbody>
       <tr><td data-l="這一層">Overlay / 確認完成</td><td data-l="大小、填色">402 × 874，沒有填色（變暗的 Dim 是裡面自己畫的）</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
       <tr><td data-l="這一層">Overlay / Toast</td><td data-l="大小、填色">402 × 874，沒有填色；裡面的 Toast 在 X 85、Y 702</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
       <tr><td data-l="這一層">Overlay / 確認完成 · 第二件<span class="t t-copy">複製時帶來</span></td><td data-l="大小、填色">和確認完成一樣</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
-      <tr><td data-l="這一層">Overlay / 完成失敗<span class="t t-copy">複製時帶來</span></td><td data-l="大小、填色">和確認完成一樣</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
+      <tr><td data-l="這一層">Overlay / 完成失敗<span class="t t-copy">複製時帶來</span></td><td data-l="大小、填色">和確認完成一樣（EX1-4 改選 Dialog 失敗變體）</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
+      <tr><td data-l="這一層">Overlay / 選專案（EX1-1）</td><td data-l="大小、填色">402 × 244，Fill 套用 Card，上方兩角 Radius/16</td><td data-l="Position"><b>Bottom center</b></td><td data-l="Background"><b>勾（000000、25%）</b></td><td data-l="點外面就關"><b>勾</b></td></tr>
+      <tr><td data-l="這一層">Overlay / Toast · 建立任務（EX1-3）</td><td data-l="大小、填色">402 × 874，沒有填色；裡面的 Toast（成功）在 Y 622（「＋」上方 24）</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
+      <tr><td data-l="這一層">Overlay / Toast · 警告（EX1-3）</td><td data-l="大小、填色">402 × 874，沒有填色；裡面的 Toast（警告）在 Y 622（「＋」上方 24）</td><td data-l="Position">Centered</td><td data-l="Background">不勾</td><td data-l="點外面就關">不勾</td></tr>
     </tbody>
   </table>
-  <p class="tip">Background 勾了，後面會暗兩層；Close when clicking outside 勾了也沒有作用，這一層蓋滿整張畫面，沒有外面可以點（12-1、12-2）。</p>
+  <p class="tip">對話框自己畫了 Dim，勾 Background 會暗兩層；底部面板沒畫 Dim、只蓋下面一段，所以 Background 和 Close when clicking outside 都要勾（12-1、EX1-1）。</p>
 </section>
 
 <section id="scroll">
@@ -508,8 +612,9 @@ h3.flow{font-size:16px;margin:22px 0 6px}
       <tr><td data-l="畫面">Screen / Tasks · 標籤換行<span class="t t-copy">複製時帶來</span></td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">Tab bar、FAB</td><td data-l="下內距">畫面 0，清單 204</td><td data-l="其他">多一顆「進行中 1」，Filter chips 開著 Wrap，排成兩排</td><td data-l="出處" class="src">13-3 第 7、8 步</td></tr>
       <tr><td data-l="畫面">Screen / Tasks · 標籤左右滑<span class="t t-copy">複製時帶來</span></td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">Tab bar、FAB</td><td data-l="下內距">畫面 0，清單 204</td><td data-l="其他">多一顆「進行中 1」；<b>Filter chips</b>：Wrap 點掉、Clip content 勾、Scroll overflow 選 Horizontal，Position 維持 Scroll with parent</td><td data-l="出處" class="src">13-3 第 7、9、10 步</td></tr>
       <tr><td data-l="畫面">Screen / Tasks · 沒有任務（主線裡那一張）</td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">只有 Tab bar（沒有「＋」）</td><td data-l="下內距">畫面 140 改 0，Tasks / Empty 140</td><td data-l="其他">第十三章在 402 放得下不設；第十四章換到 360 × 800 放不下，第 5 節修</td><td data-l="出處" class="src">14-5 第 4～6 步</td></tr>
+      <tr><td data-l="畫面">Screen / Tasks · 建立後、· 建立後 · 警告<span class="t t-copy">複製時帶來</span></td><td data-l="Scroll overflow">Vertical</td><td data-l="設 Fixed">Tab bar、FAB</td><td data-l="下內距">畫面 0，清單 204</td><td data-l="其他">從 Screen / Tasks 複製帶來，捲動與固定設定不動</td><td data-l="出處" class="src">EX1-3 第 8、17 步</td></tr>
       <tr class="muted"><td data-l="畫面">修正前 / Screen / Tasks · 沒有任務</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">畫面 140，Tasks / Empty 0（修之前的樣子）</td><td data-l="其他">360 × 800，留著當紀錄</td><td data-l="出處" class="src">14-5 第 2、3 步</td></tr>
-      <tr class="muted"><td data-l="畫面">Detail 兩張、New Task、Login、Confirm、四層 Overlay</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">不動</td><td data-l="其他">放得下，不用捲</td><td data-l="出處" class="src">13-1、13-2、13-4</td></tr>
+      <tr class="muted"><td data-l="畫面">Detail 兩張、New Task（含 · 選好專案、· 沒有負責人）、Login、Confirm、七層 Overlay</td><td data-l="Scroll overflow">No scrolling</td><td data-l="設 Fixed">不設</td><td data-l="下內距">不動</td><td data-l="其他">放得下，不用捲</td><td data-l="出處" class="src">13-1、13-2、13-4、EX1</td></tr>
     </tbody>
   </table>
   <ul class="notes">
@@ -546,21 +651,25 @@ h3.flow{font-size:16px;margin:22px 0 6px}
   <ul class="plain">
     <li><b>Screen / Login · 空白</b>：「登入」是停用的（10-3）</li>
     <li><b>Screen / Confirm</b>：只是看效果的照片，一直都不接；原型接的是 Overlay / 確認完成（12 開場、12-1）。裡面的按鈕只有從主元件帶來的 Press、Hover</li>
+    <li><b>Screen / New Task · 專案選單</b>：附加單元第 2 節的比較畫面，只拿來和底部面板並排比，不接進原型（EX1-2）</li>
     <li><b>桌面版畫面、Wireframe / Tasks · 已完成、流程圖</b></li>
   </ul>
 </section>
 
 <section id="rules">
   <h2>七、規則表</h2>
-  <p>最下面的「原型」小標題底下，同一段字有五行：</p>
+  <p>最下面的「原型」小標題底下，做完第十四章有五行，做完附加單元 EX1 共八行：</p>
   <div class="rule"><b>點了沒反應</b>　先開熱區提示，看藍框在不在整顆按鈕上，再選那一塊查四件事｜返回沒反應，看是不是從中間那張開始播<span class="src">10-6</span></div>
   <div class="rule"><b>轉場</b>　往裡走 Move in ←｜Back 不用設，Navigate to 退回用 Move out →｜換地方 Dissolve｜錯誤、滑過、按下 Instant｜原地變了 Smart animate，配不起來先查名字、再查層級｜都用 Ease out、300ms<span class="src">11-3</span></div>
   <div class="rule"><b>蓋上一層</b>　打開用 Open overlay，收起用 Close overlay｜自己出現又收起的 Toast 用 After delay｜已經打開的要換成另一個，用 Swap overlay，不疊第二層<span class="src">12-3 第 17 步；字多一行，Rules 和主線要拉高（第 18 步）</span></div>
   <div class="rule"><b>捲動</b>　內容比畫面長才捲：畫面開 Vertical，放得下的不設｜空白放在清單的下內距，畫面的內距捲動時不算｜捲動時要一直在的設 Fixed：底部導覽、浮動按鈕｜到頂停住用 Sticky：設在畫面直接底下那一層，加底色，Canvas stacking 改 First on top｜標籤一排放不下：換行（開 Wrap），或左右滑（Wrap 點掉、Clip content 打勾、Scroll overflow 選 Horizontal）｜完成前、完成後設一樣<span class="src">13-4 第 10 步；Rules、主線再拉高（範例是 4580、4600）</span></div>
   <div class="rule"><b>回歸</b>　修完先重做那一步，再從起點走每張卡，360 × 800、402 × 874 各走一次｜放不放得下看最小的尺寸：沒有任務 360 放不下，開 Vertical；402 放得下，開了也不會多出捲動<span class="src">14-5 第 12 步；Rules、主線再拉高（範例是 4652、4672）</span></div>
-  <p>規則表其他幾行，第十二、十三章也改過：</p>
-  <div class="rule"><b>回饋方式</b>　中間那段換成：Toast 層次 2，做成 Overlay / Toast：完成後一進來打開，4 秒後自己收起，離底部導覽 24<span class="src">12-2 第 7 步</span></div>
-  <div class="rule"><b>覆寫</b>　最後補一句：｜失敗的對話框換圖示 x、Error 色<span class="src">12-3 第 19 步；只做一次，做兩次會接兩段</span></div>
+  <div class="rule"><b>對話框</b>　要先回答才收：確認、失敗是 Dialog 的兩個變體｜Centered，點外面不關，深色底畫在那一層裡，Background 不勾<span class="src">EX1-4 第 16 步</span></div>
+  <div class="rule"><b>底部面板</b>　從一格裡挑一個，選錯再點一次重挑｜Bottom center、Move in ↑，點外面就關，勾 Background<span class="src">EX1-4 第 16 步</span></div>
+  <div class="rule"><b>Toast</b>　不用回答，自己走：State 成功、警告｜點外面不關｜有浮動按鈕的畫面，放在它上方 24｜建立後的 Toast，4 秒後用 Navigate to 換回清單；用 Close overlay 的話，按「＋」再按「取消」回來會又跳一次<span class="src">EX1-4 第 16、17 步；Rules、主線再拉高（範例是 4916、4936）</span></div>
+  <p>規則表其他幾行，第十二、十三章與附加單元也改過：</p>
+  <div class="rule"><b>回饋方式</b>　第十二章換成 Toast 層次 2、Overlay / Toast；附加單元再於「幾秒後自己消失，不用按」後補上：｜做完了但有一件要留意 → Toast 警告：Warning Soft 底、Text 的字、Warning 的鈴鐺｜沒做成 → 失敗的對話框擋在畫面上，按「關閉」才收<span class="src">12-2 第 7 步；EX1-4 第 15 步</span></div>
+  <div class="rule"><b>覆寫</b>　第十二章原本補的失敗對話框例外，在附加單元換成：｜同一個元件的另一種樣子做成變體，在使用處選（Dialog 的確認、失敗）<span class="src">12-3 第 19 步；EX1-4 第 14 步</span></div>
   <div class="rule"><b>任務清單</b>　中間那段換成：超出的往下捲｜清單下內距 204（見「浮動按鈕」），滑到最底<span class="src">13-4 第 8 步</span></div>
   <div class="rule"><b>浮動按鈕</b>　「（排在 Tab bar 後面）」換成「，捲動時 Fixed」；「畫面下內距 204，滑到最底」換成「清單下內距 204，滑到最底」<span class="src">13-4 第 9 步</span></div>
   <p class="small">「詳情畫面」那一行的「之後滑到最底」先不改，詳情這一章不設捲動（13-4）。</p>
@@ -581,7 +690,10 @@ h3.flow{font-size:16px;margin:22px 0 6px}
     <li><label><input type="checkbox">捲到一半點卡片看詳情、再返回：清單回到最上面，這是正常的。</label></li>
     <li><label><input type="checkbox">點 ＋：新增任務從右邊推進來；按「取消」：往右退出去。</label></li>
     <li><label><input type="checkbox">到新增任務按「建立任務」到錯誤、點標題格到填好：這兩下都是一下子換過去。</label></li>
-    <li><label><input type="checkbox">填好那張按〈、「取消」、「建立任務」：都往右退出去，回到清單。</label></li>
+    <li><label><input type="checkbox">填好那張按〈、「取消」：往右退出去，回到清單（沒做附加單元時，按「建立任務」也直接回清單）。</label></li>
+    <li><label><input type="checkbox">（附加單元）填好那張點「專案」：底部面板從底邊往上滑、後面變暗；點上方變暗處往下滑走；再點「專案」選「品牌手冊」立刻換字、選「官網改版」換回原字、點「社群貼文」沒反應。</label></li>
+    <li><label><input type="checkbox">（附加單元）填好那張（或選好專案那張）按「建立任務」：往右退出去露出清單，深色成功 Toast「已建立任務，已通知小安」在「＋」上方淡入、4 秒後收起；接著按「＋」再按「取消」回清單，不會又跳一次 Toast。</label></li>
+    <li><label><input type="checkbox">（附加單元）填好那張點負責人區（三個都不勾）再按「建立任務」：往右退出去露出清單，淡黃警告 Toast「已建立，還沒有負責人」在「＋」上方淡入、4 秒後收起。</label></li>
     <li><label><input type="checkbox">滑鼠移到「登入」「建立任務」「取消」上會換色，按住會再變深。</label></li>
     <li><label><input type="checkbox">點第一張卡，按「標記為完成」：對話框和變暗的底一起淡入，後面的詳情還看得到。</label></li>
     <li><label><input type="checkbox">點對話框上方變暗的地方：什麼事都沒有；按「取消」：這一層淡出，還是同一張詳情。</label></li>

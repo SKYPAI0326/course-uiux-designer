@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>看一眼就知道每一頁怎麼去哪裡：完整的流程圖｜UI/UX 設計師</title>
-<meta name="description" content="把做到第十四章的原型畫成一張完整的流程圖：每條線標出點哪裡、怎麼換、是不是自己發生、是不是蓋上來的一層。">
+<meta name="description" content="把做到第十四章與附加單元（EX1）的原型畫成一張完整的流程圖：每條線標出點哪裡、怎麼換、是不是自己發生、是不是蓋上來的一層。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/flow-map/">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/flow-map/">
 <meta property="og:title" content="看一眼就知道每一頁怎麼去哪裡：完整的流程圖">
@@ -64,7 +64,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
 .mapbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .mapin{position:relative;min-width:1300px}
 #map{display:block;width:100%;height:auto}
-.phonewrap.inmap{position:absolute;left:calc(1436 / 1670 * 100%);top:calc(318 / 840 * 100%);transform-origin:0 0}
+.phonewrap.inmap{position:absolute;left:calc(1436 / 1670 * 100%);top:calc(318 / 1230 * 100%);transform-origin:0 0}
 #phoneslot:empty{display:none}
 #map text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .node rect.box{fill:#fff;stroke:#334155;stroke-width:1.5}
@@ -166,6 +166,12 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
 .ovl .dlg .btn{flex:1;height:22px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9px}
 .ovl .dlg .btn.sec{background:#fff;color:var(--g2);border:1px solid var(--g)}
 .ovl .toast{position:absolute;left:26px;right:26px;bottom:48px;background:#1f2937;color:#fff;border-radius:8px;padding:7px 10px;font-size:9px;text-align:center}
+.ovl .toast.above{bottom:80px}
+.ovl .toast.warn{background:#fef3c7;color:#1e293b;border:1px solid #d97706}
+.ovl .toast.warn .tb{background:#b45309}
+.ovl .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;padding:10px 12px 12px;font-size:9px;color:var(--ink)}
+.ovl .sheet .sh{font-size:10px;font-weight:700;margin-bottom:6px}
+.ovl .sheet .opt{padding:5px 0;border-top:1px solid #edf0f2;color:#334155}
 
 @media (max-width:760px){
   .hero h1{font-size:24px}
@@ -216,7 +222,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
   <div class="wrap">
     <p class="crumb"><a href="../index.html">UI/UX 設計師課程</a>　／　附加</p>
     <h1>看一眼就知道每一頁怎麼去哪裡：完整的流程圖</h1>
-    <p class="lead">第九章第 3 節的流程圖，畫的是方框、箭頭和「按了什麼」。這一頁把做到第十四章的原型畫成一張完整的流程圖，每條線也標出畫面怎麼換、是不是自己發生的、是不是蓋上來的一層。這一頁只是看看，不用照著做。</p>
+    <p class="lead">第九章第 3 節的流程圖，畫的是方框、箭頭和「按了什麼」。這一頁把做到第十四章與附加單元（EX1）的原型畫成一張完整的流程圖，每條線也標出畫面怎麼換、是不是自己發生的、是不是蓋上來的一層。這一頁只是看看，不用照著做。</p>
   </div>
 </header>
 
@@ -242,6 +248,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
   <h2 id="lg-title">怎麼看這張圖</h2>
   <ul class="chips">
     <li><span class="a a-in">Move in ←</span>往裡走一層，從右邊推進來</li>
+    <li><span class="a a-in">Move in ↑</span>底部面板由畫面底邊往上滑進來（附加單元）</li>
     <li><span class="a a-out">Move out →</span>用 Navigate to 退回，往右退出去</li>
     <li><span class="a a-dis">Dissolve</span>換到另一個地方，淡入淡出</li>
     <li><span class="a a-smart">Smart animate</span>同一張畫面，只有一部分變了</li>
@@ -263,7 +270,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
     <button type="button" class="play" id="play" disabled>▶ 播放這條路</button>
     <label><input type="checkbox" id="slow" checked>慢放 3 倍（實際是 Ease out、300ms）</label>
   </div>
-  <div class="mapbox" id="mapbox"><div class="mapin" id="mapin"><svg id="map" viewBox="0 0 1670 840" role="group" aria-labelledby="map-title"></svg>
+  <div class="mapbox" id="mapbox"><div class="mapin" id="mapin"><svg id="map" viewBox="0 0 1670 1230" role="group" aria-labelledby="map-title"></svg>
     <div class="phonewrap" id="phonewrap">
       <div class="phone"><div class="stage" id="stage"></div></div>
       <div class="delaybar" id="delaybar" hidden><i></i></div>
@@ -298,11 +305,12 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
     <li>Screen / Confirm：只是看效果的照片，原型接的是 Overlay / 確認完成。</li>
     <li>桌面版畫面：原型用手機畫面串。</li>
     <li>Screen / Tasks · 標籤換行、Screen / Tasks · 標籤左右滑：只拿來比，不接進主線，連線和 Screen / Tasks 一樣。「標籤左右滑」有自己的起點。</li>
+    <li>Screen / New Task · 專案選單：附加單元第 2 節的比較畫面，只拿來和底部面板並排比，不接進原型。</li>
     <li>修正前 / Screen / Tasks · 沒有任務：修之前的紀錄，放在主線外面，播放走不到它。</li>
     <li>按鈕的滑過、按下：設在 Components 區 Button 元件組的版本上，不是畫面之間的連線，全部是 Instant。</li>
     <li>捲動、Fixed、Sticky：不是連線，設在右側 Prototype 分頁最下面的 Preferences 區。</li>
   </ul>
-  <p>每一條線該怎麼設、出處在哪一節，看<a href="../animation-checklist/index.html">到第十四章為止：連線與動畫對照清單</a>。</p>
+  <p>每一條線該怎麼設、出處在哪一節，看<a href="../animation-checklist/index.html">到第十四章＋附加單元為止：連線與動畫對照清單</a>。</p>
 </section>
 
 <p class="back"><a href="../index.html">回課程目錄</a></p>
@@ -312,7 +320,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;backgroun
 <script>
 (function(){
 const SVGNS='http://www.w3.org/2000/svg';
-const X=[40,316,592,868,1144,1420],Y=[40,210,400,560,720],W=140,H=64;
+const X=[40,316,592,868,1144,1420],Y=[40,210,400,560,720,900,1080],W=140,H=64;
 const N={
  login:{c:0,r:1,k:'Screen',n:'Login',start:'工作室任務 App'},
  loginErr:{c:0,r:2,k:'Screen',n:'Login · 錯誤'},
@@ -330,12 +338,20 @@ const N={
  fail:{c:4,r:2,k:'Overlay',n:'完成失敗',base:'detail2'},
  nt:{c:4,r:4,k:'Screen',n:'New Task',sub:'（填好的那張）'},
  after:{c:5,r:1,k:'Screen',n:'Tasks · 完成後'},
- toast:{c:5,r:0,k:'Overlay',n:'Toast',base:'after'}
+ toast:{c:5,r:0,k:'Overlay',n:'Toast',base:'after'},
+ // 附加單元 EX1（彈出層補完）
+ ntProj:{c:2,r:5,k:'Screen',n:'New Task · 選好專案',sub:'（EX1）'},
+ pickProj:{c:3,r:5,k:'Overlay',n:'選專案',sub:'（底部面板）',base:'nt'},
+ created:{c:4,r:5,k:'Screen',n:'Tasks · 建立後',sub:'（EX1）'},
+ toastCreate:{c:5,r:5,k:'Overlay',n:'Toast · 建立任務',sub:'（成功）',base:'created'},
+ ntNoOwner:{c:3,r:6,k:'Screen',n:'New Task · 沒有負責人',sub:'（EX1）'},
+ createdWarn:{c:4,r:6,k:'Screen',n:'Tasks · 建立後 · 警告',sub:'（EX1）'},
+ toastWarn:{c:5,r:6,k:'Overlay',n:'Toast · 警告',sub:'（警告）',base:'createdWarn'}
 };
 const full=id=>N[id].k+' / '+N[id].n;
-const AN={in:'Move in ←',out:'Move out →',dis:'Dissolve',smart:'Smart animate',inst:'Instant',close:'Close overlay',back:'〈 Back'};
+const AN={in:'Move in ←',inUp:'Move in ↑',out:'Move out →',dis:'Dissolve',smart:'Smart animate',inst:'Instant',close:'Close overlay',back:'〈 Back'};
 const ACT={nav:'Navigate to',open:'Open overlay',swap:'Swap overlay',close:'Close overlay',back:'Back'};
-// 連線資料：照「到第十四章為止：連線與動畫對照清單」
+// 連線資料：照「到第十四章＋附加單元為止：連線與動畫對照清單」
 const E=[
  {id:'e1',f:'login',t:'tasks',hit:'Button / 登入',lb:'登入',act:'nav',an:'dis',src:'10-1、11-1',p:[[180,242],[316,242]],l:[248,242]},
  {id:'e2',f:'loginWrong',t:'loginErr',hit:'Button / 登入',lb:'登入',act:'nav',an:'inst',src:'10-3',p:[[151,560],[151,464]],l:[151,512]},
@@ -359,7 +375,21 @@ const E=[
  {id:'e20',f:'ntBlank',t:'ntErr',hit:'Button / 建立任務',lb:'建立任務',act:'nav',an:'inst',src:'10-3',p:[[732,752],[868,752]],l:[800,752]},
  {id:'e21',f:'ntErr',t:'nt',hit:'Input / 標題（紅框那格）',lb:'點標題格',act:'nav',an:'inst',src:'10-3',p:[[1008,752],[1144,752]],l:[1076,752]},
  {id:'e22',f:'ntErr',t:'tasks',hit:'Icon / back（〈）、Button / 取消',lb:'〈／取消',act:'nav',an:'out',judge:1,src:'10-3、11-1',p:[[919,720],[919,650],[418,650],[418,274]],l:[919,688]},
- {id:'e23',f:'nt',t:'tasks',hit:'Icon / back（〈）、Button / 取消、Button / 建立任務',lb:'〈／取消／建立任務',act:'nav',an:'out',judge:1,judgeNote:'「取消」一定是 Move out →；〈 和「建立任務」自己判斷',src:'10-3、11-1',p:[[1214,720],[1214,650],[418,650],[418,274]],l:[1214,688]},
+ {id:'e23',f:'nt',t:'tasks',hit:'Icon / back（〈）、Button / 取消',lb:'〈／取消',act:'nav',an:'out',judge:1,judgeNote:'「取消」一定是 Move out →；〈 自己判斷（未做 EX1 時建立任務也走這條）',src:'10-3、11-1',p:[[1214,720],[1214,650],[418,650],[418,274]],l:[1214,688]},
+ // 附加單元 EX1（彈出層補完）
+ {id:'e24',f:'nt',t:'pickProj',hit:'Select / 專案',lb:'點專案',act:'open',an:'inUp',src:'EX1-1',p:[[1176,784],[1176,842],[968,842],[968,900]],l:[1076,842]},
+ {id:'e25',f:'pickProj',t:'nt',hit:'第一個 Option（官網改版）',lb:'官網改版',act:'nav',an:'inst',src:'EX1-1',p:[[912,900],[912,804],[1154,804],[1154,784]],l:[912,846]},
+ {id:'e26',f:'pickProj',t:'ntProj',hit:'第二個 Option（品牌手冊）',lb:'品牌手冊',act:'nav',an:'inst',src:'EX1-1',p:[[868,916],[732,916]],l:[800,896]},
+ {id:'e27',f:'ntProj',t:'pickProj',hit:'Select / 專案',lb:'點專案',act:'open',an:'inUp',copy:1,src:'EX1-1',p:[[732,950],[868,950]],l:[800,972]},
+ {id:'e28',f:'nt',t:'created',hit:'Button / 建立任務',lb:'建立任務',act:'nav',an:'out',judge:1,src:'EX1-3',p:[[1234,784],[1234,900]],l:[1234,842]},
+ {id:'e29',f:'ntProj',t:'created',hit:'Button / 建立任務',lb:'建立任務',act:'nav',an:'out',judge:1,src:'EX1-3',p:[[662,964],[662,1018],[1176,1018],[1176,964]],l:[760,1018]},
+ {id:'e30',f:'created',t:'toastCreate',hit:'整張畫面本身（點框名選起）',delay:300,lb:'⏱ 300ms',act:'open',an:'dis',src:'EX1-3',p:[[1284,932],[1420,932]],l:[1352,932]},
+ {id:'e31',f:'toastCreate',t:'tasks',hit:'整個框 Overlay / Toast · 建立任務',delay:4000,lb:'⏱ 4000ms',act:'nav',an:'inst',src:'EX1-3',p:[[1520,964],[1520,1014],[1624,1014],[1624,1188],[248,1188],[248,326],[334,326],[334,274]],l:[1520,1014]},
+ {id:'e32',f:'nt',t:'ntNoOwner',hit:'Options（Assignees 底下，負責人那一區）',lb:'點負責人',act:'nav',an:'inst',src:'EX1-3',p:[[1196,784],[1196,874],[1092,874],[1092,1054],[972,1054],[972,1080]],l:[1092,944]},
+ {id:'e33',f:'ntNoOwner',t:'nt',hit:'Options（Assignees 底下，負責人那一區）',lb:'點負責人',act:'nav',an:'inst',src:'EX1-3',p:[[912,1080],[912,1046],[1046,1046],[1046,884],[1164,884],[1164,784]],l:[1032,1056]},
+ {id:'e34',f:'ntNoOwner',t:'createdWarn',hit:'Button / 建立任務',lb:'建立任務',act:'nav',an:'out',judge:1,src:'EX1-3',p:[[1008,1112],[1144,1112]],l:[1076,1112]},
+ {id:'e36',f:'createdWarn',t:'toastWarn',hit:'整張畫面本身（點框名選起）',delay:300,lb:'⏱ 300ms',act:'open',an:'dis',src:'EX1-3',p:[[1284,1112],[1420,1112]],l:[1352,1112]},
+ {id:'e35',f:'toastWarn',t:'tasks',hit:'整個框 Overlay / Toast · 警告',delay:4000,lb:'⏱ 4000ms',act:'nav',an:'inst',copy:1,src:'EX1-3',p:[[1490,1144],[1490,1188],[248,1188],[248,326],[334,326],[334,274]],l:[1352,1188]},
  // Back：沒有目的地，回到來的那一張
  {id:'b1',f:'detail',t:'tasks',hit:'Icon / back（〈）',lb:'〈 Back',act:'back',an:'back',src:'10-2、11-1',badge:[732,282]},
  {id:'b2',f:'detail2',t:'tasks',hit:'Icon / back（〈）',lb:'〈 Back',act:'back',an:'back',copy:1,src:'10-2',badge:[732,472]},
@@ -370,14 +400,17 @@ const TOURS=[
  {id:'all',name:'全部',sub:'',steps:[]},
  {id:'t1',name:'完成一筆任務',sub:'從「工作室任務 App」',steps:['e1','e4','e10','e12','e13','e14','e15']},
  {id:'t2',name:'看詳情、切已完成',sub:'從「工作室任務 App」',steps:['e1','e4','b1','e7','e8']},
- {id:'t3',name:'新增任務，填錯再改',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e23']},
+ {id:'t3',name:'新增任務，填錯再取消',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e23']},
+ {id:'t8',name:'EX1：選專案（底部面板）',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e24','e26','e27','e25']},
+ {id:'t9',name:'EX1：建立任務（成功提示）',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e28','e30','e31']},
+ {id:'t10',name:'EX1：沒勾負責人（警告提示）',sub:'從「工作室任務 App」',steps:['e1','e6','e20','e21','e32','e34','e36','e35']},
  {id:'t4',name:'登入失敗',sub:'從「登入失敗」',steps:['e2','e3','e1']},
  {id:'t5',name:'完成失敗',sub:'從「完成失敗」',steps:['e16','e18','e19']},
  {id:'t6',name:'沒有任務',sub:'從「沒有任務」',steps:['e9','b3']},
  {id:'t7',name:'完成任務',sub:'從「完成任務」',steps:['e13','e14','e15']}
 ];
-const COL={in:'var(--c-in)',out:'var(--c-out)',dis:'var(--c-dis)',smart:'var(--c-smart)',inst:'var(--c-inst)',close:'var(--c-close)',back:'var(--c-close)'};
-const HEX={in:'#2f5fd0',out:'#7b3fc4',dis:'#138a7c',smart:'#c27a00',inst:'#6b7280',close:'#64748b'};
+const COL={in:'var(--c-in)',inUp:'var(--c-in)',out:'var(--c-out)',dis:'var(--c-dis)',smart:'var(--c-smart)',inst:'var(--c-inst)',close:'var(--c-close)',back:'var(--c-close)'};
+const HEX={in:'#2f5fd0',inUp:'#2f5fd0',out:'#7b3fc4',dis:'#138a7c',smart:'#c27a00',inst:'#6b7280',close:'#64748b'};
 const svg=document.getElementById('map');
 const el=(n,a,p)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const txt=(p,x,y,s,cls,anchor)=>{const t=el('text',{x,y,'text-anchor':anchor||'middle'},p);if(cls)t.setAttribute('class',cls);t.textContent=s;return t};
@@ -427,7 +460,9 @@ E.forEach(e=>{
 // 複製時帶來的說明
 const COPY=[
  {x:466,y:76,anchor:'start',s:'＋：也到 New Task · 空白（Move in，複製時帶來）',ids:['done']},
- {x:1214,y:296,anchor:'middle',s:'兩張卡、＋、已完成 5：和 Screen / Tasks 一樣',ids:['before']}
+ {x:1214,y:296,anchor:'middle',s:'兩張卡、＋、已完成 5：和 Screen / Tasks 一樣',ids:['before']},
+ {x:578,y:936,anchor:'end',s:'〈／取消：和 New Task 一樣（Move out →）',ids:['ntProj']},
+ {x:854,y:1116,anchor:'end',s:'〈／取消：和 New Task 一樣；專案不接（連線已刪）',ids:['ntNoOwner']}
 ];
 COPY.forEach(c=>{const g=el('g',{class:'copy'},gLabels);const t=txt(g,c.x,c.y,c.s,'',c.anchor);c._g=g;c._t=t});
 
@@ -477,20 +512,25 @@ const login=(v)=>'<div class="bar"></div><div class="ttl" style="margin-top:40px
  '<div class="fld'+(v==='err'?' err':'')+'">密碼<div>'+(v==='blank'?'':'••••••')+'</div>'+(v==='err'?'<em class="eb"></em>':'')+'</div>'+
  '<div class="btn">登入</div><div class="btn sec" style="margin-top:6px">用公司帳號登入</div>';
 const detail=(two)=>'<div class="bar"></div><div class="ttl"><span class="bk">〈</span><span class="hb"></span></div><div class="blk" style="height:12px;width:'+(two?'60%':'75%')+'"></div><div class="blk s"></div><div class="blk"></div><div class="blk"></div><div class="blk s"></div><div class="act"><div class="btn">標記為完成</div></div>';
-const form=(v)=>'<div class="bar"></div><div class="ttl"><span class="bk">〈</span><span class="hb"></span></div><div class="fld'+(v==='err'?' err':'')+'">標題<div>'+(v==='ok'?'<s class="v"></s>':'')+'</div>'+(v==='err'?'<em class="eb"></em>':'')+'</div><div class="fld"><s class="lb"></s><div></div></div><div class="fld"><s class="lb"></s><div></div></div><div class="row2"><div class="btn sec">取消</div><div class="btn">建立任務</div></div>';
+const form=(v,proj,noOwn)=>'<div class="bar"></div><div class="ttl"><span class="bk">〈</span><span class="hb"></span></div><div class="fld'+(v==='err'?' err':'')+'">標題<div>'+(v==='ok'?'<s class="v"></s>':'')+'</div>'+(v==='err'?'<em class="eb"></em>':'')+'</div><div class="fld">專案<div>'+(proj||'官網改版')+'</div></div><div class="fld">負責人<div>'+(noOwn?'（未勾選）':'✓ 小晴、✓ 小安')+'</div></div><div class="row2"><div class="btn sec">取消</div><div class="btn">建立任務</div></div>';
 const SCR={
  login:()=>login('ok'),loginWrong:()=>login('wrong'),loginErr:()=>login('err'),
  tasks:()=>list('p',cards(3),1),before:()=>list('p',cards(3),1),after:()=>list('p',cards(3,[0])),
  done:()=>list('d',cards(3,[0,1,2]),1),
  empty:()=>list('p','<div class="emp"><div class="ic"></div><div class="blk" style="width:60%;margin:0 auto"></div><div class="btn" style="margin:12px 20px 0">＋ 新增任務</div></div>'),
  detail:()=>detail(0),detail2:()=>detail(1),
- ntBlank:()=>form('blank'),ntErr:()=>form('err'),nt:()=>form('ok')
+ ntBlank:()=>form('blank'),ntErr:()=>form('err'),nt:()=>form('ok'),
+ ntProj:()=>form('ok','品牌手冊'),ntNoOwner:()=>form('ok','官網改版',1),
+ created:()=>list('p',cards(3),1),createdWarn:()=>list('p',cards(3),1)
 };
 const OV={
  confirm:()=>'<div class="dimbg"></div><div class="dlg"><div class="hb2"></div><div class="lb2"></div><div class="row2"><div class="btn sec">取消</div><div class="btn">標記為完成</div></div></div>',
  confirm2:()=>'<div class="dimbg"></div><div class="dlg"><div class="hb2"></div><div class="lb2" style="width:40%"></div><div class="row2"><div class="btn sec">取消</div><div class="btn">標記為完成</div></div></div>',
  fail:()=>'<div class="dimbg"></div><div class="dlg"><div class="x">x</div><div class="hb2"></div><div class="lb2"></div><div class="row2"><div class="btn">關閉</div></div></div>',
- toast:()=>'<div class="toast"><span class="tb"></span></div>'
+ toast:()=>'<div class="toast"><span class="tb"></span></div>',
+ pickProj:()=>'<div class="dimbg"></div><div class="sheet"><div class="sh">選專案</div><div class="opt">官網改版</div><div class="opt">品牌手冊</div><div class="opt">社群貼文</div></div>',
+ toastCreate:()=>'<div class="toast above"><span class="tb"></span></div>',
+ toastWarn:()=>'<div class="toast above warn"><span class="tb"></span></div>'
 };
 const stage=document.getElementById('stage');
 function mkScreen(id){const d=document.createElement('div');d.className='layer scr';d.dataset.id=id;d.innerHTML=SCR[id]();return d}
@@ -515,7 +555,11 @@ async function runDemo0(e,my){
   await anim(top,[{transform:'translateX(0)'},{transform:'translateX(100%)'}],ms);top.remove();return}
  if(e.act==='close'){await anim(top,[{opacity:1},{opacity:0}],ms);top.remove();
   if(e.f==='fail'){/* Swap 之後收起，露出第二件詳情 */}return}
- if(e.act==='open'){const ov=mkOv(e.t);ov.style.opacity=ms?0:1;stage.appendChild(ov);await anim(ov,[{opacity:0},{opacity:1}],ms);return}
+ if(e.act==='open'){const ov=mkOv(e.t);
+  if(e.an==='inUp'){const bg=ov.querySelector('.dimbg'),sh=ov.querySelector('.sheet');
+   if(bg)bg.style.opacity=ms?0:1;if(sh)sh.style.transform=ms?'translateY(100%)':'none';
+   stage.appendChild(ov);await Promise.all([bg?anim(bg,[{opacity:0},{opacity:1}],ms):Promise.resolve(),sh?anim(sh,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],ms):Promise.resolve()]);return}
+  ov.style.opacity=ms?0:1;stage.appendChild(ov);await anim(ov,[{opacity:0},{opacity:1}],ms);return}
  if(e.act==='swap'){const old=top.querySelector('.dlg');const nw=mkOv(e.t);const nd=nw.querySelector('.dlg');nw.querySelector('.dimbg').remove();nd.style.opacity=ms?0:1;stage.appendChild(nw);
   await Promise.all([anim(old,[{opacity:1},{opacity:0}],ms),anim(nd,[{opacity:0},{opacity:1}],ms)]);top.remove();nw.insertBefore(Object.assign(document.createElement('div'),{className:'dimbg'}),nd);return}
  // Navigate to
@@ -537,12 +581,13 @@ function moveDot(e,ms){
 }
 const info=document.getElementById('info');
 const CN=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'];
-const cn=s=>{const [c,l]=s.split('-');return '第'+CN[+c]+'章第 '+l+' 節'};
-const chip=e=>'<span class="a a-'+(e.an==='close'?'close':e.an)+'">'+(e.an==='close'?'沒有這一格，照打開時的反過來淡出':e.an==='back'?'沒有這一格，照進來的路反過來播':AN[e.an])+'</span>';
+const cn=s=>{if(s.startsWith('EX1-'))return '附加單元第 '+s.slice(4)+' 節';const [c,l]=s.split('-');return '第'+CN[+c]+'章第 '+l+' 節'};
+const chip=e=>'<span class="a a-'+(e.an==='close'?'close':e.an==='inUp'?'in':e.an)+'">'+(e.an==='close'?'沒有這一格，照打開時的反過來淡出':e.an==='back'?'沒有這一格，照進來的路反過來播':AN[e.an])+'</span>';
 function whatText(e){
  const to=e.t==='?'?'':full(e.t);
  if(e.act==='back')return '回到來的那一張。'+(e.f==='ntBlank'?'從清單來就回清單，從沒有任務來就回沒有任務。':'從清單進來，就退回清單。');
  if(e.act==='close')return '拿掉 '+full(e.f)+' 這一層，露出底下的 '+to+'。';
+ if(e.act==='open'&&e.an==='inUp')return '把 '+to+' 從畫面底邊往上滑出，後面變暗；點上方變暗處會自動往下滑走收起。';
  if(e.act==='open')return '把 '+to+' 蓋到畫面上，底下的 '+full(e.f)+' 留著。';
  if(e.act==='swap')return '把蓋著的這一層，原地換成 '+to+'，後面不會更暗。';
  if(e.an==='smart')return '換到 '+to+'。第一張卡在原地變成已完成，卡片都沒有移動，＋ 淡出。';
@@ -569,7 +614,9 @@ function pickNode(id){token++;cur='n:'+id;paint();setStageTo(id);document.getEle
  info.innerHTML='<h3>'+full(id)+(o.sub||'')+'</h3>'+(o.start?'<p class="small">起點：'+o.start+'</p>':'')+(o.k==='Overlay'?'<p class="small">蓋在 '+full(o.base)+' 上面的一層。</p>':'')+
   (outs.length?'<p class="small" style="margin:6px 0 0">從這張出去：</p><ul class="outs">'+outs.map(e=>'<li><button type="button" data-e="'+e.id+'">'+(e.delay?'⏱ '+e.delay+'ms':e.lb)+'：'+(e.act==='back'?'Back':e.act==='close'?'Close overlay':AN[e.an])+(e.t==='?'?'':' → '+full(e.t))+'</button></li>').join('')+'</ul>':'<p class="small">沒有從這張出去的連線。</p>')+
   (id==='done'?'<p class="small">另外，＋ 是複製時帶來的，到 New Task · 空白，Move in ←。三張卡沒有連線。</p>':'')+
-  (id==='before'?'<p class="small">另外，兩張卡、＋、已完成 5 是複製時帶來的，和 Screen / Tasks 一樣。</p>':'');
+  (id==='before'?'<p class="small">另外，兩張卡、＋、已完成 5 是複製時帶來的，和 Screen / Tasks 一樣。</p>':'')+
+  (id==='created'||id==='createdWarn'?'<p class="small">另外，兩張卡、＋、已完成 5 是複製時帶來的，和 Screen / Tasks 一樣。</p>':'')+
+  (id==='pickProj'?'<p class="small">Position 設 Bottom center，勾選 Background 與 Close when clicking outside；點面板上方變暗處自動往下滑走收起。「社群貼文」不接。</p>':'');
  info.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.e)));
 }
 svg.addEventListener('click',ev=>{const g=ev.target.closest('[data-id]');if(!g)return;const id=g.dataset.id;if(N[id]&&g.classList.contains('node'))pickNode(id);else if(EI[id])pick(id)});

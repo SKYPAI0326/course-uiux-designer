@@ -672,9 +672,9 @@ def build_home(cfg, manifest, out_dir, theme, built, opened, extras=()):
     rows.append('<tr class="is-extra"><td class="unit-no">收尾包</td><td class="unit-name">'
                 '<a class="unit-link" href="portfolio-pack/index.html">3 小時完成一頁作品集</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
-    # 到第十一章的連線與動畫對照清單（獨立頁，不由本程式產生）：同收尾包，不用 is-open
+    # 連線與動畫對照清單（獨立頁，不由本程式產生）：同收尾包，不用 is-open
     rows.append('<tr class="is-extra"><td class="unit-no">對照清單</td><td class="unit-name">'
-                '<a class="unit-link" href="animation-checklist/index.html">到第十四章為止：連線與動畫對照清單</a></td>'
+                '<a class="unit-link" href="animation-checklist/index.html">到第十四章＋附加單元為止：連線與動畫對照清單</a></td>'
                 '<td class="unit-status"><span class="status-open">已開放</span></td></tr>')
     # 完整流程圖展示（獨立頁，不由本程式產生）：同收尾包，不用 is-open
     rows.append('<tr class="is-extra"><td class="unit-no">流程圖</td><td class="unit-name">'
