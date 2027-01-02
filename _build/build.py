@@ -59,7 +59,19 @@ DRAFT_KINDS = {
     "figure": {"互動", "示意"},
 }
 INTERACTIVE = {"對比檢查器": "contrast-checker.js"}  # 互動名稱 → _build 裡的執行時 script
-DRAFT_HEADER = re.compile(r"\A\s*<!--\s*定稿.*?-->[ \t]*\r?\n?", re.S)  # 定稿檔開頭那一個審核註解
+DRAFT_HEADER = re.compile(r"\A\s*<!--\s*(?:定稿|修飾).*?-->[ \t]*\r?\n?", re.S)  # 定稿／修飾檔開頭那一個審核註解
+SEG_HEADING_RE = re.compile(r'<p(\b[^>]*\bdata-kind="段"[^>]*)>(.*?)</p>', re.S)
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="12" fill="#1e736b"/>'
+    '<path d="M18 18h10v20c0 5.5 2.5 8 7 8s7-2.5 7-8V18h10v20c0 11-6.5 17-17 17S18 49 18 38V18z" fill="#fcfdfe"/>'
+    '</svg>\n'
+)
+
+
+def upgrade_segment_headings(fragment):
+    """將定稿頁的 <p data-kind="段"> 升級為語意 <h2 data-kind="段">，修補 h1→h3 標題跳級。"""
+    return SEG_HEADING_RE.sub(r"<h2\1>\2</h2>", fragment)
 
 
 def nfc(s):
@@ -395,7 +407,7 @@ def concept_map_for(key, main_html, src_path, where):
     ver = re.fullmatch(r"(.+\.v\d+)(?:\.m\d+)?\.html", nfc(src_path.name))
     if not ver or ver.group(1) != nfc(entry["src"]):
         fail(f"concept-map.json 的 {key} 是照 {entry['src']} 對的，現在上架的是 {src_path.name}：請重新確認對照再改 src")
-    titles = {text_of(t) for t in re.findall(r'<p data-kind="段">(.*?)</p>', main_html, re.S)}
+    titles = {text_of(t) for t in re.findall(r'<(?:p|h2) data-kind="段">(.*?)</(?:p|h2)>', main_html, re.S)}
     steps = set(re.findall(r'<section data-kind="步驟" data-label="([^"]+)"', main_html))
     hands = [h["title"] for h in entry.get("handsOn", [])]
     for t in hands + list(entry["concepts"]):
@@ -417,8 +429,9 @@ def ux_scripts(page_meta, rel_prefix):
 
 
 # ── 外殼 ─────────────────────────────────────────────
-def head(cfg, title, desc, url, css):
+def head(cfg, title, desc, url, rel_prefix, extra_css=""):
     e = html.escape
+    page_style = f'<style id="page-css">{extra_css}</style>\n' if extra_css.strip() else ""
     return f"""<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -436,9 +449,12 @@ def head(cfg, title, desc, url, css):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <link rel="canonical" href="{e(url)}">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<style>{css}</style>
-<script>(function(){{try{{var p=JSON.parse(localStorage.getItem('uiux_prefs_v1')||'{{}}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}}catch(e){{}}}})()</script>
+<link rel="icon" type="image/svg+xml" href="{rel_prefix}assets/shared/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{rel_prefix}assets/shared/theme.css">
+{page_style}<script>(function(){{try{{var p=JSON.parse(localStorage.getItem('uiux_prefs_v1')||'{{}}'),r=document.documentElement,th=p.theme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(th&&th!=='light')r.setAttribute('data-theme',th);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}}catch(e){{}}}})()</script>
 </head>
 <body>
 <a href="#main" class="skip-link">跳至主要內容</a>
@@ -532,12 +548,13 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
         main = mark_download(rewrite_links(tpl["main"], name_map, where))
         if kind == "tpl":
             main, nimg = rewrite_images(main, chap_dir, img_dir, img_cache, is_tpl=True)
-            css = minify(theme + "\n/* page */\n" + page_css(tpl["style"], where))
+            extra_css = minify(page_css(tpl["style"], where))
             lead = re.search(r'<p class="lead">(.*?)</p>', tpl["main"], re.S)
             desc = text_of(lead.group(1))[:150] if lead else tpl["title"]
         else:
+            main = upgrade_segment_headings(main)
             main, nimg = rewrite_images(main, chap_dir, img_dir, img_cache, is_tpl=False)
-            css = minify(theme + "\n/* page */\n" + tpl["css"])
+            extra_css = minify(tpl["css"])
             desc = tpl["desc"]
         fname = name_map[f"{stem}.html"]
         url = f"{cfg['site_url']}{ch['dir']}/{'' if fname == 'index.html' else fname}"
@@ -589,14 +606,14 @@ def build_chapter(cfg, ch, src_root, out_dir, theme, built, report, next_ch=None
                 nxt = ("index.html", f"目前開放到這一節，回到{ch_label}目錄" if ch.get("partial")
                        else f"這一章做完了，回到{ch_label}目錄")
         main_open = '<main id="main">' if kind == "tpl" else '<main id="main" data-正文>'
-        page = (head(cfg, title, desc, url, css) + topbar(HUB_URL, "../index.html", cfg, tag)
+        page = (head(cfg, title, desc, url, "../", extra_css) + topbar(HUB_URL, "../index.html", cfg, tag)
                 + f'{main_open}{main}</main>\n' + pager(prev, nxt, nav_extra) + foot(cfg, built, "共學講義")
                 + "".join(s + "\n" for s in tpl["scripts"])
                 + ux_scripts(page_meta, "../") + "</body>\n</html>\n")
         out = dest / fname
         out.write_text(page, encoding="utf-8")
         add_gate(out)
-        verify_main(out, tpl["main"], name_map, where)
+        verify_main(out, tpl["main"], name_map, where, is_draft=(kind != "tpl"))
         report.append((f"{ch['dir']}/{fname}", f"{stem}（{path.parent.name + ' ' + path.name if kind != 'tpl' else 'tpl'}）",
                        nimg, out.stat().st_size))
     # 清理本章 img/ 裡已不再引用的舊檔
@@ -620,7 +637,7 @@ def add_gate(out):
         fail(f"{out.name} 的密碼關卡應該剛好 1 個，現在 {n} 個")
 
 
-def verify_main(out, tpl_main, name_map, where):
+def verify_main(out, tpl_main, name_map, where, is_draft=False):
     got = re.search(r'<main id="main"(?: data-正文)?>(.*)</main>', out.read_text(encoding="utf-8"), re.S).group(1)
     got = re.sub(
         r'src="img/[^"]+\.webp" width="\d+" height="\d+"(?: loading="lazy")? decoding="async"',
@@ -632,6 +649,8 @@ def verify_main(out, tpl_main, name_map, where):
     exp = re.sub(DRAFT_IMG, lambda m: m.group(0).replace(m.group(1), "{{IMG}}"), exp)
     exp = re.sub(HREF_ATTR, lambda m: f'{m.group(1)}href="{name_map.get(nfc(m.group(2)), m.group(2))}"', exp)
     exp = mark_download(exp)
+    if is_draft:
+        exp = upgrade_segment_headings(exp)
     if got != exp:
         i = next(k for k in range(min(len(got), len(exp))) if got[k] != exp[k]) if got[:len(exp)] != exp[:len(got)] else min(len(got), len(exp))
         fail(f"{where} 的 <main> 內容和來源不同，位置 {i}：\n來源：{exp[i-40:i+60]!r}\n輸出：{got[i-40:i+60]!r}")
@@ -708,7 +727,7 @@ def build_home(cfg, manifest, out_dir, theme, built, opened, extras=()):
                 f'<tbody>{"".join(rows)}</tbody></table></section>')
     main = (f'<section class="hero"><div class="kicker">{e(cfg["kicker"])}</div><h1>{e(cfg["title"])}</h1>'
             f'<p class="hero-lead">{e(cfg["lead"])}</p></section>{start}{overview}')
-    page = (head(cfg, cfg["title"], cfg["lead"], cfg["site_url"], minify(theme))
+    page = (head(cfg, cfg["title"], cfg["lead"], cfg["site_url"], "")
             + topbar(HUB_URL, None, cfg, f"{n_open}／{len(chapters)} 章已開放")
             + f'<main id="main" class="home">{main}</main>\n' + foot(cfg, built, "課程總目錄")
             + ux_scripts({"type": "home"}, "") + "</body>\n</html>\n")
@@ -716,9 +735,19 @@ def build_home(cfg, manifest, out_dir, theme, built, opened, extras=()):
     add_gate(out_dir / "index.html")
 
 
-def write_course_ux(out_dir, course_map):
+def write_shared_assets(out_dir, theme):
+    shared = out_dir / "assets" / "shared"
+    shared.mkdir(parents=True, exist_ok=True)
+    (shared / "theme.css").write_text(minify(theme) + "\n", encoding="utf-8")
+    (shared / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+
+
+def write_course_ux(out_dir, course_map, extras_map=()):
     src = (HERE / "course-ux.js").read_text(encoding="utf-8")
-    payload = "window.__UIUX_MAP=" + json.dumps(course_map, ensure_ascii=False, separators=(",", ":")) + ";"
+    payload = (
+        "window.__UIUX_MAP=" + json.dumps(course_map, ensure_ascii=False, separators=(",", ":")) + ";"
+        "window.__UIUX_EXTRAS=" + json.dumps(list(extras_map), ensure_ascii=False, separators=(",", ":")) + ";"
+    )
     if "/*__UIUX_MAP__*/" not in src:
         fail("_build/course-ux.js 缺 /*__UIUX_MAP__*/ 佔位符")
     dest = out_dir / "assets" / "shared" / "course-ux.js"
@@ -752,18 +781,30 @@ def main():
             fail(f"第 {ch['no']} 章 status 只能是 open 或 soon")
     if not opened:
         fail("至少要有一章 status=open")
-    # 附加單元：不進 next_by_no（第十六章的導覽不變）、不進 course_map（抽屜只認數字章號）
-    extras = []
+    # 附加單元：不進 next_by_no（第十六章的導覽不變）、不進 course_map（16 章總進度不變）；另透過 __UIUX_EXTRAS 提供抽屜入口
+    extras, extras_map = [], []
     for ex in manifest.get("extras", []):
         if ex["status"] == "open":
-            lead, toc, _ = build_chapter(cfg, ex, src_root, out_dir, theme, built, report, extra_unit=True)
+            lead, toc, ex_items = build_chapter(cfg, ex, src_root, out_dir, theme, built, report, extra_unit=True)
             extras.append((ex, lead, toc))
+            extras_map.append({
+                "type": "unit", "code": ex["code"], "label": ex["label"],
+                "dir": ex["dir"], "title": ex["title"], "items": ex_items,
+            })
         elif ex["status"] != "soon":
             fail(f"附加單元 {ex['code']} status 只能是 open 或 soon")
+    extras_map.extend([
+        {"type": "link", "label": "收尾包", "href": "portfolio-pack/index.html", "title": "3 小時完成一頁作品集"},
+        {"type": "link", "label": "對照清單", "href": "animation-checklist/index.html", "title": "連線與動畫對照清單"},
+        {"type": "link", "label": "流程圖", "href": "flow-map/index.html", "title": "完整的流程圖展示"},
+        {"type": "link", "label": "面試", "href": "portfolio-pack/interview.html", "title": "帶作品集去面試"},
+        {"type": "link", "label": "換內容", "href": "content-packs/index.html", "title": "換一套內容：8 組題目包"},
+    ])
     stale = [k for k in (_CONCEPT_MAP or {}) if not k.startswith("_") and k not in _CONCEPT_MAP_USED]
     if stale:
         fail(f"concept-map.json 有對不到任何講義頁的鍵：{stale}")
-    write_course_ux(out_dir, course_map)
+    write_shared_assets(out_dir, theme)
+    write_course_ux(out_dir, course_map, extras_map)
     build_home(cfg, manifest, out_dir, theme, built, opened, extras)
     print(f"輸出到：{out_dir}")
     print(f"{'檔案':<22}{'圖片':>4}{'大小':>10}  來源")  # 每頁都已注入本課密碼關卡

@@ -4,12 +4,13 @@
  * 黏性進度條、頁內跳轉返回膠囊、一鍵複製盤與點擊即複製、語意區塊辨識、檢查清單互動、
  * 全課章節切換抽屜、深淺暖白主題與字級切換、首頁總進度與篩選、進度匯出匯入、附錄 51 則速查篩選。
  */
-window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、字型與閱讀順序","items":{"0":{"f":"CH1-0.html","no":"開場","t":"這門課在做什麼","s":0,"c":4869},"1":{"f":"CH1-1.html","no":"第 1 節","t":"認識 Figma 的畫面","s":7,"c":3130},"2":{"f":"CH1-2.html","no":"第 2 節","t":"建立你自己的設計檔","s":10,"c":3305},"3":{"f":"CH1-3.html","no":"第 3 節","t":"建立色卡","s":12,"c":3300},"4":{"f":"CH1-4.html","no":"第 4 節","t":"建立文字樣式","s":11,"c":3977},"5":{"f":"CH1-5.html","no":"第 5 節","t":"做登入卡片","s":16,"c":4726},"6":{"f":"CH1-6.html","no":"第 6 節","t":"長句測試","s":9,"c":3481},"7":{"f":"CH1-7.html","no":"第 7 節","t":"對比檢查","s":5,"c":2607},"8":{"f":"CH1-8.html","no":"第 8 節","t":"規則表","s":13,"c":4767},"9":{"f":"CH1-9.html","no":"第 9 節","t":"閱讀順序與主色","s":10,"c":3223},"10":{"f":"CH1-10.html","no":"第 10 節","t":"按鈕上的字要有自己的顏色","s":9,"c":2613},"11":{"f":"CH1-11.html","no":"第 11 節","t":"主色的四種用法","s":10,"c":4026},"12":{"f":"CH1-12.html","no":"第 12 節","t":"狀態與邊框","s":9,"c":3486}}},"2":{"dir":"ch02","title":"用格線安排手機與桌面版面","items":{"0":{"f":"CH2-0.html","no":"開場","t":"決定每個東西放在哪裡","s":0,"c":3917},"1":{"f":"CH2-1.html","no":"第 1 節","t":"替手機畫面加上四欄格線","s":9,"c":4085},"2":{"f":"CH2-2.html","no":"第 2 節","t":"把標題移出卡片","s":9,"c":4392},"3":{"f":"CH2-3.html","no":"第 3 節","t":"做桌面畫面，切成 12 欄","s":3,"c":2616},"4":{"f":"CH2-4.html","no":"第 4 節","t":"用欄算寬度，排出統計卡","s":9,"c":6005},"5":{"f":"CH2-5.html","no":"第 5 節","t":"在桌面畫面分出主區和側區","s":5,"c":4874},"6":{"f":"CH2-6.html","no":"第 6 節","t":"看內容決定跨幾欄","s":3,"c":4766},"7":{"f":"CH2-7.html","no":"第 7 節","t":"換到手機，誰先出現","s":9,"c":9520},"8":{"f":"CH2-8.html","no":"第 8 節","t":"畫面變寬，東西跟著變","s":8,"c":5854}}},"3":{"dir":"ch03","title":"讓文字變長時，容器與按鈕一起排好","items":{"0":{"f":"CH3-0.html","no":"開場","t":"內容變了，畫面自己排好","s":0,"c":2542},"1":{"f":"CH3-1.html","no":"第 1 節","t":"按鈕字自己待在中間","s":4,"c":2924},"2":{"f":"CH3-2.html","no":"第 2 節","t":"卡片排成由上往下的隊伍","s":5,"c":2597},"3":{"f":"CH3-3.html","no":"第 3 節","t":"間距只用幾個數字","s":5,"c":2546},"4":{"f":"CH3-4.html","no":"第 4 節","t":"手機待處理畫面排成隊伍","s":7,"c":2639},"5":{"f":"CH3-5.html","no":"第 5 節","t":"桌面排成隊伍，寬度聽誰的","s":10,"c":5030},"6":{"f":"CH3-6.html","no":"第 6 節","t":"卡片裡再包一組","s":6,"c":3525}}},"4":{"dir":"ch04","title":"改一次來源，讓多個按鈕一起更新","items":{"0":{"f":"CH4-0.html","no":"開場","t":"改一次，全部跟著變","s":0,"c":2869},"1":{"f":"CH4-1.html","no":"第 1 節","t":"按鈕變成主元件","s":7,"c":3862},"2":{"f":"CH4-2.html","no":"第 2 節","t":"改主元件，全部跟著變","s":7,"c":4772},"3":{"f":"CH4-3.html","no":"第 3 節","t":"只改這一顆","s":6,"c":3653},"4":{"f":"CH4-4.html","no":"第 4 節","t":"清單卡變成元件，排出手機清單","s":8,"c":4387},"5":{"f":"CH4-5.html","no":"第 5 節","t":"加上陰影","s":7,"c":4794}}},"5":{"dir":"ch05","title":"把主次按鈕與狀態做成可選的元件","items":{"0":{"f":"CH5-0.html","no":"開場","t":"同一顆按鈕，選出不同的樣子","s":0,"c":4272},"1":{"f":"CH5-1.html","no":"第 1 節","t":"按鈕做成一組：一般、滑過、按下","s":8,"c":4018},"2":{"f":"CH5-2.html","no":"第 2 節","t":"停用與次要按鈕：湊滿 8 種","s":11,"c":5856},"3":{"f":"CH5-3.html","no":"第 3 節","t":"按鈕的字改成 Label 屬性","s":5,"c":2808},"4":{"f":"CH5-4.html","no":"第 4 節","t":"新增任務加上圖示","s":7,"c":3648},"5":{"f":"CH5-5.html","no":"第 5 節","t":"做狀態標籤，放進任務卡","s":10,"c":5097},"6":{"f":"CH5-6.html","no":"第 6 節","t":"換上你的品牌","s":5,"c":4174}}},"6":{"dir":"ch06","title":"完成表單與錯誤修正","items":{"0":{"f":"CH6-0.html","no":"開場","t":"讓人填、讓人選，填錯了也知道怎麼改","s":0,"c":4113},"1":{"f":"CH6-1.html","no":"第 1 節","t":"做一個能填字的元件","s":17,"c":7496},"2":{"f":"CH6-2.html","no":"第 2 節","t":"登入畫面換新樣子","s":15,"c":8546},"3":{"f":"CH6-3.html","no":"第 3 節","t":"填錯了、還沒填完","s":7,"c":4571},"4":{"f":"CH6-4.html","no":"第 4 節","t":"勾選、單選、下拉、開關怎麼選","s":12,"c":5994},"5":{"f":"CH6-5.html","no":"第 5 節","t":"新增任務表單","s":12,"c":6339}}},"7":{"dir":"ch07","title":"把任務做成會增高、可增刪的清單","items":{"0":{"f":"CH7-0.html","no":"開場","t":"清單會長高、能增刪，空了也知道下一步","s":0,"c":3858},"1":{"f":"CH7-1.html","no":"第 1 節","t":"任務卡長成三列","s":21,"c":8202},"2":{"f":"CH7-2.html","no":"第 2 節","t":"換成自己的任務","s":12,"c":5692},"3":{"f":"CH7-3.html","no":"第 3 節","t":"摘要數字和篩選","s":15,"c":8652},"4":{"f":"CH7-4.html","no":"第 4 節","t":"沒有任務的時候","s":10,"c":5356},"5":{"f":"CH7-5.html","no":"第 5 節","t":"任務詳情畫面","s":12,"c":6944},"6":{"f":"CH7-6.html","no":"第 6 節","t":"檢查清單和標記完成","s":15,"c":9801}}},"8":{"dir":"ch08","title":"設計能讓人知道下一步的回饋、對話框與導覽","items":{"0":{"f":"CH8-0.html","no":"開場","t":"按下去之後，畫面要回答你","s":0,"c":4303},"1":{"f":"CH8-1.html","no":"第 1 節","t":"做完之後給提示","s":14,"c":7892},"2":{"f":"CH8-2.html","no":"第 2 節","t":"確認對話框","s":15,"c":10112},"3":{"f":"CH8-3.html","no":"第 3 節","t":"導覽的選中規則","s":15,"c":9290},"4":{"f":"CH8-4.html","no":"第 4 節","t":"頁首和浮動按鈕","s":16,"c":10024},"5":{"f":"CH8-5.html","no":"第 5 節","t":"桌面上方導覽和統計","s":23,"c":13738},"6":{"f":"CH8-6.html","no":"第 6 節","t":"桌面表格和提醒","s":17,"c":12384},"7":{"f":"CH8-7.html","no":"第 7 節","t":"畫面變寬變窄","s":10,"c":9249}}},"9":{"dir":"ch09","title":"把需求變成流程與線框","items":{"0":{"f":"CH9-0.html","no":"開場","t":"畫面都畫好了，回頭對一次需求","s":0,"c":4253},"1":{"f":"CH9-1.html","no":"第 1 節","t":"把訪談整理成需求摘要","s":6,"c":7417},"2":{"f":"CH9-2.html","no":"第 2 節","t":"拿需求摘要檢查畫好的畫面","s":4,"c":4984},"3":{"f":"CH9-3.html","no":"第 3 節","t":"畫出人怎麼走：流程圖","s":7,"c":5839},"4":{"f":"CH9-4.html","no":"第 4 節","t":"漏做的那一頁，先畫線框","s":3,"c":4117},"5":{"f":"CH9-5.html","no":"第 5 節","t":"補上填錯那張，設好原型的起點","s":8,"c":5473}}},"10":{"dir":"ch10","title":"連好登入、清單、詳情與返回","items":{"0":{"f":"CH10-0.html","no":"開場","t":"按下去，畫面真的會換","s":0,"c":3427},"1":{"f":"CH10-1.html","no":"第 1 節","t":"接第一條連線，登入到待處理清單","s":7,"c":4548},"2":{"f":"CH10-2.html","no":"第 2 節","t":"清單接到詳情，再接返回","s":10,"c":7738},"3":{"f":"CH10-3.html","no":"第 3 節","t":"接出錯的路","s":18,"c":10941},"4":{"f":"CH10-4.html","no":"第 4 節","t":"按鈕被碰到換樣子","s":12,"c":7170},"5":{"f":"CH10-5.html","no":"第 5 節","t":"已完成清單","s":10,"c":8271},"6":{"f":"CH10-6.html","no":"第 6 節","t":"點了沒反應，先查哪裡","s":9,"c":5645}}},"11":{"dir":"ch11","title":"用轉場說明畫面去向，再做一段 Smart Animate","items":{"0":{"f":"CH11-0.html","no":"開場","t":"畫面怎麼換，也在告訴人去了哪裡","s":0,"c":3596},"1":{"f":"CH11-1.html","no":"第 1 節","t":"替每一條連線選換法","s":8,"c":6557},"2":{"f":"CH11-2.html","no":"第 2 節","t":"讓那張卡原地變成已完成","s":8,"c":6120},"3":{"f":"CH11-3.html","no":"第 3 節","t":"配不起來時，先查名字、再查層級","s":5,"c":4611}}},"12":{"dir":"ch12","title":"讓確認對話框能開啟、關閉、完成與切換","items":{"0":{"f":"CH12-0.html","no":"開場","t":"先蓋上一層問一句，問完回到原處","s":0,"c":3962},"1":{"f":"CH12-1.html","no":"第 1 節","t":"讓確認對話框蓋上來，再拿掉","s":10,"c":5970},"2":{"f":"CH12-2.html","no":"第 2 節","t":"讓 Toast 自己出現、自己收起","s":8,"c":5837},"3":{"f":"CH12-3.html","no":"第 3 節","t":"沒成功的時候，在對話框裡換成另一個","s":19,"c":11842}}},"13":{"dir":"ch13","title":"讓長清單能捲動，導覽與浮動按鈕不擋內容","items":{"0":{"f":"CH13-0.html","no":"開場","t":"清單比手機長，內容捲動，導覽留在原位","s":0,"c":3461},"1":{"f":"CH13-1.html","no":"第 1 節","t":"讓清單捲得動，把空白留在清單上","s":7,"c":3624},"2":{"f":"CH13-2.html","no":"第 2 節","t":"把底部導覽和「＋」固定在原位","s":4,"c":4210},"3":{"f":"CH13-3.html","no":"第 3 節","t":"讓標題停在頂端，比較換行和左右滑","s":11,"c":7961},"4":{"f":"CH13-4.html","no":"第 4 節","t":"從登入走到完成，每一張清單都捲得動","s":10,"c":5854}}},"14":{"dir":"ch14","title":"用任務測試找出問題，修正後再測一次","items":{"0":{"f":"CH14-0.html","no":"開場","t":"做的人看不出問題，照著任務走一遍才找得到","s":0,"c":3830},"1":{"f":"CH14-1.html","no":"第 1 節","t":"從必做寫出任務卡和測試計畫","s":7,"c":6410},"2":{"f":"CH14-2.html","no":"第 2 節","t":"拿走查清單，一張畫面一張畫面看","s":5,"c":6596},"3":{"f":"CH14-3.html","no":"第 3 節","t":"換成 360 × 800，只看任務卡照著走","s":5,"c":7634},"4":{"f":"CH14-4.html","no":"第 4 節","t":"問題分三級，排出先修哪一個","s":3,"c":7724},"5":{"f":"CH14-5.html","no":"第 5 節","t":"修最嚴重的一處，修完再走一次","s":12,"c":8912}}},"15":{"dir":"ch15","title":"把設計整理成能重開、能量測的交付包","items":{"0":{"f":"CH15-0.html","no":"開場","t":"只給畫面圖，接手的人會一直回頭問","s":0,"c":4321},"1":{"f":"CH15-1.html","no":"第 1 節","t":"從 Design 分頁量出數字，寫成規格表","s":8,"c":7967},"2":{"f":"CH15-2.html","no":"第 2 節","t":"做一個便條元件，在畫面旁邊寫標註","s":13,"c":8781},"3":{"f":"CH15-3.html","no":"第 3 節","t":"照用途匯出畫面和圖示","s":8,"c":5603},"4":{"f":"CH15-4.html","no":"第 4 節","t":"打開分層的徽章，匯出透明背景的 PNG","s":13,"c":6733},"5":{"f":"CH15-5.html","no":"第 5 節","t":"把自己的原型做成兩張作品集","s":21,"c":11385},"6":{"f":"CH15-6.html","no":"第 6 節","t":"整理成別人打得開的交付包","s":19,"c":7555},"appendix":{"f":"CH15-appendix.html","no":"附錄","t":"學過的 UX 常識","s":0,"c":14028}}},"16":{"dir":"ch16","title":"把設計做成網站，留下版本與公開網址","items":{"0":{"f":"CH16-0.html","no":"開場","t":"交付包到了工程師手上，會變成網站","s":0,"c":4319},"1":{"f":"CH16-1.html","no":"第 1 節","t":"打開下載的網站，找到要改的地方","s":16,"c":7547},"2":{"f":"CH16-2.html","no":"第 2 節","t":"存第一筆版本紀錄，留下網站原本的樣子","s":15,"c":7204},"3":{"f":"CH16-3.html","no":"第 3 節","t":"換成自己的品牌、任務和徽章，每換一樣存一筆","s":20,"c":9689},"4":{"f":"CH16-4.html","no":"第 4 節","t":"在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方","s":18,"c":7846},"5":{"f":"CH16-5.html","no":"第 5 節","t":"把網站放上 GitHub，拿到一個公開網址","s":15,"c":8108},"6":{"f":"CH16-6.html","no":"第 6 節","t":"補上連結，改一次再放上去，把網站交出去","s":19,"c":8304}}}};
+window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、字型與閱讀順序","items":{"0":{"f":"CH1-0.html","no":"開場","t":"這門課在做什麼","s":0,"c":4869},"1":{"f":"CH1-1.html","no":"第 1 節","t":"認識 Figma 的畫面","s":7,"c":3130},"2":{"f":"CH1-2.html","no":"第 2 節","t":"建立你自己的設計檔","s":10,"c":3305},"3":{"f":"CH1-3.html","no":"第 3 節","t":"建立色卡","s":12,"c":3300},"4":{"f":"CH1-4.html","no":"第 4 節","t":"建立文字樣式","s":11,"c":3977},"5":{"f":"CH1-5.html","no":"第 5 節","t":"做登入卡片","s":16,"c":4726},"6":{"f":"CH1-6.html","no":"第 6 節","t":"長句測試","s":9,"c":3481},"7":{"f":"CH1-7.html","no":"第 7 節","t":"對比檢查","s":5,"c":2607},"8":{"f":"CH1-8.html","no":"第 8 節","t":"規則表","s":13,"c":4767},"9":{"f":"CH1-9.html","no":"第 9 節","t":"閱讀順序與主色","s":10,"c":3223},"10":{"f":"CH1-10.html","no":"第 10 節","t":"按鈕上的字要有自己的顏色","s":9,"c":2613},"11":{"f":"CH1-11.html","no":"第 11 節","t":"主色的四種用法","s":10,"c":4026},"12":{"f":"CH1-12.html","no":"第 12 節","t":"狀態與邊框","s":9,"c":3486}}},"2":{"dir":"ch02","title":"用格線安排手機與桌面版面","items":{"0":{"f":"CH2-0.html","no":"開場","t":"決定每個東西放在哪裡","s":0,"c":3917},"1":{"f":"CH2-1.html","no":"第 1 節","t":"替手機畫面加上四欄格線","s":9,"c":4085},"2":{"f":"CH2-2.html","no":"第 2 節","t":"把標題移出卡片","s":9,"c":4392},"3":{"f":"CH2-3.html","no":"第 3 節","t":"做桌面畫面，切成 12 欄","s":3,"c":2616},"4":{"f":"CH2-4.html","no":"第 4 節","t":"用欄算寬度，排出統計卡","s":9,"c":6005},"5":{"f":"CH2-5.html","no":"第 5 節","t":"在桌面畫面分出主區和側區","s":5,"c":4874},"6":{"f":"CH2-6.html","no":"第 6 節","t":"看內容決定跨幾欄","s":3,"c":4766},"7":{"f":"CH2-7.html","no":"第 7 節","t":"換到手機，誰先出現","s":9,"c":9520},"8":{"f":"CH2-8.html","no":"第 8 節","t":"畫面變寬，東西跟著變","s":8,"c":5854}}},"3":{"dir":"ch03","title":"讓文字變長時，容器與按鈕一起排好","items":{"0":{"f":"CH3-0.html","no":"開場","t":"內容變了，畫面自己排好","s":0,"c":2542},"1":{"f":"CH3-1.html","no":"第 1 節","t":"按鈕字自己待在中間","s":4,"c":2924},"2":{"f":"CH3-2.html","no":"第 2 節","t":"卡片排成由上往下的隊伍","s":5,"c":2597},"3":{"f":"CH3-3.html","no":"第 3 節","t":"間距只用幾個數字","s":5,"c":2546},"4":{"f":"CH3-4.html","no":"第 4 節","t":"手機待處理畫面排成隊伍","s":7,"c":2639},"5":{"f":"CH3-5.html","no":"第 5 節","t":"桌面排成隊伍，寬度聽誰的","s":10,"c":5030},"6":{"f":"CH3-6.html","no":"第 6 節","t":"卡片裡再包一組","s":6,"c":3525}}},"4":{"dir":"ch04","title":"改一次來源，讓多個按鈕一起更新","items":{"0":{"f":"CH4-0.html","no":"開場","t":"改一次，全部跟著變","s":0,"c":2869},"1":{"f":"CH4-1.html","no":"第 1 節","t":"按鈕變成主元件","s":7,"c":3862},"2":{"f":"CH4-2.html","no":"第 2 節","t":"改主元件，全部跟著變","s":7,"c":4772},"3":{"f":"CH4-3.html","no":"第 3 節","t":"只改這一顆","s":6,"c":3653},"4":{"f":"CH4-4.html","no":"第 4 節","t":"清單卡變成元件，排出手機清單","s":8,"c":4387},"5":{"f":"CH4-5.html","no":"第 5 節","t":"加上陰影","s":7,"c":4794}}},"5":{"dir":"ch05","title":"把主次按鈕與狀態做成可選的元件","items":{"0":{"f":"CH5-0.html","no":"開場","t":"同一顆按鈕，選出不同的樣子","s":0,"c":4272},"1":{"f":"CH5-1.html","no":"第 1 節","t":"按鈕做成一組：一般、滑過、按下","s":8,"c":4018},"2":{"f":"CH5-2.html","no":"第 2 節","t":"停用與次要按鈕：湊滿 8 種","s":11,"c":5856},"3":{"f":"CH5-3.html","no":"第 3 節","t":"按鈕的字改成 Label 屬性","s":5,"c":2808},"4":{"f":"CH5-4.html","no":"第 4 節","t":"新增任務加上圖示","s":7,"c":3648},"5":{"f":"CH5-5.html","no":"第 5 節","t":"做狀態標籤，放進任務卡","s":10,"c":5097},"6":{"f":"CH5-6.html","no":"第 6 節","t":"換上你的品牌","s":5,"c":4174}}},"6":{"dir":"ch06","title":"完成表單與錯誤修正","items":{"0":{"f":"CH6-0.html","no":"開場","t":"讓人填、讓人選，填錯了也知道怎麼改","s":0,"c":4113},"1":{"f":"CH6-1.html","no":"第 1 節","t":"做一個能填字的元件","s":17,"c":7496},"2":{"f":"CH6-2.html","no":"第 2 節","t":"登入畫面換新樣子","s":15,"c":8546},"3":{"f":"CH6-3.html","no":"第 3 節","t":"填錯了、還沒填完","s":7,"c":4571},"4":{"f":"CH6-4.html","no":"第 4 節","t":"勾選、單選、下拉、開關怎麼選","s":12,"c":5994},"5":{"f":"CH6-5.html","no":"第 5 節","t":"新增任務表單","s":12,"c":6339}}},"7":{"dir":"ch07","title":"把任務做成會增高、可增刪的清單","items":{"0":{"f":"CH7-0.html","no":"開場","t":"清單會長高、能增刪，空了也知道下一步","s":0,"c":3858},"1":{"f":"CH7-1.html","no":"第 1 節","t":"任務卡長成三列","s":21,"c":8202},"2":{"f":"CH7-2.html","no":"第 2 節","t":"換成自己的任務","s":12,"c":5692},"3":{"f":"CH7-3.html","no":"第 3 節","t":"摘要數字和篩選","s":15,"c":8652},"4":{"f":"CH7-4.html","no":"第 4 節","t":"沒有任務的時候","s":10,"c":5356},"5":{"f":"CH7-5.html","no":"第 5 節","t":"任務詳情畫面","s":12,"c":6944},"6":{"f":"CH7-6.html","no":"第 6 節","t":"檢查清單和標記完成","s":15,"c":9801}}},"8":{"dir":"ch08","title":"設計能讓人知道下一步的回饋、對話框與導覽","items":{"0":{"f":"CH8-0.html","no":"開場","t":"按下去之後，畫面要回答你","s":0,"c":4303},"1":{"f":"CH8-1.html","no":"第 1 節","t":"做完之後給提示","s":14,"c":7892},"2":{"f":"CH8-2.html","no":"第 2 節","t":"確認對話框","s":15,"c":10112},"3":{"f":"CH8-3.html","no":"第 3 節","t":"導覽的選中規則","s":15,"c":9290},"4":{"f":"CH8-4.html","no":"第 4 節","t":"頁首和浮動按鈕","s":16,"c":10024},"5":{"f":"CH8-5.html","no":"第 5 節","t":"桌面上方導覽和統計","s":23,"c":13738},"6":{"f":"CH8-6.html","no":"第 6 節","t":"桌面表格和提醒","s":17,"c":12384},"7":{"f":"CH8-7.html","no":"第 7 節","t":"畫面變寬變窄","s":10,"c":9249}}},"9":{"dir":"ch09","title":"把需求變成流程與線框","items":{"0":{"f":"CH9-0.html","no":"開場","t":"畫面都畫好了，回頭對一次需求","s":0,"c":4253},"1":{"f":"CH9-1.html","no":"第 1 節","t":"把訪談整理成需求摘要","s":6,"c":7417},"2":{"f":"CH9-2.html","no":"第 2 節","t":"拿需求摘要檢查畫好的畫面","s":4,"c":4984},"3":{"f":"CH9-3.html","no":"第 3 節","t":"畫出人怎麼走：流程圖","s":7,"c":5839},"4":{"f":"CH9-4.html","no":"第 4 節","t":"漏做的那一頁，先畫線框","s":3,"c":4117},"5":{"f":"CH9-5.html","no":"第 5 節","t":"補上填錯那張，設好原型的起點","s":8,"c":5473}}},"10":{"dir":"ch10","title":"連好登入、清單、詳情與返回","items":{"0":{"f":"CH10-0.html","no":"開場","t":"按下去，畫面真的會換","s":0,"c":3427},"1":{"f":"CH10-1.html","no":"第 1 節","t":"接第一條連線，登入到待處理清單","s":7,"c":4548},"2":{"f":"CH10-2.html","no":"第 2 節","t":"清單接到詳情，再接返回","s":10,"c":7738},"3":{"f":"CH10-3.html","no":"第 3 節","t":"接出錯的路","s":18,"c":10941},"4":{"f":"CH10-4.html","no":"第 4 節","t":"按鈕被碰到換樣子","s":12,"c":7170},"5":{"f":"CH10-5.html","no":"第 5 節","t":"已完成清單","s":10,"c":8271},"6":{"f":"CH10-6.html","no":"第 6 節","t":"點了沒反應，先查哪裡","s":9,"c":5645}}},"11":{"dir":"ch11","title":"用轉場說明畫面去向，再做一段 Smart Animate","items":{"0":{"f":"CH11-0.html","no":"開場","t":"畫面怎麼換，也在告訴人去了哪裡","s":0,"c":3596},"1":{"f":"CH11-1.html","no":"第 1 節","t":"替每一條連線選換法","s":8,"c":6557},"2":{"f":"CH11-2.html","no":"第 2 節","t":"讓那張卡原地變成已完成","s":8,"c":6120},"3":{"f":"CH11-3.html","no":"第 3 節","t":"配不起來時，先查名字、再查層級","s":5,"c":4611}}},"12":{"dir":"ch12","title":"讓確認對話框能開啟、關閉、完成與切換","items":{"0":{"f":"CH12-0.html","no":"開場","t":"先蓋上一層問一句，問完回到原處","s":0,"c":3962},"1":{"f":"CH12-1.html","no":"第 1 節","t":"讓確認對話框蓋上來，再拿掉","s":10,"c":5970},"2":{"f":"CH12-2.html","no":"第 2 節","t":"讓 Toast 自己出現、自己收起","s":8,"c":5837},"3":{"f":"CH12-3.html","no":"第 3 節","t":"沒成功的時候，在對話框裡換成另一個","s":19,"c":11842}}},"13":{"dir":"ch13","title":"讓長清單能捲動，導覽與浮動按鈕不擋內容","items":{"0":{"f":"CH13-0.html","no":"開場","t":"清單比手機長，內容捲動，導覽留在原位","s":0,"c":3461},"1":{"f":"CH13-1.html","no":"第 1 節","t":"讓清單捲得動，把空白留在清單上","s":7,"c":3624},"2":{"f":"CH13-2.html","no":"第 2 節","t":"把底部導覽和「＋」固定在原位","s":4,"c":4210},"3":{"f":"CH13-3.html","no":"第 3 節","t":"讓標題停在頂端，比較換行和左右滑","s":11,"c":7961},"4":{"f":"CH13-4.html","no":"第 4 節","t":"從登入走到完成，每一張清單都捲得動","s":10,"c":5854}}},"14":{"dir":"ch14","title":"用任務測試找出問題，修正後再測一次","items":{"0":{"f":"CH14-0.html","no":"開場","t":"做的人看不出問題，照著任務走一遍才找得到","s":0,"c":3830},"1":{"f":"CH14-1.html","no":"第 1 節","t":"從必做寫出任務卡和測試計畫","s":7,"c":6410},"2":{"f":"CH14-2.html","no":"第 2 節","t":"拿走查清單，一張畫面一張畫面看","s":5,"c":6596},"3":{"f":"CH14-3.html","no":"第 3 節","t":"換成 360 × 800，只看任務卡照著走","s":5,"c":7634},"4":{"f":"CH14-4.html","no":"第 4 節","t":"問題分三級，排出先修哪一個","s":3,"c":7724},"5":{"f":"CH14-5.html","no":"第 5 節","t":"修最嚴重的一處，修完再走一次","s":12,"c":8912}}},"15":{"dir":"ch15","title":"把設計整理成能重開、能量測的交付包","items":{"0":{"f":"CH15-0.html","no":"開場","t":"只給畫面圖，接手的人會一直回頭問","s":0,"c":4321},"1":{"f":"CH15-1.html","no":"第 1 節","t":"從 Design 分頁量出數字，寫成規格表","s":8,"c":7967},"2":{"f":"CH15-2.html","no":"第 2 節","t":"做一個便條元件，在畫面旁邊寫標註","s":13,"c":8781},"3":{"f":"CH15-3.html","no":"第 3 節","t":"照用途匯出畫面和圖示","s":8,"c":5603},"4":{"f":"CH15-4.html","no":"第 4 節","t":"打開分層的徽章，匯出透明背景的 PNG","s":13,"c":6733},"5":{"f":"CH15-5.html","no":"第 5 節","t":"把自己的原型做成兩張作品集","s":21,"c":11385},"6":{"f":"CH15-6.html","no":"第 6 節","t":"整理成別人打得開的交付包","s":19,"c":7555},"appendix":{"f":"CH15-appendix.html","no":"附錄","t":"學過的 UX 常識","s":0,"c":14028}}},"16":{"dir":"ch16","title":"把設計做成網站，留下版本與公開網址","items":{"0":{"f":"CH16-0.html","no":"開場","t":"交付包到了工程師手上，會變成網站","s":0,"c":4319},"1":{"f":"CH16-1.html","no":"第 1 節","t":"打開下載的網站，找到要改的地方","s":16,"c":7547},"2":{"f":"CH16-2.html","no":"第 2 節","t":"存第一筆版本紀錄，留下網站原本的樣子","s":15,"c":7204},"3":{"f":"CH16-3.html","no":"第 3 節","t":"換成自己的品牌、任務和徽章，每換一樣存一筆","s":20,"c":9689},"4":{"f":"CH16-4.html","no":"第 4 節","t":"在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方","s":18,"c":7846},"5":{"f":"CH16-5.html","no":"第 5 節","t":"把網站放上 GitHub，拿到一個公開網址","s":15,"c":8108},"6":{"f":"CH16-6.html","no":"第 6 節","t":"補上連結，改一次再放上去，把網站交出去","s":19,"c":8304}}}};window.__UIUX_EXTRAS=[{"type":"unit","code":"EX1","label":"附加單元","dir":"ex1","title":"彈出層補完","items":{"0":{"f":"EX1-0.html","no":"開場","t":"蓋上來的層，還有從底部升起和貼著一格展開的","s":0,"c":4318},"1":{"f":"EX1-1.html","no":"第 1 節","t":"讓「專案」從底部升起一塊面板","s":16,"c":8619},"2":{"f":"EX1-2.html","no":"第 2 節","t":"同一格畫成選單，和面板比一比","s":10,"c":6184},"3":{"f":"EX1-3.html","no":"第 3 節","t":"按「建立任務」之後，跳出成功或警告","s":28,"c":13593},"4":{"f":"EX1-4.html","no":"第 4 節","t":"確認和失敗，做成對話框的兩個變體","s":17,"c":7856}}},{"type":"link","label":"收尾包","href":"portfolio-pack/index.html","title":"3 小時完成一頁作品集"},{"type":"link","label":"對照清單","href":"animation-checklist/index.html","title":"連線與動畫對照清單"},{"type":"link","label":"流程圖","href":"flow-map/index.html","title":"完整的流程圖展示"},{"type":"link","label":"面試","href":"portfolio-pack/interview.html","title":"帶作品集去面試"},{"type":"link","label":"換內容","href":"content-packs/index.html","title":"換一套內容：8 組題目包"}];
 (function () {
   'use strict';
 
   var PAGE = window.__UIUX_PAGE;
   var MAP = window.__UIUX_MAP;
+  var EXTRAS = window.__UIUX_EXTRAS || [];
   if (!PAGE || !MAP) return;
 
   var STORE_KEY = 'uiux_progress_v1';
@@ -18,7 +19,8 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
 
   // ── 偏好設定（主題、字級、OS 強調、自動收合已完成、側邊大綱展開狀態） ──
   function loadPrefs() {
-    var def = { theme: 'light', font: 'md', os: 'all', autoCollapse: false, railOpen: false };
+    var sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    var def = { theme: sysTheme, font: 'md', os: 'all', autoCollapse: false, railOpen: false };
     try {
       var raw = localStorage.getItem(PREF_KEY);
       if (raw) {
@@ -160,8 +162,38 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
   function syncTopbarHeight() {
     var tb = document.querySelector('header.topbar');
     if (!tb) return;
-    var h = Math.ceil(tb.getBoundingClientRect().height);
-    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+    var isSticky = window.getComputedStyle && window.getComputedStyle(tb).position === 'sticky';
+    var h = isSticky ? Math.ceil(tb.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  }
+
+  var FOCUSABLE_SEL = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function setModalBgLocked(dialogEl, locked) {
+    document.body.classList.toggle('ux-scroll-lock', locked);
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === dialogEl || el.id === '_gate' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+      if (locked) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+  function trapModalTab(dialogEl, e) {
+    if (e.key !== 'Tab') return;
+    var nodes = Array.prototype.slice.call(dialogEl.querySelectorAll(FOCUSABLE_SEL)).filter(function (el) {
+      return el.offsetParent !== null && !el.closest('[hidden]');
+    });
+    if (!nodes.length) return;
+    var first = nodes[0], last = nodes[nodes.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !dialogEl.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !dialogEl.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   }
 
   // ── 全站共用：頂部列工具（顯示設定、全課章節切換抽屜） ──
@@ -277,6 +309,68 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       body.appendChild(det);
     });
 
+    // 附加單元與獨立工具頁（不算進 16 章總進度，僅供快速切換）
+    if (EXTRAS.length) {
+      var sep = document.createElement('div');
+      sep.className = 'ux-drawer-sep';
+      sep.textContent = '附加單元與工具';
+      body.appendChild(sep);
+
+      var extraLinksUl = null;
+      EXTRAS.forEach(function (ex) {
+        if (ex.type === 'unit') {
+          var exDet = document.createElement('details');
+          exDet.className = 'ux-drawer-ch';
+          if (PAGE.ch === ex.code) exDet.open = true;
+          var exSum = document.createElement('summary');
+          exSum.textContent = ex.label + '｜' + ex.title;
+          exDet.appendChild(exSum);
+          var exUl = document.createElement('ul');
+          exUl.className = 'ux-drawer-lessons';
+          var exTocLi = document.createElement('li');
+          var exTocA = document.createElement('a');
+          exTocA.href = REL + ex.dir + '/index.html';
+          exTocA.textContent = '本單元目錄';
+          if (PAGE.type === 'toc' && PAGE.ch === ex.code) exTocA.classList.add('is-current');
+          exTocLi.appendChild(exTocA);
+          exUl.appendChild(exTocLi);
+          Object.keys(ex.items || {}).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (k) {
+            var it = ex.items[k];
+            var lkey = ex.dir + '/' + it.f;
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = REL + lkey;
+            var sp = document.createElement('span');
+            sp.textContent = it.no + '：' + it.t;
+            a.appendChild(sp);
+            if (store.done[lkey]) {
+              var mk = document.createElement('span');
+              mk.className = 'ux-mini-done';
+              mk.textContent = '✓';
+              a.appendChild(mk);
+            }
+            if (PAGE.key === lkey) a.classList.add('is-current');
+            li.appendChild(a);
+            exUl.appendChild(li);
+          });
+          exDet.appendChild(exUl);
+          body.appendChild(exDet);
+        } else if (ex.type === 'link') {
+          if (!extraLinksUl) {
+            extraLinksUl = document.createElement('ul');
+            extraLinksUl.className = 'ux-drawer-lessons';
+            body.appendChild(extraLinksUl);
+          }
+          var lLi = document.createElement('li');
+          var lA = document.createElement('a');
+          lA.href = REL + ex.href;
+          lA.textContent = ex.label + '：' + ex.title;
+          lLi.appendChild(lA);
+          extraLinksUl.appendChild(lLi);
+        }
+      });
+    }
+
     drawer.appendChild(head);
     drawer.appendChild(body);
     backdrop.appendChild(drawer);
@@ -285,6 +379,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     var opener = null;
     function close() {
       backdrop.hidden = true;
+      setModalBgLocked(backdrop, false);
       if (opener) opener.focus();
     }
     closeBtn.addEventListener('click', close);
@@ -292,13 +387,16 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       if (e.target === backdrop) close();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !backdrop.hidden) close();
+      if (backdrop.hidden) return;
+      if (e.key === 'Escape') close();
+      else trapModalTab(backdrop, e);
     });
 
     return {
       open: function (trigger) {
         opener = trigger;
         backdrop.hidden = false;
+        setModalBgLocked(backdrop, true);
         closeBtn.focus();
       }
     };
@@ -439,7 +537,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
   }
 
   // ── 進度匯出／匯入彈窗（首頁用） ──
-  function openTransferModal(store, onImported) {
+  function openTransferModal(store, onImported, opener) {
     var backdrop = document.createElement('div');
     backdrop.className = 'ux-modal-backdrop';
     backdrop.setAttribute('role', 'dialog');
@@ -453,12 +551,24 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       '<p>複製下方進度碼存起來；換到另一台電腦或瀏覽器時，貼上進度碼按「匯入」就能還原所有勾選紀錄。</p>';
 
     var ta = document.createElement('textarea');
+    ta.setAttribute('aria-label', '學習進度備份碼');
     try {
       ta.value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
     } catch (e) {
       ta.value = JSON.stringify(store);
     }
     modal.appendChild(ta);
+
+    function closeModal() {
+      document.removeEventListener('keydown', onModalKey);
+      setModalBgLocked(backdrop, false);
+      backdrop.remove();
+      if (opener) opener.focus();
+    }
+    function onModalKey(e) {
+      if (e.key === 'Escape') closeModal();
+      else trapModalTab(backdrop, e);
+    }
 
     var acts = document.createElement('div');
     acts.className = 'ux-modal-actions';
@@ -487,7 +597,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
         }
         saveStore(parsed);
         showToast('進度已匯入，正在更新畫面…');
-        backdrop.remove();
+        closeModal();
         if (onImported) onImported();
       } catch (e) {
         showToast('無法解析進度碼，請確認沒有漏字');
@@ -498,15 +608,17 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     closeB.type = 'button';
     closeB.className = 'ux-ctrl-btn';
     closeB.textContent = '關閉';
-    closeB.addEventListener('click', function () { backdrop.remove(); });
+    closeB.addEventListener('click', closeModal);
 
     acts.appendChild(copyB);
     acts.appendChild(importB);
     acts.appendChild(closeB);
     modal.appendChild(acts);
     backdrop.appendChild(modal);
-    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) backdrop.remove(); });
+    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
     document.body.appendChild(backdrop);
+    setModalBgLocked(backdrop, true);
+    document.addEventListener('keydown', onModalKey);
     ta.focus();
   }
 
@@ -584,7 +696,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       transferBtn.className = 'ux-ctrl-btn';
       transferBtn.textContent = '匯出／匯入進度';
       transferBtn.addEventListener('click', function () {
-        openTransferModal(loadStore(), function () { location.reload(); });
+        openTransferModal(loadStore(), function () { location.reload(); }, transferBtn);
       });
       bar.querySelector('.ux-home-bar-top').appendChild(transferBtn);
 
@@ -804,7 +916,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     var afterAnchor = null;
     var faqAnchor = null;
 
-    var segs = Array.prototype.slice.call(main.querySelectorAll('p[data-kind="段"], .part'));
+    var segs = Array.prototype.slice.call(main.querySelectorAll('[data-kind="段"], .part'));
     segs.forEach(function (el, idx) {
       var txt = el.textContent.trim();
       if (txt === '動手' || txt.indexOf('跟著做') !== -1) {
@@ -1833,11 +1945,11 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     function foldConceptsOnReturn() {
       if (!totalSteps || countChecked() === 0) return;
       var firstStep = stepMeta[0].el;
-      var STOP = 'p[data-kind="段"], section[data-kind="步驟"], div.step, .part';
+      var STOP = '[data-kind="段"], section[data-kind="步驟"], div.step, .part';
       var folded = [];
       conceptSections.forEach(function (sec) {
         var el = sec.el;
-        if (!el.matches('p[data-kind="段"]')) return;
+        if (!el.matches('[data-kind="段"]')) return;
         if (!(el.compareDocumentPosition(firstStep) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
         var parts = [];
         var n = el.nextElementSibling;
@@ -1951,11 +2063,13 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       opener = trigger;
       show(i);
       lb.hidden = false;
+      setModalBgLocked(lb, true);
       closeB.focus();
     }
 
     function close() {
       lb.hidden = true;
+      setModalBgLocked(lb, false);
       if (opener) opener.focus();
     }
 
@@ -1975,6 +2089,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(cur - 1);
       else if (e.key === 'ArrowRight') show(cur + 1);
+      else trapModalTab(lb, e);
     });
 
     imgs.forEach(function (img, idx) {
@@ -2286,12 +2401,44 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     });
   }
 
+  function enhanceTables(root) {
+    if (!root) return;
+    var wraps = [];
+    Array.prototype.slice.call(root.querySelectorAll('table')).forEach(function (tbl) {
+      if (tbl.classList.contains('overview-table') || tbl.closest('.ux-table-wrap')) return;
+      var hint = document.createElement('p');
+      hint.className = 'ux-table-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = '← 左右滑動查看完整表格 →';
+      var wrap = document.createElement('div');
+      wrap.className = 'ux-table-wrap';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', '可橫向捲動的資料表格');
+      tbl.classList.add('ux-wrapped');
+      tbl.parentNode.insertBefore(hint, tbl);
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+      wraps.push({ wrap: wrap, hint: hint });
+    });
+    if (!wraps.length) return;
+    function syncHints() {
+      wraps.forEach(function (item) {
+        var overflow = item.wrap.scrollWidth > item.wrap.clientWidth + 2;
+        item.hint.classList.toggle('is-show', overflow);
+      });
+    }
+    syncHints();
+    window.addEventListener('resize', syncHints);
+  }
+
   function init() {
     enhanceTopbar();
     if (PAGE.type === 'home') enhanceHome();
     else if (PAGE.type === 'toc') enhanceToc();
     else if (PAGE.type === 'appendix') enhanceAppendix();
     else enhanceLesson();
+    if (PAGE.type !== 'home') enhanceTables(document.getElementById('main'));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

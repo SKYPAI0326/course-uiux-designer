@@ -7,7 +7,7 @@
   --ink:#344552;--muted:#52667A;--faint:#5B6E82;
   --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
   --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
-  --bad:#B42318;
+  --bad:#B42318;--bad-bg:#B42318;
   --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
   --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
   --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
@@ -15,7 +15,7 @@
   --overlay-bg:rgba(15,23,32,.84);
   --topbar-h:56px;
   --w:780px;
-  --serif:'Shippori Mincho',serif;
+  --serif:'Noto Serif TC',"PingFang TC","Songti TC",serif;
   --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
@@ -36,7 +36,7 @@ html[data-theme="dark"]{
   --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
   --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
   --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
-  --bad:#F87171;
+  --bad:#F87171;--bad-bg:#B42318;
   --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
   --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
   --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
@@ -49,6 +49,7 @@ html{-webkit-text-size-adjust:100%;font-size:106.25%}
 html[data-font="sm"]{font-size:97%}
 html[data-font="lg"]{font-size:116%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+body.ux-scroll-lock{overflow:hidden}
 a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
 a:where(:visited){color:var(--visited)}
 a:where(:hover,:active){color:var(--accent-dark)}
@@ -111,7 +112,11 @@ li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
 th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
 th{background:var(--surface);color:var(--ink);font-weight:700}
-@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+.ux-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.ux-table-wrap>table{margin:0;border:0;border-radius:0}
+.ux-table-hint{display:none;font-size:.75rem;color:var(--muted);margin:14px 0 -12px}
+.ux-table-hint.is-show{display:block}
+@media (max-width:620px){main table:not(.overview-table):not(.ux-wrapped){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:6.5em}}
 code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
 
 /* 複製框 */
@@ -159,7 +164,7 @@ details p:last-child{margin-bottom:0}
 .checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
 .checker .pass{background:var(--accent)}
-.checker .fail{background:var(--bad);color:#fff}
+.checker .fail{background:var(--bad-bg,var(--bad));color:#fff}
 .checker .err{color:var(--bad);font-size:1rem}
 
 /* 上一節／下一節 */
@@ -219,7 +224,7 @@ details p:last-child{margin-bottom:0}
 /* 講義示意圖 */
 .pair figure{flex:1 1 0;min-width:0}
 .pair img{max-width:100%;height:auto}
-@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+@media (max-width:520px){main .ba{gap:10px;grid-template-columns:1fr;justify-items:center}main .ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}main .ba .ph{margin:0;max-width:100%}main .ba .arrow{font-size:20px;line-height:1;transform:rotate(90deg)}}
 
 /* ── 定稿頁（第二章起，main 帶 data-正文） ── */
 main[data-正文] [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
@@ -250,6 +255,8 @@ main[data-正文] pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;fo
 
 /* 定稿頁的示意圖 */
 figure[data-kind="示意"]{margin:20px 0}
+html[data-theme="dark"] figure[data-kind="示意"]{background:#F8FAFC;color:#1E293B;padding:14px 16px;border-radius:8px;border:1px solid var(--line)}
+html[data-theme="dark"] figure[data-kind="示意"] figcaption{color:#475569}
 figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
 figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
 figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -474,6 +481,7 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 .ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
 .ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
 .ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-drawer-sep{margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--serif);font-size:.82rem;font-weight:700;color:var(--accent-dark);letter-spacing:.06em}
 
 /* 進度匯出／匯入彈窗 */
 .ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -492,6 +500,8 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 .ux-toast.is-show{opacity:1}
 
 @media (max-width:720px){
+  .topbar{position:static}
+  [id]{scroll-margin-top:18px}
   main[data-正文] section[data-kind="步驟"]{padding:18px 16px 8px}
   main[data-正文] section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
   main[data-正文] section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}

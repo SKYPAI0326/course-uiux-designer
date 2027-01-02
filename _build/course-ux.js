@@ -10,6 +10,7 @@
 
   var PAGE = window.__UIUX_PAGE;
   var MAP = window.__UIUX_MAP;
+  var EXTRAS = window.__UIUX_EXTRAS || [];
   if (!PAGE || !MAP) return;
 
   var STORE_KEY = 'uiux_progress_v1';
@@ -18,7 +19,8 @@
 
   // ── 偏好設定（主題、字級、OS 強調、自動收合已完成、側邊大綱展開狀態） ──
   function loadPrefs() {
-    var def = { theme: 'light', font: 'md', os: 'all', autoCollapse: false, railOpen: false };
+    var sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    var def = { theme: sysTheme, font: 'md', os: 'all', autoCollapse: false, railOpen: false };
     try {
       var raw = localStorage.getItem(PREF_KEY);
       if (raw) {
@@ -160,8 +162,38 @@
   function syncTopbarHeight() {
     var tb = document.querySelector('header.topbar');
     if (!tb) return;
-    var h = Math.ceil(tb.getBoundingClientRect().height);
-    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+    var isSticky = window.getComputedStyle && window.getComputedStyle(tb).position === 'sticky';
+    var h = isSticky ? Math.ceil(tb.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  }
+
+  var FOCUSABLE_SEL = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function setModalBgLocked(dialogEl, locked) {
+    document.body.classList.toggle('ux-scroll-lock', locked);
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === dialogEl || el.id === '_gate' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+      if (locked) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+  function trapModalTab(dialogEl, e) {
+    if (e.key !== 'Tab') return;
+    var nodes = Array.prototype.slice.call(dialogEl.querySelectorAll(FOCUSABLE_SEL)).filter(function (el) {
+      return el.offsetParent !== null && !el.closest('[hidden]');
+    });
+    if (!nodes.length) return;
+    var first = nodes[0], last = nodes[nodes.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !dialogEl.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !dialogEl.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   }
 
   // ── 全站共用：頂部列工具（顯示設定、全課章節切換抽屜） ──
@@ -277,6 +309,68 @@
       body.appendChild(det);
     });
 
+    // 附加單元與獨立工具頁（不算進 16 章總進度，僅供快速切換）
+    if (EXTRAS.length) {
+      var sep = document.createElement('div');
+      sep.className = 'ux-drawer-sep';
+      sep.textContent = '附加單元與工具';
+      body.appendChild(sep);
+
+      var extraLinksUl = null;
+      EXTRAS.forEach(function (ex) {
+        if (ex.type === 'unit') {
+          var exDet = document.createElement('details');
+          exDet.className = 'ux-drawer-ch';
+          if (PAGE.ch === ex.code) exDet.open = true;
+          var exSum = document.createElement('summary');
+          exSum.textContent = ex.label + '｜' + ex.title;
+          exDet.appendChild(exSum);
+          var exUl = document.createElement('ul');
+          exUl.className = 'ux-drawer-lessons';
+          var exTocLi = document.createElement('li');
+          var exTocA = document.createElement('a');
+          exTocA.href = REL + ex.dir + '/index.html';
+          exTocA.textContent = '本單元目錄';
+          if (PAGE.type === 'toc' && PAGE.ch === ex.code) exTocA.classList.add('is-current');
+          exTocLi.appendChild(exTocA);
+          exUl.appendChild(exTocLi);
+          Object.keys(ex.items || {}).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (k) {
+            var it = ex.items[k];
+            var lkey = ex.dir + '/' + it.f;
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = REL + lkey;
+            var sp = document.createElement('span');
+            sp.textContent = it.no + '：' + it.t;
+            a.appendChild(sp);
+            if (store.done[lkey]) {
+              var mk = document.createElement('span');
+              mk.className = 'ux-mini-done';
+              mk.textContent = '✓';
+              a.appendChild(mk);
+            }
+            if (PAGE.key === lkey) a.classList.add('is-current');
+            li.appendChild(a);
+            exUl.appendChild(li);
+          });
+          exDet.appendChild(exUl);
+          body.appendChild(exDet);
+        } else if (ex.type === 'link') {
+          if (!extraLinksUl) {
+            extraLinksUl = document.createElement('ul');
+            extraLinksUl.className = 'ux-drawer-lessons';
+            body.appendChild(extraLinksUl);
+          }
+          var lLi = document.createElement('li');
+          var lA = document.createElement('a');
+          lA.href = REL + ex.href;
+          lA.textContent = ex.label + '：' + ex.title;
+          lLi.appendChild(lA);
+          extraLinksUl.appendChild(lLi);
+        }
+      });
+    }
+
     drawer.appendChild(head);
     drawer.appendChild(body);
     backdrop.appendChild(drawer);
@@ -285,6 +379,7 @@
     var opener = null;
     function close() {
       backdrop.hidden = true;
+      setModalBgLocked(backdrop, false);
       if (opener) opener.focus();
     }
     closeBtn.addEventListener('click', close);
@@ -292,13 +387,16 @@
       if (e.target === backdrop) close();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !backdrop.hidden) close();
+      if (backdrop.hidden) return;
+      if (e.key === 'Escape') close();
+      else trapModalTab(backdrop, e);
     });
 
     return {
       open: function (trigger) {
         opener = trigger;
         backdrop.hidden = false;
+        setModalBgLocked(backdrop, true);
         closeBtn.focus();
       }
     };
@@ -439,7 +537,7 @@
   }
 
   // ── 進度匯出／匯入彈窗（首頁用） ──
-  function openTransferModal(store, onImported) {
+  function openTransferModal(store, onImported, opener) {
     var backdrop = document.createElement('div');
     backdrop.className = 'ux-modal-backdrop';
     backdrop.setAttribute('role', 'dialog');
@@ -453,12 +551,24 @@
       '<p>複製下方進度碼存起來；換到另一台電腦或瀏覽器時，貼上進度碼按「匯入」就能還原所有勾選紀錄。</p>';
 
     var ta = document.createElement('textarea');
+    ta.setAttribute('aria-label', '學習進度備份碼');
     try {
       ta.value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
     } catch (e) {
       ta.value = JSON.stringify(store);
     }
     modal.appendChild(ta);
+
+    function closeModal() {
+      document.removeEventListener('keydown', onModalKey);
+      setModalBgLocked(backdrop, false);
+      backdrop.remove();
+      if (opener) opener.focus();
+    }
+    function onModalKey(e) {
+      if (e.key === 'Escape') closeModal();
+      else trapModalTab(backdrop, e);
+    }
 
     var acts = document.createElement('div');
     acts.className = 'ux-modal-actions';
@@ -487,7 +597,7 @@
         }
         saveStore(parsed);
         showToast('進度已匯入，正在更新畫面…');
-        backdrop.remove();
+        closeModal();
         if (onImported) onImported();
       } catch (e) {
         showToast('無法解析進度碼，請確認沒有漏字');
@@ -498,15 +608,17 @@
     closeB.type = 'button';
     closeB.className = 'ux-ctrl-btn';
     closeB.textContent = '關閉';
-    closeB.addEventListener('click', function () { backdrop.remove(); });
+    closeB.addEventListener('click', closeModal);
 
     acts.appendChild(copyB);
     acts.appendChild(importB);
     acts.appendChild(closeB);
     modal.appendChild(acts);
     backdrop.appendChild(modal);
-    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) backdrop.remove(); });
+    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
     document.body.appendChild(backdrop);
+    setModalBgLocked(backdrop, true);
+    document.addEventListener('keydown', onModalKey);
     ta.focus();
   }
 
@@ -584,7 +696,7 @@
       transferBtn.className = 'ux-ctrl-btn';
       transferBtn.textContent = '匯出／匯入進度';
       transferBtn.addEventListener('click', function () {
-        openTransferModal(loadStore(), function () { location.reload(); });
+        openTransferModal(loadStore(), function () { location.reload(); }, transferBtn);
       });
       bar.querySelector('.ux-home-bar-top').appendChild(transferBtn);
 
@@ -804,7 +916,7 @@
     var afterAnchor = null;
     var faqAnchor = null;
 
-    var segs = Array.prototype.slice.call(main.querySelectorAll('p[data-kind="段"], .part'));
+    var segs = Array.prototype.slice.call(main.querySelectorAll('[data-kind="段"], .part'));
     segs.forEach(function (el, idx) {
       var txt = el.textContent.trim();
       if (txt === '動手' || txt.indexOf('跟著做') !== -1) {
@@ -1833,11 +1945,11 @@
     function foldConceptsOnReturn() {
       if (!totalSteps || countChecked() === 0) return;
       var firstStep = stepMeta[0].el;
-      var STOP = 'p[data-kind="段"], section[data-kind="步驟"], div.step, .part';
+      var STOP = '[data-kind="段"], section[data-kind="步驟"], div.step, .part';
       var folded = [];
       conceptSections.forEach(function (sec) {
         var el = sec.el;
-        if (!el.matches('p[data-kind="段"]')) return;
+        if (!el.matches('[data-kind="段"]')) return;
         if (!(el.compareDocumentPosition(firstStep) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
         var parts = [];
         var n = el.nextElementSibling;
@@ -1951,11 +2063,13 @@
       opener = trigger;
       show(i);
       lb.hidden = false;
+      setModalBgLocked(lb, true);
       closeB.focus();
     }
 
     function close() {
       lb.hidden = true;
+      setModalBgLocked(lb, false);
       if (opener) opener.focus();
     }
 
@@ -1975,6 +2089,7 @@
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(cur - 1);
       else if (e.key === 'ArrowRight') show(cur + 1);
+      else trapModalTab(lb, e);
     });
 
     imgs.forEach(function (img, idx) {
@@ -2286,12 +2401,44 @@
     });
   }
 
+  function enhanceTables(root) {
+    if (!root) return;
+    var wraps = [];
+    Array.prototype.slice.call(root.querySelectorAll('table')).forEach(function (tbl) {
+      if (tbl.classList.contains('overview-table') || tbl.closest('.ux-table-wrap')) return;
+      var hint = document.createElement('p');
+      hint.className = 'ux-table-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = '← 左右滑動查看完整表格 →';
+      var wrap = document.createElement('div');
+      wrap.className = 'ux-table-wrap';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', '可橫向捲動的資料表格');
+      tbl.classList.add('ux-wrapped');
+      tbl.parentNode.insertBefore(hint, tbl);
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+      wraps.push({ wrap: wrap, hint: hint });
+    });
+    if (!wraps.length) return;
+    function syncHints() {
+      wraps.forEach(function (item) {
+        var overflow = item.wrap.scrollWidth > item.wrap.clientWidth + 2;
+        item.hint.classList.toggle('is-show', overflow);
+      });
+    }
+    syncHints();
+    window.addEventListener('resize', syncHints);
+  }
+
   function init() {
     enhanceTopbar();
     if (PAGE.type === 'home') enhanceHome();
     else if (PAGE.type === 'toc') enhanceToc();
     else if (PAGE.type === 'appendix') enhanceAppendix();
     else enhanceLesson();
+    if (PAGE.type !== 'home') enhanceTables(document.getElementById('main'));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
