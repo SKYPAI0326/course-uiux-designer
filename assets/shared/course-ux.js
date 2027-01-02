@@ -365,6 +365,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
           var lA = document.createElement('a');
           lA.href = REL + ex.href;
           lA.textContent = ex.label + '：' + ex.title;
+          if (PAGE.key === ex.href) lA.classList.add('is-current');
           lLi.appendChild(lA);
           extraLinksUl.appendChild(lLi);
         }
@@ -2437,6 +2438,7 @@ window.__UIUX_MAP={"1":{"dir":"ch01","title":"讓畫面看得清楚：色彩、�
     if (PAGE.type === 'home') enhanceHome();
     else if (PAGE.type === 'toc') enhanceToc();
     else if (PAGE.type === 'appendix') enhanceAppendix();
+    else if (PAGE.type === 'extra') return;
     else enhanceLesson();
     if (PAGE.type !== 'home') enhanceTables(document.getElementById('main'));
   }

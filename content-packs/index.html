@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>換一套內容：8 組題目包</title>
+<title>換一套內容：8 組題目包｜UI/UX 設計師</title>
+<meta name="description" content="8 組跨行業題目包，幫你把工作室任務 App 換成自己的主題與專屬畫面，讓作品集和同學不一樣。">
 <link rel="canonical" href="https://skypai0326.github.io/course-uiux-designer/content-packs/index.html">
 <meta property="og:url" content="https://skypai0326.github.io/course-uiux-designer/content-packs/index.html">
-<meta property="og:title" content="換一套內容：8 組題目包">
-<style>
+<meta property="og:title" content="換一套內容：8 組題目包｜UI/UX 設計師">
+<link rel="icon" type="image/svg+xml" href="../assets/shared/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared/theme.css">
+<style id="page-css">
 :root{
   --g:#1B6B63;--g-dk:#134E48;--g-soft:#E4F0EC;--g-line:#B9D6CE;
   --paper:#FFFDF9;--bg:#F1EEE6;--dot:#D6CFBF;
@@ -17,67 +23,73 @@
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --r:14px;
 }
+html[data-theme="dark"]{
+  --g:#38B2A6;--g-dk:#5BCBC0;--g-soft:rgba(56,178,166,.16);--g-line:rgba(56,178,166,.45);
+  --paper:#1E2732;--bg:#131920;--dot:#273341;
+  --ink:#E6EDF3;--muted:#AEBCC9;--line:#313E4D;--line-2:#46576B;
+  --warn:#F2B86B;--warn-soft:rgba(217,145,54,.14);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:150px}
-body{margin:0;font:17px/1.85 var(--sans);color:var(--ink);overflow-wrap:anywhere;
+html{scroll-behavior:smooth;scroll-padding-top:160px}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.85;color:var(--ink);overflow-wrap:anywhere;
   background-color:var(--bg);
   background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
 a{color:var(--g)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
-.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.hero{background:#1B6B63;color:#fff;position:relative;overflow:hidden}
+html[data-theme="dark"] .hero{background:#155953}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
 .hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:84px}
-.crumb{margin:0 0 14px;font-size:14px;letter-spacing:.04em;opacity:.85}
+.crumb{margin:0 0 14px;font-size:14px;letter-spacing:.04em;opacity:.9}
 .crumb a{color:#fff}
-.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.25;margin:0 0 16px;letter-spacing:.02em}
-.hero .lead{margin:0;max-width:660px;font-size:18px;line-height:1.8}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.25;margin:0 0 16px;letter-spacing:.02em;max-width:none;color:#fff}
+.hero .lead{margin:0;max-width:660px;font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.92)}
 
-.picker{position:sticky;top:0;z-index:5;margin-top:-52px}
+.picker{position:sticky;top:var(--topbar-h,56px);z-index:5;margin-top:-52px}
 .picker-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(38,50,58,.10);padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .picker fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .picker legend{float:left;font-weight:700;font-size:15px;margin-right:6px;padding:0;line-height:40px}
 .pill{position:relative}
 .pill input{position:absolute;opacity:0;width:1px;height:1px}
-.pill span{display:inline-flex;align-items:center;min-height:38px;padding:4px 13px;border:1.5px solid var(--g-line);border-radius:999px;background:#fff;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.pill input:checked+span{background:var(--g);border-color:var(--g);color:#fff}
+.pill span{display:inline-flex;align-items:center;min-height:38px;padding:4px 13px;border:1.5px solid var(--g-line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pill input:checked+span{background:var(--g);border-color:var(--g);color:var(--on-accent,#fff)}
 .pill input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .pill.own span{border-style:dashed}
 .progress{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);white-space:nowrap}
 .bar{width:110px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
 
-main{padding:28px 0 0}
+main.wrap{max-width:900px;padding:28px 20px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;margin:0 0 22px;box-shadow:0 2px 0 rgba(38,50,58,.04)}
 .card>h2{font-family:var(--serif);font-weight:900;font-size:25px;line-height:1.4;margin:0 0 12px}
 .card h3{font-size:18px;margin:24px 0 8px}
 .card p{margin:0 0 12px}
 .card p:last-child{margin-bottom:0}
-.part{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--g);margin:0 0 4px}
+.part{display:inline-block;margin:0 0 4px;padding-top:0;border-top:0;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--g)}
 .note{font-size:15px;color:var(--muted)}
 .keep{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.keep div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.keep div{background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .keep h3{margin:0 0 4px;font-size:16px}
 .keep ul{margin:0;padding-left:1.2em;font-size:16px}
 .warnbox{background:var(--warn-soft);border-radius:10px;padding:12px 18px;margin-top:14px;font-size:16px}
 .warnbox b{color:var(--warn)}
 ol.steps{margin:6px 0 0;padding-left:1.4em}
 ol.steps li{margin:6px 0;padding-left:4px}
-kbd{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:0 6px;white-space:nowrap}
+kbd{font:inherit;font-size:14px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:0 6px;white-space:nowrap}
 
-/* 題目包預覽 */
+/* 題目包預覽（模擬手機保持亮色介面以忠實呈現 App） */
 .pack-head{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:start}
 .pack-name{font-family:var(--serif);font-weight:900;font-size:28px;line-height:1.3;margin:0 0 4px}
 .pack-kind{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:6px;background:var(--g-soft);color:var(--g-dk);margin-bottom:10px}
-.phone{background:#F6F4EF;border:8px solid #26323A;border-radius:30px;padding:14px 12px 16px;font-size:12px;line-height:1.5}
-.phone .ph-app{font-weight:700;font-size:13px;color:var(--g-dk);margin:0 0 2px}
-.phone .ph-t{font-weight:900;font-size:16px;margin:0 0 8px}
-.tc{background:#fff;border-radius:10px;padding:8px 10px;margin-top:7px;box-shadow:0 1px 3px rgba(38,50,58,.10)}
+.phone{background:#F6F4EF;color:#26323A;border:8px solid #26323A;border-radius:30px;padding:14px 12px 16px;font-size:12px;line-height:1.5}
+.phone .ph-app{font-weight:700;font-size:13px;color:#134E48;margin:0 0 2px}
+.phone .ph-t{font-weight:900;font-size:16px;margin:0 0 8px;color:#26323A}
+.tc{background:#fff;color:#26323A;border-radius:10px;padding:8px 10px;margin-top:7px;box-shadow:0 1px 3px rgba(38,50,58,.10)}
 .tc .bd{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 7px}
-.bd.late{background:var(--late-soft);color:var(--late)}
-.bd.today{background:var(--today-soft);color:var(--today)}
-.bd.doing{background:var(--g-soft);color:var(--g-dk)}
-.tc .id{float:right;color:var(--muted);font-size:10.5px}
+.bd.late{background:#FDECEA;color:#B42318}
+.bd.today{background:#FBF1DC;color:#8A5A00}
+.bd.doing{background:#E4F0EC;color:#134E48}
+.tc .id{float:right;color:#55636D;font-size:10.5px}
 .tc b{display:block;font-size:13.5px;margin-top:3px}
 .tc .nt{color:var(--muted);font-size:11.5px}
 .tc .du{color:var(--muted);font-size:11px;margin-top:2px}
@@ -133,7 +145,14 @@ kbd{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line-2);b
 .more tbody th{white-space:normal;min-width:7.5em}
 @media (max-width:700px){.spec .lb{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}.spec thead{display:none}.spec,.spec tbody,.spec tr,.spec th,.spec td{display:block}.spec tr{border-top:1px solid var(--line);padding:6px 0}.spec th,.spec td{border:0;padding:2px 0}}
 footer{padding:20px 0 72px;font-size:14px;color:var(--muted)}
+html[data-theme="dark"] .r-row,html[data-theme="dark"] .xblock,html[data-theme="dark"] .more table{background:#18212b;border-color:var(--line)}
+html[data-theme="dark"] .r-row input,html[data-theme="dark"] .cp-btn{background:#131920;color:var(--ink);border-color:var(--line-2)}
+html[data-theme="dark"] .cp-btn:hover{border-color:var(--g);color:var(--g-dk)}
 [hidden]{display:none!important}
+@media (max-width:720px){
+  .picker{position:relative;top:0}
+  html{scroll-padding-top:16px}
+}
 @media (max-width:700px){
   body{font-size:16.5px}
   .card{padding:20px 18px}
@@ -142,18 +161,18 @@ footer{padding:20px 0 72px;font-size:14px;color:var(--muted)}
   .keep{grid-template-columns:1fr}
   .pair{grid-template-columns:1fr}
   .pair .arrow{transform:rotate(90deg);height:18px}
-  .picker{position:relative}
-  html{scroll-padding-top:16px}
   .progress{margin-left:0;flex-basis:100%}
   .bar{flex:1}
 }
+@media print{.topbar,.picker{display:none !important}}
 </style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('uiux_prefs_v1')||'{}'),r=document.documentElement,th=p.theme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(th&&th!=='light')r.setAttribute('data-theme',th);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
 #_gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#f7fafc);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',sans-serif}
 #_gate-box{width:100%;max-width:356px;padding:44px 32px;background:var(--card,#fcfdfe);border:1px solid var(--line,#dee7ef);border-radius:8px;text-align:center}
-#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
+#_gate-title{font-family:var(--serif,'Noto Serif TC',serif);font-size:1.35rem;font-weight:700;color:var(--ink,#344552);margin-bottom:8px}
 #_gate-sub{display:block;font-size:.82rem;color:var(--muted,#52667a);margin-bottom:24px;line-height:1.7}
 #_gate-field{position:relative;display:flex;align-items:center}
 #_gate-input{width:100%;min-height:44px;padding:10px 58px 10px 14px;border:1px solid var(--line-strong,#c2d2e0);border-radius:6px;font-size:.95rem;font-family:inherit;background:var(--bg,#f7fafc);color:var(--ink,#344552);text-align:center;letter-spacing:.15em;box-sizing:border-box}
@@ -177,8 +196,10 @@ footer{padding:20px 0 72px;font-size:14px;color:var(--muted)}
   </div>
 </div>
 <script>
-(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),err=document.getElementById('_gate-err');if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('_gate').style.display='none'}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
+(function(){const K='uiux_auth',H='df0e9e450c9c887ecd486a45a676911404cf86518b0589ef6ad3b0537a86a95a';try{if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1')}catch(e){}var g=document.getElementById('_gate');if(sessionStorage.getItem(K)==='1'){if(g)g.style.display='none';return}function _setBgInert(on){document.body.classList.toggle('ux-scroll-lock',on);Array.prototype.forEach.call(document.body.children,function(el){if(el===g||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;if(on)el.setAttribute('inert','');else el.removeAttribute('inert')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){if(g&&g.style.display!=='none')_setBgInert(true)});else _setBgInert(true);var inp=document.getElementById('_gate-input'),eye=document.getElementById('_gate-eye'),btn=document.getElementById('_gate-btn'),err=document.getElementById('_gate-err');if(g){g.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[inp,eye,btn].filter(Boolean);if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey){if(i<=0){e.preventDefault();f[f.length-1].focus()}}else{if(i===-1||i>=f.length-1){e.preventDefault();f[0].focus()}}})}if(inp){try{inp.focus()}catch(e){}inp.addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})}if(eye&&inp){eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'隱藏':'顯示';eye.setAttribute('aria-pressed',show?'true':'false');eye.setAttribute('aria-label',show?'隱藏密碼':'顯示密碼');inp.focus()})}async function _gc(){var v=inp.value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');try{localStorage.setItem(K,'1')}catch(e){}if(g)g.style.display='none';_setBgInert(false);var m=document.getElementById('main')||document.querySelector('h1');if(m){if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}}else{err.textContent='密碼錯誤，請再試一次';inp.focus()}}window._gc=_gc})()</script>
 
+<a href="#main" class="skip-link">跳至主要內容</a>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">UI/UX 設計師</a><span class="tag">附加 · 換一套內容</span></header>
 <header class="hero"><div class="wrap">
 <p class="crumb"><a href="../index.html">UI/UX 設計師</a>｜附加｜換一套內容</p>
 <h1>換一套內容：8 組題目包</h1>
@@ -190,7 +211,7 @@ footer{padding:20px 0 72px;font-size:14px;color:var(--muted)}
 <div class="progress" aria-live="polite"><span id="prog-text">已換 0 / 0</span><span class="bar"><i id="prog-bar"></i></span></div>
 </div></div></div>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
 <section class="card" aria-labelledby="s-before">
 <h2 id="s-before">開始之前</h2>
@@ -462,5 +483,7 @@ document.getElementById('reset').addEventListener('click',()=>{LS(checksKey(),'{
 render();
 })();
 </script>
+<script>window.__UIUX_PAGE={"type":"extra","key":"content-packs/index.html"};</script>
+<script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
