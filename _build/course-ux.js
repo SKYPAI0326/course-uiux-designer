@@ -1069,9 +1069,12 @@
       var brk = document.createElement('aside');
       brk.className = 'ux-break';
       brk.id = 'mid-break';
+      var saveTip = PAGE.ch === 16
+        ? '建議先在 VS Code 按 Cmd+S（Windows 是 Ctrl+S）存檔，並打一次 <code>git status --short</code> 確認進度再休息；'
+        : '建議先在 Figma 按 Cmd+Option+S（Windows 是 Ctrl+Alt+S）存一筆版本紀錄當成中場存檔點再休息；';
       brk.innerHTML =
         '<div class="ux-break-eyebrow">中場暫停點 · 已完成前半段（第 ' + midIdx + '／' + totalSteps + ' 步）</div>' +
-        '<p>這一節步驟較多，做到這裡可以先停下來休息一下。記得確認工具裡的檔案已存好；下次再打開這一頁，網頁會保留你勾選到第幾步。</p>';
+        '<p>這一節步驟較多，做到這裡可以先停下來喘口氣。' + saveTip + '下次再打開這一頁，網頁會保留你勾選到第幾步。</p>';
       stepEls[midIdx - 1].insertAdjacentElement('afterend', brk);
     }
 
