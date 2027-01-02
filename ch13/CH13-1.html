@@ -184,6 +184,7 @@
 
 <h3>常見問題</h3>
 <details><summary>播放時清單還是滑不動</summary><p>先等播放視窗載入完，滑鼠要停在手機畫面上再捲。</p><p>還是不動，選起 Screen / Tasks，看 Prototype 分頁的 Scroll overflow。寫著 Horizontal，改成 Vertical。</p><p>寫著 No scrolling，可能設到清單上了，照「做錯了怎麼退」改回來。</p></details>
+<details><summary>之後在其他畫面開了 Vertical，內容很多卻還是滑不動</summary><p>檢查畫面裡面裝內容的那一層（例如以後幫詳情頁開捲動時的 Content）：如果它的 H 設成 <strong>Fill container</strong>，Figma 會把它硬壓成和畫面一樣高，內容就沒有超出畫面，當然滑不動。把那一層的 H 改回 <strong>Hug contents</strong>，讓它自然長高超過 874，就會捲得動。</p></details>
 <details><summary>Padding 只有兩格，找不到下面那一格</summary><p>兩格的時候，上下合成一格、左右合成一格。點 Padding 最右邊的 Individual padding，就會分成四格。</p></details>
 <details><summary>改完內距，滑到最底還是沒有空白</summary><p>204 可能還留在畫面上，或填到清單的別格。選起 Tasks / Task list，看右下那一格是不是 204；再選起 Screen / Tasks，看右下那一格是不是 0。</p></details>
 <details><summary>播放時，底部導覽和「＋」跑到卡片中間</summary><p>這一節還沒固定它們，跟著內容捲是正常的。第 2 節會把它們固定在原位。</p></details>
@@ -205,7 +206,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH13-0.html">← 上一節：清單比手機長，內容捲動，導覽留在原位</a><a class="primary" href="CH13-2.html">下一節：把底部導覽和「＋」固定在原位 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2027-01-02">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch13/CH13-1.html","ch":13,"les":1,"steps":7,"chars":3624,"label":"第十三章 第 1 節：讓清單捲得動，把空白留在清單上"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch13/CH13-1.html","ch":13,"les":1,"steps":7,"chars":3781,"label":"第十三章 第 1 節：讓清單捲得動，把空白留在清單上"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>

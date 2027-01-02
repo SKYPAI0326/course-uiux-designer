@@ -66,7 +66,7 @@
 <p>公開的意思，是任何人都看得到 repo 裡的檔案和版本紀錄。第 2 節用 noreply 信箱設身分，就是為了這時候。第 4 節也提醒過，README.md 只寫網站的事。</p>
 
 <h2 data-kind="段">建空的 repo：README 保持 Off</h2>
-<p>建 repo 的頁面上有一個 Add README 的開關，預設是 Off。這一節要讓它保持 Off，建一個什麼都沒有的空 repo。</p>
+<p>建 repo 的頁面上有一個 Add README 的開關，預設是 Off。這一節要讓它保持 Off，建一個什麼都沒有的空 repo。如果你看過課程附加頁「3 小時完成一頁作品集」，那裡是在網頁直接上傳檔案、沒有本機的 Git 紀錄，所以 Add README 才要開成 On；兩種做法不同，這裡保持 Off 就對。</p>
 <p>原因是你的電腦裡已經有 README.md，也已經有五筆版本紀錄。打開 Add README，GitHub 會在 repo 裡先替你存一筆，裡面放它自己做的 README.md。這樣一來，GitHub 上的第一筆和你電腦裡的第一筆是兩條不同的紀錄，接不起來，推上去的時候會被拒絕。</p>
 <p>被拒絕的時候，終端機會印出這幾行：</p>
 <p data-kind="範例">! [rejected]        main -&gt; main (fetch first)<br>error: failed to push some refs to 'https://github.com/xiaoqing/studio-tasks-web.git'<br>hint: Updates were rejected because the remote contains work that you do not<br>hint: have locally.</p>
@@ -291,7 +291,9 @@
 <details><summary>repo 的網址貼錯了</summary><p>推送時出現 Repository not found，或 <code>git remote -v</code> 印出的網址和 GitHub 上的不一樣，就是貼錯了。回到 GitHub 的 repo 頁面重新複製網址，在終端機打 <code>git remote set-url origin </code>，後面空一格貼上網址，按 Enter，再打 <code>git remote -v</code> 確認。改好之後，再打一次 <code>git push -u origin main</code>。</p></details>
 <details><summary>出現 error: remote origin already exists.</summary><p>這個資料夾已經記過一個叫 origin 的網址了，可能是剛才打過一次。不用再 add，改用 <code>git remote set-url origin </code> 加網址，照上一則做。</p></details>
 <details><summary>登入的視窗不小心關掉、按到 Cancel，或沒有跳出來</summary><p>推送沒有成功，最後幾行不是第 9 步寫的那三行。確認在 VS Code 的終端機再打一次 <code>git push -u origin main</code>：Mac 跳出視窗時按允許，Windows 跳出 Connect to GitHub 時點 Sign in with your browser。如果剛剛在 Windows 點了右上角 ✕ 關掉視窗，終端機退回問帳號，就先照下一則按 Control+C（Windows 是 Ctrl+C）停下來，再重新打一次。</p></details>
-<details><summary>終端機出現 Username for 'https://github.com':</summary><p>這是 Git 自己在問帳號，沒有走瀏覽器登入。Mac 常見的原因是在 VS Code 以外的終端機推送；Windows 則是點了右上角 ✕ 關掉 Connect to GitHub 視窗，讓 Git 退回終端機問帳號。按 Control+C（Windows 是 Ctrl+C，Mac 按的是 Control 鍵，不是 Cmd）停下來，回到 VS Code 的終端機再打一次 <code>git push -u origin main</code>，照第 8 步用瀏覽器登入。</p></details>
+<details><summary>終端機出現 Username for 'https://github.com':，或重打幾次都不跳瀏覽器登入視窗</summary><p>這是 Git 自己在問帳號，沒有走瀏覽器登入。先按 Control+C（Windows 是 Ctrl+C，Mac 按的是 Control 鍵，不是 Cmd）停下來，確認人在 VS Code 內建的終端機再打一次 <code>git push -u origin main</code>。</p><p>如果重打兩次都沒跳出授權視窗，改用 GitHub 專屬金鑰（Personal Access Token）登入：</p><ol><li>在瀏覽器點 GitHub 右上角頭像 → Settings → 左側最下方 Developer settings → Personal access tokens → Tokens (classic)。</li><li>點右上角 <strong>Generate new token</strong> 下拉鈕，選 <strong>Generate new token (classic)</strong>。</li><li>Note 打 <code>studio-tasks</code>，勾選 <strong>repo</strong>，捲到底按 Generate token。</li><li>立刻複製畫面上出現的 <code>ghp_</code> 開頭字串（關掉這一頁就再也看不到）。</li><li>回到終端機再跑 <code>git push -u origin main</code>：問 Username 時打你的 GitHub 帳號名稱按 Enter；問 Password 時用 Cmd+V（Windows 是 Ctrl+V 或滑鼠右鍵）<strong>只貼一次</strong>那串 <code>ghp_</code> 字串，畫面不會顯示任何字元，貼完直接按 Enter（密碼欄不能打平常登入網站的密碼）。</li></ol></details>
+<details><summary>推送出現 Authentication failed 或 403，卻沒有跳登入視窗</summary><p>這台電腦以前可能存過別人的 GitHub 帳號，Git 直接拿舊帳號推送才會被拒。先把舊紀錄清掉再重推：</p><ul><li><strong>Windows</strong>：按「開始」搜尋「認證管理員」並打開 → 點「Windows 認證」→ 找到 <code>git:https://github.com</code> 展開按「移除」。</li><li><strong>Mac</strong>：按 Cmd+空白鍵（Windows 跳過此項）打開 Spotlight，搜尋「鑰匙圈存取」並選擇「打開鑰匙圈存取」→ 左側點「登入」→ 右上搜尋 <code>github.com</code>，刪掉網際網路密碼項目。</li></ul><p>清完後回到 VS Code 的終端機，再打一次 <code>git push -u origin main</code>，就會重新跳出登入視窗。</p></details>
+<details><summary>推送出現 Permission denied (publickey)</summary><p>第 5 步複製網址時選到了 SSH（網址開頭是 <code>git@github.com:</code>），這一章用的是 HTTPS。回到 GitHub 的 repo 頁面，點 Quick setup 的 <strong>HTTPS</strong>，複製 <code>https://github.com/...</code> 開頭的網址，照上面的「repo 的網址貼錯了」用 <code>git remote set-url origin </code> 換掉，再推一次。</p></details>
 <details><summary>瀏覽器打開的不是 Chrome</summary><p>登入的頁面會用電腦預設的瀏覽器打開，不一定是 Chrome。在那個瀏覽器登入你的 GitHub 帳號、按授權就好，結果一樣。</p></details>
 <details><summary>Settings 的 Pages 只有 None，沒有 main</summary><p>repo 裡還沒有東西，推送沒成功。回到終端機看第 9 步的結果，推上去之後重新整理這一頁，就會有 main。</p></details>
 <details><summary>打開公開網址，出現 404</summary><p>部署還沒跑完。到 Actions 看 pages build and deployment，等它變成綠色的勾，再回到網址按 Cmd+R（Windows 是 Ctrl+R）重新整理。網址也要確認結尾是 /studio-tasks-web/，帳號名稱是小寫。</p></details>
@@ -313,7 +315,7 @@
 </main>
 <nav class="nav" aria-label="上一節與下一節"><a href="CH16-4.html">← 上一節：在手機和桌面的寬度上看網站，記下和 Figma 不一樣的地方</a><a class="primary" href="CH16-6.html">下一節：補上連結，改一次再放上去，把網站交出去 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · UI/UX 設計師</span><small data-platform-version="uiux-coshare-v1" data-built-at="2027-01-02">共學講義</small></footer>
-<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":8108,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
+<script>window.__UIUX_PAGE={"type":"lesson","key":"ch16/CH16-5.html","ch":16,"les":5,"steps":15,"chars":9028,"label":"第十六章 第 5 節：把網站放上 GitHub，拿到一個公開網址"};</script>
 <script src="../assets/shared/course-ux.js" defer></script>
 </body>
 </html>
